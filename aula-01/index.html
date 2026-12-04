@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 01 — Lógica e Algoritmos</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio: #0A8A94; --ambar: #C26A00; }
+  .code { font-variant-ligatures: none; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation: kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background: linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background: linear-gradient(135deg, var(--acento2), var(--papel2)); }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:640px; width:620px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:780px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* ROBO */
+  #robo .cab { }
+  #robo .passos { left:96px; top:290px; width:560px; display:flex; flex-direction:column; gap:12px; }
+  .passo-btn { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:16px 20px; font:600 24px/1.2 var(--txt); color:var(--tinta); display:flex; gap:14px; align-items:center; transition:.3s var(--ease); box-shadow:var(--sombra); }
+  .passo-btn:hover { border-color:var(--tinta); transform:translateX(6px); }
+  .passo-btn.usado { opacity:.25; pointer-events:none; }
+  .passo-btn i { font:700 16px/1 var(--mono); color:var(--acento); font-style:normal; }
+  #robo .fila { left:720px; top:290px; width:784px; height:420px; background:#0E1113; color:#E8EAE3; font:500 23px/1.6 var(--mono); padding:28px 32px; border-left:6px solid var(--acento); overflow:hidden; }
+  #robo .fila .ln { opacity:0; transform:translateX(-10px); transition:.4s var(--ease); }
+  #robo .fila .ln.on { opacity:1; transform:none; }
+  #robo .fila .erro { color:#ff6b6b; } #robo .fila .okk { color:#6be39a; }
+  #robo .acoes { left:720px; top:740px; display:flex; gap:16px; }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  #robo .bot { left:1384px; top:716px; width:120px; height:120px; }
+  #robo .bot.anda { animation: pula .5s var(--mola) infinite alternate; }
+  #robo .bot.triste { animation: treme .4s linear 3; }
+  @keyframes pula { to { transform: translateY(-14px) rotate(4deg); } }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1200px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+
+  /* DEFINIÇÕES */
+  .def .cx { left:96px; top:300px; width:700px; padding:40px; background:var(--branco); }
+  .def .cx p { font:500 32px/1.4 var(--txt); margin:0; color:var(--tinta); }
+  .def .cx p b { color:var(--acento); }
+  .def .fonte { left:96px; top:640px; font:500 18px/1.4 var(--mono); color:var(--cinza); width:700px; }
+  .def .foto { left:880px; top:180px; width:624px; height:640px; }
+  .def .chips { left:96px; top:700px; display:flex; gap:14px; width:760px; flex-wrap:wrap; }
+  .chip { font:700 18px/1 var(--mono); padding:12px 18px; background:var(--branco); border:2px solid var(--tinta); text-transform:uppercase; letter-spacing:.08em; }
+
+  /* LINHA DO TEMPO */
+  #historia .img-bg { opacity:.12; filter:grayscale(.4); }
+  #historia .trilho { left:96px; top:520px; width:1408px; height:4px; background:var(--tinta); transform-origin:left; }
+  #historia .marco { width:310px; top:330px; }
+  #historia .marco b { display:block; font:400 64px/1 var(--tit); color:var(--acento); }
+  #historia .marco h3 { font:800 24px/1.2 var(--txt); margin:10px 0 0; }
+  #historia .marco p { font:500 20px/1.4 var(--txt); color:var(--tinta2); margin:150px 0 0; }
+  #historia .marco::after { content:""; position:absolute; left:0; top:182px; width:22px; height:22px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 8px var(--acento2); }
+
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:26px 28px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); position:relative; overflow:hidden; }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation: pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation: treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+
+  /* ESTRUTURAS */
+  #estruturas .grade3 { left:96px; top:290px; width:1408px; }
+  #estruturas .card { background:var(--branco); height:470px; overflow:hidden; }
+  #estruturas .card img { width:calc(100% + 68px); margin:-34px -34px 0; height:220px; object-fit:cover; }
+  #estruturas .card h3 { font:400 44px/1 var(--tit); text-transform:uppercase; margin:6px 0 0; }
+  #estruturas .card p { font:500 22px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+
+  /* SEQUENCIA */
+  #sequencia .code { left:96px; top:290px; width:760px; }
+  #sequencia .code .lnx { display:block; transition:.3s; padding:0 8px; margin:0 -8px; }
+  #sequencia .code .lnx.ativa { background:rgba(215,20,29,.35); }
+  #sequencia .saida { left:920px; top:290px; width:584px; height:330px; background:var(--branco); padding:28px; font:500 24px/1.6 var(--mono); border:2px solid var(--tinta); }
+  #sequencia .saida .t { font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:12px; }
+  #sequencia .acoes { left:920px; top:660px; display:flex; gap:14px; }
+  #sequencia .nota { left:96px; top:740px; width:760px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* SELEÇÃO interativa */
+  #selecao .img-bg { left:auto; right:0; width:50%; }
+  #selecao .painel { left:96px; top:290px; width:720px; }
+  #selecao .painel label { font:700 22px/1 var(--mono); letter-spacing:.1em; }
+  #selecao input[type=range] { width:100%; margin:24px 0; accent-color:var(--acento); height:30px; }
+  #selecao .valor { font:400 140px/1 var(--tit); color:var(--tinta); }
+  #selecao .code { left:96px; top:600px; width:720px; font-size:22px; padding:24px 30px; }
+  #selecao .code .r { transition:.3s; padding:0 6px; }
+  #selecao .code .r.ativa { background:rgba(10,138,148,.5); }
+  #selecao .placa { left:1000px; top:360px; width:440px; padding:40px; text-align:center; font:400 72px/1 var(--tit); text-transform:uppercase; background:var(--branco); border:4px solid var(--tinta); box-shadow:var(--sombra); transition:.4s var(--mola); }
+  #selecao .placa.sim { border-color:var(--ok); color:var(--ok); transform:rotate(-3deg); }
+  #selecao .placa.nao { border-color:var(--acento); color:var(--acento); transform:rotate(3deg); }
+
+  /* REPETIÇÃO */
+  #repeticao .anel { left:900px; top:200px; width:600px; height:600px; }
+  #repeticao .anel .bola { offset-path: path("M300 40 A260 260 0 1 1 299.9 40"); animation: volta 2.4s linear infinite; }
+  @keyframes volta { to { offset-distance:100%; } }
+  #repeticao .contador { left:1120px; top:420px; width:160px; text-align:center; font:400 140px/1 var(--tit); color:var(--acento); }
+  #repeticao .code { left:96px; top:290px; width:740px; }
+  #repeticao .lista { left:96px; top:600px; width:740px; }
+  #repeticao .lista li { font-size:24px; }
+
+  /* CLASSIFICAR */
+  #classifica .cards { left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .sit { background:var(--branco); border:3px solid var(--linha); padding:24px; display:flex; flex-direction:column; gap:16px; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .sit p { font:600 24px/1.35 var(--txt); margin:0; min-height:96px; }
+  .sit .bt { display:flex; gap:8px; }
+  .sit .bt button { all:unset; cursor:pointer; flex:1; text-align:center; font:700 14px/1 var(--mono); letter-spacing:.05em; padding:12px 4px; border:2px solid var(--tinta); text-transform:uppercase; }
+  .sit .bt button:hover { background:var(--tinta); color:var(--papel); }
+  .sit.ok { border-color:var(--ok); background:#E3F5EA; } .sit.no { border-color:var(--acento); animation:treme .35s linear 2; }
+  #classifica .placar { left:96px; top:800px; font:700 24px/1 var(--mono); }
+
+  /* SIMBOLOS */
+  #simbolos .grade4 { left:96px; top:290px; width:1408px; grid-template-columns:repeat(3,1fr); }
+  #simbolos .card { background:var(--branco); align-items:center; text-align:center; padding:24px; }
+  #simbolos .card svg { width:200px; height:100px; }
+  #simbolos .card h3 { font:800 24px/1 var(--txt); margin:0; }
+  #simbolos .card p { font:500 19px/1.35 var(--txt); color:var(--tinta2); margin:0; }
+
+  /* FLUXO SIMULADOR */
+  #fluxo .diag { left:96px; top:230px; width:860px; height:640px; }
+  #fluxo .diag .no rect, #fluxo .diag .no ellipse, #fluxo .diag .no polygon { fill:var(--branco); stroke:var(--tinta); stroke-width:3; transition:.3s; }
+  #fluxo .diag .no.acende rect, #fluxo .diag .no.acende ellipse, #fluxo .diag .no.acende polygon { fill:#FFE9A8; stroke:var(--ambar); stroke-width:5; }
+  #fluxo .diag text { font:700 20px var(--txt); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; }
+  #fluxo .diag .seta { stroke:var(--tinta); stroke-width:3; fill:none; marker-end:url(#ponta); }
+  #fluxo .ctrl2 { left:1020px; top:300px; width:484px; display:flex; flex-direction:column; gap:20px; }
+  #fluxo .ctrl2 label { font:700 20px/1 var(--mono); letter-spacing:.1em; }
+  #fluxo .ctrl2 input { all:unset; font:400 80px/1 var(--tit); width:200px; border-bottom:4px solid var(--tinta); }
+  #fluxo .log { background:#0E1113; color:#E8EAE3; font:500 20px/1.6 var(--mono); padding:20px 24px; min-height:200px; border-left:6px solid var(--ambar); }
+
+  /* PRATICA */
+  #pratica .grade3 { left:96px; top:290px; width:1408px; }
+  #pratica .card { background:var(--branco); }
+  #pratica .card h3 { font:800 28px/1.2 var(--txt); margin:0; }
+  #pratica .card p { font:500 22px/1.45 var(--txt); color:var(--tinta2); margin:0; }
+  #pratica .card .tempo { font:700 16px/1 var(--mono); color:var(--acento); letter-spacing:.15em; }
+
+  /* RELAMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1200px; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 01" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" src="img/capa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 01 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>PENSAR COMO</span><span class="en destaque" style="--d:380">UM COMPUTADOR</span></h1>
+    <p class="sub en" style="--d:600">Lógica, algoritmos, as 3 estruturas e fluxogramas.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; python aula01.py</div>
+  </section>
+
+  <!-- 2 GANCHO: ROBÔ -->
+  <section class="slide" id="robo" data-nome="Desafio: o robô literal">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Programe o robô: faça um sanduíche</h2></header>
+    <svg class="bot flutua" viewBox="0 0 120 120"><rect x="20" y="30" width="80" height="64" rx="10" fill="#111214"/><circle cx="45" cy="60" r="9" fill="#F0F0EC"/><circle cx="75" cy="60" r="9" fill="#F0F0EC"/><rect x="42" y="78" width="36" height="6" fill="#D7141D"/><line x1="60" y1="30" x2="60" y2="12" stroke="#111214" stroke-width="4"/><circle cx="60" cy="10" r="6" fill="#D7141D"/></svg>
+    <div class="passos en" style="--d:200">
+      <button class="passo-btn" data-p="3"><i>?</i>Passar a manteiga no pão</button>
+      <button class="passo-btn" data-p="1"><i>?</i>Pegar duas fatias de pão</button>
+      <button class="passo-btn" data-p="5"><i>?</i>Fechar o sanduíche</button>
+      <button class="passo-btn" data-p="2"><i>?</i>Abrir o pote de manteiga</button>
+      <button class="passo-btn" data-p="4"><i>?</i>Colocar o queijo sobre o pão</button>
+    </div>
+    <div class="fila enr" style="--d:300" id="filaRobo"><div class="ln on" style="color:#6B6F76"># clique nos passos na ordem certa…</div></div>
+    <div class="acoes en" style="--d:400"><button class="btn" id="rodaRobo">▶ Executar</button><button class="btn sec" id="limpaRobo">↺ Limpar</button></div>
+  </section>
+
+  <!-- 3 IMPACTO -->
+  <section class="slide impacto" id="impacto1" data-nome="Você já programa">
+    <h1 class="mega"><span class="en">Você já executa</span><span class="en destaque" style="--d:200">algoritmos</span><span class="en" style="--d:400">todo dia.</span></h1>
+    <p class="rodape" data-s="1">Acordar, escovar os dentes, pegar o ônibus… o computador só precisa que alguém escreva os passos <b>sem ambiguidade</b>.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">O que é lógica e o que é algoritmo</li>
+      <li data-s="2">De Al-Khwarizmi a Python: a história</li>
+      <li data-s="3">As 3 estruturas: sequência, seleção, repetição</li>
+      <li data-s="4">Fluxogramas: símbolos e conexões</li>
+      <li data-s="5">Quizzes + mão na massa 🧠</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/fluxograma.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 01</span></figure>
+  </section>
+
+  <!-- 5 LÓGICA -->
+  <section class="slide def" id="logica" data-nome="O que é lógica">
+    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">O que é lógica?</h2></header>
+    <div class="cx canto en" style="--d:200"><p>Lógica é a arte de <b>organizar o pensamento</b> para chegar a uma conclusão válida. Na programação: colocar ideias em uma <b>ordem que faz sentido</b>.</p></div>
+    <p class="fonte en" style="--d:400">Ex.: “Todo aluno do SENAI estuda lógica. Ana é aluna do SENAI. Logo, Ana estuda lógica.”</p>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/capa.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">pensamento em passos</span></figure>
+  </section>
+
+  <!-- 6 ALGORITMO -->
+  <section class="slide def" id="algoritmo" data-nome="O que é algoritmo">
+    <header class="cab"><span class="cod">// 06 · conceito</span><h2 class="tit enx">O que é algoritmo?</h2></header>
+    <div class="cx canto en" style="--d:200"><p>Uma <b>sequência finita</b> de passos <b>bem definidos</b> que resolve um problema. Uma receita de bolo é um algoritmo.</p></div>
+    <div class="chips">
+      <span class="chip" data-s="1">✓ finito</span><span class="chip" data-s="2">✓ ordenado</span><span class="chip" data-s="3">✓ sem ambiguidade</span><span class="chip" data-s="4">✓ entrada → saída</span>
+    </div>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/receita.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">receita = algoritmo</span></figure>
+  </section>
+
+  <!-- 7 HISTÓRIA -->
+  <section class="slide liso" id="historia" data-nome="Linha do tempo">
+    <img class="img-bg" src="img/historia.jpg" alt="" onerror="this.remove()">
+    <header class="cab"><span class="cod">// 07 · história</span><h2 class="tit enx">De onde vem a palavra?</h2></header>
+    <div class="trilho cortina"></div>
+    <div class="marco" data-s="1" style="left:96px"><b>~825</b><h3>Al-Khwarizmi</h3><p>Matemático persa. Seu nome em latim virou “algoritmo”.</p></div>
+    <div class="marco" data-s="2" style="left:456px"><b>1843</b><h3>Ada Lovelace</h3><p>Escreve o 1º algoritmo para uma máquina: a Máquina Analítica.</p></div>
+    <div class="marco" data-s="3" style="left:816px"><b>1936</b><h3>Alan Turing</h3><p>Define matematicamente o que é “computar”.</p></div>
+    <div class="marco" data-s="4" style="left:1176px"><b>1991</b><h3>Python</h3><p>Guido van Rossum lança a linguagem que vamos usar.</p></div>
+  </section>
+
+  <!-- 8 QUIZ 1 -->
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">Qual destes NÃO é um algoritmo?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span>Uma receita de bolo</button>
+      <button class="op"><span class="l">B</span>As instruções do GPS até a escola</button>
+      <button class="op" data-certa><span class="l">C</span>“Faça algo legal por aí”</button>
+      <button class="op"><span class="l">D</span>O manual de montar um móvel</button>
+    </div>
+    <p class="expl">✅ “Faça algo legal” é <b>ambíguo e não tem passos definidos</b> — o computador não saberia o que fazer.</p>
+  </section>
+
+  <!-- 9 IMPACTO 2 -->
+  <section class="slide impacto" id="impacto2" data-nome="Só 3 peças">
+    <h1 class="mega"><span class="en">Todo programa</span><span class="en" style="--d:200">do mundo usa</span><span class="en destaque" style="--d:400" data-digita="só 3 peças." data-atraso="700"></span></h1>
+    <p class="rodape" data-s="1">Instagram, jogos, o caixa do mercado: tudo é combinação de <b>sequência</b>, <b>seleção</b> e <b>repetição</b> (Böhm &amp; Jacopini, 1966).</p>
+  </section>
+
+  <!-- 10 ESTRUTURAS -->
+  <section class="slide" id="estruturas" data-nome="As 3 estruturas">
+    <header class="cab"><span class="cod">// 10 · estruturas</span><h2 class="tit enx">As 3 estruturas</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><img src="img/receita.jpg" alt="" onerror="this.remove()"><h3>Sequência</h3><p>Um passo depois do outro, na ordem.</p></div>
+      <div class="card canto pop" style="--d:250"><img src="img/caminhos.jpg" alt="" onerror="this.remove()"><h3>Seleção</h3><p>Decide o caminho: <b>se</b> … <b>senão</b> …</p></div>
+      <div class="card canto pop" style="--d:400"><img src="img/repeticao.jpg" alt="" onerror="this.remove()"><h3>Repetição</h3><p>Repete enquanto a condição for verdadeira.</p></div>
+    </div>
+  </section>
+
+  <!-- 11 SEQUENCIA -->
+  <section class="slide" id="sequencia" data-nome="Sequência">
+    <header class="cab"><span class="cod">// 11 · sequência</span><h2 class="tit enx">Sequência: linha por linha</h2></header>
+<pre class="code en" style="--d:200"><span class="lnx"><span class="c"># calcula a média de 2 notas</span></span><span class="lnx">nota1 = <span class="n">8</span></span><span class="lnx">nota2 = <span class="n">6</span></span><span class="lnx">media = (nota1 + nota2) / <span class="n">2</span></span><span class="lnx"><span class="f">print</span>(<span class="s">"Média:"</span>, media)</span></pre>
+    <div class="saida enr" style="--d:300"><div class="t">MEMÓRIA / SAÍDA</div><div id="seqOut">—</div></div>
+    <div class="acoes en" style="--d:400"><button class="btn" id="seqPasso">▶ Próxima linha</button><button class="btn sec" id="seqReset">↺</button></div>
+    <p class="nota" data-s="1">⚠️ Troque a ordem (print antes do cálculo) e o programa quebra. <b>Ordem importa.</b></p>
+  </section>
+
+  <!-- 12 SELEÇÃO -->
+  <section class="slide liso" id="selecao" data-nome="Seleção">
+    <img class="img-bg" src="img/caminhos.jpg" alt="" onerror="this.remove()">
+    <header class="cab"><span class="cod">// 12 · seleção</span><h2 class="tit enx">Seleção: escolher o caminho</h2></header>
+    <div class="painel en" style="--d:200"><label>ARRASTE: IDADE DO ALUNO</label><input type="range" min="10" max="30" value="16" id="idade"><div class="valor" id="idadeV">16</div></div>
+<pre class="code en" style="--d:300"><span class="k">if</span> idade &gt;= <span class="n">18</span>:
+<span class="r" id="rSim">    <span class="f">print</span>(<span class="s">"Pode tirar a CNH"</span>)</span>
+<span class="k">else</span>:
+<span class="r" id="rNao">    <span class="f">print</span>(<span class="s">"Ainda não pode"</span>)</span></pre>
+    <div class="placa pop" style="--d:400" id="placa">—</div>
+  </section>
+
+  <!-- 13 REPETIÇÃO -->
+  <section class="slide" id="repeticao" data-nome="Repetição">
+    <header class="cab"><span class="cod">// 13 · repetição</span><h2 class="tit enx">Repetição: de novo, de novo…</h2></header>
+<pre class="code en" style="--d:200"><span class="k">for</span> volta <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">11</span>):
+    <span class="f">print</span>(<span class="s">"Volta"</span>, volta)</pre>
+    <ul class="lista">
+      <li data-s="1">Sem repetição: 10 linhas iguais 😩</li>
+      <li data-s="2">Com repetição: 2 linhas resolvem 10, 100 ou 1 milhão</li>
+      <li data-s="3">Cuidado com o <b>laço infinito</b> — precisa de condição de parada</li>
+    </ul>
+    <svg class="anel" viewBox="0 0 600 600" fill="none"><circle class="desenha" cx="300" cy="300" r="260" stroke="#111214" stroke-width="3" stroke-dasharray="6 12"/><circle class="bola" r="18" fill="#D7141D"/></svg>
+    <div class="contador" id="voltas">0</div>
+  </section>
+
+  <!-- 14 CLASSIFICA (QUIZ 2) -->
+  <section class="slide" id="classifica" data-nome="Quiz 2: classifique">
+    <header class="cab"><span class="cod">// 14 · quiz 2/3</span><h2 class="tit enx">Qual estrutura é essa?</h2></header>
+    <div class="cards en" style="--d:200">
+      <div class="sit" data-r="rep"><p>Lavar cada prato da pia até acabar.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
+      <div class="sit" data-r="sel"><p>Se estiver chovendo, levar guarda-chuva.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
+      <div class="sit" data-r="seq"><p>Ligar o PC, abrir o VS Code, criar arquivo.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
+      <div class="sit" data-r="sel"><p>Nota ≥ 7: aprovado; senão: recuperação.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
+      <div class="sit" data-r="rep"><p>Digitar a senha enquanto estiver errada.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
+      <div class="sit" data-r="seq"><p>Pegar copo, encher de água, beber.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
+    </div>
+    <div class="placar" id="placar2">Acertos: 0 / 6</div>
+  </section>
+
+  <!-- 15 IMPACTO 3 -->
+  <section class="slide impacto" id="impacto3" data-nome="Desenhar algoritmos">
+    <h1 class="mega"><span class="en">E se desse para</span><span class="en destaque" style="--d:200">desenhar</span><span class="en" style="--d:400">um algoritmo?</span></h1>
+    <p class="rodape" data-s="1">Isso existe: é o <b>fluxograma</b> — padronizado na norma <b>ISO 5807</b>.</p>
+  </section>
+
+  <!-- 16 SÍMBOLOS -->
+  <section class="slide" id="simbolos" data-nome="Símbolos do fluxograma">
+    <header class="cab"><span class="cod">// 16 · fluxograma</span><h2 class="tit enx">Os símbolos</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><svg viewBox="0 0 200 100"><ellipse class="desenha" cx="100" cy="50" rx="90" ry="38" stroke="#D7141D" stroke-width="4" fill="none"/></svg><h3>Terminal</h3><p>Início e fim</p></div>
+      <div class="card canto pop" style="--d:200"><svg viewBox="0 0 200 100"><rect class="desenha" x="15" y="15" width="170" height="70" stroke="#111214" stroke-width="4" fill="none"/></svg><h3>Processo</h3><p>Uma ação / cálculo</p></div>
+      <div class="card canto pop" style="--d:300"><svg viewBox="0 0 200 100"><polygon class="desenha" points="100,6 190,50 100,94 10,50" stroke="#C26A00" stroke-width="4" fill="none"/></svg><h3>Decisão</h3><p>Pergunta sim / não</p></div>
+      <div class="card canto pop" style="--d:400"><svg viewBox="0 0 200 100"><polygon class="desenha" points="40,15 190,15 160,85 10,85" stroke="#0A8A94" stroke-width="4" fill="none"/></svg><h3>Entrada / Saída</h3><p>Ler ou mostrar dados</p></div>
+      <div class="card canto pop" style="--d:500"><svg viewBox="0 0 200 100"><circle class="desenha" cx="100" cy="50" r="34" stroke="#111214" stroke-width="4" fill="none"/></svg><h3>Conector</h3><p>Liga partes do diagrama</p></div>
+      <div class="card canto pop" style="--d:600"><svg viewBox="0 0 200 100"><path class="desenha" d="M20 50 H170 M150 32 L176 50 L150 68" stroke="#111214" stroke-width="4" fill="none"/></svg><h3>Seta (fluxo)</h3><p>Indica a direção</p></div>
+    </div>
+  </section>
+
+  <!-- 17 SIMULADOR -->
+  <section class="slide" id="fluxo" data-nome="Simulador de fluxograma">
+    <header class="cab"><span class="cod">// 17 · simulador</span><h2 class="tit enx">Rode o fluxograma</h2></header>
+    <svg class="diag en" style="--d:200" viewBox="0 0 860 640">
+      <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111214"/></marker></defs>
+      <path class="seta" d="M330 70 V110"/><path class="seta" d="M330 180 V220"/><path class="seta" d="M330 360 V400"/>
+      <path class="seta" d="M470 290 H640 V400"/><path class="seta" d="M330 470 V540"/><path class="seta" d="M640 470 V575 H420"/>
+      <text x="380" y="380" style="font-size:18px">SIM</text><text x="560" y="270" style="font-size:18px">NÃO</text>
+      <g class="no" id="n1"><ellipse cx="330" cy="40" rx="90" ry="30"/><text x="330" y="40">Início</text></g>
+      <g class="no" id="n2"><polygon points="250,110 450,110 420,180 220,180"/><text x="335" y="145">Ler nota</text></g>
+      <g class="no" id="n3"><polygon points="330,220 470,290 330,360 190,290"/><text x="330" y="290">nota ≥ 7?</text></g>
+      <g class="no" id="n4"><rect x="220" y="400" width="220" height="70"/><text x="330" y="435">“Aprovado”</text></g>
+      <g class="no" id="n5"><rect x="530" y="400" width="220" height="70"/><text x="640" y="435">“Recuperação”</text></g>
+      <g class="no" id="n6"><ellipse cx="330" cy="575" rx="90" ry="30"/><text x="330" y="575">Fim</text></g>
+    </svg>
+    <div class="ctrl2 enr" style="--d:300">
+      <label>DIGITE A NOTA</label><input id="notaIn" value="8" inputmode="decimal">
+      <button class="btn" id="rodaFluxo">▶ Executar fluxo</button>
+      <div class="log" id="logFluxo">&gt; aguardando…</div>
+    </div>
+  </section>
+
+  <!-- 18 QUIZ 3 -->
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 18 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">No fluxograma, qual símbolo representa uma DECISÃO?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span>Retângulo</button>
+      <button class="op" data-certa><span class="l">B</span>Losango</button>
+      <button class="op"><span class="l">C</span>Oval</button>
+      <button class="op"><span class="l">D</span>Paralelogramo</button>
+    </div>
+    <p class="expl">✅ O <b>losango</b> faz uma pergunta e tem duas saídas: <b>sim</b> e <b>não</b>.</p>
+  </section>
+
+  <!-- 19 PRÁTICA -->
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// 19 · prática</span><h2 class="tit enx">Mão na massa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="pessoas"></div><span class="tempo">20 MIN · DUPLAS</span><h3>Robô humano</h3><p>Um colega é o “robô”: só faz exatamente o que você disser. Leve-o até a porta.</p></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="caneta"></div><span class="tempo">30 MIN · INDIVIDUAL</span><h3>Fluxograma do café</h3><p>Desenhe o fluxograma de passar café, com 1 decisão (tem pó?) e 1 repetição.</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="codigo"></div><span class="tempo">40 MIN · draw.io</span><h3>Semáforo</h3><p>Fluxograma do semáforo: verde → amarelo → vermelho, repetindo para sempre.</p></div>
+    </div>
+  </section>
+
+  <!-- 20 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 20 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Mandou bem! Anote suas dúvidas para a próxima aula.</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 21 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 21 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p>Algoritmo = passos finitos, ordenados e sem ambiguidade.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p>Tudo se monta com sequência, seleção e repetição.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p>Fluxograma desenha o algoritmo antes de codar.</p></div>
+    </div>
+  </section>
+
+  <!-- 22 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Linguagens de programação e instalação do Python + VS Code.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Confete
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#128A4A"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+  window.confete = confete;
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+  });
+  Deck.on("quiz1", { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  Deck.on("quiz3", { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+
+  // Robô
+  const fila = $("#filaRobo"); let ordem = [];
+  $$(".passo-btn").forEach(b => b.addEventListener("click", () => {
+    ordem.push(+b.dataset.p); b.classList.add("usado"); b.querySelector("i").textContent = ordem.length;
+    if (ordem.length === 1) fila.innerHTML = "";
+    fila.insertAdjacentHTML("beforeend", `<div class="ln on">${ordem.length}. ${b.textContent.slice(1)}</div>`);
+  }));
+  $("#limpaRobo").onclick = () => { ordem = []; $$(".passo-btn").forEach(b => { b.classList.remove("usado"); b.querySelector("i").textContent = "?"; }); fila.innerHTML = '<div class="ln on" style="color:#6B6F76"># clique nos passos na ordem certa…</div>'; $("#robo .bot").className = "bot flutua"; };
+  $("#rodaRobo").onclick = () => {
+    const bot = $("#robo .bot"); if (!ordem.length) return;
+    const ok = ordem.length === 5 && ordem.every((v, i) => v === i + 1);
+    bot.className = "bot anda";
+    setTimeout(() => {
+      const msg = ok ? '<div class="ln on okk">&gt; 🥪 Sanduíche pronto! Algoritmo correto.</div>'
+        : ordem.length < 5 ? '<div class="ln on erro">&gt; ERRO: faltaram passos. O robô travou 🤖💥</div>'
+        : '<div class="ln on erro">&gt; ERRO: passou manteiga no ar?! A ordem importa 🤖💥</div>';
+      fila.insertAdjacentHTML("beforeend", msg); bot.className = ok ? "bot flutua" : "bot triste";
+      if (ok) confete($("#robo"));
+    }, 1400);
+  };
+
+  // Sequência passo a passo
+  const linhas = $$("#sequencia .lnx"); let li = 0;
+  const mem = [[], ["nota1 = 8"], ["nota1 = 8", "nota2 = 6"], ["nota1 = 8", "nota2 = 6", "media = 7.0"], ["nota1 = 8", "nota2 = 6", "media = 7.0", "<b style='color:#D7141D'>&gt; Média: 7.0</b>"]];
+  function seqShow() { linhas.forEach((l, k) => l.classList.toggle("ativa", k === li)); $("#seqOut").innerHTML = (mem[li] || []).join("<br>") || "—"; }
+  $("#seqPasso").onclick = () => { li = Math.min(li + 1, linhas.length - 1); seqShow(); };
+  $("#seqReset").onclick = () => { li = 0; seqShow(); };
+  Deck.on("sequencia", { entra() { li = 0; seqShow(); } });
+
+  // Seleção
+  const idade = $("#idade");
+  function sel() { const v = +idade.value; $("#idadeV").textContent = v; const s = v >= 18; $("#rSim").classList.toggle("ativa", s); $("#rNao").classList.toggle("ativa", !s); const p = $("#placa"); p.textContent = s ? "Pode tirar a CNH" : "Ainda não pode"; p.className = "placa on " + (s ? "sim" : "nao"); }
+  idade.addEventListener("input", sel); Deck.on("selecao", { entra: sel });
+
+  // Repetição: contador acompanha a bola
+  let tv; Deck.on("repeticao", { entra() { let n = 0; const el = $("#voltas"); el.textContent = 0; clearInterval(tv); tv = setInterval(() => { n = n % 10 + 1; el.textContent = n; }, 2400); }, sai() { clearInterval(tv); } });
+
+  // Classificação
+  let ac2 = 0;
+  $$("#classifica .sit").forEach(s => $$("button", s).forEach(b => b.addEventListener("click", () => {
+    if (s.classList.contains("ok")) return;
+    if (b.dataset.v === s.dataset.r) { s.classList.remove("no"); s.classList.add("ok"); ac2++; $("#placar2").textContent = `Acertos: ${ac2} / 6`; if (ac2 === 6) confete($("#classifica")); }
+    else { s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }
+  })));
+
+  // Simulador de fluxograma
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  $("#rodaFluxo").onclick = async () => {
+    const log = $("#logFluxo"), n = parseFloat(($("#notaIn").value || "0").replace(",", "."));
+    const acende = id => { $$("#fluxo .no").forEach(g => g.classList.remove("acende")); $("#" + id).classList.add("acende"); };
+    const p = t => log.insertAdjacentHTML("beforeend", "<br>" + t);
+    log.innerHTML = "&gt; executando…";
+    acende("n1"); p("Início"); await sleep(700);
+    acende("n2"); p("Lido: nota = " + n); await sleep(800);
+    acende("n3"); p(`${n} ≥ 7? → ${n >= 7 ? "SIM" : "NÃO"}`); await sleep(900);
+    acende(n >= 7 ? "n4" : "n5"); p(n >= 7 ? "Saída: Aprovado 🎉" : "Saída: Recuperação 📚"); await sleep(900);
+    acende("n6"); p("Fim."); if (n >= 7) confete($("#fluxo"));
+  };
+
+  // Quiz relâmpago
+  const QS = [
+    ["Um algoritmo precisa ser…", ["Infinito", "Finito e bem definido", "Escrito em Python", "Longo"], 1, "Algoritmos terminam e cada passo é claro."],
+    ["“Enquanto houver louça, lave um prato” é…", ["Sequência", "Seleção", "Repetição", "Fluxograma"], 2, "“Enquanto” indica repetição."],
+    ["No fluxograma, o oval indica…", ["Decisão", "Início/Fim", "Processo", "Entrada"], 1, "Terminal = início ou fim."],
+    ["A palavra “algoritmo” vem de…", ["Al-Khwarizmi", "Alan Turing", "Ada Lovelace", "Algol"], 0, "Do matemático persa do século IX."],
+    ["O paralelogramo representa…", ["Repetição", "Conector", "Entrada/Saída de dados", "Decisão"], 2, "Ler ou mostrar dados."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + e;
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span>${o}</button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
