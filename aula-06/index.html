@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 06 — Repetição: for e while</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  .btn[disabled] { opacity:.35; pointer-events:none; }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  @keyframes popin { from { opacity:0; transform:scale(.7); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+  .k { color:#C7254E; } .s { color:#2E7D32; } .f { color:#1565C0; } .n { color:#E65100; }
+  .code .k { color:#ff7aa2; } .code .s { color:#8fe388; } .code .f { color:#7cc4ff; } .code .n { color:#ffb454; } .code .cm { color:#9aa0a6; }
+  .rot { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:10px; }
+  input.cx-in { all:unset; box-sizing:border-box; font:600 32px/1 var(--mono); padding:12px 16px; background:#fff; border:3px solid var(--tinta); }
+  .tg { all:unset; cursor:pointer; font:700 20px/1 var(--mono); padding:14px 18px; border:3px solid var(--tinta); background:#fff; text-align:center; transition:.2s var(--ease); }
+  .tg.on { background:var(--tinta); color:var(--papel); }
+  .vivo { white-space:pre; }
+  .vivo .ln { display:block; padding:0 10px; margin:0 -10px; transition:.25s; }
+  .vivo .ln.on { background:rgba(10,138,148,.5); }
+  .caixa { width:200px; border:3px solid var(--frio); background:#fff; box-shadow:var(--sombra); }
+  .caixa .et { background:var(--frio); color:#fff; font:700 20px/1 var(--mono); padding:10px 12px; }
+  .caixa .vl { font:600 40px/1.2 var(--mono); padding:18px 12px; text-align:center; }
+  .console { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 22px; white-space:pre-wrap; overflow:hidden; box-sizing:border-box; }
+  .console input { all:unset; border-bottom:2px solid #ffb454; min-width:120px; font:inherit; color:#ffb454; }
+  .console .r { color:#ff6b6b; } .console .c { color:#9aa0a6; }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:600px; width:620px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* GANCHO: lousa */
+  #gancho .lousa { left:96px; top:270px; width:820px; height:540px; background:#1F4D3A; border:14px solid #8a5a2b; box-sizing:border-box; padding:18px 26px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+  #gancho .lousa p { margin:0; font:500 26px/1.35 "Segoe Print", "Comic Sans MS", cursive; color:#F2F2E8; white-space:nowrap; }
+  #gancho .lousa p small { color:#ffd27a; font-size:16px; margin-right:12px; font-family:var(--mono); }
+  #gancho .cont { left:640px; top:290px; font:400 70px/1 var(--tit); color:#ffd27a; width:250px; text-align:right; z-index:2; }
+  #gancho .lado { left:980px; top:270px; width:524px; display:flex; flex-direction:column; gap:16px; }
+  #gancho .lado p { margin:0; font:600 26px/1.35 var(--txt); }
+  #gancho .lado .code { position:static; font-size:22px; display:none; }
+  #gancho .lado .code.on { display:block; animation:popin .4s var(--mola); }
+  #gancho .placar { font:700 22px/1.5 var(--mono); background:#fff; padding:14px 18px; box-shadow:var(--sombra); }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+
+  /* RANGE */
+  #rng .ctl { left:96px; top:280px; width:640px; display:flex; gap:16px; }
+  #rng .ctl input { width:150px; }
+  #rng .code { left:96px; top:410px; width:640px; font-size:30px; }
+  #rng .caixa { position:absolute; left:96px; top:580px; }
+  #rng .acoes { left:340px; top:600px; display:flex; gap:12px; }
+  #rng .chips { left:800px; top:280px; width:704px; height:430px; display:flex; flex-wrap:wrap; align-content:flex-start; gap:12px; background:#fff; border:3px dashed var(--linha); padding:20px; box-sizing:border-box; }
+  #rng .chips span { font:700 30px/1 var(--mono); padding:14px 18px; background:var(--frio); color:#fff; animation:popin .35s var(--mola); }
+  #rng .chips span.fim { background:transparent; color:var(--acento); border:3px dashed var(--acento); text-decoration:line-through; }
+  #rng .nota { left:800px; top:740px; width:704px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .pergunta code { font:700 40px/1 var(--mono); background:var(--branco); padding:4px 12px; }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:22px 26px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op code { font:600 26px/1.3 var(--mono); white-space:pre; }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+  .quizc .pergunta { font-size:36px; }
+  .quizc .code { left:96px; top:340px; width:660px; font-size:26px; }
+  .quizc .ops { left:820px; top:340px; width:684px; grid-template-columns:1fr; gap:14px; }
+  .quizc .op { padding:16px 22px; }
+
+  /* TESTE DE MESA */
+  #mesa .code { left:96px; top:280px; width:640px; font-size:30px; }
+  #mesa table { left:800px; top:280px; width:704px; border-collapse:collapse; background:#fff; box-shadow:var(--sombra); }
+  #mesa th, #mesa td { font:600 26px/1 var(--mono); padding:14px; border:1px solid var(--linha); text-align:center; }
+  #mesa th { background:var(--tinta); color:var(--papel); font-size:18px; letter-spacing:.1em; }
+  #mesa td.novo { background:#FFF3C4; }
+  #mesa tr { animation:popin .3s var(--mola); }
+  #mesa .acoes { left:96px; top:580px; display:flex; gap:12px; }
+  #mesa .nota { left:96px; top:670px; width:640px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+  #mesa .saida { left:96px; top:780px; width:640px; font:700 26px/1 var(--mono); }
+
+  /* WHILE: senha */
+  #senha .code { left:96px; top:280px; width:760px; font-size:26px; }
+  #senha .acoes { left:96px; top:530px; display:flex; gap:12px; }
+  #senha .console { position:absolute; left:96px; top:620px; width:760px; height:200px; }
+  #senha .lado { left:920px; top:280px; width:584px; display:flex; flex-direction:column; gap:14px; }
+  #senha .lado div { background:#fff; box-shadow:var(--sombra); padding:16px 20px; font:500 23px/1.4 var(--txt); border-left:6px solid var(--frio); }
+
+  /* INFINITO */
+  #infinito .code { left:96px; top:280px; width:700px; font-size:28px; }
+  #infinito .ctl { left:96px; top:500px; display:flex; gap:12px; align-items:center; }
+  #infinito .ctl span { font:600 22px/1.3 var(--txt); }
+  #infinito .console { position:absolute; left:860px; top:280px; width:644px; height:470px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #infinito .console.alerta { box-shadow:0 0 0 6px var(--acento); }
+  #infinito .nota { left:96px; top:620px; width:700px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+
+  /* FOR x WHILE */
+  #forwhile .grade2 { left:96px; top:290px; width:1408px; }
+  #forwhile .card { background:var(--branco); }
+  #forwhile .card h3 { font:400 60px/1 var(--tit); margin:0; }
+  #forwhile .card p { font:500 24px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #forwhile .card .code { position:static; font-size:22px; padding:16px 20px; }
+
+  /* BREAK / CONTINUE */
+  #pula .regras { left:96px; top:280px; width:1408px; display:flex; gap:12px; }
+  #pula .code { left:96px; top:370px; width:640px; font-size:26px; min-height:220px; }
+  #pula .fila { left:800px; top:370px; width:704px; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  #pula .fila span { display:grid; place-items:center; height:96px; font:400 52px/1 var(--tit); background:#fff; border:3px solid var(--linha); transition:.3s var(--ease); position:relative; }
+  #pula .fila span small { position:absolute; bottom:6px; font:700 12px/1 var(--mono); letter-spacing:.05em; }
+  #pula .fila .ok { background:var(--ok); color:#fff; border-color:var(--ok); }
+  #pula .fila .pul { background:var(--papel2); color:var(--cinza); text-decoration:line-through; border-style:dashed; }
+  #pula .fila .par { background:var(--acento); color:#fff; border-color:var(--acento); }
+  #pula .fila .nao { opacity:.25; }
+  #pula .acoes { left:800px; top:620px; display:flex; gap:12px; }
+  #pula .saida { left:96px; top:640px; width:640px; font:700 26px/1.4 var(--mono); }
+  #pula .nota { left:800px; top:720px; width:704px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:270px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:18px 24px 18px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:20px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:12px 10px; font:500 21px/1.5 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:110px; padding:12px 12px; font:500 21px/1.5 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; tab-size:4; }
+  #terminal .cel-out { margin-top:12px; font:500 19px/1.45 var(--mono); color:#222; min-height:90px; max-height:330px; overflow:hidden; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:popin .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:270px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:21px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; }
+
+  /* DESAFIO */
+  #pratica .passos-d { left:96px; top:270px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:12px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 20px/1.35 var(--txt); }
+  #pratica .sim { left:830px; top:270px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .sim .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; }
+  #pratica .sim .topo button { all:unset; cursor:pointer; background:var(--acento); padding:10px 14px; letter-spacing:.1em; }
+  #pratica .sim .console { margin:16px; height:360px; font-size:20px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #pratica .sim p { margin:0 22px 16px; font:500 18px/1.35 var(--txt); color:var(--tinta2); }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:820px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:804px; top:250px; width:700px; font-size:18px; line-height:1.35; display:none; z-index:5; box-sizing:border-box; }
+  #pratica .resp.on { display:block; }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card > b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 06" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 06 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>DE NOVO E</span><span class="en destaque" style="--d:380">DE NOVO</span></h1>
+    <p class="sub en" style="--d:600">Estruturas de repetição: for, while, contador, acumulador, break e continue.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; for i in range(100):</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="100 vezes na lousa">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Escreva 100 vezes na lousa</h2></header>
+    <div class="lousa zoom" style="--d:200" id="gLousa"></div>
+    <div class="cont" id="gCont">0</div>
+    <div class="lado enr" style="--d:300" data-sem-clique>
+      <p>Castigo: escrever <b>100 vezes</b> “Vou prestar atenção na aula”. Quem topa fazer à mão?</p>
+      <button class="btn sec" id="gMao">✍ Uma linha à mão</button>
+      <button class="btn" id="gPy">⚡ Jeito Python</button>
+<pre class="code" id="gCod"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">100</span>):
+    <span class="f">print</span>(<span class="s">"Vou prestar atenção na aula"</span>)</pre>
+      <div class="placar" id="gPlac">Linhas de código escritas: 0</div>
+    </div>
+  </section>
+
+  <!-- 3 IMPACTO 1 -->
+  <section class="slide impacto" id="impacto1" data-nome="O computador não cansa">
+    <h1 class="mega"><span class="en">O computador</span><span class="en" style="--d:200">não cansa.</span><span class="en destaque" style="--d:400">Ele repete.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">2 linhas de código fazem 100, 1000 ou 1 milhão de vezes. Isso é um <b>laço de repetição</b>.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">for e range(): repetir um número certo de vezes</li>
+      <li data-s="2">Contador, acumulador e teste de mesa</li>
+      <li data-s="3">while: repetir enquanto for True</li>
+      <li data-s="4">O perigo do laço infinito</li>
+      <li data-s="5">break e continue</li>
+      <li data-s="6">Desafio: adivinhe o número 🔢</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/segredo.svg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 06</span></figure>
+  </section>
+
+  <!-- 5 RANGE -->
+  <section class="slide" id="rng" data-nome="for e range()">
+    <header class="cab"><span class="cod">// 05 · for</span><h2 class="tit enx">for e range(): quantas voltas?</h2></header>
+    <div class="ctl en" style="--d:200" data-sem-clique>
+      <div><span class="rot">INÍCIO</span><input class="cx-in" id="rA" value="1"></div>
+      <div><span class="rot">FIM</span><input class="cx-in" id="rB" value="6"></div>
+      <div><span class="rot">PASSO</span><input class="cx-in" id="rC" value="1"></div>
+    </div>
+<pre class="code en" style="--d:300" id="rCod"></pre>
+    <div class="caixa en" style="--d:350"><div class="et">i</div><div class="vl" id="rI">?</div></div>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="rVai">▶ Rodar</button></div>
+    <div class="chips enr" style="--d:300" id="rChips"></div>
+    <p class="nota en" style="--d:500">A cada volta, <b>i</b> recebe o próximo número. O <b>fim não entra</b>: range(1, 6) para no 5.</p>
+  </section>
+
+  <!-- 6 QUIZ 1 -->
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 06 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">Quais números <code>range(1, 5)</code> gera?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>1 2 3 4 5</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>1 2 3 4</code></button>
+      <button class="op"><span class="l">C</span><code>0 1 2 3 4</code></button>
+      <button class="op"><span class="l">D</span><code>2 3 4 5</code></button>
+    </div>
+    <p class="expl">✅ Começa no 1 e para <b>antes</b> do 5. Com um número só, <b>range(5)</b> começa no 0: 0 1 2 3 4.</p>
+  </section>
+
+  <!-- 7 TESTE DE MESA -->
+  <section class="slide" id="mesa" data-nome="Acumulador e teste de mesa">
+    <header class="cab"><span class="cod">// 07 · acumulador</span><h2 class="tit enx">Teste de mesa: soma de 1 a 5</h2></header>
+<pre class="code vivo en" style="--d:200" id="mCod"></pre>
+    <table class="enr" style="--d:300" id="mTab"></table>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="mProx">▶ Próximo passo</button><button class="btn sec" id="mReset">↺</button></div>
+    <p class="nota en" style="--d:500"><b>Acumulador</b>: começa em 0 e vai somando (<b>total += n</b>). <b>Contador</b>: soma de 1 em 1 (<b>cont += 1</b>).</p>
+    <div class="saida" id="mOut"></div>
+  </section>
+
+  <!-- 8 IMPACTO 2 -->
+  <section class="slide impacto liso" id="impacto2" data-nome="Quantas voltas?">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/voltas.svg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E quando você</span><span class="en" style="--d:200">não sabe quantas</span><span class="en destaque" style="--d:400">voltas?</span></h1>
+    <p class="rodape" data-s="1" style="width:760px"><b>while</b> = “enquanto”. Repete enquanto a condição for <b>True</b>.</p>
+  </section>
+
+  <!-- 9 WHILE: senha -->
+  <section class="slide" id="senha" data-nome="while: a senha">
+    <header class="cab"><span class="cod">// 09 · while</span><h2 class="tit enx">while: só sai com a senha</h2></header>
+<pre class="code en" style="--d:200"><span class="f">senha</span> = <span class="s">""</span>
+<span class="f">tentativas</span> = <span class="n">0</span>
+<span class="k">while</span> senha != <span class="s">"python"</span>:
+    <span class="f">senha</span> = <span class="f">input</span>(<span class="s">"Senha: "</span>)
+    <span class="f">tentativas</span> += <span class="n">1</span>
+<span class="f">print</span>(<span class="s">f"Entrou em {tentativas} tentativas!"</span>)</pre>
+    <div class="acoes en" style="--d:300" data-sem-clique><button class="btn" id="sVai">▶ Rodar</button></div>
+    <div class="console en" style="--d:350" id="sOut" data-sem-clique><span class="c">aperte ▶ e tente adivinhar a senha (dica: a linguagem da aula)</span></div>
+    <div class="lado">
+      <div data-s="1">1. Testa a condição: <b>senha != "python"</b>.</div>
+      <div data-s="2">2. Se for <b>True</b>, roda o bloco e volta para o teste.</div>
+      <div data-s="3">3. Se for <b>False</b>, sai do laço e segue o programa.</div>
+      <div data-s="4">4. <b>tentativas</b> é um <b>contador</b>: soma 1 a cada volta.</div>
+    </div>
+  </section>
+
+  <!-- 10 INFINITO -->
+  <section class="slide" id="infinito" data-nome="Laço infinito">
+    <header class="cab"><span class="cod">// 10 · cuidado!</span><h2 class="tit enx">O laço que nunca acaba</h2></header>
+<pre class="code vivo en" style="--d:200" id="iCod"></pre>
+    <div class="ctl en" style="--d:300" data-sem-clique><span>Linha <b>x += 1</b>:</span><button class="tg on" id="iTg">tem</button><button class="btn" id="iVai">▶ Rodar</button></div>
+    <p class="nota en" style="--d:400">Se nada muda dentro do while, a condição é <b>True para sempre</b> e o programa não termina: você precisa parar a célula. Sempre atualize a variável da condição!</p>
+    <div class="console enr" style="--d:300" id="iOut"></div>
+  </section>
+
+  <!-- 11 FOR x WHILE -->
+  <section class="slide" id="forwhile" data-nome="for ou while?">
+    <header class="cab"><span class="cod">// 11 · comparação</span><h2 class="tit enx">for ou while?</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>for</h3><p>Quando você <b>sabe quantas vezes</b>: 10 voltas, 100 alunos, a tabuada.</p>
+<pre class="code"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">11</span>):
+    <span class="f">print</span>(<span class="n">5</span> * i)</pre></div>
+      <div class="card canto pop" style="--d:250"><h3>while</h3><p>Quando repete <b>até algo acontecer</b>: acertar a senha, o usuário digitar “sair”.</p>
+<pre class="code"><span class="k">while</span> resposta != <span class="s">"sair"</span>:
+    <span class="f">resposta</span> = <span class="f">input</span>(<span class="s">"&gt; "</span>)</pre></div>
+    </div>
+  </section>
+
+  <!-- 12 QUIZ 2 -->
+  <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 2/3</div>
+    <p class="pergunta en" style="--d:150">Faça o teste de mesa: o que aparece?</p>
+<pre class="code en" style="--d:250"><span class="f">x</span> = <span class="n">10</span>
+<span class="k">while</span> x &gt; <span class="n">0</span>:
+    <span class="f">x</span> -= <span class="n">3</span>
+<span class="f">print</span>(x)</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>0</code></button>
+      <button class="op"><span class="l">B</span><code>1</code></button>
+      <button class="op" data-certa><span class="l">C</span><code>-2</code></button>
+      <button class="op"><span class="l">D</span>Laço infinito</button>
+    </div>
+    <p class="expl">✅ x vale 10 → 7 → 4 → 1 → -2. Com -2, <b>x &gt; 0</b> é False e o laço para.</p>
+  </section>
+
+  <!-- 13 BREAK / CONTINUE -->
+  <section class="slide" id="pula" data-nome="break e continue">
+    <header class="cab"><span class="cod">// 13 · controle</span><h2 class="tit enx">break para, continue pula</h2></header>
+    <div class="regras en" style="--d:200" data-sem-clique>
+      <button class="tg on" data-r="0">sem nada</button><button class="tg" data-r="1">break quando i == 6</button><button class="tg" data-r="2">continue quando i % 2 == 0</button>
+    </div>
+<pre class="code vivo en" style="--d:300" id="pCod"></pre>
+    <div class="fila enr" style="--d:300" id="pFila"></div>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="pVai">▶ Rodar</button></div>
+    <div class="saida" id="pOut"></div>
+    <p class="nota en" style="--d:500"><b>break</b>: sai do laço na hora. <b>continue</b>: pula o resto desta volta e vai para a próxima.</p>
+  </section>
+
+  <!-- 14 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 14 · mão no teclado</span><h2 class="tit enx">A tabuada em 3 linhas</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">numero = int(input("Tabuada do: "))
+for i in range(1, 11):
+    print(f"{numero} x {i} = {numero * i}")</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>Rode com 7</li>
+        <li>Troque para range(1, 21)</li>
+        <li>De trás para frente: range(10, 0, -1)</li>
+        <li>Tire o recuo do print: qual erro?</li>
+        <li>Some todos os resultados com um acumulador</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 15 QUIZ 3 -->
+  <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
+<pre class="code en" style="--d:250"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">10</span>):
+    <span class="k">if</span> i == <span class="n">4</span>:
+        <span class="k">break</span>
+    <span class="f">print</span>(i)</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op" data-certa><span class="l">A</span><code>1 2 3</code></button>
+      <button class="op"><span class="l">B</span><code>1 2 3 4</code></button>
+      <button class="op"><span class="l">C</span><code>4</code></button>
+      <button class="op"><span class="l">D</span>de 1 a 9, sem o 4</button>
+    </div>
+    <p class="expl">✅ Quando i chega a 4, o <b>break</b> sai do laço antes do print. (“Sem o 4” seria o <b>continue</b>.)</p>
+  </section>
+
+  <!-- 16 DESAFIO -->
+  <section class="slide" id="pratica" data-nome="Desafio da aula">
+    <header class="cab"><span class="cod">// 16 · desafio</span><h2 class="tit enx">Desafio: adivinhe o número</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Adivinhe o número</b></span></li>
+      <li data-s="2"><b>2</b><span>Crie <b>MAX_TENTATIVAS = 5</b>. O jogador 1 digita o <b>número secreto</b> (int) sem o colega ver.</span></li>
+      <li data-s="3"><b>3</b><span>Crie o contador <b>tentativas = 0</b> e um <b>while tentativas &lt; MAX_TENTATIVAS:</b></span></li>
+      <li data-s="4"><b>4</b><span>Dentro do while: o jogador 2 digita o palpite (int) e você soma 1 em <b>tentativas</b>.</span></li>
+      <li data-s="5"><b>5</b><span>Se acertou: “Acertou em X tentativas!” e <b>break</b>. Senão, dê a dica: “É maior!” ou “É menor!”.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: depois do while, se o palpite for diferente do secreto, mostre “Fim de jogo! O número era X”.</span></li>
+    </ol>
+    <div class="sim enr" style="--d:300" data-sem-clique>
+      <div class="topo"><span>🔢 JOGUE AQUI · SAÍDA MODELO</span><button id="dVai">▶ NOVO JOGO</button></div>
+      <div class="console" id="dOut"></div>
+      <p>Um aluno digita o secreto (fica escondido), outro tenta adivinhar.</p>
+    </div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp vivo" id="fResp"></pre>
+  </section>
+
+  <!-- 17 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 17 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Repetiu, acertou, repetiu de novo! 🔁</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 18 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 18 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p><b>for i in range(início, fim, passo)</b>: repete um número certo de vezes. O fim não entra.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p><b>while condição:</b> repete enquanto for True. Atualize a variável, senão vira laço infinito.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p>Contador (+= 1) e acumulador (+= valor). <b>break</b> sai do laço; <b>continue</b> pula a volta.</p></div>
+    </div>
+  </section>
+
+  <!-- 19 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Listas: guardar vários valores numa variável só (e percorrer com for).</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="py.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const parar = el => el.addEventListener("keydown", e => e.stopPropagation());
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const { roda, ioEm } = window.Py;
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#6B3FA0"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+  const hl = l => l.trim().startsWith("#") ? `<span class="cm">${esc(l)}</span>` : esc(l).replace(/("[^"]*"|'[^']*')|\b(if|elif|else|and|or|not|True|False|for|in|while|break|continue)\b|\b(print|input|int|float|str|type|range)\b|\b(\d+\.?\d*)\b/g,
+    (m, s, k, f, n) => s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : f ? `<span class="f">${f}</span>` : `<span class="n">${n}</span>`);
+  const pintaCod = (pre, cod, on = -1) => pre.innerHTML = cod.split("\n").map((l, k) => `<span class="ln ${k === on ? "on" : ""}">${hl(l) || " "}</span>`).join("");
+  // roda e devolve o texto da saída (com end=)
+  async function saidaDe(codigo, entradas = [], limite) {
+    let buf = ""; const ins = [...entradas];
+    const io = { limite, print: (t, e = "\n") => buf += t + e, input: p => { const v = String(ins.shift() ?? ""); buf += p + v + "\n"; return Promise.resolve(v); } };
+    try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
+  }
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+
+  // GANCHO: lousa
+  let gLin = 0, gMaos = 0, gRodando = false;
+  const FRASE = "Vou prestar atenção na aula";
+  function lousaAdd(n) { const p = document.createElement("p"); p.innerHTML = `<small>${n}</small>${FRASE}`; const l = $("#gLousa"); l.appendChild(p); while (l.children.length > 13) l.firstChild.remove(); $("#gCont").textContent = n; }
+  $("#gMao").onclick = () => { if (gRodando || gLin >= 100) return; gLin++; gMaos++; lousaAdd(gLin); $("#gPlac").innerHTML = `Linhas de código escritas: <b>${gMaos}</b> · faltam ${100 - gLin} 😩`; };
+  $("#gPy").onclick = async () => {
+    if (gRodando) return; gRodando = true; $("#gCod").classList.add("on");
+    $("#gLousa").innerHTML = ""; gLin = 0;
+    let buf = ""; await roda(`for i in range(100):\n    print("${FRASE}")`, { print: () => { } });
+    for (let k = 1; k <= 100; k++) { lousaAdd(k); await sleep(k < 10 ? 120 : 18); }
+    gLin = 100; $("#gPlac").innerHTML = `À mão: <b>${gMaos}</b> linha${gMaos === 1 ? "" : "s"} de código para ${gMaos} frase${gMaos === 1 ? "" : "s"}.<br>Python: <b>2 linhas</b> para 100 frases. 🚀`;
+    confete($("#gancho")); gRodando = false;
+  };
+  Deck.on("gancho", { entra() { gLin = 0; gMaos = 0; $("#gLousa").innerHTML = ""; $("#gCont").textContent = "0"; $("#gCod").classList.remove("on"); $("#gPlac").textContent = "Linhas de código escritas: 0"; } });
+
+  // RANGE
+  let rT = 0;
+  function rCod() { const a = $("#rA").value.trim(), b = $("#rB").value.trim(), c = $("#rC").value.trim(); pintaCod($("#rCod"), `for i in range(${a}, ${b}, ${c}):\n    print(i)`); return `for i in range(${a}, ${b}, ${c}):\n    print(i)`; }
+  $("#rVai").onclick = async () => {
+    const cod = rCod(), id = ++rT, ch = $("#rChips"); ch.innerHTML = ""; $("#rI").textContent = "?";
+    const r = await saidaDe(cod);
+    if (r.erro) { ch.innerHTML = `<b style="color:var(--acento);font:600 22px var(--mono)">${esc(r.erro.message)}</b>`; return; }
+    const vs = r.txt.trim() ? r.txt.trim().split("\n") : [];
+    if (!vs.length) ch.innerHTML = `<b style="font:600 22px var(--txt);color:var(--tinta2)">Nenhuma volta! O início já passou do fim.</b>`;
+    for (const v of vs.slice(0, 40)) { if (id !== rT) return; $("#rI").textContent = v; $("#rI").animate([{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 250 }); ch.insertAdjacentHTML("beforeend", `<span>${esc(v)}</span>`); await sleep(vs.length > 15 ? 80 : 380); }
+    if (id === rT) ch.insertAdjacentHTML("beforeend", `<span class="fim">${esc($("#rB").value.trim())}</span>`);
+  };
+  ["#rA", "#rB", "#rC"].forEach(s => { parar($(s)); $(s).addEventListener("input", rCod); });
+  Deck.on("rng", { entra() { rT++; $("#rA").value = 1; $("#rB").value = 6; $("#rC").value = 1; rCod(); $("#rChips").innerHTML = ""; $("#rI").textContent = "?"; } });
+  rCod();
+
+  // TESTE DE MESA
+  const MC = "total = 0\nfor n in range(1, 6):\n    total += n\nprint(total)";
+  const MP = [[0, null, 0]]; { let t = 0; for (let n = 1; n <= 5; n++) { MP.push([1, n, t]); t += n; MP.push([2, n, t]); } MP.push([3, 5, 15]); }
+  let mi = 0;
+  function mReset() { mi = 0; pintaCod($("#mCod"), MC); $("#mTab").innerHTML = "<tr><th>VOLTA</th><th>n</th><th>total</th></tr>"; $("#mOut").textContent = ""; $("#mProx").disabled = false; }
+  $("#mProx").onclick = () => {
+    if (mi >= MP.length) return; const [ln, n, t] = MP[mi]; pintaCod($("#mCod"), MC, ln);
+    const tab = $("#mTab");
+    if (ln === 0) tab.insertAdjacentHTML("beforeend", `<tr><td>início</td><td>—</td><td class="novo">0</td></tr>`);
+    if (ln === 1) tab.insertAdjacentHTML("beforeend", `<tr><td>${n}ª</td><td class="novo">${n}</td><td>${t}</td></tr>`);
+    if (ln === 2) { const tr = tab.rows[tab.rows.length - 1]; tr.children[1].classList.remove("novo"); tr.children[2].textContent = t; tr.children[2].classList.add("novo"); }
+    if (ln === 3) { $("#mOut").innerHTML = `Saída: <span style="color:var(--acento);font-size:40px">15</span>`; confete($("#mesa")); }
+    mi++; if (mi >= MP.length) $("#mProx").disabled = true;
+  };
+  $("#mReset").onclick = mReset;
+  Deck.on("mesa", { entra: mReset });
+  mReset();
+
+  // WHILE: senha (interativo)
+  const SENHA = 'senha = ""\ntentativas = 0\nwhile senha != "python":\n    senha = input("Senha: ")\n    tentativas += 1\nprint(f"Entrou em {tentativas} tentativas!")';
+  let sId = 0;
+  $("#sVai").onclick = async () => {
+    const out = $("#sOut"), id = ++sId; out.innerHTML = "";
+    const io = ioEm(out), io2 = { ...io, print: (t, e) => { if (id === sId) io.print(t, e); }, input: async p => { const v = await io.input(p); while (out.childNodes.length > 14) out.firstChild.remove(); return v; } };
+    try { await roda(SENHA, io2); if (id === sId) confete($("#senha")); } catch (e) { out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  };
+  Deck.on("senha", { entra() { sId++; $("#sOut").innerHTML = '<span class="c">aperte ▶ e tente adivinhar a senha (dica: a linguagem da aula)</span>'; } });
+
+  // INFINITO
+  let iTem = true, iId = 0;
+  const iCodigo = () => `x = 1\nwhile x <= 5:\n    print(x)${iTem ? "\n    x += 1" : ""}\nprint("Fim!")`;
+  function iPinta() { pintaCod($("#iCod"), iCodigo()); const b = $("#iTg"); b.textContent = iTem ? "tem" : "esqueci"; b.classList.toggle("on", iTem); }
+  $("#iTg").onclick = () => { iTem = !iTem; iPinta(); };
+  $("#iVai").onclick = async () => {
+    const id = ++iId, out = $("#iOut"); out.innerHTML = ""; out.classList.remove("alerta");
+    const r = await saidaDe(iCodigo(), [], 60), linhas = r.txt.trim().split("\n");
+    for (const l of linhas) { if (id !== iId) return; out.insertAdjacentHTML("beforeend", `<div>${esc(l)}</div>`); while (out.children.length > 16) out.firstChild.remove(); await sleep(r.erro ? 45 : 200); }
+    if (r.erro) { out.insertAdjacentHTML("beforeend", `<div class="r">… e continua para sempre!<br>${esc(r.erro.message)}</div>`); out.classList.add("alerta"); }
+  };
+  Deck.on("infinito", { entra() { iId++; iTem = true; iPinta(); $("#iOut").innerHTML = ""; $("#iOut").classList.remove("alerta"); } });
+  iPinta();
+
+  // BREAK / CONTINUE
+  const PR = ["for i in range(1, 11):\n    print(i)", "for i in range(1, 11):\n    if i == 6:\n        break\n    print(i)", "for i in range(1, 11):\n    if i % 2 == 0:\n        continue\n    print(i)"];
+  let pR = 0, pId = 0;
+  function pMonta() { pintaCod($("#pCod"), PR[pR]); $("#pFila").innerHTML = Array.from({ length: 10 }, (_, k) => `<span>${k + 1}<small></small></span>`).join(""); $("#pOut").textContent = ""; $$("#pula .regras .tg").forEach(b => b.classList.toggle("on", +b.dataset.r === pR)); }
+  $$("#pula .regras .tg").forEach(b => b.onclick = () => { pR = +b.dataset.r; pId++; pMonta(); });
+  $("#pVai").onclick = async () => {
+    const id = ++pId; pMonta(); const sp = $$("#pFila span"), r = await saidaDe(PR[pR]), saiu = r.txt.trim().split("\n").map(Number);
+    for (let k = 1; k <= 10; k++) {
+      if (id !== pId) return; const s = sp[k - 1];
+      if (pR === 1 && k === 6) { s.className = "par"; $("small", s).textContent = "BREAK"; for (let j = k; j < 10; j++) sp[j].className = "nao"; break; }
+      if (saiu.includes(k)) s.className = "ok"; else { s.className = "pul"; $("small", s).textContent = "continue"; }
+      await sleep(260);
+    }
+    if (id === pId) $("#pOut").innerHTML = `Saída: ${saiu.join(" ")}`;
+  };
+  Deck.on("pula", { entra() { pId++; pR = 0; pMonta(); } });
+  pMonta();
+
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hlN = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hlN ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); aprovado = null; numera(); } });
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(), n = k + 1; if (!s) return; let m;
+      if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((-?\d+)\s*,\s*(-?\d+)\s*(?:,\s*(-?\d+))?\)/))) { const a = +m[2]; qs.push({ k, q: `Na linha ${n}, qual é o primeiro valor de ${m[1]}?`, ops: [String(a), String(a - 1), String(a + 1), m[3]], c: 0 }); }
+      else if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((\d+)\)/))) qs.push({ k, q: `Quantas vezes o laço da linha ${n} repete?`, ops: [m[2], String(+m[2] + 1), String(+m[2] - 1), "Infinitas"], c: 0 });
+      else if (/^while\b/.test(s)) qs.push({ k, q: `O while da linha ${n} repete enquanto a condição for…`, ops: ["True", "False", "Igual a zero", "Um texto"], c: 0 });
+      else if (/^(if|elif)\b/.test(s)) qs.push({ k, q: `Quando o bloco embaixo da linha ${n} é executado?`, ops: ["Quando a condição da linha é True", "Quando a condição da linha é False", "Sempre", "Nunca"], c: 0 });
+      else if (/^\s+/.test(l) && /^print\(/.test(s)) qs.push({ k, q: `Por que a linha ${n} começa com espaços (recuo)?`, ops: ["Porque faz parte do bloco acima e vai se repetir", "Só para ficar bonito", "Para virar comentário", "Para o Python ler mais rápido"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*\+=\s*1$/))) qs.push({ k, q: `${m[1]} += 1 dentro do laço funciona como…`, ops: ["Um contador", "Um acumulador de notas", "Uma comparação", "Um erro"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${n}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${n}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Comparação"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    const io = ioEm(outC), io2 = { ...io, print: (t, e) => { io.print(t, e); while (outC.childNodes.length > 40) outC.firstChild.remove(); } };
+    try { await roda(ta.value, io2); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>${e.linha ? `\n<span class="c">erro na linha ${e.linha}</span>` : ""}`); numera(e.linha ? e.linha - 1 : -1); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+
+  // DESAFIO: jogo de verdade com a resposta do professor
+  const JOGO = `# Adivinhe o número
+MAX_TENTATIVAS = 5
+secreto = int(input("Jogador 1, número secreto: "))
+tentativas = 0
+palpite = 0
+while tentativas < MAX_TENTATIVAS:
+    palpite = int(input("Jogador 2, seu palpite: "))
+    tentativas += 1
+    if palpite == secreto:
+        print(f"Acertou em {tentativas} tentativas! 🎉")
+        break
+    elif palpite < secreto:
+        print("É maior!")
+    else:
+        print("É menor!")
+if palpite != secreto:
+    print(f"Fim de jogo! O número era {secreto}")`;
+  let dId = 0;
+  async function jogo() {
+    const out = $("#dOut"), id = ++dId; out.innerHTML = "";
+    const corta = () => { while (out.childNodes.length > 26) out.firstChild.remove(); };
+    const io = {
+      print: (t, e = "\n") => { if (id !== dId) return; out.insertAdjacentText("beforeend", t + e); corta(); if (t.includes("Acertou")) confete($("#pratica")); },
+      input: p => new Promise(r => {
+        out.insertAdjacentText("beforeend", p); const inp = document.createElement("input"); if (p.includes("secreto")) inp.type = "password"; out.appendChild(inp); inp.focus();
+        inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { inp.replaceWith(document.createTextNode((inp.type === "password" ? "•••" : inp.value) + "\n")); corta(); r(inp.value); } });
+      })
+    };
+    try { await roda(JOGO, io); } catch (e) { if (id === dId) out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  }
+  $("#dVai").onclick = jogo;
+  pintaCod($("#fResp"), JOGO);
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+
+  // Quiz relâmpago
+  const QS = [
+    ["range(5) gera…", ["1 a 5", "0 a 4", "0 a 5", "só o 5"], 1, "Com um número só, começa no 0 e para antes do 5."],
+    ["Quantas vezes roda:  for i in range(3):", ["2", "3", "4", "Infinitas"], 1, "0, 1 e 2: três voltas."],
+    ["O while repete enquanto a condição for…", ["True", "False", "zero", "um texto"], 0, "Quando vira False, o laço para."],
+    ["Para que serve o break?", ["Sair do laço na hora", "Pular só esta volta", "Repetir de novo", "Dar erro"], 0, "Pular a volta é o continue."],
+    ["total += n dentro do for é um…", ["contador", "acumulador", "laço infinito", "erro"], 1, "Vai somando os valores: acumulador."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + esc(e);
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span><code>${esc(o)}</code></button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
