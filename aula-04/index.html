@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 04 — Operadores aritméticos, relacionais e lógicos</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  .btn[disabled] { opacity:.35; pointer-events:none; }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  @keyframes popin { from { opacity:0; transform:scale(.7); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+  .k { color:#C7254E; } .s { color:#2E7D32; } .f { color:#1565C0; } .n { color:#E65100; }
+  .vT { color:var(--ok); font-weight:800; } .vF { color:var(--acento); font-weight:800; }
+  input.cx-in { all:unset; box-sizing:border-box; font:600 34px/1 var(--mono); padding:14px 18px; background:#fff; border:3px solid var(--tinta); }
+  .rot { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:10px; }
+  .tg { all:unset; cursor:pointer; font:700 26px/1 var(--mono); padding:16px 22px; border:3px solid var(--tinta); background:#fff; min-width:120px; text-align:center; transition:.2s var(--ease); }
+  .tg.on { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .tg.off { background:var(--acento2); border-color:var(--acento); color:var(--acento); }
+
+  /* célula estilo DEV CODE */
+  .cel3 { background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:20px 24px 20px 80px; }
+  .cel3 .play3 { all:unset; cursor:pointer; position:absolute; left:22px; top:22px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  .cel3 .play3:hover { transform:scale(1.12); }
+  .cel3 .ed { background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; padding:14px 16px; font:500 28px/1.6 var(--mono); color:#1f2328; white-space:pre; }
+  .cel3 .ed input { all:unset; font:inherit; width:420px; border-bottom:2px dashed #bbb; }
+  .cel3 .out { margin-top:14px; font:500 28px/1.6 var(--mono); color:#222; min-height:50px; white-space:pre-wrap; }
+  .cel3 .out .r { color:#D10A0A; } .cel3 .out .c { color:#999; font-size:22px; }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:600px; width:620px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* GANCHO */
+  #gancho .cel3 { left:96px; top:290px; width:820px; }
+  #gancho .palp { left:980px; top:290px; width:524px; }
+  #gancho .palp p { font:800 30px/1.25 var(--txt); margin:0 0 18px; }
+  #gancho .palp .op { width:100%; box-sizing:border-box; margin-bottom:14px; }
+  #gancho .mist { left:96px; top:520px; width:820px; opacity:0; transform:translateY(20px); transition:.6s var(--ease); }
+  #gancho .mist.on { opacity:1; transform:none; }
+  #gancho .mist b.big { font:400 96px/1 var(--tit); color:var(--acento); }
+  #gancho .mist p { font:600 26px/1.4 var(--txt); margin:12px 0 0; }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+
+  /* CALCULADORA */
+  #calc .ab { left:96px; top:290px; width:420px; display:flex; gap:20px; }
+  #calc .ab > div { flex:1; } #calc .ab input { width:100%; }
+  #calc .ops7 { left:96px; top:420px; width:420px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  #calc .ops7 button { all:unset; cursor:pointer; text-align:center; font:700 32px/1 var(--mono); padding:22px 0; background:var(--branco); border:2px solid var(--tinta); box-shadow:var(--sombra); transition:.2s var(--ease); }
+  #calc .ops7 button:hover, #calc .ops7 button.on { background:var(--tinta); color:var(--papel); transform:translateY(-3px); }
+  #calc .nota { left:96px; top:620px; width:420px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+  .maq { background:#0E1113; color:#E8EAE3; padding:30px 34px; border-left:8px solid var(--ambar); overflow:hidden; }
+  .maq h4 { margin:0 0 18px; font:700 15px/1 var(--mono); letter-spacing:.2em; color:#9aa0a6; }
+  .maq .linha-c { font:500 34px/1.5 var(--mono); }
+  .maq .res { margin-top:22px; font:400 110px/1 var(--tit); color:#ffb454; word-break:break-all; }
+  .maq .res small { display:block; font:600 24px/1.4 var(--mono); color:#9aa0a6; margin-top:14px; }
+  .maq .res.erro { color:#ff6b6b; font:600 30px/1.4 var(--mono); }
+  #calc .maq { left:580px; top:290px; width:924px; height:470px; }
+
+  /* PIZZA */
+  #pizza svg { left:96px; top:280px; width:460px; height:460px; }
+  #pizza svg path { stroke:#fff; stroke-width:4; transition:fill .4s; }
+  #pizza .ctl { left:620px; top:280px; width:884px; display:flex; gap:40px; }
+  .stp { display:flex; align-items:center; gap:10px; }
+  .stp button { all:unset; cursor:pointer; width:54px; height:54px; display:grid; place-items:center; font:700 30px/1 var(--mono); border:2px solid var(--tinta); background:#fff; }
+  .stp button:hover { background:var(--tinta); color:var(--papel); }
+  .stp b { font:400 56px/1 var(--tit); min-width:70px; text-align:center; }
+  #pizza .rs { left:620px; top:420px; width:884px; display:flex; flex-direction:column; gap:14px; }
+  #pizza .rs > div { display:flex; align-items:center; gap:22px; background:var(--branco); padding:16px 22px; box-shadow:var(--sombra); border-left:8px solid var(--tc); }
+  #pizza .rs code { font:600 30px/1 var(--mono); min-width:230px; }
+  #pizza .rs b { font:400 52px/1 var(--tit); color:var(--tc); min-width:250px; }
+  #pizza .rs span { font:500 22px/1.3 var(--txt); color:var(--tinta2); }
+  #pizza .leg { left:96px; top:770px; width:1408px; display:flex; gap:12px; flex-wrap:wrap; }
+  #pizza .leg span { font:700 18px/1 var(--mono); padding:10px 14px; color:#fff; }
+
+  /* ORDEM */
+  #ordem .esc { left:96px; top:290px; width:520px; display:flex; flex-direction:column; gap:12px; }
+  #ordem .esc div { display:flex; align-items:center; gap:18px; background:var(--branco); padding:14px 20px; box-shadow:var(--sombra); }
+  #ordem .esc b { flex:none; width:44px; height:44px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #ordem .esc code { font:700 30px/1 var(--mono); min-width:150px; }
+  #ordem .esc span { font:500 20px/1.3 var(--txt); color:var(--tinta2); }
+  #ordem .tabs { left:680px; top:290px; width:824px; display:flex; gap:10px; }
+  #ordem .tabs button { all:unset; cursor:pointer; font:600 19px/1 var(--mono); padding:12px 14px; border:2px solid var(--tinta); background:#fff; }
+  #ordem .tabs button.on { background:var(--tinta); color:var(--papel); }
+  #ordem .dv { left:680px; top:360px; width:824px; height:400px; background:#fff; border:3px solid var(--linha); padding:20px 26px; box-sizing:border-box; }
+  #ordem .dv p { margin:0 0 14px; font:600 32px/1.3 var(--mono); animation:popin .4s var(--mola); }
+  #ordem .dv p small { display:block; font:500 18px/1.3 var(--txt); color:var(--cinza); }
+  #ordem .dv mark { background:rgba(10,138,148,.25); padding:0 4px; }
+  #ordem .dv p.fim { color:var(--acento); font-size:44px; }
+  #ordem .acoes { left:96px; top:760px; display:flex; gap:14px; }
+
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .pergunta code { font:700 40px/1 var(--mono); background:var(--branco); padding:4px 12px; }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:24px 28px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op code { font:600 28px/1 var(--mono); }
+  .op.sel { border-color:var(--tinta); background:var(--papel2); }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+
+  /* BALANÇA */
+  #balanca .ab { left:96px; top:290px; width:560px; display:flex; gap:20px; }
+  #balanca .ab > div { flex:1; } #balanca .ab input { width:100%; }
+  #balanca .pre { left:96px; top:400px; width:560px; display:flex; gap:10px; flex-wrap:wrap; }
+  #balanca .pre button { all:unset; cursor:pointer; font:600 18px/1 var(--mono); padding:10px 12px; border:2px dashed var(--tinta2); background:#fff; }
+  #balanca .pre button:hover { border-style:solid; background:var(--papel2); }
+  #balanca .bal { left:96px; top:480px; width:560px; height:300px; }
+  #balanca .poste { position:absolute; left:272px; top:60px; width:16px; height:220px; background:var(--tinta); }
+  #balanca .base { position:absolute; left:180px; top:270px; width:200px; height:16px; background:var(--tinta); }
+  #balanca .trave { position:absolute; left:40px; top:52px; width:480px; height:14px; background:var(--tinta); transform-origin:50% 50%; transition:transform .8s var(--mola); }
+  #balanca .prato { position:absolute; top:7px; width:150px; transform-origin:50% 0; transition:transform .8s var(--mola); }
+  #balanca .prato.e { left:-75px; } #balanca .prato.d { right:-75px; }
+  #balanca .prato i { display:block; margin:0 auto; width:2px; height:60px; background:var(--tinta2); }
+  #balanca .prato div { height:56px; border-radius:0 0 75px 75px; background:var(--tc); color:#fff; display:grid; place-items:center; font:700 22px/1 var(--mono); overflow:hidden; white-space:nowrap; }
+  #balanca .lst { left:720px; top:290px; width:784px; display:flex; flex-direction:column; gap:10px; }
+  #balanca .lst div { display:flex; justify-content:space-between; align-items:center; background:var(--branco); padding:14px 22px; box-shadow:var(--sombra); font:600 30px/1.2 var(--mono); }
+  #balanca .lst div small { font:500 17px/1 var(--txt); color:var(--cinza); margin-left:12px; }
+  #balanca .lst div em { font-style:normal; font-size:24px; }
+  #balanca .nota { left:720px; top:790px; width:784px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* IGUAL */
+  #igual .grade2 { left:96px; top:290px; width:1408px; }
+  #igual .card { background:var(--branco); }
+  #igual .card h3 { font:400 60px/1 var(--tit); margin:0; }
+  #igual .card p { font:500 24px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #igual .card .code { position:static; font-size:26px; padding:18px 22px; }
+  #igual .card .saida { font:500 24px/1.5 var(--mono); background:#f7f7f7; border-left:6px solid var(--frio); padding:12px 16px; white-space:pre; }
+  #igual .nota { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* VF (classificador) */
+  #vf .cards { left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .sit { background:var(--branco); border:3px solid var(--linha); padding:20px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .sit p { font:700 30px/1.1 var(--mono); margin:0; }
+  .sit small { font:500 18px/1.3 var(--txt); color:var(--tinta2); min-height:46px; }
+  .sit .bt { display:flex; gap:8px; }
+  .sit .bt button { all:unset; cursor:pointer; flex:1; text-align:center; font:700 17px/1 var(--mono); padding:12px 4px; border:2px solid var(--tinta); }
+  .sit .bt button:hover { background:var(--tinta); color:var(--papel); }
+  .sit.ok { border-color:var(--ok); background:#E3F5EA; } .sit.no { border-color:var(--acento); animation:treme .35s linear 2; }
+  #vf .placar { left:96px; top:800px; font:700 24px/1 var(--mono); }
+  #vf .regras { left:560px; top:792px; width:944px; font:500 21px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* LÂMPADA */
+  #lampada .opsl { left:96px; top:290px; width:660px; display:flex; gap:12px; }
+  #lampada .opsl button { all:unset; cursor:pointer; flex:1; text-align:center; font:700 30px/1 var(--mono); padding:18px 0; border:3px solid var(--tinta); background:#fff; }
+  #lampada .opsl button.on { background:var(--tinta); color:var(--papel); }
+  #lampada .chaves { left:96px; top:400px; width:660px; display:flex; gap:30px; align-items:center; }
+  #lampada .chaves label { font:700 30px/1 var(--mono); margin-right:10px; }
+  #lampada .expr { left:96px; top:510px; width:660px; font:600 44px/1.3 var(--mono); }
+  #lampada .anal { left:96px; top:640px; width:660px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+  #lampada .anal b { color:var(--tinta); }
+  #lampada .lamp { left:830px; top:300px; width:220px; height:440px; }
+  #lampada .bulbo { position:absolute; left:20px; top:0; width:180px; height:180px; border-radius:50%; background:#ddd; border:4px solid var(--tinta); transition:.4s var(--ease); }
+  #lampada .lamp.on .bulbo { background:#FFD54A; box-shadow:0 0 60px 30px rgba(255,200,40,.55); }
+  #lampada .rosca { position:absolute; left:70px; top:176px; width:80px; height:60px; background:repeating-linear-gradient(#777 0 10px, #aaa 10px 20px); }
+  #lampada .fio { position:absolute; left:108px; top:236px; width:4px; height:200px; background:var(--tinta); }
+  #lampada .tab { left:1120px; top:300px; width:384px; border-collapse:collapse; background:#fff; box-shadow:var(--sombra); }
+  #lampada .tab th, #lampada .tab td { font:600 24px/1 var(--mono); padding:16px 12px; border:1px solid var(--linha); text-align:center; }
+  #lampada .tab th { background:var(--tinta); color:var(--papel); font-size:20px; }
+  #lampada .tab tr.ag td { background:#FFF3C4; outline:3px solid var(--ambar); }
+
+  /* CINEMA */
+  #cinema .ctl { left:96px; top:290px; width:900px; display:flex; gap:40px; align-items:flex-end; }
+  #cinema .ctl input[type=range] { width:300px; accent-color:var(--acento); }
+  #cinema .ctl .idade { font:400 60px/1 var(--tit); }
+  #cinema .linhas { left:96px; top:440px; width:900px; display:flex; flex-direction:column; gap:18px; }
+  #cinema .linhas > div { background:#fff; box-shadow:var(--sombra); padding:18px 22px; border-left:8px solid var(--frio); }
+  #cinema .linhas code { display:block; font:600 26px/1.5 var(--mono); }
+  #cinema .linhas code.pas { color:var(--tinta2); font-weight:500; }
+  #cinema .catraca { left:1060px; top:290px; width:444px; height:470px; background:#0E1113; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; text-align:center; transition:.4s; border-bottom:14px solid var(--acento); }
+  #cinema .catraca.sim { border-bottom-color:var(--ok); }
+  #cinema .catraca b { font:400 84px/1 var(--tit); }
+  #cinema .catraca span { font:600 24px/1.3 var(--mono); color:#c8ccd0; }
+
+  /* PLACAR (+=) */
+  #placar .code { left:96px; top:290px; width:620px; font-size:30px; }
+  #placar .code .ln { display:block; padding:0 10px; margin:0 -10px; opacity:.45; transition:.3s; }
+  #placar .code .ln.feita { opacity:1; } #placar .code .ln.agora { opacity:1; background:rgba(10,138,148,.45); }
+  #placar .tela { left:800px; top:290px; width:704px; height:380px; background:#0E1113; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  #placar .tela small { font:700 18px/1 var(--mono); letter-spacing:.3em; color:#9aa0a6; }
+  #placar .tela b { font:400 180px/1 var(--tit); color:#ffb454; }
+  #placar .tela code { font:600 26px/1 var(--mono); color:#5fd3dc; min-height:26px; }
+  #placar .acoes { left:96px; top:740px; display:flex; gap:14px; }
+  #placar .nota { left:800px; top:700px; width:704px; font:500 23px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:280px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:22px 24px 22px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:24px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:14px 10px; font:500 21px/1.6 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:170px; padding:14px 12px; font:500 21px/1.6 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; }
+  #terminal .cel-out { margin-top:14px; font:500 21px/1.6 var(--mono); color:#222; min-height:110px; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:popin .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:280px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:22px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; }
+
+  /* DESAFIO */
+  #pratica .passos-d { left:96px; top:280px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:14px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 21px/1.35 var(--txt); }
+  #pratica .ficha { left:830px; top:280px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .ficha .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; display:flex; justify-content:space-between; }
+  #pratica .ficha .corpo { padding:20px 26px; font:500 23px/1.6 var(--mono); white-space:pre; min-height:250px; }
+  #pratica .sorteio { left:830px; top:720px; width:674px; display:flex; gap:12px; align-items:center; }
+  #pratica .sorteio p { margin:0; font:500 20px/1.35 var(--txt); color:var(--tinta2); flex:1; }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:810px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:804px; top:250px; width:700px; font-size:17px; display:none; z-index:5; white-space:pre; box-sizing:border-box; }
+  #pratica .resp.on { display:block; }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card > b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 04" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 04 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>CONTAS E</span><span class="en destaque" style="--d:380">COMPARAÇÕES</span></h1>
+    <p class="sub en" style="--d:600">Operadores aritméticos, relacionais e lógicos: o Python calcula, compara e responde True ou False.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; print(8 / 2 * (2 + 2))</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="A conta que divide a turma">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">A conta que divide a turma</h2></header>
+    <div class="cel3 en" style="--d:200" data-sem-clique>
+      <button class="play3" id="gPlay" title="Executar">▷</button>
+      <div class="ed"><span class="f">print</span>(<input id="gExp" value="8 / 2 * (2 + 2)" spellcheck="false">)</div>
+      <div class="out" id="gOut"><span class="c">[ ] palpite primeiro, depois ▷</span></div>
+    </div>
+    <div class="palp enr" style="--d:300" data-sem-clique>
+      <p>Cada um escreve no caderno: o que o Python mostra?</p>
+      <button class="op" data-p="1"><span class="l">A</span><code>1</code></button>
+      <button class="op" data-p="16"><span class="l">B</span><code>16</code></button>
+      <button class="op" data-p="16.0"><span class="l">C</span><code>16.0</code></button>
+    </div>
+    <div class="mist" id="gMist"><b class="big" id="gRes"></b><p id="gTxt"></p></div>
+  </section>
+
+  <!-- 3 IMPACTO 1 -->
+  <section class="slide impacto" id="impacto1" data-nome="O Python segue regras">
+    <h1 class="mega"><span class="en">O Python</span><span class="en" style="--d:200">não chuta.</span><span class="en destaque" style="--d:400">Segue regras.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">Hoje: as regras das <b>contas</b>, das <b>comparações</b> e do <b>verdadeiro ou falso</b>.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">Operadores aritméticos: + - * / // % **</li>
+      <li data-s="2">A ordem das contas (precedência)</li>
+      <li data-s="3">Comparações: == != &gt; &lt; &gt;= &lt;=</li>
+      <li data-s="4">Lógica: and, or, not e a tabela-verdade</li>
+      <li data-s="5">Atalhos de atribuição: += e -=</li>
+      <li data-s="6">Desafio: o rolê da pizza 🍕</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/balanca.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 04</span></figure>
+  </section>
+
+  <!-- 5 CALCULADORA -->
+  <section class="slide" id="calc" data-nome="Os 7 operadores">
+    <header class="cab"><span class="cod">// 05 · aritméticos</span><h2 class="tit enx">A calculadora do Python</h2></header>
+    <div class="ab en" style="--d:200" data-sem-clique>
+      <div><span class="rot">A</span><input class="cx-in" id="cA" value="17" spellcheck="false"></div>
+      <div><span class="rot">B</span><input class="cx-in" id="cB" value="5" spellcheck="false"></div>
+    </div>
+    <div class="ops7 en" style="--d:300" data-sem-clique>
+      <button data-o="+">+</button><button data-o="-">-</button><button data-o="*">*</button><button data-o="**">**</button>
+      <button data-o="/">/</button><button data-o="//">//</button><button data-o="%">%</button>
+    </div>
+    <p class="nota en" style="--d:400">Antes de clicar, a turma fala o resultado. Depois, troque os números e tente <b>dividir por 0</b>.</p>
+    <div class="maq enr" style="--d:300"><h4>PYTHON</h4><div class="linha-c" id="cLinha">&gt;&gt;&gt; escolha um operador</div><div class="res" id="cRes"></div></div>
+  </section>
+
+  <!-- 6 PIZZA -->
+  <section class="slide" id="pizza" data-nome="// e % na pizza">
+    <header class="cab"><span class="cod">// 06 · divisão</span><h2 class="tit enx">Três divisões, uma pizza</h2></header>
+    <svg class="zoom" style="--d:200" id="pzSvg" viewBox="0 0 460 460"></svg>
+    <div class="ctl en" style="--d:300" data-sem-clique>
+      <div><span class="rot">FATIAS</span><div class="stp"><button data-c="f" data-d="-1">−</button><b id="pzF">10</b><button data-c="f" data-d="1">+</button></div></div>
+      <div><span class="rot">AMIGOS</span><div class="stp"><button data-c="a" data-d="-1">−</button><b id="pzA">3</b><button data-c="a" data-d="1">+</button></div></div>
+    </div>
+    <div class="rs">
+      <div data-s="1" style="--tc:var(--frio)"><code id="pzQ1"></code><b id="pzR1"></b><span>cada um come<br>(divisão inteira)</span></div>
+      <div data-s="2" style="--tc:var(--ambar)"><code id="pzQ2"></code><b id="pzR2"></b><span>fatias que sobram<br>(resto)</span></div>
+      <div data-s="3" style="--tc:var(--acento)"><code id="pzQ3"></code><b id="pzR3" style="font-size:30px;min-width:340px"></b><span>divisão exata:<br>não dá para cortar assim 😅</span></div>
+    </div>
+    <div class="leg" id="pzLeg"></div>
+  </section>
+
+  <!-- 7 ORDEM -->
+  <section class="slide" id="ordem" data-nome="A ordem das contas">
+    <header class="cab"><span class="cod">// 07 · precedência</span><h2 class="tit enx">Quem vem primeiro?</h2></header>
+    <div class="esc">
+      <div class="enx" style="--d:150"><b>1</b><code>( )</code><span>parênteses: sempre primeiro</span></div>
+      <div class="enx" style="--d:280"><b>2</b><code>**</code><span>potência</span></div>
+      <div class="enx" style="--d:410"><b>3</b><code>* / // %</code><span>da esquerda para a direita</span></div>
+      <div class="enx" style="--d:540"><b>4</b><code>+ -</code><span>da esquerda para a direita</span></div>
+    </div>
+    <div class="tabs en" style="--d:300" id="ordTabs" data-sem-clique></div>
+    <div class="dv en" style="--d:350" id="ordDv"></div>
+    <div class="acoes en" style="--d:500" data-sem-clique><button class="btn" id="ordProx">▶ Próximo passo</button><button class="btn sec" id="ordReset">↺</button></div>
+  </section>
+
+  <!-- 8 QUIZ 1 -->
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">Quanto o Python mostra em <code>print(10 - 2 * 3)</code>?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>24</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>4</code></button>
+      <button class="op"><span class="l">C</span><code>4.0</code></button>
+      <button class="op"><span class="l">D</span><code>18</code></button>
+    </div>
+    <p class="expl">✅ <b>*</b> vem antes de <b>-</b>: 10 - 6 = 4. É int, porque não teve <b>/</b> na conta.</p>
+  </section>
+
+  <!-- 9 IMPACTO 2 -->
+  <section class="slide impacto liso" id="impacto2" data-nome="Programas comparam">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/balanca.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">Programas</span><span class="en" style="--d:200">também</span><span class="en destaque" style="--d:400">comparam.</span></h1>
+    <p class="rodape" data-s="1" style="width:760px">Toda comparação responde com um <b>bool</b>: <b>True</b> ou <b>False</b>.</p>
+  </section>
+
+  <!-- 10 BALANÇA -->
+  <section class="slide" id="balanca" data-nome="Operadores relacionais">
+    <header class="cab"><span class="cod">// 10 · relacionais</span><h2 class="tit enx">A balança das comparações</h2></header>
+    <div class="ab en" style="--d:200" data-sem-clique>
+      <div><span class="rot">A</span><input class="cx-in" id="bA" value="7" spellcheck="false"></div>
+      <div><span class="rot">B</span><input class="cx-in" id="bB" value="10" spellcheck="false"></div>
+    </div>
+    <div class="pre en" style="--d:300" data-sem-clique>
+      <button data-a="7" data-b="10">7 e 10</button><button data-a="10" data-b="10.0">10 e 10.0</button><button data-a='"5"' data-b="5">"5" e 5</button><button data-a='"gato"' data-b='"Gato"'>"gato" e "Gato"</button>
+    </div>
+    <div class="bal zoom" style="--d:300"><div class="poste"></div><div class="base"></div>
+      <div class="trave" id="bTrave"><div class="prato e" id="bPe" style="--tc:var(--frio)"><i></i><div id="bVa"></div></div><div class="prato d" id="bPd" style="--tc:var(--ambar)"><i></i><div id="bVb"></div></div></div>
+    </div>
+    <div class="lst enr" style="--d:300" id="bLst"></div>
+    <p class="nota en" style="--d:500">Repare: o resultado é sempre <b>True</b> ou <b>False</b>.</p>
+  </section>
+
+  <!-- 11 = x == -->
+  <section class="slide" id="igual" data-nome="= guarda, == pergunta">
+    <header class="cab"><span class="cod">// 11 · cuidado!</span><h2 class="tit enx">Um = guarda. Dois == perguntam.</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>=</h3><p><b>Atribuição</b>: coloca o valor na caixa.</p>
+<pre class="code"><span class="f">idade</span> = <span class="n">18</span></pre>
+<div class="saida">(não mostra nada: só guardou)</div></div>
+      <div class="card canto pop" style="--d:250"><h3>==</h3><p><b>Comparação</b>: pergunta “é igual?” e responde com bool.</p>
+<pre class="code"><span class="f">print</span>(idade == <span class="n">18</span>)
+<span class="f">print</span>(idade == <span class="n">20</span>)</pre>
+<div class="saida">True
+False</div></div>
+    </div>
+    <p class="nota" data-s="1">Leia em voz alta: <b>idade = 18</b> → “idade <b>recebe</b> 18”. <b>idade == 18</b> → “idade <b>é igual a</b> 18?”</p>
+  </section>
+
+  <!-- 12 QUIZ 2: V ou F -->
+  <section class="slide" id="vf" data-nome="Quiz 2: True ou False?">
+    <header class="cab"><span class="cod">// 12 · quiz 2/3</span><h2 class="tit enx">True ou False?</h2></header>
+    <div class="cards en" style="--d:200" data-sem-clique id="vfCards"></div>
+    <div class="placar" id="vfPlacar">Acertos: 0 / 8</div>
+    <p class="regras" data-s="1">Número com número compara o valor (10 == 10.0). Texto diferencia maiúscula. Texto e número nunca são iguais.</p>
+  </section>
+
+  <!-- 13 IMPACTO 3 -->
+  <section class="slide impacto liso" id="impacto3" data-nome="Duas condições">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/portas.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E quando são</span><span class="en destaque" style="--d:200">duas condições?</span></h1>
+    <p class="rodape" data-s="1" style="width:760px">“Tem 14 anos <b>e</b> tem ingresso?” Para isso existem <b>and</b>, <b>or</b> e <b>not</b>.</p>
+  </section>
+
+  <!-- 14 LÂMPADA -->
+  <section class="slide" id="lampada" data-nome="and, or, not">
+    <header class="cab"><span class="cod">// 14 · lógicos</span><h2 class="tit enx">Acende ou não acende?</h2></header>
+    <div class="opsl en" style="--d:200" data-sem-clique><button data-o="and">and</button><button data-o="or">or</button><button data-o="not">not</button></div>
+    <div class="chaves en" style="--d:300" data-sem-clique><div><label>A</label><button class="tg" id="lA"></button></div><div id="lBw"><label>B</label><button class="tg" id="lB"></button></div></div>
+    <div class="expr" id="lExpr"></div>
+    <p class="anal" id="lAnal"></p>
+    <div class="lamp zoom" style="--d:300" id="lLamp"><div class="bulbo"></div><div class="rosca"></div><div class="fio"></div></div>
+    <table class="tab enr" style="--d:400" id="lTab"></table>
+  </section>
+
+  <!-- 15 CINEMA -->
+  <section class="slide" id="cinema" data-nome="Caso real: o cinema">
+    <header class="cab"><span class="cod">// 15 · caso real</span><h2 class="tit enx">A catraca do cinema</h2></header>
+    <div class="ctl en" style="--d:200" data-sem-clique>
+      <div><span class="rot">IDADE</span><b class="idade" id="ciIdV">16</b><br><input type="range" min="8" max="25" value="16" id="ciId"></div>
+      <div><span class="rot">TEM_INGRESSO</span><button class="tg" id="ciIng"></button></div>
+      <div><span class="rot">ESTUDANTE</span><button class="tg" id="ciEst"></button></div>
+    </div>
+    <div class="linhas en" style="--d:350" id="ciLinhas"></div>
+    <div class="catraca enr" style="--d:300" id="ciCat"><b id="ciMsg"></b><span id="ciMeia"></span></div>
+  </section>
+
+  <!-- 16 PLACAR -->
+  <section class="slide" id="placar" data-nome="+= e -=">
+    <header class="cab"><span class="cod">// 16 · atribuição</span><h2 class="tit enx">O placar do jogo: += e -=</h2></header>
+<pre class="code en" style="--d:200" id="plCod"></pre>
+    <div class="tela enr" style="--d:300"><small>PONTOS</small><b id="plN">?</b><code id="plEq"></code></div>
+    <p class="nota en" style="--d:400"><b>pontos += 10</b> é um atalho para <b>pontos = pontos + 10</b>. Pega o valor que já está na caixa e atualiza.</p>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="plProx">▶ Próxima linha</button><button class="btn sec" id="plReset">↺</button></div>
+  </section>
+
+  <!-- 17 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 17 · mão no teclado</span><h2 class="tit enx">Quanto cada um paga?</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">preco = float(input("Preço da pizza: "))
+amigos = int(input("Quantos amigos? "))
+cada = preco / amigos
+print(f"Cada um paga {cada}")
+print(cada &lt;= 20)</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>Rode com 60 e 4</li>
+        <li>Troque <b>/</b> por <b>//</b>: o que muda?</li>
+        <li>Digite 0 amigos: qual erro?</li>
+        <li>Mude a última linha para <b>cada &lt;= 20 and amigos &gt;= 3</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 18 QUIZ 3 -->
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 18 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">Com <code>nota = 7</code>, o que mostra <code>print(nota &gt;= 6 and nota &lt; 9)</code>?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op" data-certa><span class="l">A</span><code>True</code></button>
+      <button class="op"><span class="l">B</span><code>False</code></button>
+      <button class="op"><span class="l">C</span><code>7</code></button>
+      <button class="op"><span class="l">D</span>Dá erro</button>
+    </div>
+    <p class="expl">✅ 7 &gt;= 6 é True e 7 &lt; 9 é True. <b>True and True</b> = True.</p>
+  </section>
+
+  <!-- 19 DESAFIO -->
+  <section class="slide" id="pratica" data-nome="Desafio da aula">
+    <header class="cab"><span class="cod">// 19 · desafio</span><h2 class="tit enx">Desafio: o rolê da pizza</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>No projeto Colab, crie uma célula Markdown com o título <b>Rolê da pizza</b>.</span></li>
+      <li data-s="2"><b>2</b><span>Crie as constantes <b>FATIAS_POR_PIZZA = 8</b> e <b>ENTREGA = 10</b>.</span></li>
+      <li data-s="3"><b>3</b><span>Pergunte com <b>input()</b>: amigos e pizzas (int), preço da pizza e quanto cada um pode gastar (float).</span></li>
+      <li data-s="4"><b>4</b><span>Calcule as fatias (<b>*</b>), quantas cada um come (<b>//</b>) e a sobra (<b>%</b>). Some a entrega na conta com <b>+=</b>.</span></li>
+      <li data-s="5"><b>5</b><span>Divida a conta (<b>/</b>), crie <b>cabe = por_pessoa &lt;= orcamento</b> e mostre tudo com f-string.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: “Todo mundo feliz?” só é True se cabe no bolso <b>and</b> cada um come pelo menos 3 fatias.</span></li>
+    </ol>
+    <div class="ficha enr" style="--d:300"><div class="topo"><span>SAÍDA · MODELO</span><span id="fInfo"></span></div><div class="corpo" id="fCorpo"></div></div>
+    <div class="sorteio en" style="--d:400" data-sem-clique><button class="btn sec" id="fSorteia">🎲 outro exemplo</button><p>Os números da sua saída serão os que <b>você</b> digitar.</p></div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp" id="fResp"><span class="f">FATIAS_POR_PIZZA</span> = <span class="n">8</span>
+<span class="f">ENTREGA</span> = <span class="n">10</span>
+<span class="f">amigos</span> = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Quantos amigos? "</span>))
+<span class="f">pizzas</span> = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Quantas pizzas? "</span>))
+<span class="f">preco</span> = <span class="f">float</span>(<span class="f">input</span>(<span class="s">"Preço de cada pizza: "</span>))
+<span class="f">orcamento</span> = <span class="f">float</span>(<span class="f">input</span>(<span class="s">"Quanto cada um pode gastar? "</span>))
+
+<span class="f">fatias</span> = pizzas * FATIAS_POR_PIZZA
+<span class="f">cada_um</span> = fatias // amigos
+<span class="f">sobra</span> = fatias % amigos
+<span class="f">conta</span> = pizzas * preco
+<span class="f">conta</span> += ENTREGA
+<span class="f">por_pessoa</span> = conta / amigos
+<span class="f">cabe</span> = por_pessoa &lt;= orcamento
+
+<span class="f">print</span>(<span class="s">f"Fatias: {fatias}, cada um: {cada_um}, sobra: {sobra}"</span>)
+<span class="f">print</span>(<span class="s">f"Conta: R$ {conta}"</span>)
+<span class="f">print</span>(<span class="s">f"Por pessoa: R$ {por_pessoa}"</span>)
+<span class="f">print</span>(<span class="s">f"Cabe no bolso? {cabe}"</span>)
+<span class="f">print</span>(<span class="s">f"Todo mundo feliz? {cabe and cada_um &gt;= 3}"</span>)</pre>
+  </section>
+
+  <!-- 20 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 20 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Contas certas, comparações afiadas! 🧮</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 21 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 21 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p>Contas: + - * / // % **. Parênteses primeiro. <b>/</b> sempre dá float; <b>//</b> descarta a parte decimal; <b>%</b> é o resto.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p>Comparações (== != &gt; &lt; &gt;= &lt;=) respondem True ou False. <b>=</b> guarda, <b>==</b> pergunta.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p><b>and</b>: os dois. <b>or</b>: basta um. <b>not</b>: inverte. <b>+=</b> e <b>-=</b> atualizam a variável.</p></div>
+    </div>
+  </section>
+
+  <!-- 22 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Decisões: com o True e o False de hoje, o programa vai escolher o caminho.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const parar = el => el.addEventListener("keydown", e => e.stopPropagation());
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#6B3FA0"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+
+  /* ===== Mini-Python com operadores: valores {t, v} ===== */
+  const V = (t, v) => ({ t, v });
+  const isNum = x => x.t === "int" || x.t === "float" || x.t === "bool";
+  const rep = x => x.t === "str" ? x.v : x.t === "bool" ? (x.v ? "True" : "False") : x.t === "float" ? (!isFinite(x.v) ? (x.v > 0 ? "inf" : "-inf") : Number.isInteger(x.v) && Math.abs(x.v) < 1e16 ? x.v.toFixed(1) : String(x.v)) : x.t === "type" ? `<class '${x.v}'>` : x.t === "none" ? "None" : String(x.v);
+  const reprQ = x => x.t === "str" ? `'${x.v}'` : rep(x);
+  const verdade = x => x.t === "str" ? x.v !== "" : x.t === "none" ? false : !!+x.v;
+  function paraInt(x) {
+    if (x.t === "int") return x; if (x.t === "float") return V("int", Math.trunc(x.v)); if (x.t === "bool") return V("int", x.v ? 1 : 0);
+    const s = x.v.trim(); if (/^[-+]?\d+$/.test(s)) return V("int", parseInt(s, 10));
+    throw new Error(`ValueError: invalid literal for int() with base 10: '${x.v}'`);
+  }
+  function paraFloat(x) {
+    if (x.t === "float") return x; if (x.t === "int") return V("float", x.v); if (x.t === "bool") return V("float", x.v ? 1 : 0);
+    const s = x.v.trim(); if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return V("float", parseFloat(s));
+    throw new Error(`ValueError: could not convert string to float: '${x.v}'`);
+  }
+  const tnome = x => x.t === "none" ? "NoneType" : x.t;
+  function bin(o, a, b) {
+    const sem = () => new Error(`TypeError: unsupported operand type(s) for ${o}: '${tnome(a)}' and '${tnome(b)}'`);
+    if (o === "+") {
+      if (a.t === "str" && b.t === "str") return V("str", a.v + b.v);
+      if (a.t === "str") throw new Error(`TypeError: can only concatenate str (not "${tnome(b)}") to str`);
+    }
+    if (o === "*") {
+      if (a.t === "str" && (b.t === "int" || b.t === "bool")) return V("str", a.v.repeat(Math.max(0, +b.v)));
+      if (b.t === "str" && (a.t === "int" || a.t === "bool")) return V("str", b.v.repeat(Math.max(0, +a.v)));
+      if (a.t === "str" || b.t === "str") { const o2 = a.t === "str" ? b : a; if (isNum(o2)) throw new Error(`TypeError: can't multiply sequence by non-int of type '${o2.t}'`); }
+    }
+    if (!isNum(a) || !isNum(b)) throw sem();
+    const x = +a.v, y = +b.v, fl = a.t === "float" || b.t === "float", T = fl ? "float" : "int";
+    switch (o) {
+      case "+": return V(T, x + y);
+      case "-": return V(T, x - y);
+      case "*": return V(T, x * y);
+      case "/": if (y === 0) throw new Error(fl ? "ZeroDivisionError: float division by zero" : "ZeroDivisionError: division by zero"); return V("float", x / y);
+      case "//": if (y === 0) throw new Error(fl ? "ZeroDivisionError: float floor division by zero" : "ZeroDivisionError: integer division or modulo by zero"); return V(T, Math.floor(x / y));
+      case "%": if (y === 0) throw new Error(fl ? "ZeroDivisionError: float modulo" : "ZeroDivisionError: integer modulo by zero"); return V(T, x - y * Math.floor(x / y));
+      case "**": if (!fl && y >= 0) return V("int", Math.pow(x, y)); if (x === 0 && y < 0) throw new Error("ZeroDivisionError: 0.0 cannot be raised to a negative power"); return V("float", Math.pow(x, y));
+    }
+  }
+  function cmp(o, a, b) {
+    if (o === "==" || o === "!=") {
+      let eq = isNum(a) && isNum(b) ? +a.v === +b.v : a.t === b.t ? a.v === b.v : false;
+      return o === "==" ? eq : !eq;
+    }
+    let x, y;
+    if (isNum(a) && isNum(b)) { x = +a.v; y = +b.v; } else if (a.t === "str" && b.t === "str") { x = a.v; y = b.v; }
+    else throw new Error(`TypeError: '${o}' not supported between instances of '${tnome(a)}' and '${tnome(b)}'`);
+    return o === "<" ? x < y : o === ">" ? x > y : o === "<=" ? x <= y : x >= y;
+  }
+  const OPS = ["**=", "//=", "**", "//", "==", "!=", ">=", "<=", "+=", "-=", "*=", "/=", "%=", "+", "-", "*", "/", "%", "<", ">", "(", ")", ",", "="];
+  function lexer(s) {
+    const T = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === " " || c === "\t") { i++; continue; }
+      if (c === "#") break;
+      const r = s.slice(i); let m;
+      if ((m = r.match(/^([fF]?)(["'])(.*?)\2/))) { T.push({ k: m[1] ? "fstr" : "str", v: m[3] }); i += m[0].length; continue; }
+      if (/^[fF]?["']/.test(r)) throw new Error("SyntaxError: unterminated string literal");
+      if ((m = r.match(/^(\d+\.\d*|\.\d+|\d+)/))) { T.push({ k: "num", v: m[0] }); i += m[0].length; continue; }
+      if ((m = r.match(/^[A-Za-z_À-ſ][\wÀ-ſ]*/))) { T.push({ k: ["and", "or", "not", "True", "False"].includes(m[0]) ? "kw" : "name", v: m[0] }); i += m[0].length; continue; }
+      const op = OPS.find(o => r.startsWith(o)); if (op) { T.push({ k: "op", v: op }); i += op.length; continue; }
+      throw new Error("SyntaxError: invalid syntax");
+    }
+    return T;
+  }
+  function parser(T, ini = 0) {
+    let p = ini;
+    const is = (k, v) => T[p] && T[p].k === k && (v === undefined || T[p].v === v), op = v => is("op", v);
+    const falta = () => new Error(p >= T.length ? "SyntaxError: '(' was never closed" : "SyntaxError: invalid syntax");
+    function E() { return OR(); }
+    function OR() { let a = AND(); while (is("kw", "or")) { p++; a = { n: "or", a, b: AND() }; } return a; }
+    function AND() { let a = NOT(); while (is("kw", "and")) { p++; a = { n: "and", a, b: NOT() }; } return a; }
+    function NOT() { if (is("kw", "not")) { p++; return { n: "not", a: NOT() }; } return CMP(); }
+    function CMP() { const xs = [ARI()], ops = []; while (T[p] && T[p].k === "op" && ["==", "!=", "<", ">", "<=", ">="].includes(T[p].v)) { ops.push(T[p++].v); xs.push(ARI()); } return ops.length ? { n: "cmp", ops, xs } : xs[0]; }
+    function ARI() { let a = TER(); while (op("+") || op("-")) { const o = T[p++].v; a = { n: "bin", o, a, b: TER() }; } return a; }
+    function TER() { let a = UN(); while (op("*") || op("/") || op("//") || op("%")) { const o = T[p++].v; a = { n: "bin", o, a, b: UN() }; } return a; }
+    function UN() { if (op("-")) { p++; return { n: "neg", a: UN() }; } if (op("+")) { p++; return UN(); } return POW(); }
+    function POW() { const a = AT(); if (op("**")) { p++; return { n: "bin", o: "**", a, b: UN() }; } return a; }
+    function AT() {
+      const t = T[p++]; if (!t) throw new Error("SyntaxError: invalid syntax");
+      if (t.k === "num") return { n: "lit", v: t.v.includes(".") ? V("float", parseFloat(t.v)) : V("int", parseInt(t.v, 10)) };
+      if (t.k === "str") return { n: "lit", v: V("str", t.v) };
+      if (t.k === "fstr") return { n: "fstr", v: t.v };
+      if (t.k === "kw" && (t.v === "True" || t.v === "False")) return { n: "lit", v: V("bool", t.v === "True") };
+      if (t.k === "op" && t.v === "(") { const e = E(); if (!op(")")) throw falta(); p++; return e; }
+      if (t.k === "name") {
+        if (op("(")) { p++; const args = []; if (!op(")")) { args.push(E()); while (op(",")) { p++; args.push(E()); } } if (!op(")")) throw falta(); p++; return { n: "call", f: t.v, args }; }
+        return { n: "name", v: t.v };
+      }
+      throw new Error("SyntaxError: invalid syntax");
+    }
+    const e = E(); if (p < T.length) throw new Error("SyntaxError: invalid syntax"); return e;
+  }
+  async function ev(n, vars, io) {
+    switch (n.n) {
+      case "lit": return n.v;
+      case "name": if (n.v in vars) return vars[n.v]; throw new Error(`NameError: name '${n.v}' is not defined`);
+      case "neg": { const a = await ev(n.a, vars, io); if (!isNum(a)) throw new Error(`TypeError: bad operand type for unary -: '${tnome(a)}'`); return V(a.t === "float" ? "float" : "int", -a.v); }
+      case "bin": return bin(n.o, await ev(n.a, vars, io), await ev(n.b, vars, io));
+      case "cmp": { let a = await ev(n.xs[0], vars, io); for (let k = 0; k < n.ops.length; k++) { const b = await ev(n.xs[k + 1], vars, io); if (!cmp(n.ops[k], a, b)) return V("bool", false); a = b; } return V("bool", true); }
+      case "and": { const a = await ev(n.a, vars, io); return verdade(a) ? ev(n.b, vars, io) : a; }
+      case "or": { const a = await ev(n.a, vars, io); return verdade(a) ? a : ev(n.b, vars, io); }
+      case "not": return V("bool", !verdade(await ev(n.a, vars, io)));
+      case "fstr": { let out = ""; for (const p of n.v.split(/(\{[^}]*\})/)) out += p.startsWith("{") && p.endsWith("}") ? rep(await calcula(p.slice(1, -1), vars, io)) : p; return V("str", out); }
+      case "call": {
+        const args = []; for (const a of n.args) args.push(await ev(a, vars, io));
+        const f = n.f;
+        if (f === "int") return paraInt(args[0]);
+        if (f === "float") return paraFloat(args[0]);
+        if (f === "str") return V("str", rep(args[0]));
+        if (f === "bool") return V("bool", verdade(args[0]));
+        if (f === "type") return V("type", tnome(args[0]));
+        if (f === "input") return V("str", await io.input(args[0] ? rep(args[0]) : ""));
+        if (f === "print") { io.print(args.map(rep).join(" ")); return V("none", null); }
+        throw new Error(`NameError: name '${f}' is not defined`);
+      }
+    }
+  }
+  const calcula = (src, vars = {}, io = null) => ev(parser(lexer(src)), vars, io);
+  async function roda(codigo, io) {
+    const vars = {};
+    for (const raw of codigo.split("\n")) {
+      const T = lexer(raw); if (!T.length) continue;
+      if (T.length > 1 && T[0].k === "name" && T[1].k === "op" && /^(\*\*|\/\/|[+\-*/%])?=$/.test(T[1].v)) {
+        const val = await ev(parser(T, 2), vars, io);
+        if (T[1].v === "=") vars[T[0].v] = val;
+        else { if (!(T[0].v in vars)) throw new Error(`NameError: name '${T[0].v}' is not defined`); vars[T[0].v] = bin(T[1].v.slice(0, -1), vars[T[0].v], val); }
+      } else await ev(parser(T), vars, io);
+    }
+    return vars;
+  }
+  function ioEm(el) {
+    return {
+      print: t => el.insertAdjacentText("beforeend", t + "\n"),
+      input: p => new Promise(r => {
+        el.insertAdjacentText("beforeend", p); const inp = document.createElement("input"); el.appendChild(inp); inp.focus();
+        inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { inp.replaceWith(document.createTextNode(inp.value + "\n")); r(inp.value); } });
+      })
+    };
+  }
+  window.__py = { calcula, roda }; // para testes
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+
+  // GANCHO
+  let palpite = null;
+  const gExp = $("#gExp"); parar(gExp);
+  gExp.addEventListener("keydown", e => { if (e.key === "Enter") $("#gPlay").click(); });
+  $$("#gancho .op").forEach(b => b.addEventListener("click", () => {
+    $$("#gancho .op").forEach(o => o.classList.remove("certa", "errada", "sel")); b.classList.add("sel"); palpite = b.dataset.p;
+    $("#gOut").innerHTML = '<span class="c">[ ] palpite registrado. Agora aperte ▷</span>';
+  }));
+  $("#gPlay").onclick = async () => {
+    const out = $("#gOut"); out.innerHTML = "";
+    try {
+      const r = await calcula(gExp.value); const txt = rep(r); out.textContent = txt;
+      if (gExp.value.replace(/\s/g, "") !== "8/2*(2+2)") { $("#gMist").classList.remove("on"); return; }
+      $("#gRes").textContent = txt;
+      const msg = { "16.0": "🎯 Acertou até o <b>.0</b>! ", "16": "Quase! Faltou o <b>.0</b>. ", "1": "Muita gente pensa 8 ÷ (2 × 4) = 1. " }[palpite] || "";
+      $("#gTxt").innerHTML = msg + "O Python faz <b>/</b> e <b>*</b> da esquerda para a direita: 8 / 2 = 4.0 e 4.0 * 4 = 16.0. E por que <b>.0</b>? É o que vamos descobrir.";
+      $$("#gancho .op").forEach(o => { o.classList.remove("sel"); if (o.dataset.p === "16.0") o.classList.add("certa"); else if (o.dataset.p === palpite) o.classList.add("errada"); });
+      $("#gMist").classList.add("on"); if (palpite === "16.0") confete($("#gancho"));
+    } catch (e) { out.innerHTML = `<span class="r">${esc(e.message)}</span>`; }
+  };
+  Deck.on("gancho", { entra() { palpite = null; gExp.value = "8 / 2 * (2 + 2)"; $$("#gancho .op").forEach(o => o.classList.remove("certa", "errada", "sel")); $("#gOut").innerHTML = '<span class="c">[ ] palpite primeiro, depois ▷</span>'; $("#gMist").classList.remove("on"); } });
+
+  // CALCULADORA
+  const NOMES = { "+": "soma", "-": "subtração", "*": "multiplicação", "**": "potência", "/": "divisão (sempre float)", "//": "divisão inteira", "%": "resto da divisão" };
+  let cOp = null;
+  function calc() {
+    if (!cOp) return;
+    const a = $("#cA").value.trim(), b = $("#cB").value.trim(), res = $("#cRes");
+    $("#cLinha").innerHTML = `&gt;&gt;&gt; ${esc(a)} ${cOp} ${esc(b)}`; res.className = "res";
+    calcula(`${a} ${cOp} ${b}`).then(x => { res.innerHTML = `${esc(rep(x))}<small>${NOMES[cOp]} · tipo: ${x.t}</small>`; })
+      .catch(e => { res.className = "res erro"; res.textContent = e.message; })
+      .finally(() => res.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" }));
+  }
+  $$("#calc .ops7 button").forEach(b => b.addEventListener("click", () => { cOp = b.dataset.o; $$("#calc .ops7 button").forEach(o => o.classList.toggle("on", o === b)); calc(); }));
+  ["#cA", "#cB"].forEach(s => { parar($(s)); $(s).addEventListener("input", calc); });
+  Deck.on("calc", { entra() { cOp = null; $("#cA").value = "17"; $("#cB").value = "5"; $$("#calc .ops7 button").forEach(o => o.classList.remove("on")); $("#cLinha").innerHTML = "&gt;&gt;&gt; escolha um operador"; $("#cRes").textContent = ""; } });
+
+  // PIZZA
+  const CORES = ["#0A8A94", "#C26A00", "#6B3FA0", "#D7141D", "#2E7D32", "#1565C0"];
+  const NOMEA = ["Ana", "Kaio", "Bia", "Theo", "Luna", "Davi"];
+  let pzF = 10, pzA = 3;
+  function pizza() {
+    const q = Math.floor(pzF / pzA), r = pzF % pzA, cx = 230, cy = 230, R = 214;
+    let svg = `<circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="#E9C27A"/>`;
+    for (let k = 0; k < pzF; k++) {
+      const a0 = -Math.PI / 2 + k * 2 * Math.PI / pzF, a1 = a0 + 2 * Math.PI / pzF, cor = k < q * pzA ? CORES[k % pzA] : "#cfcfcf";
+      svg += pzF === 1 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${cor}"/>` : `<path d="M${cx} ${cy}L${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)}A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}Z" fill="${cor}"/>`;
+    }
+    $("#pzSvg").innerHTML = svg;
+    $("#pzF").textContent = pzF; $("#pzA").textContent = pzA;
+    $("#pzQ1").textContent = `${pzF} // ${pzA}`; $("#pzR1").textContent = q;
+    $("#pzQ2").textContent = `${pzF} % ${pzA}`; $("#pzR2").textContent = r;
+    $("#pzQ3").textContent = `${pzF} / ${pzA}`; $("#pzR3").textContent = rep(V("float", pzF / pzA));
+    $("#pzLeg").innerHTML = NOMEA.slice(0, pzA).map((n, k) => `<span style="background:${CORES[k]}">${n}: ${q} fatia${q === 1 ? "" : "s"}</span>`).join("") + (r ? `<span style="background:#999">sobra: ${r}</span>` : "");
+  }
+  $$("#pizza .stp button").forEach(b => b.addEventListener("click", () => {
+    const d = +b.dataset.d; if (b.dataset.c === "f") pzF = Math.min(16, Math.max(1, pzF + d)); else pzA = Math.min(6, Math.max(1, pzA + d)); pizza();
+  }));
+  Deck.on("pizza", { entra() { pzF = 10; pzA = 3; pizza(); } });
+  pizza();
+
+  // ORDEM: passo a passo
+  const ORD = [
+    { t: "8 / 2 * (2 + 2)", p: [["8 / 2 * <mark>(2 + 2)</mark>", "parênteses primeiro"], ["<mark>8 / 2</mark> * 4", "/ e * empatam: vai da esquerda para a direita"], ["<mark>4.0 * 4</mark>", "/ já deixou o resultado float"], ["16.0", "resultado"]] },
+    { t: "2 + 3 * 4 ** 2 / 8", p: [["2 + 3 * <mark>4 ** 2</mark> / 8", "** antes de * e /"], ["2 + <mark>3 * 16</mark> / 8", "* e / da esquerda para a direita"], ["2 + <mark>48 / 8</mark>", "agora a divisão"], ["<mark>2 + 6.0</mark>", "+ fica por último"], ["8.0", "resultado"]] },
+    { t: "(10 - 4) * 2 + 7 % 3", p: [["<mark>(10 - 4)</mark> * 2 + 7 % 3", "parênteses primeiro"], ["<mark>6 * 2</mark> + 7 % 3", "* e % antes de +"], ["12 + <mark>7 % 3</mark>", "resto de 7 dividido por 3"], ["<mark>12 + 1</mark>", "+ por último"], ["13", "resultado: int (não teve /)"]] }
+  ];
+  let oi = 0, op_ = 0;
+  $("#ordTabs").innerHTML = ORD.map((o, k) => `<button data-k="${k}">${esc(o.t)}</button>`).join("");
+  function ordReset() { op_ = 0; $$("#ordTabs button").forEach((b, k) => b.classList.toggle("on", k === oi)); $("#ordDv").innerHTML = `<p>${esc(ORD[oi].t)}<small>expressão inicial: qual parte o Python resolve primeiro?</small></p>`; $("#ordProx").disabled = false; }
+  $$("#ordTabs button").forEach(b => b.addEventListener("click", () => { oi = +b.dataset.k; ordReset(); }));
+  $("#ordProx").onclick = () => {
+    const P = ORD[oi].p; if (op_ >= P.length) return;
+    const [h, r] = P[op_], ult = op_ === P.length - 1;
+    if (op_ === 0) $("#ordDv").innerHTML = "";
+    $("#ordDv").insertAdjacentHTML("beforeend", `<p class="${ult ? "fim" : ""}">${ult ? "= " : ""}${h}<small>${r}</small></p>`);
+    op_++; if (op_ >= P.length) $("#ordProx").disabled = true;
+  };
+  $("#ordReset").onclick = ordReset;
+  Deck.on("ordem", { entra() { oi = 0; ordReset(); } });
+
+  // BALANÇA
+  function lit(s) {
+    const n = parser(lexer(s));
+    if (n.n === "lit") return n.v;
+    if (n.n === "neg" && n.a.n === "lit" && isNum(n.a.v)) return V(n.a.v.t === "float" ? "float" : "int", -n.a.v.v);
+    if (n.n === "name") throw new Error(`NameError: name '${n.v}' is not defined`);
+    throw new Error("SyntaxError: invalid syntax");
+  }
+  function balanca() {
+    const a = $("#bA").value.trim(), b = $("#bB").value.trim();
+    $("#bVa").textContent = a; $("#bVb").textContent = b;
+    const lst = ["==", "!=", ">", "<", ">=", "<="].map(o => { let r; try { r = cmp(o, lit(a), lit(b)); } catch (e) { return `<div><span>${esc(a)} ${o} ${esc(b)}</span><em class="vF">${esc(e.message.split(":")[0])}</em></div>`; } return `<div><span>${esc(a)} ${o} ${esc(b)}</span><span class="${r ? "vT" : "vF"}">${r ? "True" : "False"}</span></div>`; });
+    $("#bLst").innerHTML = lst.join("");
+    let ang = 0; try { const x = lit(a), y = lit(b); if (isNum(x) && isNum(y)) ang = +x.v > +y.v ? -8 : +x.v < +y.v ? 8 : 0; } catch (e) { }
+    $("#bTrave").style.transform = `rotate(${ang}deg)`; $("#bPe").style.transform = $("#bPd").style.transform = `rotate(${-ang}deg)`;
+  }
+  ["#bA", "#bB"].forEach(s => { parar($(s)); $(s).addEventListener("input", balanca); });
+  $$("#balanca .pre button").forEach(b => b.addEventListener("click", () => { $("#bA").value = b.dataset.a; $("#bB").value = b.dataset.b; balanca(); }));
+  Deck.on("balanca", { entra() { $("#bA").value = "7"; $("#bB").value = "10"; balanca(); } });
+  balanca();
+
+  // V OU F
+  const VF = [["5 > 3", 1, "5 é maior que 3"], ["9 < 9", 0, "9 não é menor que 9"], ["3 >= 3", 1, ">= aceita igual"], ["7 != 7", 0, "!= é “diferente”"], ["10 == 10.0", 1, "mesmo valor numérico"], ['"5" == 5', 0, "texto ≠ número"], ['"gato" == "Gato"', 0, "maiúscula conta"], ["2 + 2 == 4", 1, "conta primeiro, depois compara"]];
+  $("#vfCards").innerHTML = VF.map(([e, r]) => `<div class="sit" data-r="${r}"><p>${esc(e)}</p><small></small><div class="bt"><button data-v="1">True</button><button data-v="0">False</button></div></div>`).join("");
+  let acV = 0;
+  $$("#vf .sit").forEach((s, k) => $$("button", s).forEach(b => b.addEventListener("click", () => {
+    if (s.classList.contains("ok")) return;
+    if (b.dataset.v === s.dataset.r) { s.classList.remove("no"); s.classList.add("ok"); $("small", s).textContent = "✅ " + VF[k][2]; acV++; $("#vfPlacar").textContent = `Acertos: ${acV} / 8`; if (acV === 8) confete($("#vf")); }
+    else { s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }
+  })));
+  Deck.on("vf", { entra() { acV = 0; $("#vfPlacar").textContent = "Acertos: 0 / 8"; $$("#vf .sit").forEach(s => { s.classList.remove("ok", "no"); $("small", s).textContent = ""; }); } });
+
+  // LÂMPADA
+  const TF = x => x ? "True" : "False", cl = x => x ? "vT" : "vF";
+  let lO = "and", lA = true, lB = false;
+  const ANAL = { and: "<b>and</b>: as <b>duas</b> chaves precisam estar ligadas.", or: "<b>or</b>: <b>basta uma</b> chave ligada.", not: "<b>not</b>: <b>inverte</b>. True vira False, False vira True." };
+  const f = (o, a, b) => o === "and" ? a && b : o === "or" ? a || b : !a;
+  function lamp() {
+    $$("#lampada .opsl button").forEach(b => b.classList.toggle("on", b.dataset.o === lO));
+    [["#lA", lA], ["#lB", lB]].forEach(([s, v]) => { const b = $(s); b.textContent = TF(v); b.className = "tg " + (v ? "on" : "off"); });
+    $("#lBw").style.visibility = lO === "not" ? "hidden" : "visible";
+    const r = f(lO, lA, lB);
+    $("#lExpr").innerHTML = (lO === "not" ? `not <span class="${cl(lA)}">${TF(lA)}</span>` : `<span class="${cl(lA)}">${TF(lA)}</span> ${lO} <span class="${cl(lB)}">${TF(lB)}</span>`) + `<br>→ <span class="${cl(r)}">${TF(r)}</span>`;
+    $("#lAnal").innerHTML = ANAL[lO];
+    $("#lLamp").classList.toggle("on", r);
+    const rows = lO === "not" ? [[true], [false]] : [[true, true], [true, false], [false, true], [false, false]];
+    $("#lTab").innerHTML = (lO === "not" ? "<tr><th>A</th><th>not A</th></tr>" : `<tr><th>A</th><th>B</th><th>A ${lO} B</th></tr>`) +
+      rows.map(([a, b]) => `<tr class="${a === lA && (lO === "not" || b === lB) ? "ag" : ""}"><td class="${cl(a)}">${TF(a)}</td>${lO === "not" ? "" : `<td class="${cl(b)}">${TF(b)}</td>`}<td class="${cl(f(lO, a, b))}">${TF(f(lO, a, b))}</td></tr>`).join("");
+  }
+  $$("#lampada .opsl button").forEach(b => b.addEventListener("click", () => { lO = b.dataset.o; lamp(); }));
+  $("#lA").onclick = () => { lA = !lA; lamp(); }; $("#lB").onclick = () => { lB = !lB; lamp(); };
+  Deck.on("lampada", { entra() { lO = "and"; lA = true; lB = false; lamp(); } });
+  lamp();
+
+  // CINEMA
+  let ciIng = true, ciEst = false;
+  function cinema() {
+    const id = +$("#ciId").value; $("#ciIdV").textContent = id;
+    [["#ciIng", ciIng], ["#ciEst", ciEst]].forEach(([s, v]) => { const b = $(s); b.textContent = TF(v); b.className = "tg " + (v ? "on" : "off"); });
+    const c1 = id >= 14, pode = c1 && ciIng, c2 = id < 18, meia = c2 || ciEst, sp = (v) => `<span class="${cl(v)}">${TF(v)}</span>`;
+    $("#ciLinhas").innerHTML =
+      `<div><code><span class="f">pode_entrar</span> = idade &gt;= <span class="n">14</span> <span class="k">and</span> tem_ingresso</code><code class="pas">= ${id} &gt;= 14 and ${sp(ciIng)}  →  ${sp(c1)} and ${sp(ciIng)}  →  ${sp(pode)}</code></div>` +
+      `<div><code><span class="f">meia</span> = idade &lt; <span class="n">18</span> <span class="k">or</span> estudante</code><code class="pas">= ${id} &lt; 18 or ${sp(ciEst)}  →  ${sp(c2)} or ${sp(ciEst)}  →  ${sp(meia)}</code></div>`;
+    $("#ciCat").classList.toggle("sim", pode);
+    $("#ciMsg").textContent = pode ? "ENTRA ✅" : "BARRADO ⛔";
+    $("#ciMeia").innerHTML = `pode_entrar = ${TF(pode)}<br>meia = ${TF(meia)}`;
+  }
+  $("#ciId").addEventListener("input", cinema); parar($("#ciId"));
+  $("#ciIng").onclick = () => { ciIng = !ciIng; cinema(); }; $("#ciEst").onclick = () => { ciEst = !ciEst; cinema(); };
+  Deck.on("cinema", { entra() { $("#ciId").value = 16; ciIng = true; ciEst = false; cinema(); } });
+  cinema();
+
+  // PLACAR
+  const PL = [["pontos = 0", 0, "começa zerado"], ["pontos += 10", 10, "pontos = pontos + 10"], ["pontos += 5", 15, "pontos = pontos + 5"], ["pontos -= 3", 12, "pontos = pontos - 3"], ["pontos *= 2", 24, "pontos = pontos * 2"]];
+  let pi = 0;
+  $("#plCod").innerHTML = PL.map(([l]) => { const [, o, n] = l.match(/^pontos (\S+) (\d+)$/); return `<span class="ln"><span class="f">pontos</span> ${o} <span class="n">${n}</span></span>`; }).join("");
+  function plReset() { pi = 0; $$("#plCod .ln").forEach(l => l.classList.remove("feita", "agora")); $("#plN").textContent = "?"; $("#plEq").textContent = ""; $("#plProx").disabled = false; }
+  $("#plProx").onclick = () => {
+    if (pi >= PL.length) return;
+    const [, v, eq] = PL[pi]; $$("#plCod .ln").forEach((l, k) => { l.classList.toggle("agora", k === pi); l.classList.toggle("feita", k < pi); });
+    const n = $("#plN"); n.textContent = v; n.animate([{ transform: "scale(1.35)", color: "#5fd3dc" }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    $("#plEq").textContent = eq; pi++; if (pi >= PL.length) { $("#plProx").disabled = true; }
+  };
+  $("#plReset").onclick = plReset;
+  Deck.on("placar", { entra: plReset });
+
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hl = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hl ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  parar(ta);
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(), sem = s.replace(/(["'])(.*?)\1/g, '""'), n = k + 1; if (!s) return; let m;
+      if (/\b(and|or)\b/.test(sem)) qs.push({ k, q: /\band\b/.test(sem) ? "Quando uma expressão com and dá True?" : "Quando uma expressão com or dá True?", ops: /\band\b/.test(sem) ? ["Quando os dois lados são True", "Quando pelo menos um lado é True", "Sempre", "Nunca"] : ["Quando pelo menos um lado é True", "Só quando os dois lados são True", "Sempre", "Nunca"], c: 0 });
+      else if (/(==|!=|<=|>=|<|>)/.test(sem)) qs.push({ k, q: `Que tipo de valor a comparação da linha ${n} produz?`, ops: ["bool (True ou False)", "int (inteiro)", "str (texto)", "float (decimal)"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${n}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if (/\/\//.test(sem)) qs.push({ k, q: `O que o operador // faz na linha ${n}?`, ops: ["Divide e descarta a parte decimal", "Divide e mostra o resto", "Eleva ao quadrado", "Compara dois valores"], c: 0 });
+      else if (/%/.test(sem)) qs.push({ k, q: `O que o operador % calcula na linha ${n}?`, ops: ["O resto da divisão", "A porcentagem", "A divisão com decimais", "A potência"], c: 0 });
+      else if (/\//.test(sem)) qs.push({ k, q: `Que tipo de valor o operador / produz na linha ${n}?`, ops: ["float (decimal)", "int (inteiro)", "str (texto)", "bool (True ou False)"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*([+\-*])=/))) qs.push({ k, q: `O que a linha ${n} faz com ${m[1]}?`, ops: ["Atualiza usando o valor que já estava nela", "Compara com outro valor", "Apaga a variável", "Mostra na tela"], c: 0 });
+      else if (/^print\(f["']/.test(s)) qs.push({ k, q: `Na linha ${n}, para que servem as chaves { } dentro da f-string?`, ops: ["Trocam o nome da variável pelo valor dela", "Deixam o texto em negrito", "Fazem o programa esperar o Enter", "Transformam o texto em número"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${n}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Comparação"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    try { await roda(ta.value, ioEm(outC)); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+
+  // DESAFIO: saída modelo calculada de verdade
+  const EX = [[5, 2, 54.9, 25], [4, 1, 45, 12], [6, 3, 39.9, 20], [3, 2, 60, 40]];
+  let ei = 0;
+  function ficha() {
+    const [am, pz, pr, orc] = EX[ei];
+    const fat = pz * 8, cada = Math.floor(fat / am), sob = fat % am; let conta = pz * pr; conta += 10;
+    const pp = conta / am, cabe = pp <= orc;
+    $("#fInfo").textContent = `${am} amigos · ${pz} pizza${pz > 1 ? "s" : ""}`;
+    $("#fCorpo").innerHTML = `<span style="color:var(--cinza)">Quantos amigos? ${am}\nQuantas pizzas? ${pz}\nPreço de cada pizza: ${pr}\nQuanto cada um pode gastar? ${orc}</span>\nFatias: ${fat}, cada um: ${cada}, sobra: ${sob}\nConta: R$ ${rep(V("float", conta))}\nPor pessoa: R$ ${rep(V("float", pp))}\nCabe no bolso? <span class="${cl(cabe)}">${TF(cabe)}</span>\nTodo mundo feliz? <span class="${cl(cabe && cada >= 3)}">${TF(cabe && cada >= 3)}</span>`;
+    $("#fCorpo").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+  }
+  $("#fSorteia").onclick = () => { ei = (ei + 1) % EX.length; ficha(); };
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; ficha(); } });
+
+  // Quiz relâmpago
+  const QS = [
+    ["Quanto é 7 // 2?", ["3.5", "3", "4", "1"], 1, "// divide e descarta a parte decimal."],
+    ["Quanto é 7 % 2?", ["3", "3.5", "1", "0"], 2, "% é o resto: 7 = 2 × 3 + 1."],
+    ["O que mostra print(10 / 2)?", ["5", "5.0", "2", "Dá erro"], 1, "/ sempre devolve float."],
+    ["Quanto é 2 + 3 * 2?", ["10", "8", "12", "7"], 1, "* antes de +: 2 + 6 = 8."],
+    ["True and False dá…", ["True", "False", "Dá erro", "1"], 1, "and só dá True se os dois forem True."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + e;
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span><code>${esc(o)}</code></button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
