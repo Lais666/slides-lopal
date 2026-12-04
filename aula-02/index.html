@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 02 — Linguagens e ambiente Python</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  .chip { font:700 18px/1 var(--mono); padding:12px 18px; background:var(--branco); border:2px solid var(--tinta); text-transform:uppercase; letter-spacing:.08em; }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:600px; width:620px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* GANCHO: decifrar binário */
+  #gancho .msg { left:96px; top:290px; width:980px; display:flex; flex-direction:column; gap:26px; }
+  #gancho .linha-b { display:flex; gap:16px; }
+  .byte { width:176px; background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); padding:16px 12px; display:flex; flex-direction:column; align-items:center; gap:12px; transition:.35s var(--ease); }
+  .byte .bits { font:700 23px/1 var(--mono); letter-spacing:.04em; color:var(--frio); }
+  .byte input { all:unset; width:70px; height:70px; text-align:center; font:400 58px/70px var(--tit); text-transform:uppercase; border-bottom:4px solid var(--linha); caret-color:var(--acento); }
+  .byte.ok { border-color:var(--ok); background:#E3F5EA; transform:translateY(-6px) rotate(-1.5deg); }
+  .byte.ok input { color:var(--ok); border-color:var(--ok); }
+  .byte.no { border-color:var(--acento); animation:treme .35s linear 2; }
+  #gancho .tabela { left:1130px; top:290px; width:374px; background:var(--branco); border:3px solid var(--tinta); padding:22px 24px; box-shadow:var(--sombra); }
+  #gancho .tabela h4 { margin:0 0 12px; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--acento); }
+  #gancho .tabela div div { display:flex; justify-content:space-between; font:600 22px/1.75 var(--mono); border-bottom:1px solid var(--linha); }
+  #gancho .tabela b { font:400 30px/1.4 var(--tit); }
+  #gancho .relogio { left:1130px; top:760px; font:400 54px/1 var(--tit); color:var(--tinta); }
+  #gancho .revela { left:96px; top:640px; width:980px; opacity:0; transform:translateY(20px); transition:.6s var(--ease); pointer-events:none; }
+  #gancho .revela.on { opacity:1; transform:none; }
+  #gancho .revela p { font:600 26px/1.4 var(--txt); margin:0 0 14px; }
+  #gancho .revela .py { font:400 40px/1.2 var(--tit); text-transform:uppercase; }
+  #gancho .revela code { font:700 38px/1 var(--mono); text-transform:none; color:var(--papel); background:#0E1113; padding:10px 18px; border-left:6px solid var(--acento); }
+
+  /* 4 LINGUAGENS */
+  #linguas .abas { left:96px; top:290px; display:flex; gap:12px; }
+  .aba { all:unset; cursor:pointer; font:700 18px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:16px 22px; border:2px solid var(--tinta); background:var(--branco); transition:.25s var(--ease); }
+  .aba:hover { transform:translateY(-3px); }
+  .aba.on { background:var(--tinta); color:var(--papel); }
+  #linguas .code { left:96px; top:370px; width:1000px; height:440px; overflow:hidden; font-size:20px; line-height:1.45; white-space:pre-wrap; word-break:break-all; }
+  #linguas .explica { left:1150px; top:370px; width:354px; background:var(--branco); border:3px solid var(--tinta); padding:28px; box-shadow:var(--sombra); }
+  #linguas .explica b { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--acento); margin-bottom:12px; }
+  #linguas .explica h3 { font:400 46px/1 var(--tit); text-transform:uppercase; margin:0 0 14px; }
+  #linguas .explica p { font:500 21px/1.45 var(--txt); color:var(--tinta2); margin:0 0 16px; }
+  #linguas .explica .n { font:400 64px/1 var(--tit); color:var(--acento); }
+  #linguas .explica .n small { font:600 18px/1 var(--txt); color:var(--cinza); margin-left:8px; }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+  #impacto1 .bits { left:96px; top:690px; font:700 34px/1 var(--mono); color:var(--frio); letter-spacing:.15em; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+
+  /* DEF */
+  .def .cx { left:96px; top:300px; width:700px; padding:40px; background:var(--branco); }
+  .def .cx p { font:500 32px/1.4 var(--txt); margin:0; }
+  .def .cx p b { color:var(--acento); }
+  .def .fonte { left:96px; top:640px; font:500 20px/1.4 var(--mono); color:var(--cinza); width:700px; }
+  .def .foto { left:880px; top:290px; width:624px; height:540px; }
+
+  /* PRINCÍPIOS */
+  #principios .grade2 { left:96px; top:290px; width:1408px; }
+  #principios .card { background:var(--branco); }
+  #principios .card h3 { font:400 54px/1 var(--tit); text-transform:uppercase; margin:0; }
+  #principios .card p { font:500 24px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #principios .card .code { position:static; font-size:20px; padding:18px 22px; }
+
+  /* NÍVEIS: escada */
+  #niveis .degrau { width:330px; padding:24px; background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #niveis .degrau b { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--acento); margin-bottom:10px; }
+  #niveis .degrau h3 { font:400 40px/1 var(--tit); text-transform:uppercase; margin:0 0 10px; }
+  #niveis .degrau code { font:500 18px/1.3 var(--mono); color:var(--tinta2); }
+  #niveis .seta-v { left:96px; top:300px; width:60px; height:520px; }
+  #niveis .rot { font:700 18px/1 var(--mono); letter-spacing:.2em; }
+
+  /* LINHA DO TEMPO */
+  #historia .img-bg { opacity:.12; filter:grayscale(.4); }
+  #historia .trilho { left:96px; top:520px; width:1408px; height:4px; background:var(--tinta); }
+  #historia .marco { width:250px; top:330px; }
+  #historia .marco b { display:block; font:400 60px/1 var(--tit); color:var(--acento); }
+  #historia .marco h3 { font:800 24px/1.2 var(--txt); margin:10px 0 0; }
+  #historia .marco p { font:500 19px/1.4 var(--txt); color:var(--tinta2); margin:150px 0 0; }
+  #historia .marco::after { content:""; position:absolute; left:0; top:182px; width:22px; height:22px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 8px var(--acento2); }
+
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:26px 28px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+
+  /* COMPARA tradutor x intérprete */
+  #compara .grade2 { left:96px; top:280px; width:1408px; }
+  #compara .card { background:var(--branco); height:540px; overflow:hidden; }
+  #compara .card img { width:calc(100% + 68px); margin:-34px -34px 0; height:270px; object-fit:cover; }
+  #compara .card h3 { font:400 46px/1 var(--tit); text-transform:uppercase; margin:4px 0 0; }
+  #compara .card p { font:500 22px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+
+  /* SIMULADOR compila x interpreta */
+  #simula .code { left:96px; top:280px; width:560px; font-size:22px; }
+  #simula .code .lnx { display:block; padding:0 8px; margin:0 -8px; transition:.25s; }
+  #simula .code .lnx.ativa { background:rgba(10,138,148,.5); }
+  #simula .code .lnx.erro { background:rgba(215,20,29,.55); }
+  #simula .tela { width:400px; height:330px; background:#0E1113; color:#E8EAE3; font:500 20px/1.6 var(--mono); padding:22px 24px; border-left:6px solid var(--ambar); overflow:hidden; }
+  #simula .tela h4 { margin:0 0 12px; font:700 15px/1 var(--mono); letter-spacing:.2em; color:#9aa0a6; }
+  #simula .tela .r { color:#ff6b6b; } #simula .tela .g { color:#6be39a; }
+  #simula #telaC { left:700px; top:280px; } #simula #telaI { left:1104px; top:280px; border-left-color:var(--frio); }
+  #simula .acoes { left:700px; top:650px; display:flex; gap:14px; flex-wrap:wrap; width:804px; }
+  #simula .nota { left:96px; top:770px; width:1408px; font:500 23px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* CPYTHON pipeline */
+  #cpython .etapas { left:96px; top:330px; width:1408px; display:flex; align-items:center; gap:0; }
+  #cpython .et { flex:1; background:var(--branco); border:3px solid var(--tinta); padding:28px 22px; text-align:center; box-shadow:var(--sombra); }
+  #cpython .et b { display:block; font:400 44px/1 var(--tit); text-transform:uppercase; }
+  #cpython .et span { font:500 20px/1.35 var(--txt); color:var(--tinta2); }
+  #cpython .et code { display:block; margin-top:10px; font:700 18px/1 var(--mono); color:var(--acento); }
+  #cpython .sx { width:90px; flex:none; text-align:center; font:400 60px/1 var(--tit); color:var(--acento); }
+  #cpython .nota { left:96px; top:650px; width:1408px; font:500 26px/1.45 var(--txt); color:var(--tinta2); }
+
+  /* CLASSIFICA */
+  #classifica .cards { left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .sit { background:var(--branco); border:3px solid var(--linha); padding:24px; display:flex; flex-direction:column; gap:16px; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .sit p { font:400 52px/1 var(--tit); text-transform:uppercase; margin:0; }
+  .sit small { font:500 19px/1.3 var(--txt); color:var(--tinta2); min-height:50px; }
+  .sit .bt { display:flex; gap:8px; }
+  .sit .bt button { all:unset; cursor:pointer; flex:1; text-align:center; font:700 15px/1 var(--mono); padding:12px 4px; border:2px solid var(--tinta); text-transform:uppercase; }
+  .sit .bt button:hover { background:var(--tinta); color:var(--papel); }
+  .sit.ok { border-color:var(--ok); background:#E3F5EA; } .sit.no { border-color:var(--acento); animation:treme .35s linear 2; }
+  #classifica .placar { left:96px; top:810px; font:700 24px/1 var(--mono); }
+
+  /* NÚMEROS */
+  #numeros .grade3 { left:96px; top:300px; width:1408px; }
+  #numeros .card { background:var(--branco); }
+  #numeros .card b { font:400 120px/1 var(--tit); color:var(--acento); }
+  #numeros .card p { font:600 24px/1.35 var(--txt); margin:0; }
+  #numeros .fonte { left:96px; top:760px; font:500 18px/1.4 var(--mono); color:var(--cinza); }
+
+  /* EDITOR x IDE */
+  #ide .tab { left:96px; top:290px; width:1408px; border-collapse:collapse; background:var(--branco); box-shadow:var(--sombra); }
+  #ide .tab th, #ide .tab td { font:600 24px/1.3 var(--txt); padding:18px 26px; border-bottom:1px solid var(--linha); text-align:left; }
+  #ide .tab th { font:700 18px/1 var(--mono); letter-spacing:.15em; text-transform:uppercase; background:var(--tinta); color:var(--papel); }
+  #ide .tab td.s { color:var(--ok); font-weight:800; } #ide .tab td.n { color:var(--acento); font-weight:800; }
+  #ide .nota { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* INSTALAR + TELA INICIAL */
+  #instalador .lado2 { left:96px; top:290px; width:560px; }
+  #instalador .lado2 .lista li { font-size:24px; }
+  #instalador .inicio { left:720px; top:280px; width:784px; height:560px; background:#fff; border:2px solid var(--tinta); box-shadow:var(--sombra); padding:26px 30px; }
+  #instalador .ibar { display:flex; justify-content:space-between; align-items:center; font:700 15px/1 var(--txt); letter-spacing:.08em; color:var(--cinza); margin-bottom:18px; }
+  #instalador .logo { font:900 34px/1 var(--txt); letter-spacing:-.02em; color:var(--tinta); font-style:italic; }
+  #instalador .logo b { color:#D10A0A; }
+  #instalador .igrade { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .proj { all:unset; cursor:pointer; border:1.5px solid #ddd; border-radius:10px; padding:18px 20px; display:flex; flex-direction:column; gap:6px; background:#fafafa; transition:.25s var(--ease); }
+  .proj:hover { border-color:#D10A0A; transform:translateY(-3px); box-shadow:0 12px 24px -16px rgba(0,0,0,.4); }
+  .proj i { font-style:normal; font-size:30px; } .proj b { font:700 22px/1.2 var(--txt); } .proj span { font:500 16px/1.35 var(--txt); color:#555; }
+  .proj.ok { border-color:var(--ok); background:#E3F5EA; } .proj.no { animation:treme .35s linear 2; }
+  #instalador .aviso { margin-top:18px; padding:16px 20px; font:700 20px/1.35 var(--txt); background:var(--acento2); border-left:6px solid var(--acento); opacity:0; transition:.4s var(--ease); }
+  #instalador .aviso.on { opacity:1; } #instalador .aviso.bom { background:#E3F5EA; border-left-color:var(--ok); }
+
+  /* REGRAS */
+  #regras .grade4 { left:96px; top:290px; width:1408px; }
+  #regras .card { background:var(--branco); }
+  #regras .card h3 { font:400 40px/1 var(--tit); text-transform:uppercase; margin:0; }
+  #regras .card p { font:500 21px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #regras .nota { left:96px; top:720px; width:1408px; font:500 28px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* ANATOMIA NOTEBOOK */
+  #vscode .nb { left:96px; top:270px; width:960px; height:560px; background:#fff; border:1.5px solid #ccc; box-shadow:var(--sombra); display:flex; flex-direction:column; }
+  #vscode .nb-top { height:38px; background:#D10A0A; color:#fff; font:600 15px/38px var(--txt); padding:0 16px; }
+  #vscode .nb-corpo { flex:1; display:grid; grid-template-columns:230px 1fr; }
+  #vscode .zona { all:unset; cursor:pointer; box-sizing:border-box; transition:.25s; outline-offset:-3px; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; text-align:left; }
+  #vscode .zona:hover, #vscode .zona.on { outline:3px solid var(--ambar); }
+  #vscode .nb-exp { background:#f3f3f3; border-right:1px solid #ddd; padding:16px; font:500 16px/2 var(--txt); color:#333; }
+  #vscode .nb-main { padding:14px 22px; display:flex; flex-direction:column; gap:14px; }
+  #vscode .nb-tool { font:500 16px/1 var(--txt); color:#333; padding:10px 6px; border-bottom:1px solid #eee; }
+  #vscode .nb-md { font:500 20px/1.5 var(--txt); color:#222; padding:6px; } #vscode .nb-md b { display:block; font:400 40px/1.2 var(--txt); margin-bottom:6px; }
+  #vscode .nb-cel { display:flex; gap:14px; align-items:flex-start; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; padding:16px; }
+  #vscode .nb-cel .play { font:700 22px/1 var(--txt); color:#555; } #vscode .nb-cel code { font:500 18px/1.6 var(--mono); color:#1f2328; }
+  #vscode .nb-out { font:500 18px/1.6 var(--mono); color:#222; padding:6px 10px 6px 46px; }
+  #vscode .info { left:1100px; top:270px; width:404px; min-height:300px; background:var(--branco); border:3px solid var(--tinta); padding:30px; box-shadow:var(--sombra); }
+  #vscode .info b { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--acento); margin-bottom:12px; }
+  #vscode .info h3 { font:400 48px/1 var(--tit); text-transform:uppercase; margin:0 0 14px; }
+  #vscode .info p { font:500 22px/1.45 var(--txt); color:var(--tinta2); margin:0; }
+
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:280px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:22px 24px 22px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:24px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:14px 10px; font:500 21px/1.6 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:140px; padding:14px 12px; font:500 21px/1.6 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; }
+  #terminal .cel-out { margin-top:14px; font:500 21px/1.6 var(--mono); color:#222; min-height:110px; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:pop .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:280px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:22px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; animation:pop .3s var(--mola); }
+  @keyframes pop { from { opacity:0; transform:translateX(-50%) scale(.8); } }
+
+  /* ERROS */
+  #erros .grade3 { left:96px; top:290px; width:1408px; }
+  #erros .card { background:var(--branco); }
+  #erros .card .code { position:static; font-size:17px; padding:14px 16px; white-space:pre-wrap; border-left-color:var(--acento); }
+  #erros .card h3 { font:800 24px/1.2 var(--txt); margin:0; }
+  #erros .card p { font:500 20px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+
+  /* DESAFIO DA AULA */
+  #pratica .passos-d { left:96px; top:280px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:16px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 22px/1.35 var(--txt); }
+  #pratica .painel-d { left:830px; top:280px; width:674px; display:flex; flex-direction:column; gap:14px; }
+  #pratica .fileiras { display:flex; gap:10px; }
+  #pratica .fileiras button { all:unset; cursor:pointer; flex:1; text-align:center; font:700 16px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:13px 6px; border:2px solid var(--tinta); background:var(--branco); transition:.2s; }
+  #pratica .fileiras button.on { background:var(--tinta); color:var(--papel); }
+  #pratica .bytes-d { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; }
+  #pratica .bd { background:var(--branco); border:2px solid var(--tinta); padding:10px 8px; text-align:center; animation:pop .35s var(--mola) both; }
+  #pratica .bd span { display:block; font:700 15px/1 var(--mono); color:var(--frio); letter-spacing:.04em; }
+  #pratica .bd b { display:block; height:40px; font:400 38px/44px var(--tit); color:var(--acento); }
+  #pratica .tab-d { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px 10px; }
+  #pratica .tab-d div { display:flex; justify-content:space-between; align-items:center; font:600 17px/1.5 var(--mono); background:var(--branco); border:2px solid var(--linha); padding:2px 12px; }
+  #pratica .tab-d div b { font:400 24px/1.4 var(--tit); }
+  #pratica .modelo { display:flex; gap:14px; background:#fff; border:1.5px solid #ddd; border-top:10px solid #D10A0A; border-radius:8px; padding:14px 16px; box-shadow:var(--sombra); }
+  #pratica .modelo .play { font:700 20px/1.6 var(--txt); color:#555; }
+  #pratica .modelo code { font:500 20px/1.6 var(--mono); color:#1f2328; }
+  #pratica .ver { all:unset; cursor:pointer; align-self:flex-end; font:600 14px/1 var(--mono); color:var(--cinza); padding:6px 0; }
+  #pratica .ver:hover { color:var(--acento); }
+  @keyframes pop { from { opacity:0; transform:scale(.8); } }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 02" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 02 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>FALANDO A LÍNGUA</span><span class="en destaque" style="--d:380">DA MÁQUINA</span></h1>
+    <p class="sub en" style="--d:600">Linguagens de programação, compilar × interpretar e o nosso ambiente: DEV CODE + Colab.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; ▷ executar célula</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="Decifre a mensagem">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Decifre a mensagem do computador</h2></header>
+    <div class="msg en" style="--d:200">
+      <div class="linha-b" data-w="0"></div>
+      <div class="linha-b" data-w="1"></div>
+    </div>
+    <div class="tabela enr" style="--d:300"><h4>TABELA DE TRADUÇÃO</h4><div id="tabTrad"></div></div>
+    <div class="relogio en" style="--d:400">⏱ <span id="crono">00:00</span></div>
+    <div class="revela" id="revela"><p>Você levou <b id="tempoFinal">00:00</b> para ler 7 letras. Agora imagine escrever um jogo inteiro assim…</p><p class="py">Em Python: <code id="pyMsg"></code></p></div>
+  </section>
+
+  <!-- 3 IMPACTO -->
+  <section class="slide impacto" id="impacto1" data-nome="Só 0 e 1">
+    <h1 class="mega"><span class="en">O computador</span><span class="en" style="--d:200">só entende</span><span class="en destaque" style="--d:400">0 e 1.</span></h1>
+    <div class="bits en" style="--d:600" data-scr>01001111 01001100 11000011 10000001</div>
+    <p class="rodape" data-s="1" style="top:760px">Uma <b>linguagem de programação</b> é a ponte entre o que <b>nós</b> pensamos e o que a <b>máquina</b> executa.</p>
+  </section>
+
+  <!-- 3b MESMO OLÁ EM 4 LINGUAGENS -->
+  <section class="slide" id="linguas" data-nome="O mesmo Olá em 4 linguagens">
+    <header class="cab"><span class="cod">// 03 · comparação</span><h2 class="tit enx">O mesmo “Olá” em 4 linguagens</h2></header>
+    <div class="abas en" style="--d:150">
+      <button class="aba on" data-l="bin">Máquina</button><button class="aba" data-l="asm">Assembly</button><button class="aba" data-l="c">C</button><button class="aba" data-l="py">Python</button>
+    </div>
+    <pre class="code en" style="--d:250" id="linguasCode"></pre>
+    <div class="explica enr" style="--d:300" id="linguasInfo"></div>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">O que é uma linguagem de programação</li>
+      <li data-s="2">Princípios e características: sintaxe, semântica, níveis</li>
+      <li data-s="3">Compilada × interpretada (e o jeito do Python)</li>
+      <li data-s="4">IDE: o DEV CODE e o projeto Colab</li>
+      <li data-s="5">Desafio: a mensagem da fileira 🐍</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/oficina.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 02</span></figure>
+  </section>
+
+  <!-- 5 DEFINIÇÃO -->
+  <section class="slide def" id="linguagem" data-nome="O que é linguagem">
+    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">O que é uma linguagem?</h2></header>
+    <div class="cx canto en" style="--d:200"><p>Um conjunto de <b>regras</b> e <b>palavras</b> para escrever instruções que um computador consegue <b>executar</b>.</p></div>
+    <p class="fonte en" style="--d:400">Como um idioma: tem vocabulário (comandos), gramática (sintaxe) e significado (semântica).</p>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/maquinas.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">da válvula ao notebook</span></figure>
+  </section>
+
+  <!-- 6 PRINCÍPIOS -->
+  <section class="slide" id="principios" data-nome="Sintaxe e semântica">
+    <header class="cab"><span class="cod">// 06 · princípios</span><h2 class="tit enx">Sintaxe × semântica</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>Sintaxe</h3><p>A <b>gramática</b>: como escrever. Errou a forma, o programa nem roda.</p>
+<pre class="code"><span class="f">print</span>(<span class="s">"Olá"</span>   <span class="c"># falta o )</span>
+<span class="c">SyntaxError: '(' was never closed</span></pre></div>
+      <div class="card canto pop" style="--d:250"><h3>Semântica</h3><p>O <b>significado</b>: o que faz. Roda, mas faz a coisa errada.</p>
+<pre class="code">media = <span class="n">8</span> + <span class="n">6</span> / <span class="n">2</span>  <span class="c"># dá 11!</span>
+<span class="c"># certo: (8 + 6) / 2 = 7</span></pre></div>
+    </div>
+  </section>
+
+  <!-- 7 NÍVEIS -->
+  <section class="slide" id="niveis" data-nome="Níveis de linguagem">
+    <header class="cab"><span class="cod">// 07 · características</span><h2 class="tit enx">Baixo nível → alto nível</h2></header>
+    <div class="rot" style="left:96px;top:290px;color:var(--frio)">▲ MAIS PERTO DO HUMANO</div>
+    <div class="rot" style="left:96px;top:830px;color:var(--acento)">▼ MAIS PERTO DA MÁQUINA</div>
+    <div class="degrau" data-s="1" style="left:96px;top:600px"><b>NÍVEL 0</b><h3>Máquina</h3><code>10110000 01100001</code></div>
+    <div class="degrau" data-s="2" style="left:460px;top:510px"><b>NÍVEL 1</b><h3>Assembly</h3><code>mov al, 61h</code></div>
+    <div class="degrau" data-s="3" style="left:824px;top:420px"><b>NÍVEL 2</b><h3>C</h3><code>printf("Olá");</code></div>
+    <div class="degrau" data-s="4" style="left:1174px;top:330px;border-color:var(--frio)"><b style="color:var(--frio)">NÍVEL 3</b><h3>Python</h3><code>print("Olá")</code></div>
+  </section>
+
+  <!-- 8 HISTÓRIA -->
+  <section class="slide liso" id="historia" data-nome="Linha do tempo">
+    <img class="img-bg" src="img/maquinas.jpg" alt="" onerror="this.remove()">
+    <header class="cab"><span class="cod">// 08 · história</span><h2 class="tit enx">Como chegamos até aqui</h2></header>
+    <div class="trilho cortina"></div>
+    <div class="marco" data-s="1" style="left:96px"><b>1940s</b><h3>Código de máquina</h3><p>Programar = ligar fios e chaves, zeros e uns.</p></div>
+    <div class="marco" data-s="2" style="left:386px"><b>1949</b><h3>Assembly</h3><p>Apelidos curtos para instruções da máquina.</p></div>
+    <div class="marco" data-s="3" style="left:676px"><b>1957</b><h3>Fortran</h3><p>1ª linguagem de alto nível popular (IBM).</p></div>
+    <div class="marco" data-s="4" style="left:966px"><b>1972</b><h3>C</h3><p>Base de sistemas como Linux e Windows.</p></div>
+    <div class="marco" data-s="5" style="left:1256px"><b>1991</b><h3>Python</h3><p>Guido van Rossum: legível como inglês.</p></div>
+  </section>
+
+  <!-- 9 QUIZ 1 -->
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 09 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">O código roda, mas a média sai errada. Que tipo de erro é esse?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span>Erro de sintaxe</button>
+      <button class="op" data-certa><span class="l">B</span>Erro de semântica (lógica)</button>
+      <button class="op"><span class="l">C</span>Erro de instalação</button>
+      <button class="op"><span class="l">D</span>Erro do computador</button>
+    </div>
+    <p class="expl">✅ Se o programa <b>roda</b> mas faz a coisa errada, a forma está certa e o <b>significado</b> está errado: semântica.</p>
+  </section>
+
+  <!-- 10 IMPACTO 2 -->
+  <section class="slide impacto" id="impacto2" data-nome="Quem traduz?">
+    <h1 class="mega"><span class="en">Se a máquina só</span><span class="en" style="--d:200">entende 0 e 1…</span><span class="en destaque" style="--d:400" data-digita="quem traduz?" data-atraso="700"></span></h1>
+    <p class="rodape" data-s="1">Existem dois tradutores: o <b>compilador</b> e o <b>interpretador</b>.</p>
+  </section>
+
+  <!-- 11 COMPARA -->
+  <section class="slide" id="compara" data-nome="Compilador x interpretador">
+    <header class="cab"><span class="cod">// 11 · tipos</span><h2 class="tit enx">Compilada × interpretada</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><img src="img/compilador.jpg" alt="" onerror="this.remove()"><h3>Compilada · tradutora de livro</h3><p>Traduz o programa <b>inteiro antes</b>, gera um executável (.exe). Rápido de rodar. Ex.: C, C++, Go, Rust.</p></div>
+      <div class="card canto pop" style="--d:250"><img src="img/interpretador.jpg" alt="" onerror="this.remove()"><h3>Interpretada · intérprete ao vivo</h3><p>Traduz e executa <b>linha por linha</b>, na hora. Fácil de testar. Ex.: Python, JavaScript, PHP.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 SIMULADOR -->
+  <section class="slide" id="simula" data-nome="Simulador: compilar x interpretar">
+    <header class="cab"><span class="cod">// 12 · simulador</span><h2 class="tit enx">Com um erro na linha 3…</h2></header>
+<pre class="code en" style="--d:200"><span class="lnx" data-i="0"><span class="f">print</span>(<span class="s">"Linha 1"</span>)</span><span class="lnx" data-i="1"><span class="f">print</span>(<span class="s">"Linha 2"</span>)</span><span class="lnx" data-i="2"><span class="f">prnt</span>(<span class="s">"Linha 3"</span>)  <span class="c"># erro!</span></span><span class="lnx" data-i="3"><span class="f">print</span>(<span class="s">"Linha 4"</span>)</span></pre>
+    <div class="tela enr" id="telaC" style="--d:300"><h4>COMPILADOR</h4><div class="out"></div></div>
+    <div class="tela enr" id="telaI" style="--d:400"><h4>INTERPRETADOR</h4><div class="out"></div></div>
+    <div class="acoes en" style="--d:500"><button class="btn" id="bComp">▶ Compilar</button><button class="btn" id="bInt" style="background:var(--frio)">▶ Interpretar</button><button class="btn sec" id="bLimpa">↺</button></div>
+    <p class="nota" data-s="1">O compilador acha o erro <b>antes de rodar qualquer coisa</b>. O interpretador executa até tropeçar.</p>
+  </section>
+
+  <!-- 13 CPYTHON -->
+  <section class="slide" id="cpython" data-nome="Python por dentro">
+    <header class="cab"><span class="cod">// 13 · por dentro</span><h2 class="tit enx">E o Python, como faz?</h2></header>
+    <div class="etapas">
+      <div class="et pop" style="--d:100"><b>Seu código</b><span>o que você escreve</span><code>ola.py</code></div>
+      <div class="sx en" style="--d:250">→</div>
+      <div class="et pop" style="--d:400"><b>Bytecode</b><span>compila para um código intermediário</span><code>ola.pyc</code></div>
+      <div class="sx en" style="--d:550">→</div>
+      <div class="et pop" style="--d:700"><b>Máquina virtual</b><span>a PVM interpreta e executa</span><code>python.exe</code></div>
+    </div>
+    <p class="nota" data-s="1">Por isso dizemos que Python é <b>interpretado</b>: você roda o arquivo direto, sem gerar um .exe. Por dentro, ele compila para bytecode automaticamente.</p>
+  </section>
+
+  <!-- 14 CLASSIFICA (QUIZ 2) -->
+  <section class="slide" id="classifica" data-nome="Quiz 2: classifique">
+    <header class="cab"><span class="cod">// 14 · quiz 2/3</span><h2 class="tit enx">Compilada ou interpretada?</h2></header>
+    <div class="cards en" style="--d:200">
+      <div class="sit" data-r="i"><p>Python</p><small>A nossa linguagem do curso.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
+      <div class="sit" data-r="c"><p>C</p><small>Gera um .exe antes de rodar.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
+      <div class="sit" data-r="i"><p>JavaScript</p><small>Roda direto no navegador.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
+      <div class="sit" data-r="c"><p>Go</p><small>Usada em servidores do Google.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
+      <div class="sit" data-r="i"><p>PHP</p><small>Roda páginas web no servidor.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
+      <div class="sit" data-r="c"><p>Rust</p><small>Foco em segurança e velocidade.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
+    </div>
+    <div class="placar" id="placar2">Acertos: 0 / 6</div>
+  </section>
+
+  <!-- 15 NÚMEROS -->
+  <section class="slide" id="numeros" data-nome="Por que Python?">
+    <header class="cab"><span class="cod">// 15 · por que python</span><h2 class="tit enx">Por que Python?</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>#1</b><p>linguagem mais popular no TIOBE (nov/2026) e no IEEE Spectrum 2025</p></div>
+      <div class="card canto pop" style="--d:250"><b>20,86<small>%</small></b><p>das buscas no índice TIOBE — mais que o dobro do 3º colocado, Java</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="ia"></div><p>usado em IA, dados, automação, web e até no YouTube e no Instagram</p></div>
+    </div>
+    <p class="fonte en" style="--d:600">Fontes: TIOBE Index (nov/2026) · IEEE Spectrum Top Programming Languages 2025 · Stack Overflow Survey 2025</p>
+  </section>
+
+  <!-- 16 IMPACTO 3 -->
+  <section class="slide impacto liso" id="impacto3" data-nome="Montar a oficina">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/python-ferramentas.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">Hora de montar</span><span class="en destaque" style="--d:200">a oficina.</span></h1>
+    <p class="rodape" data-s="1" style="width:760px">Linguagem + IDE = o seu <b>ambiente de desenvolvimento</b>.</p>
+  </section>
+
+  <!-- 17 EDITOR x DEV CODE -->
+  <section class="slide" id="ide" data-nome="Editor x IDE">
+    <header class="cab"><span class="cod">// 17 · ambiente</span><h2 class="tit enx">Bloco de notas × DEV CODE</h2></header>
+    <table class="tab en" style="--d:200">
+      <tr><th>Recurso</th><th>Bloco de notas</th><th>IDE · DEV CODE</th></tr>
+      <tr><td>Cores no código (realce)</td><td class="n">✗</td><td class="s">✓</td></tr>
+      <tr><td>Aponta erros enquanto digita</td><td class="n">✗</td><td class="s">✓</td></tr>
+      <tr><td>Notebook estilo Colab (células + resultado)</td><td class="n">✗</td><td class="s">✓</td></tr>
+      <tr><td>Python pronto para usar ao criar o projeto</td><td class="n">✗</td><td class="s">✓</td></tr>
+      <tr><td>Pergunta sobre o seu código antes de rodar</td><td class="n">✗</td><td class="s">✓</td></tr>
+    </table>
+    <p class="nota" data-s="1"><b>IDE</b> = Ambiente de Desenvolvimento Integrado. A nossa é o <b>DEV CODE</b>, feita para quem está aprendendo.</p>
+  </section>
+
+  <!-- 18 REGRAS DO DEV CODE -->
+  <section class="slide" id="regras" data-nome="As regras do DEV CODE">
+    <header class="cab"><span class="cod">// 18 · dev code</span><h2 class="tit enx">As regras do jogo</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="ia" data-corta></div><h3>Sem IA</h3><p>Nada de Copilot, chat ou sugestões automáticas.</p></div>
+      <div class="card canto pop" style="--d:220"><div class="icw" data-ic="caneta"></div><h3>Sem colar</h3><p>Copiar e colar bloqueados: o código é digitado por você.</p></div>
+      <div class="card canto pop" style="--d:340"><div class="icw" data-ic="alvo"></div><h3>Pergunta no ▶</h3><p>Antes de rodar, a IDE pergunta sobre o seu código. Só roda se acertar.</p></div>
+      <div class="card canto pop" style="--d:460"><div class="icw" data-ic="x"></div><h3>Colou arquivo?</h3><p>Código colado na pasta do projeto é apagado.</p></div>
+    </div>
+    <p class="nota" data-s="1">Objetivo: você <b>escrever</b> e <b>entender</b> o próprio código. Quem entende, programa.</p>
+  </section>
+
+  <!-- 19 INSTALAR + CRIAR PROJETO -->
+  <section class="slide" id="instalador" data-nome="Criar o projeto">
+    <header class="cab"><span class="cod">// 19 · primeiro projeto</span><h2 class="tit enx">Crie o seu projeto</h2></header>
+    <div class="lado2 enx" style="--d:200"><ul class="lista">
+      <li>1. Abra o <b>DEV CODE</b> (já está no computador)</li>
+      <li>2. Na <b>Tela Inicial</b>, veja os tipos de projeto</li>
+      <li>3. Clique em <b>Colab (notebook Python)</b> 👉</li>
+      <li>4. Pronto: o arquivo <b>aula.ipynb</b> abre com as células</li>
+    </ul></div>
+    <div class="inicio enr" style="--d:300">
+      <div class="ibar"><span class="logo">Dev<b>Code</b></span><span>CRIAR NOVO PROJETO</span></div>
+      <div class="igrade">
+        <button class="proj" data-p="py"><i>🐍</i><b>Python</b><span>Projeto Python com arquivos .py</span></button>
+        <button class="proj" data-p="colab"><i>📓</i><b>Colab (notebook Python)</b><span>Células com o resultado embaixo. Ideal para lógica.</span></button>
+        <button class="proj" data-p="web"><i>🌐</i><b>HTML, CSS e JS</b><span>Site com Live Server</span></button>
+        <button class="proj" data-p="react"><i>⚛️</i><b>React</b><span>Vite + React</span></button>
+      </div>
+      <div class="aviso" id="instAviso"></div>
+    </div>
+  </section>
+
+  <!-- 20 ANATOMIA DO NOTEBOOK -->
+  <section class="slide" id="vscode" data-nome="Anatomia do notebook">
+    <header class="cab"><span class="cod">// 20 · interface</span><h2 class="tit enx">Anatomia do projeto Colab</h2></header>
+    <div class="nb en" style="--d:200">
+      <div class="nb-top">DEV CODE · aula02</div>
+      <div class="nb-corpo">
+        <button class="zona nb-exp" data-z="exp">▾ aula02<br>&nbsp; ▸ .venv<br>&nbsp; aula.ipynb<br>&nbsp; requirements.txt</button>
+        <div class="nb-main">
+          <button class="zona nb-tool" data-z="tool">＋ Código &nbsp; ＋ Markdown &nbsp; ▷ Executar Tudo &nbsp; ↻ Reiniciar</button>
+          <button class="zona nb-md" data-z="md"><b>Atividade 01</b>Faça um programa que pergunte o seu nome.</button>
+          <button class="zona nb-cel" data-z="cel"><span class="play">▷</span><code>nome = input("Seu nome: ")<br>print("Olá,", nome)</code></button>
+          <button class="zona nb-out" data-z="out">Seu nome: Ana<br>Olá, Ana</button>
+        </div>
+      </div>
+    </div>
+    <div class="info enr" style="--d:300" id="vsInfo"><b>CLIQUE NUMA ÁREA</b><h3>Explore</h3><p>Toque em cada parte do notebook para descobrir para que serve.</p></div>
+  </section>
+
+  <!-- 21 RODE A CÉLULA (teste DEV CODE) -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 21 · mão no teclado</span><h2 class="tit enx">Rode a célula, do jeito DEV CODE</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">nome = input("Seu nome: ")
+print("Olá,", nome)
+print("Bem-vindo à aula 02!")</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>Aperte ▷ e responda a pergunta</li>
+        <li>Erre de propósito: veja a espera</li>
+        <li>Mude o código: a pergunta volta</li>
+        <li>Tente colar (Ctrl+V) 😉</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 22 ERROS -->
+  <section class="slide" id="erros" data-nome="Deu ruim?">
+    <header class="cab"><span class="cod">// 22 · socorro</span><h2 class="tit enx">Deu ruim? Calma.</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><pre class="code">Colar está bloqueado</pre><h3>Tentou colar</h3><p>No DEV CODE se digita. É assim que o código entra na sua cabeça.</p></div>
+      <div class="card canto pop" style="--d:250"><pre class="code">Resposta errada · aguarde 10 s</pre><h3>Errou a pergunta</h3><p>Leia a linha destacada, espere o tempo e responda a nova pergunta.</p></div>
+      <div class="card canto pop" style="--d:400"><pre class="code">Responda para executar</pre><h3>Pediu de novo?</h3><p>Você mudou o código. A aprovação vale só para aquela versão.</p></div>
+    </div>
+  </section>
+
+  <!-- 23 QUIZ 3 -->
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 23 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">O que acontece quando você aperta ▷ numa célula do DEV CODE?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span>O código roda direto</button>
+      <button class="op"><span class="l">B</span>A IA corrige o código</button>
+      <button class="op" data-certa><span class="l">C</span>Ele pergunta sobre o seu código e só roda se você acertar</button>
+      <button class="op"><span class="l">D</span>Ele copia o código para a internet</button>
+    </div>
+    <p class="expl">✅ A pergunta garante que você <b>entendeu</b> o que escreveu antes de ver o resultado.</p>
+  </section>
+
+  <!-- 24 PRÁTICA -->
+  <section class="slide" id="pratica" data-nome="Desafio da aula">
+    <header class="cab"><span class="cod">// 24 · desafio da aula</span><h2 class="tit enx">Desafio: a mensagem da fileira</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>Pegue a mensagem da <b>sua fileira</b> e decifre com a tabela, como no começo da aula.</span></li>
+      <li data-s="2"><b>2</b><span>No DEV CODE, crie um projeto <b>Colab</b>.</span></li>
+      <li data-s="3"><b>3</b><span>Numa célula, use <code>print()</code> para mostrar a mensagem decifrada e o seu nome.</span></li>
+      <li data-s="4"><b>4</b><span>Aperte <b>▷</b> e responda a pergunta do DEV CODE.</span></li>
+      <li data-s="5"><b>5</b><span>Esconda <b>um erro de sintaxe</b> e troque com um colega: ele acha e corrige.</span></li>
+    </ol>
+    <div class="painel-d enr" style="--d:300">
+      <div class="fileiras" id="fileiras"></div>
+      <div class="bytes-d" id="bytesD"></div>
+      <div class="tab-d" id="tabD"></div>
+      <div class="modelo"><span class="play">▷</span><code id="modeloCod"></code></div>
+      <button class="ver" id="verResp">👁 mostrar resposta (professor)</button>
+    </div>
+  </section>
+
+  <!-- 24 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 25 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Ambiente pronto, cabeça pronta! 🐍</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 25 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 26 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p>Linguagem = regras (sintaxe) + significado (semântica) para falar com a máquina.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p>Compilada traduz tudo antes; interpretada traduz linha a linha. Python é interpretado.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p>Nossa oficina: DEV CODE → projeto Colab. Para rodar, entenda o código.</p></div>
+    </div>
+  </section>
+
+  <!-- 26 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Variáveis, constantes, tipos de dados e entrada/saída.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#128A4A"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+
+  // Gancho: decifrar a mensagem em binário (ASCII)
+  const PAL = ["OI", "TURMA"], COD = ch => ch.charCodeAt(0).toString(2).padStart(8, "0");
+  let t0 = 0, tic = null, feitos = 0;
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  function montaGancho() {
+    feitos = 0; clearInterval(tic); t0 = 0; $("#crono").textContent = "00:00"; $("#revela").classList.remove("on");
+    $$("#gancho .linha-b").forEach((l, w) => {
+      l.innerHTML = [...PAL[w]].map(ch => `<div class="byte" data-c="${ch}"><span class="bits">${COD(ch)}</span><input maxlength="1" autocomplete="off" spellcheck="false"></div>`).join("");
+    });
+    const letras = [...new Set(PAL.join(""))].sort(() => Math.random() - .5);
+    $("#tabTrad").innerHTML = letras.map(ch => `<div><span>${COD(ch)}</span><b>${ch}</b></div>`).join("");
+    $$("#gancho .byte input").forEach(inp => {
+      inp.addEventListener("keydown", e => e.stopPropagation());
+      inp.addEventListener("input", () => {
+        if (!t0) { t0 = Date.now(); tic = setInterval(() => $("#crono").textContent = fmt(Math.round((Date.now() - t0) / 1000)), 250); }
+        const b = inp.parentElement, v = inp.value.toUpperCase(); if (!v) return;
+        if (v === b.dataset.c) {
+          b.classList.remove("no"); b.classList.add("ok"); inp.disabled = true; feitos++;
+          const prox = $$("#gancho .byte:not(.ok) input")[0]; if (prox) prox.focus();
+          if (feitos === PAL.join("").length) {
+            clearInterval(tic); $("#tempoFinal").textContent = $("#crono").textContent;
+            $("#revela").classList.add("on"); Deck.digita($("#pyMsg"), 'print("OI TURMA")', 500); confete($("#gancho"));
+          }
+        } else { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); setTimeout(() => inp.value = "", 350); }
+      });
+    });
+  }
+  Deck.on("gancho", { entra() { montaGancho(); setTimeout(() => $("#gancho .byte input")?.focus(), 900); }, sai() { clearInterval(tic); } });
+
+  // O mesmo "Olá" em 4 linguagens
+  const LING = {
+    bin: ["NÍVEL 0", "Máquina", "Só zeros e uns: é o que o processador executa de verdade.", "01001000 10001001 11100101 01001000 10000011 11101100 00010000 10111111 00000001 00000000 00000000 00000000 01001000 10001101 00110101 00001010 00000000 00000000 00000000 10111010 00000101 00000000 00000000 00000000 10111000 00000001 00000000 00000000 00000000 00001111 00000101 10111000 00111100 00000000 00000000 00000000 00110001 11111111 00001111 00000101"],
+    asm: ["NÍVEL 1", "Assembly", "Apelidos curtos para cada instrução da máquina.", "section .data\n    msg db \"Olá\", 10\nsection .text\n    global _start\n_start:\n    mov rax, 1\n    mov rdi, 1\n    mov rsi, msg\n    mov rdx, 5\n    syscall"],
+    c: ["NÍVEL 2", "C", "Palavras parecidas com inglês, mas cheia de regras.", "#include <stdio.h>\n\nint main(void) {\n    printf(\"Olá\\n\");\n    return 0;\n}"],
+    py: ["NÍVEL 3", "Python", "Uma linha, quase como a gente fala.", "print(\"Olá\")"]
+  };
+  const lc = $("#linguasCode");
+  function mostraLing(l) {
+    $$("#linguas .aba").forEach(a => a.classList.toggle("on", a.dataset.l === l));
+    const [niv, nome, txt, cod] = LING[l], linhas = l === "bin" ? "40 bytes" : cod.split("\n").length + (cod.split("\n").length > 1 ? " linhas" : " linha");
+    $("#linguasInfo").innerHTML = `<b>${niv}</b><h3>${nome}</h3><p>${txt}</p><div class="n">${linhas.split(" ")[0]}<small>${linhas.split(" ")[1]}</small></div>`;
+    lc.textContent = ""; let n = 0; clearInterval(lc._t);
+    lc.style.fontSize = l === "py" ? "64px" : "20px";
+    lc._t = setInterval(() => { n += l === "bin" ? 12 : 3; lc.textContent = cod.slice(0, n); if (n >= cod.length) clearInterval(lc._t); }, 16);
+  }
+  $$("#linguas .aba").forEach(a => a.addEventListener("click", () => mostraLing(a.dataset.l)));
+  Deck.on("linguas", { entra() { mostraLing("bin"); } });
+
+  // Simulador compilar x interpretar
+  const lns = $$("#simula .lnx"), oC = $("#telaC .out"), oI = $("#telaI .out");
+  const marca = (i, cls) => lns.forEach((l, k) => { l.classList.toggle("ativa", k === i && cls === "ativa"); l.classList.toggle("erro", k === i && cls === "erro"); });
+  let rodando = false;
+  $("#bComp").onclick = async () => {
+    if (rodando) return; rodando = true; oC.innerHTML = "&gt; analisando o arquivo…";
+    for (let i = 0; i < 4; i++) { marca(i, i === 2 ? "erro" : "ativa"); await sleep(450); if (i === 2) break; }
+    oC.innerHTML += '<br><span class="r">ERRO na linha 3: prnt não existe</span><br><span class="r">Nada foi executado.</span>'; rodando = false;
+  };
+  $("#bInt").onclick = async () => {
+    if (rodando) return; rodando = true; oI.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      marca(i, i === 2 ? "erro" : "ativa"); await sleep(700);
+      if (i === 2) { oI.innerHTML += '<span class="r">NameError: name \'prnt\'<br>is not defined (linha 3)</span>'; break; }
+      oI.innerHTML += `<span class="g">Linha ${i + 1}</span><br>`;
+    }
+    rodando = false;
+  };
+  $("#bLimpa").onclick = () => { oC.innerHTML = oI.innerHTML = ""; marca(-1); };
+  Deck.on("simula", { entra() { $("#bLimpa").onclick(); } });
+
+  // Classificação
+  let ac2 = 0;
+  $$("#classifica .sit").forEach(s => $$("button", s).forEach(b => b.addEventListener("click", () => {
+    if (s.classList.contains("ok")) return;
+    if (b.dataset.v === s.dataset.r) { s.classList.remove("no"); s.classList.add("ok"); ac2++; $("#placar2").textContent = `Acertos: ${ac2} / 6`; if (ac2 === 6) confete($("#classifica")); }
+    else { s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }
+  })));
+
+  // Tela Inicial do DEV CODE
+  const aviso = $("#instAviso");
+  $$("#instalador .proj").forEach(p => p.addEventListener("click", () => {
+    $$("#instalador .proj").forEach(o => o.classList.remove("ok", "no"));
+    if (p.dataset.p === "colab") {
+      p.classList.add("ok"); aviso.className = "aviso on bom"; aviso.innerHTML = "Criando o projeto <b>aula02</b>…";
+      setTimeout(() => { aviso.innerHTML = "✅ Projeto <b>aula02</b> criado com <b>aula.ipynb</b>. Bora codar!"; confete($("#instalador")); }, 1600);
+    } else { void p.offsetWidth; p.classList.add("no"); aviso.className = "aviso on"; aviso.innerHTML = "Esse tipo é para outros projetos. Para as aulas de lógica usamos o <b>Colab (notebook Python)</b>."; }
+  }));
+  Deck.on("instalador", { entra() { $$("#instalador .proj").forEach(o => o.classList.remove("ok", "no")); aviso.className = "aviso"; } });
+
+  // Anatomia do notebook
+  const ZONAS = {
+    exp: ["Explorador", "Os arquivos do projeto. O mais importante é o aula.ipynb: é nele que ficam as suas células."],
+    tool: ["Barra do notebook", "＋ Código cria uma célula de código, ＋ Markdown cria uma célula de texto, Executar Tudo roda todas as células."],
+    md: ["Célula de texto", "Enunciado da atividade e anotações. Não é executada, só lida."],
+    cel: ["Célula de código", "Onde você digita o Python. O ▷ executa, mas antes o DEV CODE faz uma pergunta."],
+    out: ["Resultado", "A saída aparece logo abaixo da célula. O input() também é respondido aqui."]
+  };
+  $$("#vscode .zona").forEach(z => z.addEventListener("click", () => {
+    $$("#vscode .zona").forEach(o => o.classList.toggle("on", o === z));
+    const [t, d] = ZONAS[z.dataset.z], i = $("#vsInfo");
+    i.innerHTML = `<b>ÁREA</b><h3>${t}</h3><p>${d}</p>`; i.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" });
+  }));
+
+  // Célula com pergunta antes de executar (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hl = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hl ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => e.stopPropagation());
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(); if (!s) return;
+      if (/^\w+\s*=\s*input\(/.test(s)) {
+        qs.push({ k, q: `Qual estrutura / comando é usado na linha ${k + 1}: ${s}?`, ops: ["Entrada de dados (ler do teclado)", "Saída de dados (imprimir na tela)", "Laço de repetição", "Definição de função"], c: 0 });
+        qs.push({ k, q: `Qual o tipo do valor que ${s.split("=")[0].trim()} recebe na linha ${k + 1}?`, ops: ["str (texto)", "int (inteiro)", "float (decimal)", "bool (verdadeiro/falso)"], c: 0 });
+      } else if (/^print\(/.test(s)) {
+        qs.push({ k, q: `Qual estrutura / comando é usado na linha ${k + 1}: ${s}?`, ops: ["Saída de dados (imprimir na tela)", "Laço de repetição", "Definição de função / método", "Importação de biblioteca"], c: 0 });
+        const m = s.match(/^print\("([^"]*)"\)$/);
+        if (m) qs.push({ k, q: `O que a linha ${k + 1} mostra na tela?`, ops: [m[1], `"${m[1]}"`, "print", "Nada"], c: 0 });
+      }
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...p.ops]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${o.replace(/</g, "&lt;")}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  // mini-intérprete: atribuição com input(), print com textos e variáveis
+  async function executa() {
+    const vars = {}; outC.innerHTML = "";
+    const val = e => { e = e.trim(); const q = e.match(/^["'](.*)["']$/); if (q) return q[1]; if (/^-?\d+(\.\d+)?$/.test(e)) return e; if (e in vars) return vars[e]; throw new Error(`NameError: name '${e}' is not defined`); };
+    const args = s => s.match(/("[^"]*"|'[^']*'|[^,]+)/g) || [];
+    try {
+      for (const raw of ta.value.split("\n")) {
+        const s = raw.trim(); if (!s || s.startsWith("#")) continue;
+        let m;
+        if ((m = s.match(/^(\w+)\s*=\s*input\((.*)\)$/))) {
+          const prompt = m[2] ? val(m[2]) : ""; outC.insertAdjacentHTML("beforeend", prompt.replace(/</g, "&lt;"));
+          const inp = document.createElement("input"); outC.appendChild(inp); inp.focus();
+          inp.addEventListener("keydown", e => e.stopPropagation());
+          vars[m[1]] = await new Promise(r => inp.addEventListener("keydown", e => { if (e.key === "Enter") r(inp.value); }));
+          inp.replaceWith(document.createTextNode(vars[m[1]] + "\n"));
+        } else if ((m = s.match(/^(\w+)\s*=\s*(.+)$/))) vars[m[1]] = val(m[2]);
+        else if ((m = s.match(/^print\((.*)\)$/))) outC.insertAdjacentText("beforeend", args(m[1]).map(val).join(" ") + "\n");
+        else throw new Error(`SyntaxError: invalid syntax → ${s}`);
+      }
+      confete(S);
+    } catch (e) { outC.insertAdjacentHTML("beforeend", `<span class="r">${e.message.replace(/</g, "&lt;")}</span>`); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+
+  // Desafio da aula: mensagem em binário por fileira
+  const FIL = ["PYTHON", "CODIGO", "LOGICA", "SENAI"];
+  const bin = ch => ch.charCodeAt(0).toString(2).padStart(8, "0");
+  let filAtual = 0;
+  function montaDesafio(k, resp = false) {
+    filAtual = k; const w = FIL[k];
+    $("#fileiras").innerHTML = FIL.map((_, i) => `<button class="${i === k ? "on" : ""}">Fileira ${i + 1}</button>`).join("");
+    $$("#fileiras button").forEach((b, i) => b.onclick = () => montaDesafio(i));
+    $("#bytesD").innerHTML = [...w].map((ch, i) => `<div class="bd" style="animation-delay:${i * 70}ms"><span>${bin(ch)}</span><b>${resp ? ch : ""}</b></div>`).join("");
+    const todas = [...new Set(FIL.join(""))].sort();
+    $("#tabD").innerHTML = todas.map(ch => `<div><span>${bin(ch)}</span><b>${ch}</b></div>`).join("");
+    $("#modeloCod").innerHTML = `print("${resp ? w : "?".repeat(w.length)}")<br>print("Meu nome é ...")`;
+  }
+  $("#verResp").onclick = () => montaDesafio(filAtual, true);
+  Deck.on("pratica", { entra() { montaDesafio(filAtual); } });
+
+  // Quiz relâmpago
+  const QS = [
+    ["O que o compilador faz?", ["Executa linha por linha", "Traduz o programa inteiro antes de rodar", "Instala o Python", "Corrige erros sozinho"], 1, "Ele traduz tudo antes e gera um executável."],
+    ["Python é uma linguagem…", ["De baixo nível", "Interpretada e de alto nível", "Somente compilada", "De máquina"], 1, "Alto nível e interpretada (via bytecode + PVM)."],
+    ["IDE significa…", ["Instalador de Dados Externos", "Ambiente de Desenvolvimento Integrado", "Interface Digital Escolar", "Internet de Desenvolvimento"], 1, "Integrated Development Environment."],
+    ["print(\"Oi\" — falta o parêntese. Que erro é?", ["Semântica", "Sintaxe", "PATH", "Memória"], 1, "Erro na forma de escrever = sintaxe."],
+    ["No projeto Colab do DEV CODE, o código fica em…", ["Células", "Slides", "Planilhas", "E-mails"], 0, "Notebook = células de código e de texto, com o resultado embaixo."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + e;
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span>${o.replace(/</g, "&lt;")}</button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
