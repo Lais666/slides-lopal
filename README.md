@@ -6,3 +6,4 @@ Slides animados da UC Lógica de Programação e Algoritmos (Python).
 - Aula 02: https://lais666.github.io/slides-lopal/aula-02/
 - Aula 03: https://lais666.github.io/slides-lopal/aula-03/
 - Aula 04: https://lais666.github.io/slides-lopal/aula-04/
+- Aula 05: https://lais666.github.io/slides-lopal/aula-05/

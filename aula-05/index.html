@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 05 — Decisões: if, else e elif</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  @keyframes popin { from { opacity:0; transform:scale(.7); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+  .k { color:#C7254E; } .s { color:#2E7D32; } .f { color:#1565C0; } .n { color:#E65100; }
+  .code .k { color:#ff7aa2; } .code .s { color:#8fe388; } .code .f { color:#7cc4ff; } .code .n { color:#ffb454; }
+  .vT { color:var(--ok); font-weight:800; } .vF { color:var(--acento); font-weight:800; }
+  .rot { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:10px; }
+  input.cx-in { all:unset; box-sizing:border-box; font:600 34px/1 var(--mono); padding:14px 18px; background:#fff; border:3px solid var(--tinta); }
+  input[type=range] { accent-color:var(--acento); }
+  .tg { all:unset; cursor:pointer; font:700 24px/1 var(--mono); padding:14px 20px; border:3px solid var(--tinta); background:#fff; min-width:110px; text-align:center; transition:.2s var(--ease); }
+  .tg.on { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .tg.off { background:var(--acento2); border-color:var(--acento); color:var(--acento); }
+  .big-v { font:400 64px/1 var(--tit); }
+
+  /* código com linhas executadas */
+  .vivo { white-space:pre; }
+  .vivo .ln { display:block; padding:0 10px; margin:0 -10px; transition:.3s; }
+  .vivo .ln.pula { opacity:.35; }
+  .vivo .ln.on { background:rgba(10,138,148,.45); }
+  .saida5 { background:#fff; border-left:8px solid var(--frio); box-shadow:var(--sombra); padding:18px 24px; font:600 26px/1.5 var(--mono); white-space:pre-wrap; box-sizing:border-box; }
+  .saida5 .r { color:#D10A0A; } .saida5 .c { color:#999; font-size:18px; display:block; }
+  .saida5::before { content:"SAÍDA"; display:block; font:700 13px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:8px; }
+
+  /* fluxograma */
+  .flux text { font:600 19px var(--mono); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; }
+  .flux text.lb { font:700 16px var(--mono); }
+  .flux .nd { fill:#fff; stroke:var(--tinta); stroke-width:3; transition:.3s; }
+  .flux .ar { fill:none; stroke:#bbb; stroke-width:4; transition:.3s; }
+  .flux .ativo.ar { stroke:var(--acento); stroke-width:6; }
+  .flux .ativo.nd { stroke:var(--acento); fill:#FFF3C4; stroke-width:5; }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:600px; width:620px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* GANCHO: porta secreta */
+  #gancho .porta { left:96px; top:280px; width:360px; height:520px; background:#2a2d30; perspective:1200px; box-shadow:var(--sombra); }
+  #gancho .porta .luz { position:absolute; inset:16px; background:radial-gradient(circle at 50% 40%, #FFE08A, #C26A00); }
+  #gancho .folha { position:absolute; inset:16px; background:linear-gradient(90deg,#8a4b1f,#a65d28); transform-origin:0 50%; transition:transform 1s var(--ease); display:grid; place-items:center; font-size:90px; }
+  #gancho .porta.aberta .folha { transform:rotateY(-105deg); }
+  #gancho .tenta { left:520px; top:290px; display:flex; gap:14px; align-items:center; }
+  #gancho .tenta input { width:200px; }
+  #gancho .resp-p { left:1020px; top:300px; width:484px; font:700 28px/1.3 var(--txt); }
+  #gancho .hist { left:520px; top:390px; width:984px; display:flex; flex-wrap:wrap; gap:10px; min-height:60px; }
+  #gancho .hist span { font:700 24px/1 var(--mono); padding:12px 16px; color:#fff; animation:popin .35s var(--mola); }
+  #gancho .hist .a { background:var(--ok); } #gancho .hist .t { background:var(--acento); }
+  #gancho .regra { left:520px; top:540px; width:984px; }
+  #gancho .regra p { margin:0 0 14px; font:800 28px/1.2 var(--txt); }
+  #gancho .regra .ops { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #gancho .revela { left:520px; top:490px; width:984px; font-size:21px; display:none; }
+  #gancho .revela.on { display:block; animation:popin .5s var(--mola); }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+
+  /* IF SIMPLES */
+  #se svg { left:96px; top:260px; width:560px; height:560px; }
+  #se .ctl { left:720px; top:280px; width:784px; }
+  #se .ctl input { width:500px; vertical-align:middle; margin-left:18px; }
+  #se .code { left:720px; top:390px; width:784px; font-size:25px; }
+  #se .saida5 { left:720px; top:660px; width:784px; min-height:120px; }
+
+  /* RECUO */
+  #recuo .code { left:96px; top:290px; width:760px; font-size:28px; min-height:200px; }
+  #recuo .ctl { left:920px; top:290px; width:584px; display:flex; flex-direction:column; gap:16px; }
+  #recuo .ctl > div { display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--branco); padding:12px 16px; box-shadow:var(--sombra); }
+  #recuo .ctl span { font:600 21px/1.3 var(--txt); }
+  #recuo .saida5 { left:96px; top:560px; width:760px; min-height:160px; }
+  #recuo .nota { left:920px; top:620px; width:584px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+  #recuo .esp { background:rgba(255,180,84,.35); outline:1px dashed #ffb454; }
+
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .pergunta code { font:700 40px/1 var(--mono); background:var(--branco); padding:4px 12px; }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:22px 26px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op code { font:600 26px/1.3 var(--mono); white-space:pre; }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+  .quizc .pergunta { font-size:36px; }
+  .quizc .code { left:96px; top:340px; width:660px; font-size:24px; }
+  .quizc .ops { left:820px; top:340px; width:684px; grid-template-columns:1fr; gap:14px; }
+  .quizc .op { padding:16px 22px; }
+
+  /* IF/ELSE */
+  #senao svg { left:96px; top:260px; width:560px; height:500px; }
+  #senao .ctl { left:720px; top:280px; width:784px; }
+  #senao .ctl input { width:440px; vertical-align:middle; margin:0 18px; }
+  #senao .code { left:720px; top:380px; width:784px; font-size:25px; }
+  #senao .carimbo2 { left:720px; top:715px; width:784px; font:400 60px/1 var(--tit); text-align:center; padding:10px 0; border:6px solid currentColor; transform:rotate(-2deg); }
+
+  /* ELIF IMC */
+  #imc .ctl { left:96px; top:280px; width:560px; display:flex; flex-direction:column; gap:20px; }
+  #imc .ctl input { width:100%; }
+  #imc .ctl b { font:400 44px/1 var(--tit); }
+  #imc .calc { left:96px; top:530px; width:560px; font:600 24px/1.5 var(--mono); background:#fff; box-shadow:var(--sombra); padding:18px 22px; box-sizing:border-box; }
+  #imc .calc b { display:block; font:400 54px/1.1 var(--tit); color:var(--acento); word-break:break-all; }
+  #imc .esc5 { left:720px; top:280px; width:784px; display:flex; flex-direction:column; gap:12px; }
+  #imc .esc5 > div { display:flex; justify-content:space-between; align-items:center; gap:14px; background:var(--branco); padding:14px 20px; box-shadow:var(--sombra); border-left:8px solid var(--linha); transition:.3s; }
+  #imc .esc5 code { font:600 26px/1.3 var(--mono); white-space:pre; }
+  #imc .esc5 em { font:700 20px/1 var(--mono); font-style:normal; }
+  #imc .esc5 .f0 em { color:var(--acento); } #imc .esc5 .f0 { border-left-color:var(--acento); }
+  #imc .esc5 .t1 { border-left-color:var(--ok); background:#E3F5EA; } #imc .esc5 .t1 em { color:var(--ok); }
+  #imc .esc5 .nt { opacity:.35; }
+  #imc .nota { left:720px; top:780px; width:784px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* ORDEM DOS ELIF */
+  #ordem5 .ctl { left:96px; top:280px; width:1408px; display:flex; align-items:center; gap:20px; }
+  #ordem5 .ctl input { width:600px; }
+  #ordem5 .lado { top:370px; width:690px; }
+  #ordem5 .lado h3 { margin:0 0 10px; font:400 34px/1 var(--tit); }
+  #ordem5 .lado .code { position:static; font-size:19px; }
+  #ordem5 .lado .res { margin-top:12px; font:700 26px/1.3 var(--mono); }
+  #ordem5 .nota { left:96px; top:812px; width:1408px; font:500 23px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* ANINHADO */
+  #ninho .ctl { left:96px; top:280px; width:740px; display:flex; gap:40px; align-items:flex-end; }
+  #ninho .ctl input { width:260px; }
+  #ninho .cx1 { left:96px; top:380px; width:740px; height:450px; border:4px dashed var(--linha); padding:20px; box-sizing:border-box; transition:.3s; }
+  #ninho .cx1 > code, #ninho .cx2 > code { font:700 24px/1 var(--mono); }
+  #ninho .cx2 { margin:18px 0 0 40px; border:4px dashed var(--linha); padding:18px; transition:.3s; }
+  #ninho .ramo { margin:8px 0 0 40px; font:600 22px/1.3 var(--mono); padding:10px 14px; background:#fff; opacity:.4; transition:.3s; }
+  #ninho .ramo.on { opacity:1; outline:4px solid var(--ok); }
+  #ninho .ativo { border-color:var(--frio); border-style:solid; background:rgba(10,138,148,.06); }
+  #ninho .code { left:900px; top:280px; width:604px; font-size:22px; }
+  #ninho .saida5 { left:900px; top:650px; width:604px; }
+
+  /* ERROS */
+  #erros5 .grade2 { left:96px; top:280px; width:1408px; gap:20px; }
+  #erros5 .card { background:var(--branco); padding:20px 24px; gap:10px; }
+  #erros5 .card h3 { font:400 32px/1 var(--tit); margin:0; }
+  #erros5 .card .code { position:static; font-size:19px; padding:12px 16px; }
+  #erros5 .card .msg { font:600 17px/1.35 var(--mono); color:#D10A0A; }
+
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:270px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:18px 24px 18px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:20px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:12px 10px; font:500 18px/1.45 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:390px; padding:12px 12px; font:500 18px/1.45 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; tab-size:4; }
+  #terminal .cel-out { margin-top:12px; font:500 19px/1.5 var(--mono); color:#222; min-height:90px; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:popin .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:270px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:22px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; }
+
+  /* DESAFIO */
+  #pratica .passos-d { left:96px; top:270px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:12px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 20px/1.35 var(--txt); }
+  #pratica .sim { left:830px; top:270px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .sim .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; }
+  #pratica .sim .ctl { display:flex; gap:16px; align-items:flex-end; padding:18px 22px 0; flex-wrap:wrap; }
+  #pratica .sim .ctl input { all:unset; box-sizing:border-box; width:90px; font:600 26px/1 var(--mono); padding:10px 12px; border:2px solid var(--tinta); }
+  #pratica .sim .esc { display:flex; gap:6px; }
+  #pratica .sim .esc button { all:unset; cursor:pointer; font:600 18px/1 var(--mono); padding:12px 12px; border:2px solid var(--tinta); }
+  #pratica .sim .esc button.on { background:var(--tinta); color:var(--papel); }
+  #pratica .sim .corpo { margin:16px 22px 20px; padding:16px 18px; background:#0E1113; color:#E8EAE3; font:500 19px/1.55 var(--mono); white-space:pre-wrap; min-height:210px; }
+  #pratica .sim .corpo .c { color:#9aa0a6; }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:820px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:804px; top:236px; width:700px; font-size:13px; line-height:1.25; padding:18px 22px; display:none; z-index:5; white-space:pre; box-sizing:border-box; }
+  #pratica .resp.on { display:block; }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card > b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 05" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 05 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>O PROGRAMA</span><span class="en destaque" style="--d:380">DECIDE</span></h1>
+    <p class="sub en" style="--d:600">Estruturas de decisão: if, else e elif. Com o True e o False da aula passada, o código escolhe o caminho.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; if senha == 42:</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="A porta secreta">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">A porta secreta</h2></header>
+    <div class="porta zoom" style="--d:200" id="gPorta"><div class="luz"></div><div class="folha" id="gFolha">🔒</div></div>
+    <div class="tenta en" style="--d:300" data-sem-clique><input class="cx-in" id="gNum" placeholder="número" spellcheck="false"><button class="btn" id="gTenta">Tentar</button></div>
+    <p class="resp-p en" style="--d:350" id="gMsg">Ela só abre para alguns números. Descubram a regra!</p>
+    <div class="hist" id="gHist" data-sem-clique></div>
+    <div class="regra en" style="--d:450" id="gRegra" data-sem-clique>
+      <p>Qual é a regra da porta?</p>
+      <div class="ops">
+        <button class="op" data-p="a"><span class="l">A</span>maior que 20</button>
+        <button class="op" data-p="b"><span class="l">B</span>par e maior que 20</button>
+        <button class="op" data-p="c"><span class="l">C</span>termina em zero</button>
+        <button class="op" data-p="d"><span class="l">D</span>múltiplo de 4</button>
+      </div>
+    </div>
+<pre class="code vivo revela" id="gCod"></pre>
+  </section>
+
+  <!-- 3 IMPACTO 1 -->
+  <section class="slide impacto" id="impacto1" data-nome="Hoje o programa escolhe">
+    <h1 class="mega"><span class="en">Até agora, todas</span><span class="en" style="--d:200">as linhas rodavam.</span><span class="en destaque" style="--d:400">Hoje, ele escolhe.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">A porta usou um <b>if</b>: “<b>se</b> a condição for True, faça isto; <b>senão</b>, aquilo”.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">if: fazer algo só se a condição for True</li>
+      <li data-s="2">Recuo (indentação): o que está dentro do bloco</li>
+      <li data-s="3">if/else: dois caminhos</li>
+      <li data-s="4">elif: vários caminhos, e a ordem importa</li>
+      <li data-s="5">if dentro de if (aninhado)</li>
+      <li data-s="6">Desafio: o duelo do dragão 🐉</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/caminhos.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 05</span></figure>
+  </section>
+
+  <!-- 5 IF SIMPLES -->
+  <section class="slide" id="se" data-nome="if simples">
+    <header class="cab"><span class="cod">// 05 · if</span><h2 class="tit enx">if: só se for True</h2></header>
+    <svg class="flux zoom" style="--d:200" viewBox="0 0 560 560">
+      <rect class="nd" x="190" y="6" width="180" height="50" rx="25"/><text x="280" y="31">início</text>
+      <path class="ar ativo" d="M280 56V100"/>
+      <polygon class="nd" id="seD" points="280,100 440,175 280,250 120,175"/><text x="280" y="175">temperatura &gt; 30?</text>
+      <path class="ar" id="seT" d="M280 250V310"/><text class="lb" x="315" y="280" style="fill:var(--ok)">True</text>
+      <rect class="nd" id="seB1" x="130" y="310" width="300" height="60"/><text x="280" y="340">print("Leve água")</text>
+      <path class="ar" id="seT2" d="M280 370V440"/>
+      <path class="ar" id="seF" d="M440 175H520V470H430"/><text class="lb" x="480" y="160" style="fill:var(--acento)">False</text>
+      <rect class="nd ativo" x="130" y="440" width="300" height="60"/><text x="280" y="470">print("Bom passeio!")</text>
+    </svg>
+    <div class="ctl en" style="--d:300" data-sem-clique><span class="rot" style="display:inline">TEMPERATURA</span> <b class="big-v" id="seV">25</b><input type="range" min="10" max="42" value="25" id="seR"></div>
+<pre class="code vivo enr" style="--d:300" id="seCod"></pre>
+    <div class="saida5 en" style="--d:400" id="seOut"></div>
+  </section>
+
+  <!-- 6 RECUO -->
+  <section class="slide" id="recuo" data-nome="Recuo (indentação)">
+    <header class="cab"><span class="cod">// 06 · indentação</span><h2 class="tit enx">O recuo diz o que está dentro</h2></header>
+<pre class="code vivo en" style="--d:200" id="rcCod"></pre>
+    <div class="ctl enr" style="--d:300" data-sem-clique>
+      <div><span>temperatura</span><span><button class="tg" id="rcT">25</button></span></div>
+      <div><span>Linha 3 tem recuo?</span><button class="tg" id="rc3"></button></div>
+      <div><span>Linha 4 tem recuo?</span><button class="tg" id="rc4"></button></div>
+    </div>
+    <div class="saida5 en" style="--d:400" id="rcOut"></div>
+    <p class="nota en" style="--d:500">São <b>4 espaços</b> (ou Tab). Tudo que está recuado embaixo do <b>if</b> faz parte do bloco. O <b>:</b> no fim da linha avisa que um bloco vai começar.</p>
+  </section>
+
+  <!-- 7 QUIZ 1 -->
+  <section class="slide quiz quizc" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 07 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
+<pre class="code en" style="--d:250"><span class="f">temperatura</span> = <span class="n">25</span>
+<span class="k">if</span> temperatura &gt; <span class="n">30</span>:
+    <span class="f">print</span>(<span class="s">"Leve água"</span>)
+    <span class="f">print</span>(<span class="s">"Use protetor"</span>)
+<span class="f">print</span>(<span class="s">"Bom passeio!"</span>)</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op" data-certa><span class="l">A</span><code>Bom passeio!</code></button>
+      <button class="op"><span class="l">B</span><code>Leve água
+Use protetor
+Bom passeio!</code></button>
+      <button class="op"><span class="l">C</span><code>Use protetor
+Bom passeio!</code></button>
+      <button class="op"><span class="l">D</span>Nada</button>
+    </div>
+    <p class="expl">✅ 25 &gt; 30 é False: as <b>duas</b> linhas recuadas são puladas. A última está fora do bloco e sempre roda.</p>
+  </section>
+
+  <!-- 8 IF/ELSE -->
+  <section class="slide" id="senao" data-nome="if / else">
+    <header class="cab"><span class="cod">// 08 · if/else</span><h2 class="tit enx">else: o outro caminho</h2></header>
+    <svg class="flux zoom" style="--d:200" viewBox="0 0 560 500">
+      <polygon class="nd" id="snD" points="280,30 440,110 280,190 120,110"/><text x="280" y="110">media &gt;= 7?</text>
+      <path class="ar" id="snT" d="M440 110H465V240"/><text class="lb" x="490" y="95" style="fill:var(--ok)">True</text>
+      <path class="ar" id="snF" d="M120 110H95V240"/><text class="lb" x="70" y="95" style="fill:var(--acento)">False</text>
+      <rect class="nd" id="snBT" x="370" y="240" width="190" height="60"/><text x="465" y="270">Aprovado</text>
+      <rect class="nd" id="snBF" x="0" y="240" width="190" height="60"/><text x="95" y="270">Reprovado</text>
+      <path class="ar" id="snT2" d="M465 300V370H280"/><path class="ar" id="snF2" d="M95 300V370H280"/>
+      <path class="ar ativo" d="M280 370V410"/>
+      <rect class="nd" x="190" y="410" width="180" height="50" rx="25"/><text x="280" y="435">fim</text>
+    </svg>
+    <div class="ctl en" style="--d:300" data-sem-clique><span class="rot" style="display:inline">MÉDIA</span><input type="range" min="0" max="10" step="0.5" value="6.5" id="snR"><b class="big-v" id="snV">6.5</b></div>
+<pre class="code vivo enr" style="--d:300" id="snCod"></pre>
+    <div class="carimbo2" id="snRes"></div>
+  </section>
+
+  <!-- 9 IMPACTO 2 -->
+  <section class="slide impacto liso" id="impacto2" data-nome="Mais de dois caminhos">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/caminhos.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E se forem</span><span class="en" style="--d:200">três caminhos</span><span class="en destaque" style="--d:400">ou mais?</span></h1>
+    <p class="rodape" data-s="1" style="width:760px"><b>elif</b> = “senão, se…”. Você pode usar quantos precisar.</p>
+  </section>
+
+  <!-- 10 ELIF: IMC -->
+  <section class="slide" id="imc" data-nome="elif: classificação do IMC">
+    <header class="cab"><span class="cod">// 10 · elif</span><h2 class="tit enx">elif: o primeiro True vence</h2></header>
+    <div class="ctl en" style="--d:200" data-sem-clique>
+      <div><span class="rot">PESO (kg) · <b id="imP">70</b></span><input type="range" min="40" max="130" value="70" id="imPr"></div>
+      <div><span class="rot">ALTURA (m) · <b id="imA">1.75</b></span><input type="range" min="140" max="200" value="175" id="imAr"></div>
+    </div>
+    <div class="calc en" style="--d:300"><span>imc = peso / altura ** 2</span><b id="imV"></b></div>
+    <div class="esc5 enr" style="--d:300" id="imEsc"></div>
+    <p class="nota en" style="--d:500">O Python testa de cima para baixo e <b>para no primeiro True</b>. O resto nem é testado.</p>
+  </section>
+
+  <!-- 11 ORDEM DOS ELIF -->
+  <section class="slide" id="ordem5" data-nome="A ordem importa">
+    <header class="cab"><span class="cod">// 11 · cuidado!</span><h2 class="tit enx">A ordem dos elif importa</h2></header>
+    <div class="ctl en" style="--d:200" data-sem-clique><span class="rot" style="margin:0">NOTA</span><input type="range" min="0" max="10" value="10" id="o5R"><b class="big-v" id="o5V">10</b></div>
+    <div class="lado en" style="--d:300;left:96px"><h3 style="color:var(--acento)">Versão 1</h3><pre class="code vivo" id="o5A"></pre><div class="res" id="o5Ar"></div></div>
+    <div class="lado en" style="--d:450;left:814px"><h3 style="color:var(--ok)">Versão 2</h3><pre class="code vivo" id="o5B"></pre><div class="res" id="o5Br"></div></div>
+    <p class="nota" data-s="1">Na versão 1, nota 10 já passa em <b>nota &gt;= 5</b> e para ali: ninguém tira A! Comece pela condição <b>mais exigente</b>.</p>
+  </section>
+
+  <!-- 12 QUIZ 2 -->
+  <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 2/3</div>
+    <p class="pergunta en" style="--d:150">Com <code>idade = 15</code>, o que aparece?</p>
+<pre class="code en" style="--d:250"><span class="k">if</span> idade &gt;= <span class="n">18</span>:
+    <span class="f">print</span>(<span class="s">"Adulto"</span>)
+<span class="k">elif</span> idade &gt;= <span class="n">12</span>:
+    <span class="f">print</span>(<span class="s">"Adolescente"</span>)
+<span class="k">else</span>:
+    <span class="f">print</span>(<span class="s">"Criança"</span>)</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>Adulto</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>Adolescente</code></button>
+      <button class="op"><span class="l">C</span><code>Adolescente
+Criança</code></button>
+      <button class="op"><span class="l">D</span><code>Criança</code></button>
+    </div>
+    <p class="expl">✅ 15 &gt;= 18 é False; 15 &gt;= 12 é True → mostra “Adolescente” e pula o else. Só <b>um</b> bloco roda.</p>
+  </section>
+
+  <!-- 13 ANINHADO -->
+  <section class="slide" id="ninho" data-nome="if dentro de if">
+    <header class="cab"><span class="cod">// 13 · aninhado</span><h2 class="tit enx">if dentro de if</h2></header>
+    <div class="ctl en" style="--d:200" data-sem-clique>
+      <div><span class="rot">TEM_INGRESSO</span><button class="tg" id="niIng"></button></div>
+      <div><span class="rot">IDADE · <b id="niV">16</b></span><input type="range" min="8" max="25" value="16" id="niR"></div>
+    </div>
+    <div class="cx1 en" style="--d:300" id="niC1"><code>if tem_ingresso:</code>
+      <div class="cx2" id="niC2"><code>if idade &gt;= 14:</code><div class="ramo" id="niR1">print("Pode entrar! 🍿")</div><code style="display:block;margin-top:12px">else:</code><div class="ramo" id="niR2">print("Filme não indicado")</div></div>
+      <code style="display:block;margin-top:14px">else:</code><div class="ramo" id="niR3">print("Compre o ingresso primeiro")</div>
+    </div>
+<pre class="code vivo enr" style="--d:300" id="niCod"></pre>
+    <div class="saida5 en" style="--d:400" id="niOut"></div>
+  </section>
+
+  <!-- 14 ERROS -->
+  <section class="slide" id="erros5" data-nome="Erros comuns">
+    <header class="cab"><span class="cod">// 14 · deu ruim?</span><h2 class="tit enx">Os 4 erros mais comuns</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>Esqueceu o :</h3><pre class="code"><span class="k">if</span> nota &gt;= <span class="n">7</span></pre><div class="msg">SyntaxError: expected ':'</div></div>
+      <div class="card canto pop" style="--d:220"><h3>= no lugar de ==</h3><pre class="code"><span class="k">if</span> nota = <span class="n">10</span>:</pre><div class="msg">SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</div></div>
+      <div class="card canto pop" style="--d:340"><h3>Faltou o recuo</h3><pre class="code"><span class="k">if</span> nota &gt;= <span class="n">7</span>:
+<span class="f">print</span>(<span class="s">"Aprovado"</span>)</pre><div class="msg">IndentationError: expected an indented block after 'if' statement on line 1</div></div>
+      <div class="card canto pop" style="--d:460"><h3>else com condição</h3><pre class="code"><span class="k">else</span> nota &lt; <span class="n">7</span>:</pre><div class="msg">SyntaxError: expected ':'  → else nunca tem condição</div></div>
+    </div>
+  </section>
+
+  <!-- 15 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 15 · mão no teclado</span><h2 class="tit enx">A calculadora que decide</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">a = float(input("A: "))
+op = input("Operação (+ - * /): ")
+b = float(input("B: "))
+if op == "+":
+    print(a + b)
+elif op == "-":
+    print(a - b)
+elif op == "*":
+    print(a * b)
+elif op == "/":
+    if b == 0:
+        print("Não dá para dividir por zero!")
+    else:
+        print(a / b)
+else:
+    print("Operação inválida")</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>8, depois *, depois 2</li>
+        <li>Divida por 0</li>
+        <li>Digite % como operação</li>
+        <li>Crie um elif para <b>**</b></li>
+        <li>Apague um <b>:</b> e rode: qual erro?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 16 QUIZ 3 -->
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 16 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">Qual linha está escrita certo?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>if nota = 10:</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>if nota == 10:</code></button>
+      <button class="op"><span class="l">C</span><code>if nota == 10</code></button>
+      <button class="op"><span class="l">D</span><code>se nota == 10:</code></button>
+    </div>
+    <p class="expl">✅ Comparação usa <b>==</b>, a linha termina com <b>:</b> e a palavra é <b>if</b> (o Python só entende inglês).</p>
+  </section>
+
+  <!-- IMPACTO 3 -->
+  <section class="slide impacto liso" id="impacto3" data-nome="Hora do duelo">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/dragao.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">Cada escolha,</span><span class="en" style="--d:200">um caminho.</span><span class="en destaque" style="--d:400">Hora do duelo.</span></h1>
+    <p class="rodape" data-s="1" style="width:760px">Você vai programar um jogo com <b>if</b>, <b>elif</b>, <b>else</b> e um <b>if dentro de if</b>.</p>
+  </section>
+
+  <!-- 17 DESAFIO -->
+  <section class="slide" id="pratica" data-nome="Desafio da aula">
+    <header class="cab"><span class="cod">// 17 · desafio</span><h2 class="tit enx">Desafio: o duelo do dragão</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Duelo do dragão</b></span></li>
+      <li data-s="2"><b>2</b><span>Crie a constante <b>VIDA_DRAGAO = 50</b>. Leia a mana (int), a escolha (texto) e o número da sorte (int).</span></li>
+      <li data-s="3"><b>3</b><span>Use <b>if/elif/else</b> na escolha: 1 espada (dano 12), 2 magia, 3 poção; senão, “Opção inválida!”.</span></li>
+      <li data-s="4"><b>4</b><span>Magia com <b>if aninhado</b>: se mana &gt;= 10, dano 30 e <b>mana -= 10</b>; senão, “Sem mana!”.</span></li>
+      <li data-s="5"><b>5</b><span>Calcule <b>vida = VIDA_DRAGAO - dano</b>, mostre com f-string e decida: vitória (vida &lt;= 0), fraco (vida &lt;= 25) ou o dragão ruge.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: se a sorte for <b>7</b>, <b>dano *= 2</b> e mostre “GOLPE CRÍTICO!” (antes de calcular a vida).</span></li>
+    </ol>
+    <div class="sim enr" style="--d:300" data-sem-clique>
+      <div class="topo">🐉 TESTE O DUELO · SAÍDA MODELO</div>
+      <div class="ctl">
+        <div><span class="rot">MANA</span><input id="dMana" value="15"></div>
+        <div><span class="rot">ESCOLHA</span><div class="esc" id="dEsc"><button data-v="1">1 ⚔</button><button data-v="2" class="on">2 ✨</button><button data-v="3">3 🧪</button><button data-v="9">9</button></div></div>
+        <div><span class="rot">SORTE</span><input id="dSorte" value="3"></div>
+        <button class="btn" id="dVai" style="padding:14px 18px">Atacar</button>
+      </div>
+      <div class="corpo" id="dOut"></div>
+    </div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp vivo" id="fResp"></pre>
+  </section>
+
+  <!-- 18 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 18 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Decisões tomadas, caminhos certos! 🧭</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 19 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 19 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p><b>if</b> condição<b>:</b> e o bloco recuado com 4 espaços. Só roda se a condição for True.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p><b>else</b> pega o resto (sem condição). <b>elif</b> cria mais caminhos; o primeiro True vence, então a ordem importa.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p>Dá para colocar <b>if dentro de if</b>. Cada nível de recuo é um bloco dentro do outro.</p></div>
+    </div>
+  </section>
+
+  <!-- 20 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Repetição: o programa faz de novo, sem você copiar e colar código.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="py.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const parar = el => el.addEventListener("keydown", e => e.stopPropagation());
+  const { V, rep, roda, ioEm } = window.Py;
+  const TF = x => x ? "True" : "False", cl = x => x ? "vT" : "vF";
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#6B3FA0"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+
+  // realce de sintaxe de uma linha
+  const hl = l => esc(l).replace(/("[^"]*"|'[^']*')|\b(if|elif|else|and|or|not|True|False)\b|\b(print|input|int|float|str|type)\b|\b(\d+\.?\d*)\b/g,
+    (m, s, k, f, n) => s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : f ? `<span class="f">${f}</span>` : `<span class="n">${n}</span>`);
+  // roda com entradas prontas e devolve saída + linhas executadas
+  async function simula(codigo, entradas = [], eco = false) {
+    const out = [], linhas = new Set(), ins = [...entradas];
+    const io = { linha: n => linhas.add(n), print: t => out.push(esc(t)), input: p => { const v = String(ins.shift() ?? ""); if (eco) out.push(`<span class="c">${esc(p)}${esc(v)}</span>`); return Promise.resolve(v); } };
+    let erro = null; try { await roda(codigo, io); } catch (e) { erro = e; }
+    const L = codigo.split("\n");
+    L.forEach((l, k) => { if (/^\s*else\s*:/.test(l) && linhas.has(k + 2)) linhas.add(k + 1); });
+    return { out, linhas, erro };
+  }
+  function pinta(pre, codigo, linhas, comErro) {
+    pre.innerHTML = codigo.split("\n").map((l, k) => `<span class="ln ${comErro ? "" : linhas.has(k + 1) ? "on" : "pula"}">${hl(l) || " "}</span>`).join("");
+  }
+  const msgErro = e => `<span class="r">${esc(e.message)}</span><span class="c">erro na linha ${e.linha}</span>`;
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+
+  // GANCHO: porta secreta
+  const PORTA = 'senha = int(input("Número: "))\nif senha > 20 and senha % 2 == 0:\n    print("🔓 Porta aberta!")\nelse:\n    print("🔒 Trancada.")';
+  const gNum = $("#gNum"); parar(gNum);
+  async function tenta() {
+    const v = gNum.value.trim(); if (!v) return;
+    const r = await simula(PORTA, [v]);
+    const porta = $("#gPorta"), msg = $("#gMsg");
+    if (r.erro) { msg.innerHTML = `<span style="color:var(--acento)">${esc(r.erro.message.split(":")[0])}: digite um número inteiro.</span>`; return; }
+    const abriu = r.out[0].includes("aberta");
+    porta.classList.toggle("aberta", abriu); $("#gFolha").textContent = abriu ? "🔓" : "🔒";
+    if (!abriu) porta.animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], { duration: 300 });
+    msg.innerHTML = abriu ? `<span class="vT">${esc(v)} abriu!</span> Teste outros números.` : `<span class="vF">${esc(v)} não abriu.</span> Tente outro.`;
+    $("#gHist").insertAdjacentHTML("beforeend", `<span class="${abriu ? "a" : "t"}">${esc(v)}</span>`);
+    gNum.value = ""; gNum.focus();
+  }
+  $("#gTenta").onclick = tenta;
+  gNum.addEventListener("keydown", e => { if (e.key === "Enter") tenta(); });
+  $$("#gRegra .op").forEach(b => b.addEventListener("click", () => {
+    $$("#gRegra .op").forEach(o => o.classList.remove("certa", "errada"));
+    b.classList.add(b.dataset.p === "b" ? "certa" : "errada");
+    setTimeout(() => {
+      $("#gRegra").style.display = "none"; const c = $("#gCod"); c.classList.add("on");
+      c.innerHTML = PORTA.split("\n").map((l, k) => `<span class="ln ${k === 1 ? "on" : ""}">${hl(l)}</span>`).join("") + `\n<span class="ln">${b.dataset.p === "b" ? "🎯 Acertaram!" : "😮 Era: par E maior que 20."} Essa decisão é um <span class="k">if</span>.</span>`;
+      if (b.dataset.p === "b") confete($("#gancho"));
+    }, 900);
+  }));
+  Deck.on("gancho", { entra() { $("#gHist").innerHTML = ""; $("#gPorta").classList.remove("aberta"); $("#gFolha").textContent = "🔒"; $("#gMsg").textContent = "Ela só abre para alguns números. Descubram a regra!"; $("#gRegra").style.display = ""; $$("#gRegra .op").forEach(o => o.classList.remove("certa", "errada")); $("#gCod").classList.remove("on"); gNum.value = ""; } });
+
+  // IF SIMPLES
+  async function se() {
+    const t = +$("#seR").value; $("#seV").textContent = t;
+    const cod = `temperatura = ${t}\nif temperatura > 30:\n    print("Leve água")\nprint("Bom passeio!")`;
+    const r = await simula(cod); pinta($("#seCod"), cod, r.linhas);
+    $("#seOut").innerHTML = r.out.join("\n");
+    const v = t > 30;
+    ["seT", "seB1", "seT2"].forEach(id => $("#" + id).classList.toggle("ativo", v)); $("#seF").classList.toggle("ativo", !v);
+    $("#seD").classList.add("ativo");
+  }
+  $("#seR").addEventListener("input", se); parar($("#seR"));
+  Deck.on("se", { entra() { $("#seR").value = 25; se(); } });
+  se();
+
+  // RECUO
+  let rcT = 25, rc3 = true, rc4 = false;
+  async function recuo() {
+    $("#rcT").textContent = rcT;
+    [["#rc3", rc3], ["#rc4", rc4]].forEach(([s, v]) => { const b = $(s); b.textContent = v ? "Sim" : "Não"; b.className = "tg " + (v ? "on" : "off"); });
+    const cod = `temperatura = ${rcT}\nif temperatura > 30:\n${rc3 ? "    " : ""}print("Leve água")\n${rc4 ? "    " : ""}print("Bom passeio!")`;
+    const r = await simula(cod); pinta($("#rcCod"), cod, r.linhas, !!r.erro);
+    $$("#rcCod .ln").forEach(l => { l.innerHTML = l.innerHTML.replace(/^    /, '<span class="esp">    </span>'); });
+    $("#rcOut").innerHTML = r.erro ? msgErro(r.erro) : (r.out.join("\n") || '<span class="c">(nada apareceu)</span>');
+  }
+  $("#rcT").onclick = () => { rcT = rcT === 25 ? 35 : 25; recuo(); };
+  $("#rc3").onclick = () => { rc3 = !rc3; recuo(); }; $("#rc4").onclick = () => { rc4 = !rc4; recuo(); };
+  Deck.on("recuo", { entra() { rcT = 25; rc3 = true; rc4 = false; recuo(); } });
+  recuo();
+
+  // IF/ELSE
+  async function senao() {
+    const m = $("#snR").value; $("#snV").textContent = m;
+    const cod = `media = ${m}\nif media >= 7:\n    print("Aprovado")\nelse:\n    print("Reprovado")`;
+    const r = await simula(cod); pinta($("#snCod"), cod, r.linhas);
+    const ok = +m >= 7, c = $("#snRes");
+    c.textContent = ok ? "APROVADO ✅" : "REPROVADO"; c.style.color = ok ? "var(--ok)" : "var(--acento)";
+    c.animate([{ transform: "rotate(-2deg) scale(1.3)", opacity: 0 }, { transform: "rotate(-2deg)", opacity: 1 }], { duration: 400, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    ["snT", "snBT", "snT2"].forEach(id => $("#" + id).classList.toggle("ativo", ok)); ["snF", "snBF", "snF2"].forEach(id => $("#" + id).classList.toggle("ativo", !ok));
+    $("#snD").classList.add("ativo");
+  }
+  $("#snR").addEventListener("input", senao); parar($("#snR"));
+  Deck.on("senao", { entra() { $("#snR").value = 6.5; senao(); } });
+  senao();
+
+  // ELIF IMC
+  const FX = [["if   imc < 18.5:", v => v < 18.5, "Abaixo do peso"], ["elif imc < 25:", v => v < 25, "Peso normal"], ["elif imc < 30:", v => v < 30, "Sobrepeso"], ["else:", () => true, "Obesidade"]];
+  let imT = [];
+  function imc() {
+    const p = +$("#imPr").value, a = +$("#imAr").value / 100, v = p / a ** 2;
+    $("#imP").textContent = p; $("#imA").textContent = a.toFixed(2); $("#imV").textContent = rep(V("float", v));
+    imT.forEach(clearTimeout); imT = [];
+    const ac = FX.findIndex(f => f[1](v));
+    $("#imEsc").innerHTML = FX.map(([c, , txt]) => `<div class="nt"><code>${hl(c)}  → "${txt}"</code><em></em></div>`).join("");
+    $$("#imEsc > div").forEach((d, k) => imT.push(setTimeout(() => {
+      if (k < ac) { d.className = "f0"; $("em", d).textContent = "False · pula"; }
+      else if (k === ac) { d.className = "t1"; $("em", d).textContent = k === 3 ? "nenhum True → else" : "True ✓ executa"; }
+      else { d.className = "nt"; $("em", d).textContent = "nem testado"; }
+    }, 180 * Math.min(k, ac) + 100)));
+  }
+  ["#imPr", "#imAr"].forEach(s => { $(s).addEventListener("input", imc); parar($(s)); });
+  Deck.on("imc", { entra() { $("#imPr").value = 70; $("#imAr").value = 175; imc(); } });
+  imc();
+
+  // ORDEM DOS ELIF
+  const O5A = 'if nota >= 5:\n    print("C")\nelif nota >= 7:\n    print("B")\nelif nota >= 9:\n    print("A")\nelse:\n    print("D")';
+  const O5B = 'if nota >= 9:\n    print("A")\nelif nota >= 7:\n    print("B")\nelif nota >= 5:\n    print("C")\nelse:\n    print("D")';
+  async function ordem5() {
+    const n = $("#o5R").value; $("#o5V").textContent = n;
+    for (const [cod, pre, res] of [[O5A, "#o5A", "#o5Ar"], [O5B, "#o5B", "#o5Br"]]) {
+      const full = `nota = ${n}\n` + cod, r = await simula(full);
+      const ls = new Set([...r.linhas].map(x => x - 1)); pinta($(pre), cod, ls);
+      $(res).innerHTML = `Saída: <b style="font-size:36px">${r.out.join("")}</b>`;
+    }
+  }
+  $("#o5R").addEventListener("input", ordem5); parar($("#o5R"));
+  Deck.on("ordem5", { entra() { $("#o5R").value = 10; ordem5(); } });
+  ordem5();
+
+  // ANINHADO
+  let niIng = true;
+  const NI = 'if tem_ingresso:\n    if idade >= 14:\n        print("Pode entrar! 🍿")\n    else:\n        print("Filme não indicado")\nelse:\n    print("Compre o ingresso primeiro")';
+  async function ninho() {
+    const id = +$("#niR").value; $("#niV").textContent = id;
+    const b = $("#niIng"); b.textContent = TF(niIng); b.className = "tg " + (niIng ? "on" : "off");
+    const r = await simula(`tem_ingresso = ${TF(niIng)}\nidade = ${id}\n` + NI);
+    pinta($("#niCod"), NI, new Set([...r.linhas].map(x => x - 2)));
+    $("#niOut").innerHTML = r.out.join("\n");
+    $("#niC1").classList.toggle("ativo", true); $("#niC2").classList.toggle("ativo", niIng);
+    $("#niR1").classList.toggle("on", niIng && id >= 14); $("#niR2").classList.toggle("on", niIng && id < 14); $("#niR3").classList.toggle("on", !niIng);
+  }
+  $("#niIng").onclick = () => { niIng = !niIng; ninho(); };
+  $("#niR").addEventListener("input", ninho); parar($("#niR"));
+  Deck.on("ninho", { entra() { niIng = true; $("#niR").value = 16; ninho(); } });
+  ninho();
+
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hlN = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hlN ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => {
+    e.stopPropagation();
+    if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); aprovado = null; numera(); }
+  });
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(), n = k + 1; if (!s) return; let m;
+      if (/^(if|elif)\b/.test(s)) qs.push({ k, q: `Quando o bloco embaixo da linha ${n} é executado?`, ops: ["Quando a condição da linha é True", "Quando a condição da linha é False", "Sempre", "Nunca"], c: 0 });
+      else if (/^else\s*:/.test(s)) qs.push({ k, q: `Quando o bloco do else da linha ${n} é executado?`, ops: ["Quando nenhuma condição acima dele foi True", "Sempre", "Quando a primeira condição é True", "Nunca"], c: 0 });
+      else if (/^\s+/.test(l) && /^print\(/.test(s)) qs.push({ k, q: `Por que a linha ${n} começa com espaços (recuo)?`, ops: ["Porque faz parte do bloco do if/elif/else acima", "Só para ficar bonito", "Para virar comentário", "Para o Python ler mais rápido"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${n}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*input\(/))) qs.push({ k, q: `Qual o tipo do valor que ${m[1]} recebe na linha ${n}?`, ops: ["str (texto)", "int (inteiro)", "float (decimal)", "bool (True ou False)"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${n}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Comparação"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    try { await roda(ta.value, ioEm(outC)); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>${e.linha ? `\n<span class="c">erro na linha ${e.linha}</span>` : ""}`); numera(e.linha ? e.linha - 1 : -1); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+
+  // DESAFIO: duelo jogável com a resposta do professor
+  const DUELO = `VIDA_DRAGAO = 50
+mana = int(input("Mana do herói: "))
+escolha = input("1-Espada 2-Magia 3-Poção: ")
+sorte = int(input("Número da sorte (1 a 10): "))
+dano = 0
+if escolha == "1":
+    dano = 12
+elif escolha == "2":
+    if mana >= 10:
+        dano = 30
+        mana -= 10
+    else:
+        print("Sem mana! A magia falhou.")
+elif escolha == "3":
+    print("Você bebeu a poção e recuperou forças.")
+else:
+    print("Opção inválida!")
+if sorte == 7:
+    dano *= 2
+    print("GOLPE CRÍTICO!")
+vida = VIDA_DRAGAO - dano
+print(f"Dano: {dano} | Vida do dragão: {vida} | Mana: {mana}")
+if vida <= 0:
+    print("🏆 Vitória! O dragão caiu.")
+elif vida <= 25:
+    print("O dragão está fraco!")
+else:
+    print("O dragão ruge mais forte...")`;
+  let dEsc = "2";
+  $$("#dEsc button").forEach(b => b.onclick = () => { dEsc = b.dataset.v; $$("#dEsc button").forEach(o => o.classList.toggle("on", o === b)); duelo(); });
+  ["#dMana", "#dSorte"].forEach(s => { parar($(s)); $(s).addEventListener("keydown", e => e.key === "Enter" && duelo()); });
+  async function duelo() {
+    const r = await simula(DUELO, [$("#dMana").value, dEsc, $("#dSorte").value], true);
+    $("#dOut").innerHTML = r.out.join("\n") + (r.erro ? `\n<span style="color:#ff6b6b">${esc(r.erro.message)}</span>` : "");
+    $("#dOut").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
+    if (!r.erro && r.out.some(l => l.includes("Vitória"))) confete($("#pratica"));
+  }
+  $("#dVai").onclick = duelo;
+  $("#fResp").innerHTML = DUELO.split("\n").map(l => `<span class="ln">${hl(l) || " "}</span>`).join("");
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; duelo(); } });
+  window.__duelo = duelo;
+
+  // Quiz relâmpago
+  const QS = [
+    ["O que falta em:  if x > 5", ["dois-pontos  :", "ponto e vírgula  ;", "parênteses  ( )", "nada"], 0, "Toda linha de if, elif e else termina com :"],
+    ["Num if/elif/else, quantos blocos rodam no máximo?", ["Todos", "1", "2", "Nenhum"], 1, "O primeiro True vence; os outros são pulados."],
+    ["Qual operador compara igualdade?", ["=", "==", "!=", "=>"], 1, "= guarda, == pergunta."],
+    ["x = 3.  if x > 5: print(\"A\")  else: print(\"B\").  Sai…", ["A", "B", "A e B", "Dá erro"], 1, "3 > 5 é False → else."],
+    ["Recuo padrão em Python:", ["1 espaço", "2 espaços", "4 espaços", "nenhum"], 2, "4 espaços (ou Tab) por nível."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + esc(e);
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span><code>${esc(o)}</code></button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
