@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 585">
+<g font-family="JetBrains Mono, monospace" font-weight="700">
+<line x1="20" y1="430" x2="1020" y2="430" stroke="#111214" stroke-width="10"/>
+<g stroke="#111214" stroke-width="6">
+<rect x="60" y="230" width="160" height="170" fill="#fff"/><rect x="250" y="230" width="160" height="170" fill="#FDE7D0"/><rect x="440" y="230" width="160" height="170" fill="#D7EFF1"/><rect x="630" y="230" width="160" height="170" fill="#fff"/><rect x="820" y="230" width="160" height="170" fill="#F9D9DA"/>
+</g>
+<g fill="#111214"><circle cx="100" cy="430" r="22"/><circle cx="180" cy="430" r="22"/><circle cx="290" cy="430" r="22"/><circle cx="370" cy="430" r="22"/><circle cx="480" cy="430" r="22"/><circle cx="560" cy="430" r="22"/><circle cx="670" cy="430" r="22"/><circle cx="750" cy="430" r="22"/><circle cx="860" cy="430" r="22"/><circle cx="940" cy="430" r="22"/></g>
+<g font-size="64" text-anchor="middle"><text x="140" y="340" fill="#D7141D">7</text><text x="330" y="340" fill="#C26A00">9</text><text x="520" y="340" fill="#0A8A94">5</text><text x="710" y="340" fill="#111214">10</text><text x="900" y="340" fill="#D7141D">8</text></g>
+<g font-size="34" text-anchor="middle" fill="#6b6f73"><text x="140" y="200">[0]</text><text x="330" y="200">[1]</text><text x="520" y="200">[2]</text><text x="710" y="200">[3]</text><text x="900" y="200">[4]</text></g>
+</g></svg>

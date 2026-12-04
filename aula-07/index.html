@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 07 — Listas e matrizes</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  .btn[disabled] { opacity:.35; pointer-events:none; }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  @keyframes popin { from { opacity:0; transform:scale(.7); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+  .k { color:#C7254E; } .s { color:#2E7D32; } .f { color:#1565C0; } .n { color:#E65100; }
+  .code .k { color:#ff7aa2; } .code .s { color:#8fe388; } .code .f { color:#7cc4ff; } .code .n { color:#ffb454; } .code .cm { color:#9aa0a6; }
+  .rot { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:10px; }
+  input.cx-in { all:unset; box-sizing:border-box; font:600 32px/1 var(--mono); padding:12px 16px; background:#fff; border:3px solid var(--tinta); }
+  .tg { all:unset; cursor:pointer; font:700 20px/1 var(--mono); padding:14px 18px; border:3px solid var(--tinta); background:#fff; text-align:center; transition:.2s var(--ease); }
+  .tg.on { background:var(--tinta); color:var(--papel); }
+  .vivo { white-space:pre; }
+  .vivo .ln { display:block; padding:0 10px; margin:0 -10px; transition:.25s; }
+  .vivo .ln.on { background:rgba(10,138,148,.5); }
+  .caixa { width:200px; border:3px solid var(--frio); background:#fff; box-shadow:var(--sombra); }
+  .caixa .et { background:var(--frio); color:#fff; font:700 20px/1 var(--mono); padding:10px 12px; }
+  .caixa .vl { font:600 40px/1.2 var(--mono); padding:18px 12px; text-align:center; }
+  .console { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 22px; white-space:pre-wrap; overflow:hidden; box-sizing:border-box; }
+  .console input { all:unset; border-bottom:2px solid #ffb454; min-width:120px; font:inherit; color:#ffb454; }
+  .console .r { color:#ff6b6b; } .console .c { color:#9aa0a6; }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .pergunta code { font:700 40px/1 var(--mono); background:var(--branco); padding:4px 12px; }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:22px 26px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op code { font:600 26px/1.3 var(--mono); white-space:pre; }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+  .quizc .pergunta { font-size:36px; }
+  .quizc .code { left:96px; top:340px; width:660px; font-size:26px; }
+  .quizc .ops { left:820px; top:340px; width:684px; grid-template-columns:1fr; gap:14px; }
+  .quizc .op { padding:16px 22px; }
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:270px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:18px 24px 18px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:20px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:12px 10px; font:500 21px/1.5 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:110px; padding:12px 12px; font:500 21px/1.5 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; tab-size:4; }
+  #terminal .cel-out { margin-top:12px; font:500 19px/1.45 var(--mono); color:#222; min-height:90px; max-height:330px; overflow:hidden; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:popin .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:270px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:21px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card > b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+  .vag { display:flex; gap:14px; }
+  .vag > div { flex:1; position:relative; text-align:center; transition:.3s var(--ease); }
+  .vag .i { display:block; font:700 24px/1 var(--mono); color:var(--frio); margin-bottom:10px; }
+  .vag .neg { display:block; font:700 20px/1 var(--mono); color:var(--cinza); margin-top:10px; }
+  .vag .b { display:grid; place-items:center; height:110px; background:#fff; border:3px solid var(--tinta); font:700 30px/1 var(--mono); box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .vag > div.on .b { background:var(--frio); color:#fff; border-color:var(--frio); transform:translateY(-10px); }
+  .vag > div.novo .b { animation:popin .4s var(--mola); background:#FFF3C4; }
+  .vag > div.erro .b { border-color:var(--acento); }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:580px; width:450px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* GANCHO */
+  #gancho .perg { left:96px; top:258px; width:1408px; font:600 28px/1.35 var(--txt); }
+  #gancho .acoes { left:96px; top:340px; display:flex; gap:12px; }
+  #gancho .lado-a, #gancho .lado-b { top:430px; width:680px; }
+  #gancho .lado-a { left:96px; } #gancho .lado-b { left:824px; }
+  #gancho .rot { margin-bottom:8px; }
+  #gancho .code { position:static; font-size:22px; height:280px; overflow:hidden; white-space:pre-wrap; word-break:break-all; }
+  #gancho .placar { left:96px; top:770px; width:1408px; font:700 24px/1.4 var(--mono); }
+
+  /* ÍNDICES */
+  #idx .code { left:96px; top:270px; width:1408px; font-size:26px; }
+  #idx .vag { position:absolute; left:96px; top:430px; width:1408px; }
+  #idx .ctl { left:96px; top:670px; display:flex; gap:14px; align-items:center; }
+  #idx .ctl b { font:700 30px/1 var(--mono); }
+  #idx .ctl input { width:110px; text-align:center; }
+  #idx .console { position:absolute; left:760px; top:660px; width:744px; height:84px; font-size:26px; }
+  #idx .nota { left:96px; top:768px; width:1408px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+
+  /* MEXER */
+  #mexer .ops7 { left:96px; top:280px; width:700px; display:flex; flex-direction:column; gap:16px; }
+  #mexer .ops7 > div { display:flex; gap:10px; align-items:center; background:#fff; padding:14px 16px; box-shadow:var(--sombra); font:700 24px/1 var(--mono); }
+  #mexer .ops7 input { font-size:24px; padding:8px 10px; width:130px; }
+  #mexer .ops7 input.p { width:60px; text-align:center; }
+  #mexer .ops7 .btn { margin-left:auto; padding:12px 16px; font-size:16px; }
+  #mexer .vag { position:absolute; left:860px; top:280px; width:644px; flex-wrap:wrap; }
+  #mexer .vag > div { flex:0 0 116px; }
+  #mexer .vag .b { height:80px; font-size:20px; }
+  #mexer .console { position:absolute; left:860px; top:560px; width:644px; height:220px; font-size:20px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #mexer .nota { left:96px; top:640px; width:700px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+
+  /* PERCORRER */
+  #perc .code { left:96px; top:270px; width:700px; font-size:24px; }
+  #perc .vag { position:absolute; left:860px; top:280px; width:644px; }
+  #perc .vag .b { height:90px; font-size:34px; }
+  #perc .caixas { left:860px; top:450px; display:flex; gap:22px; }
+  #perc .caixas .caixa { width:200px; }
+  #perc .acoes { left:96px; top:680px; display:flex; gap:12px; }
+  #perc .saida { left:860px; top:660px; width:644px; font:700 26px/1.4 var(--mono); }
+  #perc .nota { left:96px; top:760px; width:700px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+
+  /* MATRIZ: cinema */
+  #matriz .tela { left:150px; top:270px; width:610px; height:34px; background:var(--tinta); color:var(--papel); font:700 16px/34px var(--mono); letter-spacing:.4em; text-align:center; }
+  #matriz .sala { left:96px; top:330px; display:grid; grid-template-columns:44px repeat(4, 140px); gap:12px; }
+  #matriz .sala .h { font:700 22px/1 var(--mono); color:var(--frio); display:grid; place-items:center; }
+  #matriz .sala button { all:unset; cursor:pointer; height:86px; display:grid; place-items:center; background:#fff; border:3px solid var(--tinta); font:700 22px/1 var(--mono); transition:.25s var(--ease); }
+  #matriz .sala button:hover { transform:translateY(-4px); }
+  #matriz .sala button.x { background:var(--acento); color:#fff; border-color:var(--acento); }
+  #matriz .lado { left:860px; top:270px; width:644px; }
+  #matriz .lado .code { position:static; font-size:24px; min-height:44px; }
+  #matriz .lado .console { margin-top:16px; height:200px; font-size:19px; }
+  #matriz .nota { left:860px; top:690px; width:644px; font:500 23px/1.45 var(--txt); color:var(--tinta2); }
+  #matriz .leg { left:96px; top:720px; width:720px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* FOR ANINHADO */
+  #forfor .code { left:96px; top:270px; width:740px; font-size:24px; }
+  #forfor .g3 { left:900px; top:280px; display:grid; grid-template-columns:repeat(3, 130px); gap:12px; }
+  #forfor .g3 span { height:110px; display:grid; place-items:center; background:#fff; border:3px solid var(--linha); font:400 56px/1 var(--tit); transition:.25s var(--ease); }
+  #forfor .g3 span.on { background:var(--frio); color:#fff; border-color:var(--frio); transform:scale(1.08); }
+  #forfor .g3 span.feito { border-color:var(--frio); }
+  #forfor .g3 span.lin { background:#E5F4F5; }
+  #forfor .acoes { left:96px; top:570px; display:flex; gap:12px; }
+  #forfor .console { position:absolute; left:96px; top:650px; width:740px; height:150px; font-size:26px; }
+  #forfor .badge { left:900px; top:670px; width:604px; font:700 24px/1.5 var(--mono); }
+
+  /* ERROS */
+  #erros7 .grade2 { left:96px; top:270px; width:1408px; gap:20px; }
+  #erros7 .card { background:var(--branco); padding:20px 24px; }
+  #erros7 .card .code { position:static; font-size:20px; padding:12px 16px; }
+  #erros7 .card .msg { font:600 18px/1.35 var(--mono); color:var(--acento); margin:10px 0 6px; }
+  #erros7 .card p { font:500 21px/1.35 var(--txt); margin:0; color:var(--tinta2); }
+
+  /* DESAFIO */
+  #pratica .passos-d { left:96px; top:270px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:12px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 19px/1.35 var(--txt); }
+  #pratica .sim { left:830px; top:270px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .sim .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; }
+  #pratica .sim .topo button { all:unset; cursor:pointer; background:var(--acento); padding:10px 14px; letter-spacing:.1em; }
+  #pratica .sim .corpo { display:flex; gap:16px; padding:16px; }
+  #pratica .tab { display:grid; grid-template-columns:repeat(3, 100px); gap:8px; flex:none; align-self:flex-start; }
+  #pratica .tab button { all:unset; cursor:pointer; height:100px; display:grid; place-items:center; background:var(--papel); border:3px solid var(--tinta); font:400 60px/1 var(--tit); position:relative; }
+  #pratica .tab button small { position:absolute; left:4px; top:4px; font:600 11px/1 var(--mono); color:var(--cinza); }
+  #pratica .tab button.X { color:var(--acento); } #pratica .tab button.O { color:var(--frio); }
+  #pratica .tab button:hover { background:#fff; }
+  #pratica .sim .console { flex:1; height:320px; font-size:17px; line-height:1.4; padding:12px 14px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #pratica .sim .console input { min-width:40px; }
+  #pratica .sim p { margin:0 22px 16px; font:500 18px/1.35 var(--txt); color:var(--tinta2); }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:820px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:96px; top:150px; width:1408px; font-size:18px; line-height:1.3; display:none; z-index:5; box-sizing:border-box; padding:16px 20px; }
+  #pratica .resp.on { display:block; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 07" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 07 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>VÁRIOS VALORES,</span><span class="en destaque" style="--d:380">UMA VARIÁVEL</span></h1>
+    <p class="sub en" style="--d:600">Listas (vetores) e matrizes: guardar, acessar, percorrer.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; notas = [7, 9, 5, 10, 8]</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="30 alunos, 30 variáveis?">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">A turma tem 30 alunos…</h2></header>
+    <p class="perg en" style="--d:150">Vamos guardar a nota de cada um. Adicione alunos e veja os dois jeitos crescerem:</p>
+    <div class="acoes en" style="--d:250" data-sem-clique><button class="btn" id="gUm">+ 1 aluno</button><button class="btn" id="gDez">+ 10 alunos</button><button class="btn sec" id="gMed">Calcular a média</button><button class="btn sec" id="gZera">↺</button></div>
+    <div class="lado-a enx" style="--d:300"><span class="rot">SEM LISTA</span><pre class="code" id="gA"></pre></div>
+    <div class="lado-b enr" style="--d:300"><span class="rot">COM LISTA</span><pre class="code" id="gB"></pre></div>
+    <div class="placar" id="gPlac"></div>
+  </section>
+
+  <!-- 3 IMPACTO 1 -->
+  <section class="slide impacto" id="impacto1" data-nome="Lista">
+    <h1 class="mega"><span class="en">Uma lista é</span><span class="en" style="--d:200">um trem de</span><span class="en destaque" style="--d:400">vagões.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">Cada vagão guarda um valor e tem um número: o <b>índice</b>. E a contagem começa no <b>0</b>.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">Criar uma lista e acessar pelo índice</li>
+      <li data-s="2">append, trocar um item e len()</li>
+      <li data-s="3">Percorrer com for: soma, maior e média</li>
+      <li data-s="4">Matriz: uma lista de listas</li>
+      <li data-s="5">for dentro de for</li>
+      <li data-s="6">Desafio: jogo da velha ❌⭕</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/lista.svg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 07</span></figure>
+  </section>
+
+  <!-- 5 ÍNDICES -->
+  <section class="slide" id="idx" data-nome="Índices">
+    <header class="cab"><span class="cod">// 05 · índices</span><h2 class="tit enx">Cada item tem um endereço</h2></header>
+<pre class="code en" style="--d:200"><span class="f">frutas</span> = [<span class="s">"maçã"</span>, <span class="s">"banana"</span>, <span class="s">"uva"</span>, <span class="s">"manga"</span>, <span class="s">"kiwi"</span>]</pre>
+    <div class="vag en" style="--d:300" id="iVag"></div>
+    <div class="ctl en" style="--d:400" data-sem-clique><b>print(frutas[</b><input class="cx-in" id="iN" value="0"><b>])</b><button class="btn" id="iVai">▶</button></div>
+    <div class="console enr" style="--d:400" id="iOut"></div>
+    <p class="nota en" style="--d:500">O primeiro é o <b>[0]</b> e o último é o <b>[-1]</b>. Teste o 2, o -1 e depois o 5: o que acontece?</p>
+  </section>
+
+  <!-- 6 QUIZ 1 -->
+  <section class="slide quiz quizc" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 06 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
+<pre class="code en" style="--d:250"><span class="f">cores</span> = [<span class="s">"azul"</span>, <span class="s">"verde"</span>, <span class="s">"rosa"</span>]
+<span class="f">print</span>(cores[<span class="n">1</span>])</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>azul</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>verde</code></button>
+      <button class="op"><span class="l">C</span><code>rosa</code></button>
+      <button class="op"><span class="l">D</span><code>IndexError</code></button>
+    </div>
+    <p class="expl">✅ O índice começa no 0: azul é o [0], <b>verde é o [1]</b>, rosa é o [2].</p>
+  </section>
+
+  <!-- 7 MEXER -->
+  <section class="slide" id="mexer" data-nome="append, trocar e len">
+    <header class="cab"><span class="cod">// 07 · mexendo na lista</span><h2 class="tit enx">Coloque, troque e conte</h2></header>
+    <div class="ops7 en" style="--d:200" data-sem-clique>
+      <div>compras.append("<input class="cx-in" id="xAp" value="pão">")<button class="btn" id="xBAp">▶</button></div>
+      <div>compras[<input class="cx-in p" id="xI" value="0">] = "<input class="cx-in" id="xV" value="leite">"<button class="btn" id="xBTr">▶</button></div>
+      <div>print(len(compras))<button class="btn" id="xBLen">▶</button></div>
+      <div>print(compras)<button class="btn" id="xBPr">▶</button></div>
+    </div>
+    <p class="nota en" style="--d:400"><b>append</b> coloca no fim. <b>lista[i] = valor</b> troca o item da posição i. <b>len()</b> diz quantos itens tem.</p>
+    <div class="vag enr" style="--d:300" id="xVag"></div>
+    <div class="console enr" style="--d:350" id="xOut"></div>
+  </section>
+
+  <!-- 8 PERCORRER -->
+  <section class="slide" id="perc" data-nome="Percorrer com for">
+    <header class="cab"><span class="cod">// 08 · for na lista</span><h2 class="tit enx">for passa por cada item</h2></header>
+<pre class="code vivo en" style="--d:200" id="pCod"></pre>
+    <div class="vag enr" style="--d:300" id="pVag"></div>
+    <div class="caixas enr" style="--d:350">
+      <div class="caixa"><div class="et">n</div><div class="vl" id="pN">?</div></div>
+      <div class="caixa"><div class="et">soma</div><div class="vl" id="pS">?</div></div>
+      <div class="caixa"><div class="et">maior</div><div class="vl" id="pM">?</div></div>
+    </div>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="pVai">▶ Rodar devagar</button></div>
+    <div class="saida" id="pOut"></div>
+    <p class="nota en" style="--d:500">A cada volta, <b>n</b> recebe o próximo item da lista. Sem índice, sem range: o for anda sozinho.</p>
+  </section>
+
+  <!-- 9 IMPACTO 2 -->
+  <section class="slide impacto liso" id="impacto2" data-nome="E uma tabela?">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/grade.svg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E se eu precisar</span><span class="en" style="--d:200">de linhas e</span><span class="en destaque" style="--d:400">colunas?</span></h1>
+    <p class="rodape" data-s="1" style="width:760px">Uma <b>matriz</b> é uma lista onde cada item é outra lista.</p>
+  </section>
+
+  <!-- 10 MATRIZ -->
+  <section class="slide" id="matriz" data-nome="Matriz: o cinema">
+    <header class="cab"><span class="cod">// 10 · matriz</span><h2 class="tit enx">O cinema: sala[fila][cadeira]</h2></header>
+    <div class="tela en" style="--d:150">TELA</div>
+    <div class="sala en" style="--d:200" id="cSala" data-sem-clique></div>
+    <p class="leg en" style="--d:400">Clique numa cadeira para reservar (ou liberar). Fila = <b>linha</b>, cadeira = <b>coluna</b>.</p>
+    <div class="lado enr" style="--d:300">
+      <span class="rot">LINHA EXECUTADA</span>
+<pre class="code" id="cCod"><span class="cm"># clique numa cadeira</span></pre>
+      <div class="console" id="cOut"></div>
+    </div>
+    <p class="nota en" style="--d:500">Primeiro escolhe a <b>lista</b> (a fila), depois o <b>item</b> dentro dela (a cadeira).</p>
+  </section>
+
+  <!-- 11 FOR ANINHADO -->
+  <section class="slide" id="forfor" data-nome="for dentro de for">
+    <header class="cab"><span class="cod">// 11 · for aninhado</span><h2 class="tit enx">for dentro de for</h2></header>
+<pre class="code vivo en" style="--d:200" id="fCod"></pre>
+    <div class="g3 enr" style="--d:300" id="fG"></div>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="fVai">▶ Rodar devagar</button></div>
+    <div class="console en" style="--d:400" id="fOut"></div>
+    <div class="badge" id="fBadge"></div>
+  </section>
+
+  <!-- 12 QUIZ 2 -->
+  <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 2/3</div>
+    <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
+<pre class="code en" style="--d:250"><span class="f">m</span> = [[<span class="n">1</span>, <span class="n">2</span>],
+     [<span class="n">3</span>, <span class="n">4</span>]]
+<span class="f">print</span>(m[<span class="n">1</span>][<span class="n">0</span>])</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>2</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>3</code></button>
+      <button class="op"><span class="l">C</span><code>1</code></button>
+      <button class="op"><span class="l">D</span><code>IndexError</code></button>
+    </div>
+    <p class="expl">✅ <b>m[1]</b> é a segunda linha: [3, 4]. O item <b>[0]</b> dela é o 3.</p>
+  </section>
+
+  <!-- 13 ERROS -->
+  <section class="slide" id="erros7" data-nome="Erros comuns">
+    <header class="cab"><span class="cod">// 13 · erros</span><h2 class="tit enx">4 erros que todo mundo comete</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><pre class="code"><span class="f">nomes</span> = [<span class="s">"Ana"</span>, <span class="s">"Bia"</span>, <span class="s">"Caio"</span>]
+<span class="f">print</span>(nomes[<span class="n">3</span>])</pre><div class="msg">IndexError: list index out of range</div><p>3 itens vão do [0] ao [2]. O último é <b>len - 1</b> (ou [-1]).</p></div>
+      <div class="card canto pop" style="--d:200"><pre class="code"><span class="f">i</span> = <span class="f">input</span>(<span class="s">"Posição: "</span>)
+<span class="f">print</span>(nomes[i])</pre><div class="msg">TypeError: list indices must be integers or slices, not str</div><p>O índice precisa ser int: use <b>int(input(...))</b>.</p></div>
+      <div class="card canto pop" style="--d:300"><pre class="code"><span class="f">notas</span> = [<span class="n">7</span>, <span class="n">8</span>]
+notas.add(<span class="n">9</span>)</pre><div class="msg">AttributeError: 'list' object has no attribute 'add'</div><p>Para colocar no fim, o nome é <b>append</b>.</p></div>
+      <div class="card canto pop" style="--d:400"><pre class="code"><span class="f">notas</span> = []
+<span class="f">print</span>(<span class="f">sum</span>(notas) / <span class="f">len</span>(notas))</pre><div class="msg">ZeroDivisionError: division by zero</div><p>Lista vazia tem len 0. Confira com <b>if len(notas) &gt; 0:</b> antes.</p></div>
+    </div>
+  </section>
+
+  <!-- 14 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 14 · mão no teclado</span><h2 class="tit enx">Lista de compras</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">compras = []
+for i in range(3):
+    item = input("Item: ")
+    compras.append(item)
+print(compras)
+print(f"Total: {len(compras)} itens")</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>Rode com 3 itens</li>
+        <li>Mostre compras[0] e compras[-1]</li>
+        <li>Troque range(3) por range(5)</li>
+        <li>Mostre compras[10]: qual erro?</li>
+        <li>Use if "pão" in compras:</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 15 QUIZ 3 -->
+  <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
+<pre class="code en" style="--d:250"><span class="f">nums</span> = [<span class="n">4</span>, <span class="n">7</span>, <span class="n">1</span>]
+nums.append(<span class="n">3</span>)
+<span class="f">print</span>(<span class="f">len</span>(nums), nums[-<span class="n">1</span>])</pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>3 1</code></button>
+      <button class="op"><span class="l">B</span><code>4 1</code></button>
+      <button class="op" data-certa><span class="l">C</span><code>4 3</code></button>
+      <button class="op"><span class="l">D</span><code>3 3</code></button>
+    </div>
+    <p class="expl">✅ O append coloca o 3 no fim: [4, 7, 1, 3]. São <b>4</b> itens e o último ([-1]) é o <b>3</b>.</p>
+  </section>
+
+  <!-- 16 DESAFIO -->
+  <section class="slide" id="pratica" data-nome="Desafio da aula">
+    <header class="cab"><span class="cod">// 16 · desafio</span><h2 class="tit enx">Desafio: jogo da velha</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Jogo da velha</b></span></li>
+      <li data-s="2"><b>2</b><span>Crie <b>tabuleiro</b>: uma lista com 3 listas de 3 <b>" "</b> (matriz 3×3). E <b>jogador = "X"</b>.</span></li>
+      <li data-s="3"><b>3</b><span>Faça <b>for jogada in range(9):</b> e peça a <b>linha</b> e a <b>coluna</b> (int, de 0 a 2).</span></li>
+      <li data-s="4"><b>4</b><span>Se <b>tabuleiro[linha][coluna] == " "</b>, coloque o jogador lá. Senão: “Casa ocupada! Perdeu a vez.”</span></li>
+      <li data-s="5"><b>5</b><span>Mostre o tabuleiro: <b>for l in tabuleiro:</b> print(l[0], "|", l[1], "|", l[2]). No fim da volta, troque: X ↔ O.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: antes de trocar, confira as linhas e colunas com <b>for i in range(3)</b>. Fez 3 iguais? “X venceu!” e <b>break</b>.</span></li>
+    </ol>
+    <div class="sim enr" style="--d:300" data-sem-clique>
+      <div class="topo"><span>❌⭕ JOGUE AQUI · SAÍDA MODELO</span><button id="dVai">▶ NOVO JOGO</button></div>
+      <div class="corpo"><div class="tab" id="dTab"></div><div class="console" id="dOut"></div></div>
+      <p>Clique numa casa (ou digite a linha e a coluna). Dois alunos jogam.</p>
+    </div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp vivo" id="fResp"></pre>
+  </section>
+
+  <!-- 17 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 17 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Lista de acertos completa! 📋</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 18 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 18 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p><b>lista = [a, b, c]</b>. Índice começa no 0; [-1] é o último. len() conta os itens.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p><b>append</b> coloca no fim, <b>lista[i] = x</b> troca. <b>for item in lista:</b> passa por todos.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p>Matriz é lista de listas: <b>m[linha][coluna]</b>. Para percorrer: for dentro de for.</p></div>
+    </div>
+  </section>
+
+  <!-- 19 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Código limpo e arquivos: deixar o programa fácil de ler e salvar dados num .txt.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="py.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const parar = el => el.addEventListener("keydown", e => e.stopPropagation());
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const { roda, ioEm } = window.Py;
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#6B3FA0"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+  const hl = l => l.trim().startsWith("#") ? `<span class="cm">${esc(l)}</span>` : esc(l).replace(/("[^"]*"|'[^']*')|\b(if|elif|else|and|or|not|True|False|for|in|while|break|continue)\b|\b(print|input|int|float|str|type|range|len|sum|max|min|append)\b|\b(\d+\.?\d*)\b/g,
+    (m, s, k, f, n) => s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : f ? `<span class="f">${f}</span>` : `<span class="n">${n}</span>`);
+  const pintaCod = (pre, cod, on = -1) => pre.innerHTML = cod.split("\n").map((l, k) => `<span class="ln ${k === on ? "on" : ""}">${hl(l) || " "}</span>`).join("");
+  // roda e devolve o texto da saída (com end=)
+  async function saidaDe(codigo, entradas = [], limite) {
+    let buf = ""; const ins = [...entradas];
+    const io = { limite, print: (t, e = "\n") => buf += t + e, input: p => { const v = String(ins.shift() ?? ""); buf += p + v + "\n"; return Promise.resolve(v); } };
+    try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
+  }
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+  const vagoes = (el, itens, opt = {}) => el.innerHTML = itens.map((v, k) => `<div class="${opt.on === k ? "on" : ""} ${opt.novo === k ? "novo" : ""}"><span class="i">[${k}]</span><div class="b">${esc(v)}</div>${opt.neg ? `<span class="neg">[${k - itens.length}]</span>` : ""}</div>`).join("");
+  const itensDe = v => v && v.t === "list" ? v.v.map(x => window.Py.rep(x)) : [];
+
+  // GANCHO: variáveis soltas x lista
+  let gN = [];
+  function gPinta(media) {
+    const n = gN.length;
+    const mostra = media ? 3 : 6, oculto = Math.max(0, n - mostra);
+    $("#gA").innerHTML = n ? (oculto ? `<span class="cm"># … mais ${oculto} variáveis acima</span>\n` : "") + gN.map((v, k) => `<span class="f">nota${k + 1}</span> = <span class="n">${v}</span>`).slice(-mostra).join("\n") : '<span class="cm"># nenhuma nota ainda</span>';
+    $("#gB").innerHTML = `<span class="f">notas</span> = [${gN.map(v => `<span class="n">${v}</span>`).join(", ")}]`;
+    if (media && n) {
+      $("#gA").innerHTML += `\n<span class="f">media</span> = (${gN.map((_, k) => "nota" + (k + 1)).join(" + ")}) / ${n}`;
+      $("#gB").innerHTML += `\n<span class="f">media</span> = <span class="f">sum</span>(notas) / <span class="f">len</span>(notas)`;
+    }
+    $("#gPlac").innerHTML = `Sem lista: <b style="color:var(--acento)">${n} variáveis</b> · Com lista: <b style="color:var(--ok)">1 variável</b> com ${n} valores` + (media && n ? ` · média = ${(gN.reduce((a, b) => a + b, 0) / n).toFixed(1)}` : "");
+  }
+  const nota = () => 5 + Math.floor(Math.random() * 6);
+  $("#gUm").onclick = () => { gN.push(nota()); gPinta(); };
+  $("#gDez").onclick = () => { for (let k = 0; k < 10; k++) gN.push(nota()); gPinta(); };
+  $("#gMed").onclick = () => { gPinta(true); if (gN.length >= 10) confete($("#gancho")); };
+  $("#gZera").onclick = () => { gN = []; gPinta(); };
+  Deck.on("gancho", { entra() { gN = []; gPinta(); } });
+  gPinta();
+
+  // ÍNDICES
+  const FR = ["maçã", "banana", "uva", "manga", "kiwi"];
+  async function iVai() {
+    const s = $("#iN").value.trim(), out = $("#iOut");
+    const r = await saidaDe(`frutas = ["maçã", "banana", "uva", "manga", "kiwi"]\nprint(frutas[${s || "?"}])`);
+    let k = parseInt(s, 10); if (k < 0) k += FR.length;
+    vagoes($("#iVag"), FR, { neg: true, on: r.erro ? -1 : k });
+    out.innerHTML = r.erro ? `<span class="r">${esc(r.erro.message)}</span>` : esc(r.txt);
+    if (r.erro) $$("#iVag > div").forEach(d => d.classList.add("erro"));
+  }
+  $("#iVai").onclick = iVai; parar($("#iN")); $("#iN").addEventListener("keydown", e => e.key === "Enter" && iVai());
+  Deck.on("idx", { entra() { $("#iN").value = 0; vagoes($("#iVag"), FR, { neg: true }); $("#iOut").innerHTML = '<span class="c">escolha um índice e aperte ▶</span>'; } });
+  vagoes($("#iVag"), FR, { neg: true });
+
+  // MEXER: o programa vai crescendo e roda de verdade
+  let xHist = [];
+  const X0 = 'compras = ["arroz", "feijão"]';
+  async function xRoda(linha) {
+    const cod = [X0, ...xHist, linha].join("\n"), out = $("#xOut");
+    let buf = "", vars;
+    try { vars = await roda(cod, { print: (t, e = "\n") => buf += t + e }); }
+    catch (e) { out.insertAdjacentHTML("beforeend", `<div>&gt;&gt;&gt; ${esc(linha)}</div><div class="r">${esc(e.message)}</div>`); while (out.children.length > 8) out.firstChild.remove(); return; }
+    const antes = xHist.filter(l => !l.startsWith("print")).length; if (!linha.startsWith("print")) xHist.push(linha);
+    const ult = buf.trim().split("\n").filter(Boolean);
+    const nova = linha.startsWith("print") ? ult[ult.length - 1] : "";
+    out.insertAdjacentHTML("beforeend", `<div>&gt;&gt;&gt; ${esc(linha)}</div>${nova ? `<div>${esc(nova)}</div>` : ""}`); while (out.children.length > 8) out.firstChild.remove();
+    const it = itensDe(vars.compras); let k = -1;
+    if (linha.includes(".append")) k = it.length - 1; const m = linha.match(/^compras\[(-?\d+)\]/); if (m) k = (+m[1] + it.length) % it.length;
+    vagoes($("#xVag"), it, { novo: k });
+  }
+  ["#xAp", "#xI", "#xV"].forEach(s => parar($(s)));
+  $("#xBAp").onclick = () => xRoda(`compras.append("${$("#xAp").value}")`);
+  $("#xBTr").onclick = () => xRoda(`compras[${$("#xI").value.trim()}] = "${$("#xV").value}"`);
+  $("#xBLen").onclick = () => xRoda("print(len(compras))");
+  $("#xBPr").onclick = () => xRoda("print(compras)");
+  function xReset() { xHist = []; vagoes($("#xVag"), ["arroz", "feijão"]); $("#xOut").innerHTML = `<div>&gt;&gt;&gt; ${esc(X0)}</div>`; }
+  Deck.on("mexer", { entra: xReset }); xReset();
+
+  // PERCORRER
+  const PC = "notas = [7, 9, 5, 10, 8]\nsoma = 0\nmaior = notas[0]\nfor n in notas:\n    soma += n\n    if n > maior:\n        maior = n\nprint(soma, maior, soma / len(notas))";
+  const PN = [7, 9, 5, 10, 8]; let pId = 0;
+  function pReset() { pId++; pintaCod($("#pCod"), PC); vagoes($("#pVag"), PN); ["#pN", "#pS", "#pM"].forEach(s => $(s).textContent = "?"); $("#pOut").textContent = ""; }
+  $("#pVai").onclick = async () => {
+    pReset(); const id = pId, fotos = [];
+    let buf = ""; const vars = await roda(PC, { print: (t, e = "\n") => buf += t + e, volta: (s, v) => fotos.push({ n: v.n.v, soma: v.soma.v, maior: v.maior.v }) });
+    const passo = async (ln, f) => { if (id !== pId) throw 0; pintaCod($("#pCod"), PC, ln); await sleep(700); };
+    try {
+      await passo(1); $("#pS").textContent = 0; await passo(2); $("#pM").textContent = 7;
+      for (let k = 0; k < fotos.length; k++) {
+        const prox = fotos[k + 1] || { soma: vars.soma.v, maior: vars.maior.v };
+        vagoes($("#pVag"), PN, { on: k }); $("#pN").textContent = fotos[k].n; await passo(3);
+        $("#pS").textContent = prox.soma; await passo(4);
+        await passo(5); if (prox.maior !== fotos[k].maior) { $("#pM").textContent = prox.maior; await passo(6); }
+      }
+      await passo(7); $("#pOut").innerHTML = `Saída: <span style="color:var(--acento)">${esc(buf.trim())}</span>`; confete($("#perc"));
+    } catch (e) { }
+  };
+  Deck.on("perc", { entra: pReset }); pReset();
+
+  // MATRIZ: cinema
+  let cHist = [];
+  const C0 = 'sala = [["_", "_", "_", "_"], ["_", "_", "_", "_"], ["_", "_", "_", "_"]]';
+  async function cRoda(linha) {
+    const lin = linha ? [...cHist, linha] : cHist;
+    let buf = ""; const vars = await roda([C0, ...lin, "for fila in sala:\n    print(fila)"].join("\n"), { print: (t, e = "\n") => buf += t + e });
+    cHist = lin;
+    const S = vars.sala.v.map(f => f.v.map(x => x.v));
+    $("#cSala").innerHTML = '<span></span>' + [0, 1, 2, 3].map(c => `<span class="h">[${c}]</span>`).join("") + S.map((f, l) => `<span class="h">[${l}]</span>` + f.map((x, c) => `<button data-l="${l}" data-c="${c}" class="${x === "X" ? "x" : ""}">${x === "X" ? "X" : "livre"}</button>`).join("")).join("");
+    $$("#cSala button").forEach(b => b.onclick = () => { const l = b.dataset.l, c = b.dataset.c; const v = b.classList.contains("x") ? "_" : "X"; cRoda(`sala[${l}][${c}] = "${v}"`); });
+    $("#cCod").innerHTML = linha ? hl(linha) : '<span class="cm"># clique numa cadeira</span>';
+    $("#cOut").innerHTML = `<span class="c">for fila in sala: print(fila)</span>\n` + esc(buf);
+  }
+  Deck.on("matriz", { entra() { cHist = []; cRoda(); } }); cRoda();
+
+  // FOR ANINHADO
+  const FC = 'm = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor linha in m:\n    for x in linha:\n        print(x, end=" ")\n    print()';
+  let fId = 0;
+  function fReset() { fId++; pintaCod($("#fCod"), FC); $("#fG").innerHTML = Array.from({ length: 9 }, (_, k) => `<span>${k + 1}</span>`).join(""); $("#fOut").textContent = ""; $("#fBadge").innerHTML = ""; }
+  $("#fVai").onclick = async () => {
+    fReset(); const id = fId, cel = $$("#fG span"), out = $("#fOut");
+    const r = await saidaDe(FC), linhas = r.txt.split("\n");
+    for (let l = 0; l < 3; l++) {
+      if (id !== fId) return; cel.forEach((c, k) => c.classList.toggle("lin", Math.floor(k / 3) === l)); pintaCod($("#fCod"), FC, 1);
+      $("#fBadge").innerHTML = `linha = <span style="color:var(--frio)">[${[1, 2, 3].map(x => x + l * 3).join(", ")}]</span>`; await sleep(800);
+      for (let c = 0; c < 3; c++) {
+        if (id !== fId) return; const k = l * 3 + c; cel.forEach(x => x.classList.remove("on")); cel[k].classList.add("on", "feito"); pintaCod($("#fCod"), FC, 3);
+        $("#fBadge").innerHTML = `linha = <span style="color:var(--frio)">[${[1, 2, 3].map(x => x + l * 3).join(", ")}]</span><br>x = <span style="color:var(--acento)">${k + 1}</span>  → m[${l}][${c}]`;
+        out.textContent += (k + 1) + " "; await sleep(650);
+      }
+      pintaCod($("#fCod"), FC, 4); out.textContent += "\n"; await sleep(500);
+    }
+    cel.forEach(x => x.classList.remove("on", "lin")); pintaCod($("#fCod"), FC); if (id === fId) confete($("#forfor"));
+  };
+  Deck.on("forfor", { entra: fReset }); fReset();
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hlN = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hlN ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); aprovado = null; numera(); } });
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(), n = k + 1; if (!s) return; let m;
+      if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((-?\d+)\s*,\s*(-?\d+)\s*(?:,\s*(-?\d+))?\)/))) { const a = +m[2]; qs.push({ k, q: `Na linha ${n}, qual é o primeiro valor de ${m[1]}?`, ops: [String(a), String(a - 1), String(a + 1), m[3]], c: 0 }); }
+      else if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((\d+)\)/))) qs.push({ k, q: `Quantas vezes o laço da linha ${n} repete?`, ops: [m[2], String(+m[2] + 1), String(+m[2] - 1), "Infinitas"], c: 0 });
+      else if (/^while\b/.test(s)) qs.push({ k, q: `O while da linha ${n} repete enquanto a condição for…`, ops: ["True", "False", "Igual a zero", "Um texto"], c: 0 });
+      else if (/^(if|elif)\b/.test(s)) qs.push({ k, q: `Quando o bloco embaixo da linha ${n} é executado?`, ops: ["Quando a condição da linha é True", "Quando a condição da linha é False", "Sempre", "Nunca"], c: 0 });
+      else if (/^\s+/.test(l) && /^print\(/.test(s)) qs.push({ k, q: `Por que a linha ${n} começa com espaços (recuo)?`, ops: ["Porque faz parte do bloco acima e vai se repetir", "Só para ficar bonito", "Para virar comentário", "Para o Python ler mais rápido"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*\+=\s*1$/))) qs.push({ k, q: `${m[1]} += 1 dentro do laço funciona como…`, ops: ["Um contador", "Um acumulador de notas", "Uma comparação", "Um erro"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${n}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${n}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Comparação"], c: 0 });
+      else if ((m = s.match(/^(\w+)\.append\(/))) qs.push({ k, q: `O que a linha ${n} faz com ${m[1]}?`, ops: ["Coloca o item no fim da lista", "Apaga a lista", "Troca o primeiro item", "Mostra a lista"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*\[\]$/))) qs.push({ k, q: `O que a linha ${n} cria?`, ops: ["Uma lista vazia", "Um número zero", "Um texto vazio", "Um erro"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    const io = ioEm(outC), io2 = { ...io, print: (t, e) => { io.print(t, e); while (outC.childNodes.length > 40) outC.firstChild.remove(); } };
+    try { await roda(ta.value, io2); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>${e.linha ? `\n<span class="c">erro na linha ${e.linha}</span>` : ""}`); numera(e.linha ? e.linha - 1 : -1); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+  // DESAFIO: jogo da velha com a resposta do professor
+  const JOGO = `# Jogo da velha
+tabuleiro = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
+jogador = "X"
+for jogada in range(9):
+    linha = int(input(f"{jogador}, linha (0-2): "))
+    coluna = int(input(f"{jogador}, coluna (0-2): "))
+    if tabuleiro[linha][coluna] == " ":
+        tabuleiro[linha][coluna] = jogador
+    else:
+        print("Casa ocupada! Perdeu a vez.")
+    for l in tabuleiro:
+        print(l[0], "|", l[1], "|", l[2])
+    venceu = False
+    for i in range(3):
+        if tabuleiro[i][0] == tabuleiro[i][1] == tabuleiro[i][2] == jogador:
+            venceu = True
+        if tabuleiro[0][i] == tabuleiro[1][i] == tabuleiro[2][i] == jogador:
+            venceu = True
+    if venceu:
+        print(f"{jogador} venceu! 🎉")
+        break
+    if jogador == "X":
+        jogador = "O"
+    else:
+        jogador = "X"`;
+  let dId = 0, dVars = null, dFila = [], dEspera = null;
+  function dPinta() {
+    const T = dVars && dVars.tabuleiro ? dVars.tabuleiro.v.map(f => f.v.map(x => x.v)) : [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]];
+    $("#dTab").innerHTML = T.map((f, l) => f.map((x, c) => `<button data-l="${l}" data-c="${c}" class="${x.trim()}"><small>${l},${c}</small>${x.trim()}</button>`).join("")).join("");
+    $$("#dTab button").forEach(b => b.onclick = () => { dFila.push(b.dataset.l, b.dataset.c); if (dEspera) { const f = dEspera; dEspera = null; f(); } });
+  }
+  async function jogo() {
+    const out = $("#dOut"), id = ++dId; out.innerHTML = ""; dVars = null; dFila = []; dEspera = null; dPinta();
+    const corta = () => { while (out.childNodes.length > 30) out.firstChild.remove(); };
+    const io = {
+      volta: (s, v) => { dVars = v; },
+      print: (t, e = "\n") => { if (id !== dId) return; out.insertAdjacentText("beforeend", t + e); corta(); dPinta(); if (t.includes("venceu")) confete($("#pratica")); },
+      input: p => new Promise(r => {
+        if (id !== dId) return;
+        out.insertAdjacentText("beforeend", p);
+        const fecha = v => { inp.remove(); dEspera = null; out.insertAdjacentText("beforeend", v + "\n"); corta(); r(v); };
+        const inp = document.createElement("input"); out.appendChild(inp);
+        if (dFila.length) return fecha(dFila.shift());
+        dEspera = () => fecha(dFila.shift());
+        inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") fecha(inp.value); });
+      })
+    };
+    try { await roda(JOGO, io); } catch (e) { if (id === dId) out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  }
+  $("#dVai").onclick = jogo;
+  pintaCod($("#fResp"), JOGO);
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+
+  // Quiz relâmpago
+  const QS = [
+    ["Qual é o índice do primeiro item de uma lista?", ["1", "0", "-1", "Depende"], 1, "A contagem começa no 0."],
+    ["Em uma lista, lista[-1] é…", ["Um erro", "O primeiro item", "O último item", "O item -1 da tabuada"], 2, "Índices negativos contam de trás para frente."],
+    ["Para colocar um item no fim da lista, use…", ["append", "len", "print", "range"], 0, "lista.append(item)"],
+    ["Quanto vale len([3, 5, 8])?", ["2", "3", "8", "16"], 1, "São 3 itens."],
+    ["Em m[2][0], o 2 é…", ["a coluna", "a linha", "o valor", "o tamanho"], 1, "Primeiro a linha (a lista de dentro), depois a coluna."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + esc(e);
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span><code>${esc(o)}</code></button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
