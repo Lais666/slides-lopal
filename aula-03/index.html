@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 03 — Variáveis, tipos e entrada/saída</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  .btn[disabled] { opacity:.35; pointer-events:none; }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  @keyframes popin { from { opacity:0; transform:scale(.7); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+  .t-int { --tc:var(--frio); } .t-float { --tc:var(--ambar); } .t-str { --tc:var(--acento); } .t-bool { --tc:var(--roxo); }
+
+  /* célula estilo DEV CODE (reutilizada) */
+  .cel3 { background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:20px 24px 20px 80px; }
+  .cel3 .play3 { all:unset; cursor:pointer; position:absolute; left:22px; top:22px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  .cel3 .play3:hover { transform:scale(1.12); }
+  .cel3 .ed { background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; padding:14px 16px; font:500 24px/1.6 var(--mono); color:#1f2328; white-space:pre; }
+  .cel3 .out { margin-top:14px; font:500 24px/1.6 var(--mono); color:#222; min-height:80px; white-space:pre-wrap; }
+  .cel3 .out input { all:unset; border-bottom:2px solid #D10A0A; width:140px; font:inherit; }
+  .cel3 .out .r { color:#D10A0A; } .cel3 .out .c { color:#999; }
+  .k { color:#C7254E; } .s { color:#2E7D32; } .f { color:#1565C0; } .n { color:#E65100; }
+
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:600px; width:620px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* GANCHO */
+  #gancho .cel3 { left:96px; top:290px; width:820px; }
+  #gancho .palp { left:980px; top:290px; width:524px; }
+  #gancho .palp p { font:800 30px/1.25 var(--txt); margin:0 0 18px; }
+  #gancho .palp .op { width:100%; box-sizing:border-box; margin-bottom:14px; }
+  #gancho .mist { left:96px; top:600px; width:820px; opacity:0; transform:translateY(20px); transition:.6s var(--ease); }
+  #gancho .mist.on { opacity:1; transform:none; }
+  #gancho .mist b.big { font:400 72px/1 var(--tit); color:var(--acento); }
+  #gancho .mist p { font:600 28px/1.4 var(--txt); margin:10px 0 0; }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+
+  /* DEF VARIÁVEL */
+  #variavel .cx { left:96px; top:300px; width:700px; padding:40px; background:var(--branco); }
+  #variavel .cx p { font:500 32px/1.4 var(--txt); margin:0; }
+  #variavel .cx p b { color:var(--acento); }
+  #variavel .code { left:96px; top:600px; width:700px; font-size:30px; }
+  #variavel .foto { left:880px; top:290px; width:624px; height:540px; }
+
+  /* MEMÓRIA (visualizador) */
+  #memoria .code { left:96px; top:290px; width:640px; font-size:26px; }
+  #memoria .code .ln { display:block; padding:0 10px; margin:0 -10px; opacity:.45; transition:.3s; }
+  #memoria .code .ln.feita { opacity:1; }
+  #memoria .code .ln.agora { opacity:1; background:rgba(10,138,148,.45); }
+  #memoria .ram { left:800px; top:290px; width:704px; height:420px; background:var(--branco); border:3px dashed var(--linha); padding:24px; display:flex; flex-wrap:wrap; align-content:flex-start; gap:22px; }
+  #memoria .ram h4 { width:100%; margin:0; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); }
+  .caixa { width:200px; border:3px solid var(--tc, var(--tinta)); background:#fff; box-shadow:var(--sombra); animation:popin .45s var(--mola); position:relative; }
+  .caixa .et { background:var(--tc, var(--tinta)); color:#fff; font:700 20px/1 var(--mono); padding:10px 12px; }
+  .caixa .vl { font:600 30px/1.2 var(--mono); padding:22px 12px; text-align:center; min-height:40px; word-break:break-all; }
+  .caixa .tp { position:absolute; right:8px; top:9px; font:700 13px/1 var(--mono); color:#fff; opacity:.85; }
+  .caixa.troca .vl { animation:popin .45s var(--mola); }
+  #memoria .acoes { left:96px; top:740px; display:flex; gap:14px; }
+  #memoria .nota { left:800px; top:740px; width:704px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* NOMES (classificador) */
+  #nomes .cards { left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .sit { background:var(--branco); border:3px solid var(--linha); padding:20px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .sit p { font:700 30px/1.1 var(--mono); margin:0; word-break:break-all; }
+  .sit small { font:500 18px/1.3 var(--txt); color:var(--tinta2); min-height:46px; }
+  .sit .bt { display:flex; gap:8px; }
+  .sit .bt button { all:unset; cursor:pointer; flex:1; text-align:center; font:700 15px/1 var(--mono); padding:12px 4px; border:2px solid var(--tinta); text-transform:uppercase; }
+  .sit .bt button:hover { background:var(--tinta); color:var(--papel); }
+  .sit.ok { border-color:var(--ok); background:#E3F5EA; } .sit.no { border-color:var(--acento); animation:treme .35s linear 2; }
+  #nomes .placar { left:96px; top:800px; font:700 24px/1 var(--mono); }
+  #nomes .regras { left:560px; top:792px; width:944px; font:500 21px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* CONSTANTES */
+  #constantes .grade2 { left:96px; top:290px; width:1408px; }
+  #constantes .card { background:var(--branco); }
+  #constantes .card h3 { font:400 50px/1 var(--tit); text-transform:uppercase; margin:0; }
+  #constantes .card p { font:500 24px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #constantes .card .code { position:static; font-size:24px; padding:18px 22px; }
+  #constantes .nota { left:96px; top:760px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* TIPOS */
+  #tipos .grade4 { left:96px; top:290px; width:1408px; }
+  #tipos .card { background:var(--branco); border-top:10px solid var(--tc); }
+  #tipos .card h3 { font:400 64px/1 var(--tit); margin:0; color:var(--tc); }
+  #tipos .card b { font:700 18px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+  #tipos .card p { font:500 21px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #tipos .card code { font:600 22px/1.5 var(--mono); }
+  #tipos .nota { left:96px; top:760px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* LAB type() */
+  #lab .vals { left:96px; top:290px; width:700px; display:flex; flex-wrap:wrap; gap:14px; }
+  #lab .vals button { all:unset; cursor:pointer; font:600 28px/1 var(--mono); padding:18px 22px; background:var(--branco); border:2px solid var(--tinta); box-shadow:var(--sombra); transition:.2s var(--ease); }
+  #lab .vals button:hover, #lab .vals button.on { background:var(--tinta); color:var(--papel); transform:translateY(-3px); }
+  #lab .code { left:860px; top:290px; width:644px; font-size:30px; min-height:200px; }
+  #lab .tag-t { left:860px; top:560px; width:644px; font:400 90px/1 var(--tit); color:var(--tc, var(--tinta)); text-transform:uppercase; }
+  #lab .expl-t { left:860px; top:670px; width:644px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+  #lab .dica { left:96px; top:720px; width:700px; font:500 23px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:24px 28px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op code { font:600 24px/1 var(--mono); }
+  .op.sel { border-color:var(--tinta); background:var(--papel2); }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+
+  /* SEPARAR (quiz 2) */
+  #separa .valores { left:96px; top:290px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; min-height:80px; }
+  #separa .valores button { all:unset; cursor:pointer; font:600 28px/1 var(--mono); padding:16px 22px; background:var(--branco); border:2px solid var(--tinta); box-shadow:var(--sombra); transition:.2s; }
+  #separa .valores button.sel { background:var(--tinta); color:var(--papel); transform:translateY(-4px); }
+  #separa .valores button.no { animation:treme .35s linear 2; border-color:var(--acento); }
+  #separa .potes { left:96px; top:440px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  #separa .pote { all:unset; cursor:pointer; box-sizing:border-box; min-height:290px; border:3px solid var(--tc); background:#fff; padding:18px; display:flex; flex-direction:column; gap:10px; transition:.2s; }
+  #separa .pote:hover { transform:translateY(-4px); box-shadow:var(--sombra); }
+  #separa .pote h3 { margin:0; font:400 48px/1 var(--tit); color:var(--tc); }
+  #separa .pote span { font:600 22px/1.2 var(--mono); padding:8px 10px; background:var(--papel2); animation:popin .4s var(--mola); }
+  #separa .placar { left:96px; top:770px; font:700 24px/1 var(--mono); }
+  #separa .dica { left:560px; top:764px; width:944px; font:500 21px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* PRINT e INPUT */
+  #io .grade2 { left:96px; top:290px; width:1408px; }
+  #io .card { background:var(--branco); }
+  #io .card h3 { font:400 50px/1 var(--tit); text-transform:uppercase; margin:0; }
+  #io .card p { font:500 23px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+  #io .card .code { position:static; font-size:22px; padding:18px 22px; }
+  #io .card .saida { font:500 22px/1.5 var(--mono); background:#f7f7f7; border-left:6px solid var(--frio); padding:12px 16px; white-space:pre; }
+
+  /* INPUT É TEXTO */
+  #sempretexto .cel3 { left:96px; top:290px; width:760px; }
+  #sempretexto .lado { left:920px; top:290px; width:584px; }
+  #sempretexto .lado p { font:600 28px/1.35 var(--txt); margin:0 0 22px; }
+  #sempretexto .lado .chip { display:inline-block; font:700 22px/1 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#fff; }
+
+  /* CONVERSOR */
+  #conversao .entrada { left:96px; top:290px; width:420px; }
+  #conversao .entrada label { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:10px; }
+  #conversao .entrada input { all:unset; box-sizing:border-box; width:100%; font:600 40px/1 var(--mono); padding:18px 20px; background:#fff; border:3px solid var(--tinta); }
+  #conversao .fns { left:96px; top:440px; width:420px; display:flex; flex-direction:column; gap:14px; }
+  #conversao .fns button { all:unset; cursor:pointer; font:700 28px/1 var(--mono); padding:20px 24px; background:var(--branco); border:2px solid var(--tinta); box-shadow:var(--sombra); transition:.2s; }
+  #conversao .fns button:hover { background:var(--tinta); color:var(--papel); transform:translateX(6px); }
+  #conversao .maquina { left:580px; top:290px; width:924px; height:470px; background:#0E1113; color:#E8EAE3; padding:30px 34px; border-left:8px solid var(--ambar); overflow:hidden; }
+  #conversao .maquina h4 { margin:0 0 18px; font:700 15px/1 var(--mono); letter-spacing:.2em; color:#9aa0a6; }
+  #conversao .linha-c { font:500 30px/1.5 var(--mono); }
+  #conversao .res { margin-top:22px; font:400 96px/1 var(--tit); }
+  #conversao .res small { display:block; font:600 22px/1.4 var(--mono); color:#9aa0a6; margin-top:12px; }
+  #conversao .res.erro { color:#ff6b6b; font:600 30px/1.4 var(--mono); }
+  #conversao .foto { display:none; }
+
+  /* ERROS */
+  #erros .grade3 { left:96px; top:290px; width:1408px; }
+  #erros .card { background:var(--branco); }
+  #erros .card .code { position:static; font-size:18px; padding:14px 16px; white-space:pre-wrap; border-left-color:var(--acento); }
+  #erros .card h3 { font:400 40px/1 var(--tit); margin:0; }
+  #erros .card p { font:500 20px/1.4 var(--txt); color:var(--tinta2); margin:0; }
+
+  /* F-STRING */
+  #fstring .code { left:96px; top:290px; width:900px; font-size:28px; }
+  #fstring .peca { position:absolute; font:600 28px/1 var(--mono); padding:10px 14px; background:#fff; border:3px solid var(--tc); }
+  #fstring .lado { left:1040px; top:290px; width:464px; }
+  #fstring .lado p { font:500 24px/1.45 var(--txt); color:var(--tinta2); margin:0 0 16px; }
+  #fstring .lado b { color:var(--tinta); }
+  #fstring .saida { left:96px; top:640px; width:900px; font:600 34px/1.4 var(--mono); background:#fff; border-left:8px solid var(--frio); padding:20px 26px; box-shadow:var(--sombra); }
+  #fstring .controles { left:96px; top:540px; display:flex; gap:12px; align-items:center; }
+  #fstring .controles input { all:unset; font:600 24px/1 var(--mono); width:180px; padding:12px 14px; background:#fff; border:2px solid var(--tinta); }
+  #fstring .controles label { font:700 15px/1 var(--mono); letter-spacing:.15em; color:var(--cinza); }
+
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:280px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:22px 24px 22px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:24px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:14px 10px; font:500 21px/1.6 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:170px; padding:14px 12px; font:500 21px/1.6 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; }
+  #terminal .cel-out { margin-top:14px; font:500 21px/1.6 var(--mono); color:#222; min-height:110px; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:popin .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:280px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:22px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; }
+
+  /* DESAFIO */
+  #pratica .passos-d { left:96px; top:280px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:14px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 21px/1.35 var(--txt); }
+  #pratica .ficha { left:830px; top:280px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .ficha .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; display:flex; justify-content:space-between; }
+  #pratica .ficha .corpo { padding:22px 26px; font:500 24px/1.7 var(--mono); white-space:pre; min-height:250px; }
+  #pratica .ficha .corpo .t { font:700 14px/1 var(--mono); padding:3px 7px; color:#fff; background:var(--tc); vertical-align:3px; margin-left:8px; }
+  #pratica .sorteio { left:830px; top:660px; width:674px; display:flex; gap:12px; align-items:center; }
+  #pratica .sorteio p { margin:0; font:500 20px/1.35 var(--txt); color:var(--tinta2); flex:1; }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:760px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:830px; top:280px; width:674px; font-size:19px; display:none; z-index:5; white-space:pre; }
+  #pratica .resp.on { display:block; }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card > b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 03" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 03 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>CAIXAS COM</span><span class="en destaque" style="--d:380">ETIQUETA</span></h1>
+    <p class="sub en" style="--d:600">Variáveis, constantes, tipos de dados e a conversa entre você e o programa: entrada e saída.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; nome = input("Seu nome: ")</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="20 + 20 = ?">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">O Python sabe somar?</h2></header>
+    <div class="cel3 en" style="--d:200" data-sem-clique>
+      <button class="play3" id="gPlay" title="Executar">▷</button>
+      <div class="ed"><span class="f">idade</span> = <span class="f">input</span>(<span class="s">"Sua idade: "</span>)
+<span class="f">print</span>(idade + idade)</div>
+      <div class="out" id="gOut"><span class="c">[ ] palpite primeiro, depois ▷</span></div>
+    </div>
+    <div class="palp enr" style="--d:300" data-sem-clique>
+      <p>Se você digitar <b>20</b>, o que aparece na tela?</p>
+      <button class="op" data-p="40"><span class="l">A</span><code>40</code></button>
+      <button class="op" data-p="2020"><span class="l">B</span><code>2020</code></button>
+      <button class="op" data-p="erro"><span class="l">C</span>Dá erro</button>
+    </div>
+    <div class="mist" id="gMist"><b class="big" id="gRes"></b><p id="gTxt"></p></div>
+  </section>
+
+  <!-- 3 IMPACTO 1 -->
+  <section class="slide impacto" id="impacto1" data-nome="Para o Python, nem tudo é número">
+    <h1 class="mega"><span class="en">Para o Python,</span><span class="en" style="--d:200">"20" e 20</span><span class="en destaque" style="--d:400">são diferentes.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">Um é <b>texto</b>, o outro é <b>número</b>. Hoje você vai descobrir como ele guarda e diferencia as informações.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos ver">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">Variáveis: caixas com etiqueta na memória</li>
+      <li data-s="2">Regras de nomes e constantes</li>
+      <li data-s="3">Tipos: int, float, str e bool</li>
+      <li data-s="4">Entrada e saída: input() e print()</li>
+      <li data-s="5">Conversão de tipos e f-strings</li>
+      <li data-s="6">Desafio: a ficha do personagem 🎮</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/caixas.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 03</span></figure>
+  </section>
+
+  <!-- 5 VARIÁVEL -->
+  <section class="slide" id="variavel" data-nome="O que é variável">
+    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">O que é uma variável?</h2></header>
+    <div class="cx canto en" style="--d:200"><p>Um <b>nome</b> que aponta para um <b>valor</b> guardado na memória. Como uma <b>caixa com etiqueta</b>: a etiqueta é o nome, o conteúdo é o valor.</p></div>
+<pre class="code en" style="--d:400"><span class="f">nome</span> = <span class="s">"Ana"</span>
+<span class="f">idade</span> = <span class="n">16</span></pre>
+    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/capa.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">o = guarda, não compara</span></figure>
+  </section>
+
+  <!-- 6 MEMÓRIA -->
+  <section class="slide" id="memoria" data-nome="Dentro da memória">
+    <header class="cab"><span class="cod">// 06 · simulador</span><h2 class="tit enx">Dentro da memória</h2></header>
+<pre class="code en" style="--d:200" id="memCod"></pre>
+    <div class="ram enr" style="--d:300" id="memRam"><h4>MEMÓRIA</h4></div>
+    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="memProx">▶ Próxima linha</button><button class="btn sec" id="memReset">↺</button></div>
+    <p class="nota" id="memNota">Aperte ▶ e acompanhe cada linha.</p>
+  </section>
+
+  <!-- 7 NOMES -->
+  <section class="slide" id="nomes" data-nome="Nome vale ou não vale?">
+    <header class="cab"><span class="cod">// 07 · quiz 1/3</span><h2 class="tit enx">Esse nome vale?</h2></header>
+    <div class="cards en" style="--d:200" data-sem-clique>
+      <div class="sit" data-r="s"><p>nome_aluno</p><small>letras e _</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="n"><p>2nota</p><small>começa com número</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="n"><p>minha idade</p><small>tem espaço</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="s"><p>nota2</p><small>número no fim</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="n"><p>print-nome</p><small>tem hífen</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="s"><p>_total</p><small>começa com _</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="n"><p>True</p><small>palavra do Python</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+      <div class="sit" data-r="s"><p>cidade</p><small>simples e claro</small><div class="bt"><button data-v="s">Vale</button><button data-v="n">Não vale</button></div></div>
+    </div>
+    <div class="placar" id="placarN">Acertos: 0 / 8</div>
+    <p class="regras" data-s="1">Letras, números e <b>_</b>; não começa com número; sem espaço nem acento; <b>Idade</b> e <b>idade</b> são nomes diferentes.</p>
+  </section>
+
+  <!-- 8 CONSTANTES -->
+  <section class="slide" id="constantes" data-nome="Constantes">
+    <header class="cab"><span class="cod">// 08 · constantes</span><h2 class="tit enx">Variável × constante</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>Variável</h3><p>O valor pode <b>mudar</b> durante o programa.</p>
+<pre class="code"><span class="f">pontos</span> = <span class="n">10</span>
+<span class="f">pontos</span> = <span class="n">25</span>   <span class="c"># agora vale 25</span></pre></div>
+      <div class="card canto pop" style="--d:250"><h3>Constante</h3><p>Um valor que <b>não deve mudar</b>. Em Python é um combinado: nome em <b>MAIÚSCULAS</b>.</p>
+<pre class="code"><span class="f">ESCOLA</span> = <span class="s">"SENAI"</span>
+<span class="f">PI</span> = <span class="n">3.14</span></pre></div>
+    </div>
+    <p class="nota" data-s="1">O Python não impede você de mudar <b>ESCOLA</b>, mas o nome em maiúsculas avisa quem lê: “não mexa”.</p>
+  </section>
+
+  <!-- 9 IMPACTO 2 -->
+  <section class="slide impacto" id="impacto2" data-nome="Cada caixa tem um formato">
+    <h1 class="mega"><span class="en">Cada valor</span><span class="en" style="--d:200">tem um</span><span class="en destaque" style="--d:400" data-digita="tipo." data-atraso="700"></span></h1>
+    <p class="rodape" data-s="1">O tipo diz <b>o que dá para fazer</b> com o valor: somar, juntar texto, decidir sim ou não.</p>
+  </section>
+
+  <!-- 10 TIPOS -->
+  <section class="slide" id="tipos" data-nome="Os 4 tipos básicos">
+    <header class="cab"><span class="cod">// 10 · tipos de dados</span><h2 class="tit enx">Os 4 tipos básicos</h2></header>
+    <div class="grade4">
+      <div class="card canto pop t-int" style="--d:100"><h3>int</h3><b>inteiro</b><p>Números sem vírgula.</p><code>16 · -3 · 2026</code></div>
+      <div class="card canto pop t-float" style="--d:220"><h3>float</h3><b>decimal</b><p>Números com ponto (não vírgula!).</p><code>1.75 · 9.5 · -0.5</code></div>
+      <div class="card canto pop t-str" style="--d:340"><h3>str</h3><b>texto</b><p>Qualquer coisa entre aspas.</p><code>"Ana" · "20" · ""</code></div>
+      <div class="card canto pop t-bool" style="--d:460"><h3>bool</h3><b>lógico</b><p>Só dois valores, com maiúscula.</p><code>True · False</code></div>
+    </div>
+    <p class="nota" data-s="1">Atenção: <b>"20"</b> com aspas é <b>str</b>. Sem aspas, <b>20</b> é <b>int</b>.</p>
+  </section>
+
+  <!-- 11 LAB type() -->
+  <section class="slide" id="lab" data-nome="Laboratório type()">
+    <header class="cab"><span class="cod">// 11 · laboratório</span><h2 class="tit enx">Pergunte ao Python: type()</h2></header>
+    <div class="vals en" style="--d:200" id="labVals" data-sem-clique></div>
+<pre class="code enr" style="--d:300" id="labCod"><span class="c"># escolha um valor</span></pre>
+    <div class="tag-t" id="labTag"></div>
+    <p class="expl-t" id="labExpl"></p>
+    <p class="dica en" style="--d:400">Antes de clicar, a turma diz o tipo em voz alta. Depois confere com o <b>type()</b>.</p>
+  </section>
+
+  <!-- 12 SEPARA (quiz 2) -->
+  <section class="slide" id="separa" data-nome="Quiz 2: separe os tipos">
+    <header class="cab"><span class="cod">// 12 · quiz 2/3</span><h2 class="tit enx">Cada valor na sua caixa</h2></header>
+    <div class="valores en" style="--d:200" id="sepVals" data-sem-clique></div>
+    <div class="potes en" style="--d:300" data-sem-clique>
+      <button class="pote t-int" data-t="int"><h3>int</h3></button>
+      <button class="pote t-float" data-t="float"><h3>float</h3></button>
+      <button class="pote t-str" data-t="str"><h3>str</h3></button>
+      <button class="pote t-bool" data-t="bool"><h3>bool</h3></button>
+    </div>
+    <div class="placar" id="sepPlacar">Faltam 10</div>
+    <p class="dica en" style="--d:500">Clique num valor e depois na caixa certa.</p>
+  </section>
+
+  <!-- 13 IMPACTO 3 -->
+  <section class="slide impacto liso" id="impacto3" data-nome="Hora de conversar">
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/conversa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">Programa bom</span><span class="en destaque" style="--d:200">conversa.</span></h1>
+    <p class="rodape" data-s="1" style="width:760px"><b>Entrada</b>: o usuário fala. <b>Saída</b>: o programa responde.</p>
+  </section>
+
+  <!-- 14 PRINT e INPUT -->
+  <section class="slide" id="io" data-nome="print() e input()">
+    <header class="cab"><span class="cod">// 14 · entrada e saída</span><h2 class="tit enx">print() e input()</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>print() · saída</h3><p>Mostra na tela. Vírgula separa os itens com espaço.</p>
+<pre class="code"><span class="f">print</span>(<span class="s">"Nota:"</span>, <span class="n">9.5</span>)</pre>
+<div class="saida">Nota: 9.5</div></div>
+      <div class="card canto pop" style="--d:250"><h3>input() · entrada</h3><p>Mostra a pergunta, espera o Enter e <b>devolve o que foi digitado</b>.</p>
+<pre class="code"><span class="f">cidade</span> = <span class="f">input</span>(<span class="s">"Cidade: "</span>)
+<span class="f">print</span>(<span class="s">"Você mora em"</span>, cidade)</pre>
+<div class="saida">Cidade: Campinas
+Você mora em Campinas</div></div>
+    </div>
+  </section>
+
+  <!-- 15 INPUT É SEMPRE TEXTO -->
+  <section class="slide" id="sempretexto" data-nome="input() devolve texto">
+    <header class="cab"><span class="cod">// 15 · mistério resolvido</span><h2 class="tit enx">Por que deu 2020?</h2></header>
+    <div class="cel3 en" style="--d:200">
+      <div class="ed"><span class="f">idade</span> = <span class="f">input</span>(<span class="s">"Sua idade: "</span>)
+<span class="f">print</span>(<span class="f">type</span>(idade))</div>
+      <div class="out">Sua idade: 20
+&lt;class 'str'&gt;</div>
+    </div>
+    <div class="lado enr" style="--d:300">
+      <p>O <b>input()</b> sempre devolve <b>str</b>, mesmo que você digite um número.</p>
+      <p data-s="1">E <b>+</b> entre textos não soma: <b>junta</b>.</p>
+      <p data-s="2"><span class="chip">"20" + "20"</span> → <span class="chip">"2020"</span></p>
+      <p data-s="3">Solução? <b>Converter</b> o tipo. 👉</p>
+    </div>
+  </section>
+
+  <!-- 16 CONVERSOR -->
+  <section class="slide" id="conversao" data-nome="Máquina de conversão">
+    <header class="cab"><span class="cod">// 16 · conversão</span><h2 class="tit enx">A máquina de conversão</h2></header>
+    <div class="entrada en" style="--d:200" data-sem-clique><label>VALOR (TEXTO)</label><input id="cvIn" value="20" spellcheck="false"></div>
+    <div class="fns en" style="--d:300" data-sem-clique>
+      <button data-f="int">int( )</button><button data-f="float">float( )</button><button data-f="str">str( )</button>
+    </div>
+    <div class="maquina enr" style="--d:300"><h4>PYTHON</h4><div class="linha-c" id="cvLinha">&gt;&gt;&gt; escolha uma função</div><div class="res" id="cvRes"></div></div>
+  </section>
+
+  <!-- 17 ERROS -->
+  <section class="slide" id="erros" data-nome="Erros comuns">
+    <header class="cab"><span class="cod">// 17 · deu ruim?</span><h2 class="tit enx">Os 3 erros mais comuns</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>ValueError</h3><pre class="code">int("abc")
+ValueError: invalid literal
+for int() with base 10: 'abc'</pre><p>Tentou converter um texto que não é número.</p></div>
+      <div class="card canto pop" style="--d:250"><h3>TypeError</h3><pre class="code">"Idade: " + 16
+TypeError: can only concatenate
+str (not "int") to str</pre><p>Juntou texto com número. Use vírgula no print, <b>str()</b> ou f-string.</p></div>
+      <div class="card canto pop" style="--d:400"><h3>NameError</h3><pre class="code">print(Nome)
+NameError: name 'Nome'
+is not defined</pre><p>Nome escrito diferente (maiúscula conta!) ou variável ainda não criada.</p></div>
+    </div>
+  </section>
+
+  <!-- 18 F-STRING -->
+  <section class="slide" id="fstring" data-nome="f-strings">
+    <header class="cab"><span class="cod">// 18 · f-string</span><h2 class="tit enx">f-string: texto com lacunas</h2></header>
+<pre class="code en" style="--d:200" id="fsCod"></pre>
+    <div class="controles en" style="--d:300" data-sem-clique><label>NOME</label><input id="fsNome" value="Ana"><label>IDADE</label><input id="fsIdade" value="16" style="width:90px"></div>
+    <div class="saida en" style="--d:400" id="fsSaida"></div>
+    <div class="lado enr" style="--d:300">
+      <p>Coloque um <b>f</b> antes das aspas.</p>
+      <p>Tudo que estiver entre <b>{ }</b> é trocado pelo valor da variável.</p>
+      <p>Não precisa converter com <b>str()</b>: a f-string junta texto com número sem erro.</p>
+    </div>
+  </section>
+
+  <!-- 19 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 19 · mão no teclado</span><h2 class="tit enx">Agora conserte a soma</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">idade = int(input("Sua idade: "))
+dobro = idade + idade
+print(f"O dobro de {idade} é {dobro}")
+print(type(idade))</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>Rode e digite 20</li>
+        <li>Tire o <b>int( )</b>: o que muda?</li>
+        <li>Digite <b>abc</b>: qual erro?</li>
+        <li>Troque por <b>float( )</b> e digite 1.75</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 20 QUIZ 3 -->
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 20 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">Qual linha guarda a altura digitada como número decimal?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>altura = input("Altura: ")</code></button>
+      <button class="op"><span class="l">B</span><code>altura = int(input("Altura: "))</code></button>
+      <button class="op" data-certa><span class="l">C</span><code>altura = float(input("Altura: "))</code></button>
+      <button class="op"><span class="l">D</span><code>altura = str(input("Altura: "))</code></button>
+    </div>
+    <p class="expl">✅ Decimal = <b>float</b>. O <b>int()</b> daria ValueError com “1.75”, e sem conversão fica texto.</p>
+  </section>
+
+  <!-- 21 DESAFIO -->
+  <section class="slide" id="pratica" data-nome="Desafio da aula">
+    <header class="cab"><span class="cod">// 21 · desafio</span><h2 class="tit enx">Desafio: a ficha do personagem</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>No projeto Colab, crie uma célula Markdown com o título <b>Ficha do personagem</b>.</span></li>
+      <li data-s="2"><b>2</b><span>Crie a constante <b>JOGO</b> com o nome do seu jogo.</span></li>
+      <li data-s="3"><b>3</b><span>Pergunte com <b>input()</b>: nome (str), nível (int) e altura em metros (float).</span></li>
+      <li data-s="4"><b>4</b><span>Crie <b>tem_magia</b> com True ou False.</span></li>
+      <li data-s="5"><b>5</b><span>Mostre a ficha com <b>f-string</b> e o <b>type()</b> de cada dado, igual ao modelo.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: mostre também o nível <b>no ano seguinte</b> (nível + 1). Só funciona se você converteu!</span></li>
+    </ol>
+    <div class="ficha enr" style="--d:300"><div class="topo"><span>FICHA · MODELO</span><span id="fJogo">JOGO: SENAI QUEST</span></div><div class="corpo" id="fCorpo"></div></div>
+    <div class="sorteio en" style="--d:400" data-sem-clique><button class="btn sec" id="fSorteia">🎲 outro exemplo</button><p>A sua ficha vai ter os dados que <b>você</b> digitar.</p></div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp" id="fResp"><span class="f">JOGO</span> = <span class="s">"SENAI QUEST"</span>
+<span class="f">nome</span> = <span class="f">input</span>(<span class="s">"Nome: "</span>)
+<span class="f">nivel</span> = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Nível: "</span>))
+<span class="f">altura</span> = <span class="f">float</span>(<span class="f">input</span>(<span class="s">"Altura (m): "</span>))
+<span class="f">tem_magia</span> = <span class="k">True</span>
+
+<span class="f">print</span>(<span class="s">f"== {JOGO} =="</span>)
+<span class="f">print</span>(<span class="s">f"Nome: {nome}"</span>, <span class="f">type</span>(nome))
+<span class="f">print</span>(<span class="s">f"Nível: {nivel}"</span>, <span class="f">type</span>(nivel))
+<span class="f">print</span>(<span class="s">f"Altura: {altura}"</span>, <span class="f">type</span>(altura))
+<span class="f">print</span>(<span class="s">f"Magia: {tem_magia}"</span>, <span class="f">type</span>(tem_magia))
+<span class="f">print</span>(<span class="s">f"Ano que vem: nível {nivel + 1}"</span>)</pre>
+  </section>
+
+  <!-- 22 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 22 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Caixas organizadas, tipos no lugar! 📦</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 23 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo">
+    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p>Variável = nome + valor na memória. Constante = nome em MAIÚSCULAS que não deve mudar.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p>4 tipos: int, float, str, bool. O <b>type()</b> mostra o tipo de qualquer valor.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p><b>input()</b> devolve texto: converta com int() ou float(). Mostre com print() e f-string.</p></div>
+    </div>
+  </section>
+
+  <!-- 24 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Próxima aula → Operadores: fazer contas e comparar valores.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#6B3FA0"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+
+  /* ===== Mini-Python: valores {t, v} ===== */
+  const V = (t, v) => ({ t, v });
+  const rep = x => x.t === "str" ? x.v : x.t === "bool" ? (x.v ? "True" : "False") : x.t === "float" ? (Number.isInteger(x.v) ? x.v.toFixed(1) : String(x.v)) : x.t === "type" ? `<class '${x.v}'>` : String(x.v);
+  const reprQ = x => x.t === "str" ? `'${x.v}'` : rep(x);
+  function paraInt(x) {
+    if (x.t === "int") return x; if (x.t === "float") return V("int", Math.trunc(x.v)); if (x.t === "bool") return V("int", x.v ? 1 : 0);
+    const s = x.v.trim(); if (/^[-+]?\d+$/.test(s)) return V("int", parseInt(s, 10));
+    throw new Error(`ValueError: invalid literal for int() with base 10: '${x.v}'`);
+  }
+  function paraFloat(x) {
+    if (x.t === "float") return x; if (x.t === "int") return V("float", x.v); if (x.t === "bool") return V("float", x.v ? 1 : 0);
+    const s = x.v.trim(); if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return V("float", parseFloat(s));
+    throw new Error(`ValueError: could not convert string to float: '${x.v}'`);
+  }
+  function soma(a, b) {
+    const num = t => t === "int" || t === "float" || t === "bool";
+    if (a.t === "str" && b.t === "str") return V("str", a.v + b.v);
+    if (num(a.t) && num(b.t)) { const r = +a.v + +b.v; return V(a.t === "float" || b.t === "float" ? "float" : "int", r); }
+    if (a.t === "str") throw new Error(`TypeError: can only concatenate str (not "${b.t}") to str`);
+    throw new Error(`TypeError: unsupported operand type(s) for +: '${a.t}' and '${b.t}'`);
+  }
+  // avaliador de expressões: soma de termos; termo = literal | nome | chamada | f-string
+  async function avalia(src, vars, io) {
+    let i = 0; const s = src;
+    const ws = () => { while (s[i] === " ") i++; };
+    async function expr() { let a = await termo(); ws(); while (s[i] === "+") { i++; const b = await termo(); a = soma(a, b); ws(); } return a; }
+    async function termo() {
+      ws(); let m;
+      const rest = s.slice(i);
+      if ((m = rest.match(/^f(["'])(.*?)\1/))) { i += m[0].length; let out = ""; const partes = m[2].split(/(\{[^}]*\})/); for (const p of partes) { if (p.startsWith("{")) out += rep(await avalia(p.slice(1, -1), vars, io)); else out += p; } return V("str", out); }
+      if ((m = rest.match(/^(["'])(.*?)\1/))) { i += m[0].length; return V("str", m[2]); }
+      if ((m = rest.match(/^-?\d+\.\d*/))) { i += m[0].length; return V("float", parseFloat(m[0])); }
+      if ((m = rest.match(/^-?\d+/))) { i += m[0].length; return V("int", parseInt(m[0], 10)); }
+      if ((m = rest.match(/^(True|False)\b/))) { i += m[0].length; return V("bool", m[0] === "True"); }
+      if ((m = rest.match(/^([A-Za-z_]\w*)\s*\(/))) {
+        const fn = m[1]; i += m[0].length; const args = []; ws();
+        if (s[i] !== ")") { args.push(await expr()); ws(); while (s[i] === ",") { i++; args.push(await expr()); ws(); } }
+        if (s[i] !== ")") throw new Error("SyntaxError: '(' was never closed"); i++;
+        if (fn === "int") return paraInt(args[0]);
+        if (fn === "float") return paraFloat(args[0]);
+        if (fn === "str") return V("str", rep(args[0]));
+        if (fn === "type") return V("type", args[0].t);
+        if (fn === "input") return V("str", await io.input(args[0] ? rep(args[0]) : ""));
+        if (fn === "print") { io.print(args.map(rep).join(" ")); return V("none", null); }
+        throw new Error(`NameError: name '${fn}' is not defined`);
+      }
+      if ((m = rest.match(/^[A-Za-z_]\w*/))) { i += m[0].length; if (m[0] in vars) return vars[m[0]]; throw new Error(`NameError: name '${m[0]}' is not defined`); }
+      throw new Error("SyntaxError: invalid syntax");
+    }
+    const r = await expr(); ws(); if (i < s.length) throw new Error("SyntaxError: invalid syntax"); return r;
+  }
+  async function roda(codigo, io) {
+    const vars = {};
+    for (const raw of codigo.split("\n")) {
+      const l = raw.replace(/\s+#.*$/, "").trim(); if (!l || l.startsWith("#")) continue;
+      const m = l.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$/);
+      if (m) vars[m[1]] = await avalia(m[2], vars, io); else await avalia(l, vars, io);
+    }
+    return vars;
+  }
+  function ioEm(el) {
+    return {
+      print: t => el.insertAdjacentText("beforeend", t + "\n"),
+      input: p => new Promise(r => {
+        el.insertAdjacentText("beforeend", p); const inp = document.createElement("input"); el.appendChild(inp); inp.focus();
+        inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { inp.replaceWith(document.createTextNode(inp.value + "\n")); r(inp.value); } });
+      })
+    };
+  }
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+
+  // GANCHO: palpite + execução de verdade
+  let palpite = null;
+  $$("#gancho .op").forEach(b => b.addEventListener("click", () => {
+    $$("#gancho .op").forEach(o => o.classList.remove("certa", "errada", "sel")); b.classList.add("sel"); palpite = b.dataset.p;
+    $("#gOut").innerHTML = '<span class="c">[ ] palpite registrado. Agora aperte ▷</span>';
+  }));
+  $("#gPlay").onclick = async () => {
+    const out = $("#gOut"); out.innerHTML = ""; $("#gMist").classList.remove("on");
+    try {
+      const vars = await roda('idade = input("Sua idade: ")\nprint(idade + idade)', ioEm(out));
+      const v = vars.idade.v, r = v + v, n = parseInt(v, 10);
+      const acertou = palpite === "2020";
+      $("#gRes").textContent = `"${v}" + "${v}" = "${r}"`;
+      $("#gTxt").innerHTML = (palpite ? (acertou ? "🎯 Quem apostou que ia <b>juntar</b> acertou! " : "😮 Não somou! ") : "") + (isNaN(n) ? "Nem era número… e mesmo assim não deu erro." : `Esperava ${n + n}? O Python <b>juntou</b> em vez de somar. Por quê? É o mistério de hoje.`);
+      $$("#gancho .op").forEach(o => { o.classList.remove("sel"); if (o.dataset.p === "2020") o.classList.add("certa"); else if (o.dataset.p === palpite) o.classList.add("errada"); }); $("#gMist").classList.add("on"); if (acertou) confete($("#gancho"));
+    } catch (e) { out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  };
+  Deck.on("gancho", { entra() { palpite = null; $$("#gancho .op").forEach(o => o.classList.remove("certa", "errada")); $("#gOut").innerHTML = '<span class="c">[ ] palpite primeiro, depois ▷</span>'; $("#gMist").classList.remove("on"); } });
+
+  // MEMÓRIA: visualizador passo a passo
+  const MEM = [
+    ['nome', '"Ana"', V("str", "Ana"), "Cria a caixa <b>nome</b> com o texto Ana."],
+    ['idade', '16', V("int", 16), "Nova caixa: <b>idade</b> guarda o número 16."],
+    ['altura', '1.62', V("float", 1.62), "Decimal usa <b>ponto</b>: 1.62."],
+    ['idade', '17', V("int", 17), "Mesma etiqueta, novo valor: o 16 <b>foi substituído</b>. Por isso se chama variável!"],
+    ['estuda', 'True', V("bool", true), "Verdadeiro ou falso: <b>True</b> com T maiúsculo."]
+  ];
+  let mi = 0;
+  const memCod = $("#memCod");
+  memCod.innerHTML = MEM.map(([n, l]) => `<span class="ln"><span class="f">${n}</span> = <span class="${/^"/.test(l) ? "s" : l === "True" ? "k" : "n"}">${l}</span></span>`).join("");
+  function memReset() { mi = 0; $$("#memCod .ln").forEach(l => l.classList.remove("feita", "agora")); $$("#memRam .caixa").forEach(c => c.remove()); $("#memNota").innerHTML = "Aperte ▶ e acompanhe cada linha."; $("#memProx").disabled = false; }
+  $("#memProx").onclick = () => {
+    if (mi >= MEM.length) return;
+    const [n, , val, txt] = MEM[mi], lns = $$("#memCod .ln");
+    lns.forEach((l, k) => { l.classList.toggle("agora", k === mi); l.classList.toggle("feita", k < mi); });
+    let cx = $(`#memRam .caixa[data-n="${n}"]`);
+    if (!cx) { cx = document.createElement("div"); cx.dataset.n = n; $("#memRam").appendChild(cx); }
+    else { cx.classList.remove("troca"); void cx.offsetWidth; cx.classList.add("troca"); }
+    cx.className = cx.className.replace(/t-\w+/g, "") + " caixa t-" + val.t;
+    cx.innerHTML = `<div class="et">${n}</div><span class="tp">${val.t}</span><div class="vl">${esc(reprQ(val))}</div>`;
+    $("#memNota").innerHTML = txt; mi++;
+    if (mi >= MEM.length) $("#memProx").disabled = true;
+  };
+  $("#memReset").onclick = memReset;
+  Deck.on("memoria", { entra: memReset });
+
+  // NOMES: vale / não vale
+  let acN = 0;
+  $$("#nomes .sit").forEach(s => $$("button", s).forEach(b => b.addEventListener("click", () => {
+    if (s.classList.contains("ok")) return;
+    if (b.dataset.v === s.dataset.r) { s.classList.remove("no"); s.classList.add("ok"); acN++; $("#placarN").textContent = `Acertos: ${acN} / 8`; if (acN === 8) confete($("#nomes")); }
+    else { s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }
+  })));
+  Deck.on("nomes", { entra() { acN = 0; $("#placarN").textContent = "Acertos: 0 / 8"; $$("#nomes .sit").forEach(s => s.classList.remove("ok", "no")); } });
+
+  // LAB type()
+  const LAB = [['42', "int"], ['3.5', "float"], ['"Olá"', "str"], ['True', "bool"], ['"42"', "str"], ['-7', "int"], ['False', "bool"], ['0.0', "float"], ['""', "str"], ['"True"', "str"]];
+  const EXPL = { int: "Número inteiro, sem ponto.", float: "Número com ponto decimal.", str: "Está entre aspas: é texto, mesmo que pareça número.", bool: "Lógico: só existe True ou False." };
+  $("#labVals").innerHTML = LAB.map(([v]) => `<button>${esc(v)}</button>`).join("");
+  $$("#labVals button").forEach((b, k) => b.addEventListener("click", () => {
+    $$("#labVals button").forEach(o => o.classList.toggle("on", o === b));
+    const [v, t] = LAB[k];
+    $("#labCod").innerHTML = `<span class="f">print</span>(<span class="f">type</span>(${esc(v)}))\n<span class="c">&lt;class '${t}'&gt;</span>`;
+    const tag = $("#labTag"); tag.className = "tag-t t-" + t; tag.textContent = t;
+    tag.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    $("#labExpl").textContent = EXPL[t];
+  }));
+  Deck.on("lab", { entra() { $$("#labVals button").forEach(o => o.classList.remove("on")); $("#labTag").textContent = ""; $("#labExpl").textContent = ""; $("#labCod").innerHTML = '<span class="c"># escolha um valor</span>'; } });
+
+  // SEPARA: clique valor → caixa
+  const SEP = [['10', "int"], ['"10"', "str"], ['9.8', "float"], ['False', "bool"], ['"Brasil"', "str"], ['2026', "int"], ['0.5', "float"], ['True', "bool"], ['"3.14"', "str"], ['-1', "int"]];
+  let sel = null, falta = 0;
+  function montaSep() {
+    sel = null; falta = SEP.length; $("#sepPlacar").textContent = `Faltam ${falta}`;
+    $$("#separa .pote span").forEach(s => s.remove());
+    const emb = [...SEP].sort(() => Math.random() - .5);
+    $("#sepVals").innerHTML = emb.map(([v, t]) => `<button data-t="${t}">${esc(v)}</button>`).join("");
+    $$("#sepVals button").forEach(b => b.onclick = () => { $$("#sepVals button").forEach(o => o.classList.remove("sel")); b.classList.add("sel"); sel = b; });
+  }
+  $$("#separa .pote").forEach(p => p.addEventListener("click", () => {
+    if (!sel) return;
+    if (sel.dataset.t === p.dataset.t) {
+      const sp = document.createElement("span"); sp.textContent = sel.textContent; p.appendChild(sp); sel.remove(); sel = null; falta--;
+      $("#sepPlacar").textContent = falta ? `Faltam ${falta}` : "🎉 Tudo no lugar!"; if (!falta) confete($("#separa"));
+    } else { const s = sel; s.classList.remove("no"); void s.offsetWidth; s.classList.add("no"); }
+  }));
+  Deck.on("separa", { entra: montaSep });
+
+  // CONVERSOR
+  $$("#conversao .fns button").forEach(b => b.addEventListener("click", () => {
+    const f = b.dataset.f, v = $("#cvIn").value, res = $("#cvRes");
+    $("#cvLinha").innerHTML = `&gt;&gt;&gt; ${f}("${esc(v)}")`; res.className = "res";
+    try {
+      const x = f === "int" ? paraInt(V("str", v)) : f === "float" ? paraFloat(V("str", v)) : V("str", v);
+      res.innerHTML = `${esc(reprQ(x))}<small>tipo: ${x.t}${f === "str" ? " · já era texto, nada muda" : " · agora dá para fazer contas"}</small>`;
+      res.style.color = { int: "#5fd3dc", float: "#ffb454", str: "#ff8a8f" }[x.t];
+    } catch (e) { res.className = "res erro"; res.style.color = ""; res.textContent = e.message; }
+    res.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" });
+  }));
+  $("#cvIn").addEventListener("keydown", e => e.stopPropagation());
+  Deck.on("conversao", { entra() { $("#cvIn").value = "20"; $("#cvLinha").innerHTML = "&gt;&gt;&gt; escolha uma função"; $("#cvRes").textContent = ""; } });
+
+  // F-STRING ao vivo
+  function fs() {
+    const n = $("#fsNome").value, i = $("#fsIdade").value;
+    $("#fsCod").innerHTML = `<span class="f">nome</span> = <span class="s">"${esc(n)}"</span>\n<span class="f">idade</span> = <span class="n">${esc(i)}</span>\n<span class="f">print</span>(<span class="k">f</span><span class="s">"Oi, </span><b style="color:#ffb454">{nome}</b><span class="s">! Você tem </span><b style="color:#5fd3dc">{idade}</b><span class="s"> anos."</span>)`;
+    $("#fsSaida").innerHTML = `Oi, <b style="color:var(--ambar)">${esc(n)}</b>! Você tem <b style="color:var(--frio)">${esc(i)}</b> anos.`;
+  }
+  ["#fsNome", "#fsIdade"].forEach(s => { $(s).addEventListener("input", fs); $(s).addEventListener("keydown", e => e.stopPropagation()); });
+  fs();
+
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hl = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hl ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => e.stopPropagation());
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(); if (!s) return; let m;
+      if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${k + 1}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*input\(/))) qs.push({ k, q: `Qual o tipo do valor que ${m[1]} recebe na linha ${k + 1}?`, ops: ["str (texto)", "int (inteiro)", "float (decimal)", "bool (verdadeiro/falso)"], c: 0 });
+      else if (/^print\(f["']/.test(s)) qs.push({ k, q: `Na linha ${k + 1}, para que servem as chaves { } dentro da f-string?`, ops: ["Trocam o nome da variável pelo valor dela", "Deixam o texto em negrito", "Fazem o programa esperar o Enter", "Transformam o texto em número"], c: 0 });
+      else if (/^print\(type\(/.test(s)) qs.push({ k, q: `O que a linha ${k + 1} mostra?`, ops: ["O tipo do valor da variável", "O valor dobrado", "O nome da variável", "Nada"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${k + 1}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Constante"], c: 0 });
+      else if ((m = s.match(/^([A-Z_][A-Z0-9_]*)\s*=/))) qs.push({ k, q: `O nome ${m[1]} em maiúsculas indica que é…`, ops: ["Uma constante", "Um erro", "Um texto", "Uma função"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${k + 1} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    try { await roda(ta.value, ioEm(outC)); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+
+  // DESAFIO: ficha modelo
+  const EX = [["Luna", 7, 1.58, true, "SENAI QUEST"], ["Kaio", 12, 1.81, false, "SENAI QUEST"], ["Bia", 3, 1.66, true, "PIXEL WARS"], ["Theo", 25, 1.74, false, "DRAGÃO DO CÓDIGO"]];
+  let ei = 0;
+  function ficha() {
+    const [n, nv, al, mg, jg] = EX[ei];
+    const t = x => `<span class="t t-${x}" style="background:var(--tc)">${x}</span>`;
+    $("#fJogo").textContent = "JOGO: " + jg;
+    $("#fCorpo").innerHTML = `== ${esc(jg)} ==\nNome: ${n}${t("str")}\nNível: ${nv}${t("int")}\nAltura: ${al}${t("float")}\nMagia: ${mg ? "True" : "False"}${t("bool")}\nAno que vem: nível ${nv + 1}`;
+    $("#fCorpo").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+  }
+  $("#fSorteia").onclick = () => { ei = (ei + 1) % EX.length; ficha(); };
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; ficha(); } });
+
+  // Quiz relâmpago
+  const QS = [
+    ["Qual o tipo de 7.0?", ["int", "float", "str", "bool"], 1, "Tem ponto decimal: float."],
+    ["input() sempre devolve…", ["int", "float", "str", "bool"], 2, "Sempre texto (str). Para contas, converta."],
+    ["Qual nome de variável é válido?", ["2lugar", "nota final", "nota_final", "nota-final"], 2, "Letras, números e _, sem começar com número."],
+    ["Qual é o resultado de int(\"abc\")?", ["0", "abc", "ValueError", "\"abc\""], 2, "\"abc\" não é número: ValueError."],
+    ["Como o Python indica uma constante?", ["Com a palavra const", "Nome em MAIÚSCULAS", "Entre aspas", "Com f na frente"], 1, "É um combinado: MAIÚSCULAS avisam que não deve mudar."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + e;
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span>${esc(o)}</button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
