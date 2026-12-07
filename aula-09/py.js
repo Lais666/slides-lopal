@@ -271,6 +271,28 @@
         if (!m) throw erro("SyntaxError: invalid syntax", l.n);
         return { k: "with", e: expr(m[1], l.n), v: m[2], n: l.n, b: corpo(l, "with") };
       }
+      if (/^try\s*:$/.test(l.s) || /^try\b/.test(l.s)) {
+        if (!/^try\s*:$/.test(l.s)) throw erro("SyntaxError: expected ':'", l.n);
+        const s = { k: "try", n: l.n, b: corpo(l, "try"), exc: [], senao: null, fim: null };
+        while (p < L.length && L[p].ind === ind && /^except\b/.test(L[p].s)) {
+          const e = L[p];
+          if (!e.s.endsWith(":")) throw erro("SyntaxError: expected ':'", e.n);
+          const m = e.s.match(/^except(?:\s+(\(?[\w\s,.]+?\)?)(?:\s+as\s+([A-Za-z_\u00C0-\u017F][\w\u00C0-\u017F]*))?)?\s*:$/);
+          if (!m) throw erro("SyntaxError: invalid syntax", e.n);
+          const tipos = m[1] ? m[1].replace(/[()]/g, "").split(",").map(x => x.trim()).filter(Boolean) : null;
+          s.exc.push({ tipos, v: m[2] || null, n: e.n, b: corpo(e, "except") });
+        }
+        if (p < L.length && L[p].ind === ind && /^else\b/.test(L[p].s)) { const e = L[p]; if (!s.exc.length) throw erro("SyntaxError: invalid syntax", e.n); if (!/^else\s*:$/.test(e.s)) throw erro("SyntaxError: expected ':'", e.n); s.senao = corpo(e, "else"); }
+        if (p < L.length && L[p].ind === ind && /^finally\b/.test(L[p].s)) { const e = L[p]; if (!/^finally\s*:$/.test(e.s)) throw erro("SyntaxError: expected ':'", e.n); s.fim = corpo(e, "finally"); }
+        if (!s.exc.length && !s.fim) throw erro("SyntaxError: expected 'except' or 'finally' block", p < L.length ? L[p].n : l.n);
+        return s;
+      }
+      if (/^(except|finally)\b/.test(l.s)) throw erro("SyntaxError: invalid syntax", l.n);
+      if (/^raise\b/.test(l.s)) {
+        p++; const r = l.s.slice(5).trim(); if (!r) return { k: "raise", n: l.n, tipo: null };
+        const m = r.match(/^([A-Za-z_]\w*)\s*(?:\((.*)\))?$/); if (!m) throw erro("SyntaxError: invalid syntax", l.n);
+        return { k: "raise", n: l.n, tipo: m[1], e: m[2] && m[2].trim() ? expr(m[2], l.n) : null };
+      }
       if (/^(break|continue|pass)$/.test(l.s)) { if (l.s !== "pass" && !laco) throw erro(`SyntaxError: '${l.s}' outside loop`, l.n); p++; return { k: l.s, n: l.n }; }
       if (/^if\b/.test(l.s)) {
         const ramos = [{ c: cab(l, "if"), n: l.n, b: corpo(l, "if") }]; let senao = null;
@@ -326,6 +348,30 @@
       if (s.k === "with") {
         io.linha && io.linha(s.n); let f; try { f = await ev(s.e, vars, io); } catch (e) { throw comLinha(e, s.n); }
         vars[s.v] = f; try { await exec(s.b, vars, io); } finally { if (f.t === "file") f.v.fechado = true; } continue;
+      }
+      if (s.k === "raise") {
+        io.linha && io.linha(s.n);
+        if (!s.tipo) { if (io._exc) throw io._exc; throw comLinha(new Error("RuntimeError: No active exception to reraise"), s.n); }
+        let msg = ""; if (s.e) { try { msg = rep(await ev(s.e, vars, io)); } catch (e) { throw comLinha(e, s.n); } }
+        throw comLinha(new Error(s.tipo + (msg ? ": " + msg : "")), s.n);
+      }
+      if (s.k === "try") {
+        io.linha && io.linha(s.n);
+        let ok = false;
+        try {
+          try { await exec(s.b, vars, io); ok = true; }
+          catch (e) {
+            if (e === BRK || e === CNT || (e && e.sinal) || !(e instanceof Error) || /^⚠/.test(e.message)) throw e;
+            const tipo = (e.message.match(/^([A-Za-z_.]+)(?::|$)/) || [, "Exception"])[1];
+            const h = s.exc.find(x => !x.tipos || x.tipos.some(t => t === tipo || t === "Exception" || (t === "ArithmeticError" && tipo === "ZeroDivisionError") || (t === "LookupError" && tipo === "IndexError")));
+            if (!h) throw e;
+            io.linha && io.linha(h.n);
+            if (h.v) vars[h.v] = V("str", e.message.replace(/^[A-Za-z_.]+:\s?/, "").replace(/^[A-Za-z_.]+$/, ""));
+            const antes = io._exc; io._exc = e; try { await exec(h.b, vars, io); } finally { io._exc = antes; }
+          }
+          if (ok && s.senao) await exec(s.senao, vars, io);
+        } finally { if (s.fim) await exec(s.fim, vars, io); }
+        continue;
       }
       if (s.k === "for" || s.k === "while") { await laco_(s, vars, io); continue; }
       try {

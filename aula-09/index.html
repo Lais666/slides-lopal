@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Aula 09 — Git local: versionando meu código</title>
+<title>Aula 09 — Tratamento de erros</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
@@ -112,129 +112,110 @@
   #capa h1 span { display:block; }
   #capa .sub { left:96px; top:580px; width:470px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
   #capa .term { left:96px; top:770px; font:500 22px/1 var(--mono); color:var(--tinta2); }
-  .console, .code, pre { font-variant-ligatures:none; }
-
-  /* GANCHO */
-  #gancho .pasta { left:96px; top:270px; width:720px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); padding:14px; display:flex; flex-direction:column; gap:8px; }
-  #gancho .arq { all:unset; cursor:pointer; display:flex; justify-content:space-between; gap:12px; padding:12px 16px; font:600 22px/1.2 var(--mono); border:2px solid var(--linha); transition:.2s var(--ease); }
-  #gancho .arq:hover { border-color:var(--tinta); transform:translateX(6px); }
-  #gancho .arq small { font:500 17px/1.2 var(--mono); color:var(--cinza); }
-  #gancho .arq.sel { background:var(--acento2); border-color:var(--acento); }
-  #gancho .arq.cm { flex-direction:column; gap:4px; }
-  #gancho .arq.cm .h { color:var(--frio); font-weight:800; }
-  #gancho .arq.cm.sel { background:#E3F5EA; border-color:var(--ok); }
-  #gancho .perg { left:880px; top:270px; width:624px; font:700 28px/1.3 var(--txt); }
-  #gancho .code { left:880px; top:360px; width:624px; height:250px; font-size:22px; padding:22px 26px; box-sizing:border-box; overflow:hidden; }
-  #gancho .msg { left:880px; top:640px; width:624px; font:600 23px/1.4 var(--txt); color:var(--tinta2); }
-  #gancho .acoes { left:880px; top:760px; }
-  #gancho .arq.cm { padding:8px 14px; font-size:20px; gap:2px; }
-  #gancho .pasta { gap:6px; }
+  #capa h1 span + span { margin-top:36px; }
+  .console, .code, pre, code, .tb { font-variant-ligatures:none; }
+  #pratica .passos-d { left:96px; top:270px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:12px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 19px/1.35 var(--txt); }
+  #pratica .sim { left:830px; top:270px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .sim .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; }
+  #pratica .sim .topo button { all:unset; cursor:pointer; background:var(--acento); padding:10px 14px; letter-spacing:.1em; }
+  #pratica .sim .console { margin:16px 16px 10px; height:380px; font-size:19px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #pratica .sim .arq { margin:0 16px 12px; background:var(--papel); border-left:6px solid var(--ambar); padding:10px 14px; font:500 17px/1.4 var(--mono); height:96px; overflow:hidden; white-space:pre-wrap; }
+  #pratica .sim .arq b { color:var(--ambar); }
+  #pratica .sim p { margin:0 22px 14px; font:500 17px/1.35 var(--txt); color:var(--tinta2); }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:820px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:96px; top:140px; width:1408px; font-size:18px; line-height:1.3; display:none; z-index:5; box-sizing:border-box; padding:18px 24px; }
+  #pratica .resp.on { display:block; }
+  #pratica .sim .console { white-space:pre-wrap; }
 
   /* ROTEIRO */
   #roteiro .lista li { font-size:28px; }
   #roteiro .relogio { left:980px; top:300px; width:524px; height:400px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); display:grid; place-items:center; overflow:hidden; }
-  #roteiro .relogio img { width:120%; }
+  #roteiro .relogio img { width:110%; }
 
-  /* HISTÓRIA */
-  #historia .linha-t { left:96px; top:330px; width:1408px; height:8px; background:var(--tinta); transform-origin:left; }
-  #historia .marco { top:300px; width:440px; }
-  #historia .marco > b { display:inline-block; font:700 22px/1 var(--mono); background:var(--tinta); color:var(--papel); padding:12px 16px; margin-bottom:28px; }
-  #historia .marco h3 { font:400 72px/1 var(--tit); margin:0 0 12px; }
-  #historia .marco p { font:500 24px/1.4 var(--txt); color:var(--tinta2); margin:0; }
-  #historia .marco.quente > b { background:var(--acento); }
-  #historia .marco.quente h3 { color:var(--acento); }
-  #historia .nota { left:96px; top:740px; width:1408px; font:600 30px/1.3 var(--txt); }
+  /* GANCHO */
+  #gancho .code { left:96px; top:270px; width:760px; font-size:22px; padding:22px 26px; }
+  #gancho .ent { left:96px; top:470px; width:760px; display:flex; gap:16px; align-items:flex-end; }
+  #gancho .ent label { display:flex; flex-direction:column; gap:6px; font:700 16px/1 var(--mono); letter-spacing:.1em; color:var(--cinza); text-transform:uppercase; }
+  #gancho .ent .cx-in { width:230px; font-size:28px; padding:10px 14px; }
+  #gancho .console { left:96px; top:580px; width:760px; height:230px; font-size:19px; }
+  #gancho .trofeus { left:920px; top:270px; width:584px; }
+  #gancho .perg { font:700 28px/1.3 var(--txt); margin:0 0 20px; }
+  .tf { display:flex; align-items:center; gap:18px; background:#fff; border:3px dashed var(--linha); padding:16px 20px; margin-bottom:14px; transition:.3s var(--ease); }
+  .tf b { width:56px; height:56px; display:grid; place-items:center; background:var(--papel2); font:400 34px/1 var(--tit); }
+  .tf span { font:700 24px/1.2 var(--mono); color:var(--cinza); }
+  .tf.on { border:3px solid var(--acento); background:var(--acento2); animation:pulsa .5s var(--mola); }
+  .tf.on b { background:var(--acento); color:#fff; }
+  .tf.on span { color:var(--tinta); }
+  #gancho .msg { font:600 24px/1.4 var(--txt); color:var(--tinta2); margin-top:16px; }
+  .console .r, .tbx .r { color:#ff6b6b; }
 
-  /* ÁREAS */
-  #areas .area { top:270px; width:440px; height:400px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); padding:16px; box-sizing:border-box; }
-  #areas .area.repo { border-color:var(--frio); }
-  #areas .ar-t { display:block; font:800 26px/1.2 var(--txt); }
-  #areas small { display:block; font:500 18px/1.2 var(--mono); color:var(--cinza); margin:4px 0 14px; }
-  #areas .ficha { all:unset; cursor:pointer; display:block; box-sizing:border-box; width:100%; margin-bottom:10px; padding:12px 14px; font:700 22px/1.2 var(--mono); border:2px solid var(--linha); background:var(--papel); animation:popin .35s var(--mola); }
-  #areas .ficha:hover { border-color:var(--tinta); }
-  #areas .ficha i { font-style:normal; float:right; font-size:16px; color:var(--ambar); }
-  #areas .foto { margin-bottom:8px; padding:10px 12px; border-left:6px solid var(--frio); background:#EAF6F7; font:600 19px/1.3 var(--mono); animation:popin .4s var(--mola); }
-  #areas .foto .h { color:var(--frio); font-weight:800; }
-  #areas .vazio { font:500 19px/1.3 var(--txt); color:var(--cinza); }
-  #areas .a-cmd { left:96px; top:700px; width:1408px; font:600 24px/1 var(--mono); color:var(--tinta); }
-  #areas .a-cmd .c { color:var(--acento); }
-  #areas .acoes { left:96px; top:760px; display:flex; gap:14px; }
-  #areas .cx-in { width:520px; font-size:24px; padding:14px 16px; }
+  /* TIPOS */
+  #tipos .cls { left:96px; top:270px; width:900px; display:flex; flex-direction:column; gap:14px; }
+  #tipos .ct { display:flex; align-items:center; gap:12px; background:#fff; border:3px solid var(--linha); padding:12px 14px; transition:.25s var(--ease); }
+  #tipos .ct code { flex:1; font:600 24px/1.2 var(--mono); }
+  #tipos .ct button { all:unset; cursor:pointer; padding:10px 14px; font:700 17px/1 var(--txt); border:2px solid var(--tinta); }
+  #tipos .ct button:hover { background:var(--tinta); color:var(--papel); }
+  #tipos .ct small { display:block; flex-basis:100%; font:600 17px/1.3 var(--mono); color:var(--acento); }
+  #tipos .ct { flex-wrap:wrap; }
+  #tipos .ct.ok { border-color:var(--ok); background:#E3F5EA; }
+  #tipos .ct.no { border-color:var(--acento); animation:treme .3s linear 2; }
+  #tipos .leg { left:1040px; top:270px; width:464px; }
+  #tipos .leg p { font:500 22px/1.4 var(--txt); margin:0 0 16px; background:#fff; padding:14px 16px; box-shadow:var(--sombra); }
+  #tipos .leg .plac { font:400 80px/1 var(--tit); color:var(--acento); background:none; box-shadow:none; padding:0; }
 
-  /* CONFIG */
-  #config .form { left:96px; top:280px; width:560px; display:flex; flex-direction:column; gap:22px; }
-  #config .form .cx-in { width:100%; font-size:28px; }
-  #config .dica { font:500 22px/1.4 var(--txt); color:var(--tinta2); margin:0; }
-  #config .console { left:720px; top:280px; width:784px; height:200px; font-size:21px; }
-  #config .foto-c { left:720px; top:520px; width:784px; background:#fff; border-left:8px solid var(--frio); box-shadow:var(--sombra); padding:20px 24px; box-sizing:border-box; font:500 22px/1.55 var(--mono); }
-  #config .foto-c .h { color:var(--ambar); font-weight:800; }
-  #config .foto-c .au { background:#FFF3C4; }
+  /* TRACEBACK */
+  #trace .tb { left:96px; top:280px; width:1408px; background:#0E1113; color:#E8EAE3; font:500 27px/1.7 var(--mono); padding:26px 32px; box-sizing:border-box; white-space:pre; box-shadow:var(--sombra); }
+  #trace .tb .r { color:#ff6b6b; }
+  #trace .pt { cursor:pointer; border-bottom:3px dotted #ffb454; transition:.2s; }
+  #trace .pt:hover { background:rgba(255,180,84,.25); }
+  #trace .pt.on { background:rgba(255,180,84,.35); border-bottom-style:solid; }
+  #trace .pt.visto { border-bottom-color:#8fe388; }
+  #trace .exp { left:96px; top:560px; width:1000px; background:#fff; border-left:8px solid var(--ambar); padding:20px 26px; box-sizing:border-box; box-shadow:var(--sombra); min-height:170px; }
+  #trace .exp b { font:800 28px/1.2 var(--txt); }
+  #trace .exp p { font:500 24px/1.4 var(--txt); margin:10px 0 0; color:var(--tinta2); }
+  #trace .exp .plac { position:absolute; right:20px; top:14px; margin:0; font:400 44px/1 var(--tit); color:var(--ambar); }
+  #trace .dica-b { left:1140px; top:560px; width:364px; }
+  .dica-b { font:600 24px/1.4 var(--txt); color:var(--tinta); }
 
-  /* TERMINAL GIT */
-  .cmds { display:flex; flex-direction:column; gap:12px; }
-  .cmds .tg { text-align:left; }
-  .cmds .tg.edita { border-style:dashed; }
-  .cmds .tg.foi { animation:pulsa .4s var(--mola); }
-  #gitterm .cmds { left:96px; top:280px; width:380px; }
-  #gitterm .console { left:530px; top:280px; width:974px; height:440px; font-size:20px; }
-  #gitterm .console .k { color:#ffb454; } #gitterm .console .ok { color:#8fe388; } #gitterm .console .rd { color:#ff6b6b; }
-  #gitterm .aviso { left:96px; top:760px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+  /* ZOO */
+  #zoo .zoo { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
+  #zoo .zc { background:#fff; border-top:6px solid var(--acento); box-shadow:var(--sombra); padding:16px; display:flex; flex-direction:column; gap:10px; height:420px; box-sizing:border-box; }
+  #zoo .zc h3 { margin:0; font:800 21px/1.1 var(--mono); color:var(--acento); }
+  #zoo .zc p { margin:0; font:500 19px/1.35 var(--txt); color:var(--tinta2); min-height:78px; }
+  #zoo .zc pre { margin:0; background:#0E1113; color:#E8EAE3; font:500 17px/1.45 var(--mono); padding:10px 12px; white-space:pre; min-height:52px; }
+  #zoo .zc button { all:unset; cursor:pointer; text-align:center; padding:10px; font:700 17px/1 var(--mono); background:var(--tinta); color:var(--papel); }
+  #zoo .zc button:hover { background:var(--acento); }
+  #zoo .zc .zo { font:600 16px/1.35 var(--mono); color:var(--acento); white-space:pre-wrap; word-break:break-word; flex:1; overflow:hidden; }
 
-  /* MENSAGENS */
-  #mensagens .msgs { left:96px; top:270px; width:900px; display:flex; flex-direction:column; gap:12px; }
-  #mensagens .mm { display:flex; align-items:center; gap:12px; background:#fff; border:3px solid var(--linha); padding:10px 14px; transition:.25s var(--ease); }
-  #mensagens .mm code { flex:1; font:600 22px/1.2 var(--mono); }
-  #mensagens .mm button { all:unset; cursor:pointer; width:56px; height:48px; display:grid; place-items:center; font:800 24px/1 var(--txt); border:2px solid var(--tinta); }
-  #mensagens .mm button:hover { background:var(--tinta); color:var(--papel); }
-  #mensagens .mm.ok { border-color:var(--ok); background:#E3F5EA; }
-  #mensagens .mm.no { border-color:var(--acento); background:var(--acento2); animation:treme .3s linear 2; }
-  #mensagens .mm span { font:500 17px/1.2 var(--txt); color:var(--tinta2); width:270px; }
-  #mensagens .regra { left:1050px; top:270px; width:454px; background:var(--tinta); color:var(--papel); padding:28px; box-sizing:border-box; }
-  #mensagens .regra > b { font:400 44px/1 var(--tit); color:#ffb454; }
-  #mensagens .regra p { font:500 24px/1.4 var(--txt); }
-  #mensagens .regra .plac { font:400 80px/1 var(--tit); color:#fff; margin:10px 0 0; }
+  /* FLUXOS */
+  #fluxo1 .code, #fluxo2 .code, #validar .code, #raise .code { left:96px; top:270px; width:780px; font-size:22px; padding:22px 26px; box-sizing:border-box; }
+  #fluxo2 .code { font-size:20px; line-height:1.45; }
+  #raise .code { font-size:19px; line-height:1.45; }
+  .fx { left:930px; top:270px; width:574px; display:flex; flex-direction:column; gap:14px; }
+  .fx .perg { margin:0; font:700 26px/1.3 var(--txt); }
+  .fx .bts { display:flex; gap:12px; }
+  .fx .tg { font-size:22px; }
+  .fx .console { height:230px; font-size:19px; margin:0; }
+  .fx .msg { margin:0; font:600 22px/1.4 var(--txt); color:var(--tinta2); }
+  .fx .btn { align-self:flex-start; }
+  #validar .fx .console, #raise .fx .console { height:260px; }
+  #validar .dica-b { left:96px; top:700px; width:780px; font-size:22px; }
 
-  /* PAINEL */
-  #painel .cmds { left:96px; top:280px; width:300px; }
-  #painel .tg.on { background:var(--tinta); color:var(--papel); }
-  #painel .painel { left:450px; top:280px; width:620px; height:470px; background:#1e1f22; color:#ddd; border-radius:8px; box-shadow:var(--sombra); overflow:hidden; font:500 20px/1.4 var(--txt); }
-  #painel .p-abas { display:flex; background:#2b2d31; }
-  #painel .p-abas span { padding:14px 20px; font:600 19px/1 var(--txt); color:#999; border-bottom:3px solid transparent; }
-  #painel .p-abas span.on { color:#fff; border-color:#D10A0A; }
-  #painel .p-corpo { padding:18px 20px; }
-  #painel .p-corpo .lin { display:flex; justify-content:space-between; align-items:center; padding:9px 10px; border-radius:4px; font-family:var(--mono); }
-  #painel .p-corpo .b { display:inline-block; padding:8px 14px; background:#D10A0A; color:#fff; border-radius:4px; font:700 18px/1 var(--txt); }
-  #painel .p-corpo .cx { border:1px solid #555; border-radius:4px; padding:12px; margin:12px 0; color:#aaa; font-family:var(--mono); }
-  #painel .p-corpo .ok { color:#8fe388; } #painel .p-corpo .mod { color:#ffb454; } #painel .p-corpo .h { color:#7cc4ff; }
-  #painel .alvo { outline:3px solid #ffb454; outline-offset:3px; animation:pulsa 1s var(--ease) infinite; }
-  #painel .p-exp { left:1120px; top:280px; width:384px; font:500 24px/1.45 var(--txt); }
-  #painel .p-exp code { font:700 22px/1 var(--mono); background:#fff; padding:2px 8px; }
+  /* QUIZ 2 */
+  #quiz2 .code { font-size:22px; }
 
-  /* GITIGNORE */
-  #ignore .arqs { left:96px; top:270px; width:640px; display:flex; flex-direction:column; gap:12px; }
-  #ignore .ia { all:unset; cursor:pointer; display:flex; justify-content:space-between; gap:10px; background:#fff; border:3px solid var(--linha); padding:14px 18px; font:700 24px/1.2 var(--mono); transition:.25s var(--ease); }
-  #ignore .ia small { font:500 18px/1.3 var(--txt); color:var(--cinza); text-align:right; }
-  #ignore .ia.ign { opacity:.5; text-decoration:line-through; border-color:var(--tinta); background:var(--papel2); }
-  #ignore .gi { left:800px; top:270px; width:704px; }
-  #ignore .gi .code { position:static; min-height:220px; font-size:26px; }
-  #ignore .msg { left:800px; top:580px; width:704px; font:600 26px/1.4 var(--txt); }
-
-  /* DESAFIO */
-  #pratica .passos { left:96px; top:260px; width:700px; list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
-  #pratica .passos li { background:#fff; border-left:6px solid var(--tinta); padding:12px 16px; font:500 21px/1.4 var(--txt); box-shadow:var(--sombra); }
-  #pratica .passos li.chefao { border-color:var(--acento); background:var(--acento2); }
-  #pratica .passos code { font:600 19px/1 var(--mono); background:var(--papel2); padding:2px 6px; }
-  #pratica .passos i { color:var(--frio); font-weight:700; }
-  #pratica .hist { left:840px; top:260px; width:664px; display:flex; gap:10px; }
-  #pratica .hc { all:unset; cursor:pointer; flex:1; background:#fff; border:3px solid var(--linha); padding:10px 12px; font:600 16px/1.3 var(--mono); }
-  #pratica .hc b { display:block; color:var(--frio); font-size:18px; }
-  #pratica .hc.on { border-color:var(--frio); background:#EAF6F7; }
-  #pratica .code { left:840px; top:360px; width:664px; height:290px; font-size:17px; padding:18px 22px; box-sizing:border-box; overflow:hidden; }
-  #pratica .console { left:840px; top:670px; width:664px; height:170px; font-size:17px; padding:12px 18px; }
-  #pratica .acoes { left:96px; top:770px; }
-  #pratica .acoes .btn { padding:14px 20px; font-size:18px; }
-  #gitterm .obs { left:96px; top:760px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
-  #capa h1 span + span { margin-top:36px; }
+  /* BOAS */
+  #boas .grade3 { left:96px; top:280px; width:1408px; }
+  #boas .card { background:#fff; }
+  #boas .card h3 { margin:0 0 12px; }
+  #boas .card pre { position:static; font-size:19px; padding:12px 16px; margin:0 0 10px; white-space:pre; }
+  #boas .card .mau { border-left-color:var(--acento); opacity:.85; text-decoration:line-through; text-decoration-color:#ff6b6b; }
+  #boas .card .bom { border-left-color:var(--ok); }
+  #boas .card p { font:500 21px/1.4 var(--txt); margin:6px 0 0; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 09" data-tema="papel">
@@ -245,212 +226,265 @@
     <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px;animation:none" src="img/capa.svg" alt="" onerror="this.remove()">
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// AULA 09 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
-    <h1 class="mega"><span class="en" style="--d:200" data-scr>A MÁQUINA DO</span><span class="en destaque" style="--d:380">TEMPO DO CÓDIGO</span></h1>
-    <p class="sub en" style="--d:600">Git local: guardar cada versão do programa e voltar quando der errado.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; git commit -m "Primeira versão"</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>QUANDO O</span><span class="en destaque" style="--d:380">PROGRAMA QUEBRA</span></h1>
+    <p class="sub en" style="--d:600">Ler a mensagem de erro, entender a causa e usar try/except para o programa não parar.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; except ValueError:</div>
   </section>
 
   <!-- 2 GANCHO -->
-  <section class="slide" id="gancho" data-nome="Qual é a versão final?">
-    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Qual é a versão que funciona?</h2></header>
-    <div class="pasta en" style="--d:200" id="gPasta" data-sem-clique></div>
-    <p class="perg en" style="--d:300" id="gPerg">Clique no arquivo que você entregaria ao professor.</p>
-    <pre class="code vivo en" style="--d:400" id="gCod"></pre>
-    <p class="msg" id="gMsg"></p>
-    <div class="acoes en" style="--d:500" data-sem-clique><button class="btn" id="gGit">⏳ Ver com Git</button></div>
+  <section class="slide" id="gancho" data-nome="Quebre a calculadora">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Quebre esta calculadora!</h2></header>
+<pre class="code vivo en" style="--d:200" id="gCod"></pre>
+    <div class="ent en" style="--d:300" data-sem-clique>
+      <label>Dividendo <input class="cx-in" id="gA" value="10"></label>
+      <label>Divisor <input class="cx-in" id="gB" value="2"></label>
+      <button class="btn" id="gVai">▶ Rodar</button>
+    </div>
+    <pre class="console en" style="--d:400" id="gOut"></pre>
+    <div class="trofeus en" style="--d:300">
+      <p class="perg">Descubra <b>2 jeitos diferentes</b> de fazer o programa quebrar.</p>
+      <div class="tf" id="gT1"><b>?</b><span>jeito nº 1</span></div>
+      <div class="tf" id="gT2"><b>?</b><span>jeito nº 2</span></div>
+      <p class="msg" id="gMsg"></p>
+    </div>
   </section>
 
   <!-- 3 IMPACTO 1 -->
-  <section class="slide impacto" id="impacto1" data-nome="Voltar no tempo">
-    <h1 class="mega"><span class="en">E se desse para</span><span class="en" style="--d:200">voltar no tempo</span><span class="en destaque" style="--d:400">do seu código?</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">Dá. Isso se chama <b>versionamento</b>, e a ferramenta mais usada do mundo é o <b>Git</b>.</p>
+  <section class="slide impacto" id="impacto1" data-nome="Todo programa quebra">
+    <h1 class="mega"><span class="en">Todo programa</span><span class="en" style="--d:200">pode quebrar.</span><span class="en destaque" style="--d:400">O bom tem um plano B.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">Quem usa o programa digita <b>qualquer coisa</b>: texto, zero, nada… O programa precisa aguentar.</p>
   </section>
 
   <!-- 4 ROTEIRO -->
   <section class="slide" id="roteiro" data-nome="O que vamos ver">
     <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
     <ul class="lista">
-      <li data-s="1">De onde veio o Git</li>
-      <li data-s="2">As 3 áreas: trabalho, preparação, repositório</li>
-      <li data-s="3">config, init, status, add, commit, log</li>
-      <li data-s="4">Boas mensagens de commit</li>
-      <li data-s="5">O painel GitHub do DEV CODE</li>
-      <li data-s="6">.gitignore: o que não vai junto</li>
+      <li data-s="1">Erro de sintaxe × erro durante a execução</li>
+      <li data-s="2">Como ler a mensagem de erro</li>
+      <li data-s="3">Os 5 erros mais comuns</li>
+      <li data-s="4">try, except, else e finally</li>
+      <li data-s="5">Perguntar de novo até dar certo</li>
+      <li data-s="6">raise: provocar um erro de propósito</li>
     </ul>
     <div class="relogio zoom" style="--d:300"><img src="img/capa.svg" alt=""></div>
   </section>
 
-  <!-- 5 HISTÓRIA -->
-  <section class="slide" id="historia" data-nome="História">
-    <header class="cab"><span class="cod">// 05 · história</span><h2 class="tit enx">Do servidor central ao Git</h2></header>
-    <div class="linha-t cresce"></div>
-    <div class="marco" data-s="1" style="left:96px"><b>anos 90</b><h3>CVS</h3><p>Um servidor central guarda as versões, arquivo por arquivo. Sem rede, sem histórico.</p></div>
-    <div class="marco" data-s="2" style="left:580px"><b>2000</b><h3>SVN</h3><p>Ainda central, mas mais organizado: o projeto inteiro ganha um número de versão.</p></div>
-    <div class="marco quente" data-s="3" style="left:1064px"><b>2005</b><h3>Git</h3><p><b>Linus Torvalds</b> cria o Git para o Linux. Cada pessoa tem o histórico completo no próprio computador.</p></div>
-    <p class="nota" data-s="4">Hoje, mais de <b>9 em cada 10</b> pessoas que programam usam Git.</p>
-  </section>
-
-  <!-- 6 TRÊS ÁREAS -->
-  <section class="slide" id="areas" data-nome="As 3 áreas">
-    <header class="cab"><span class="cod">// 06 · conceito</span><h2 class="tit enx">As 3 áreas do Git</h2></header>
-    <div class="area en" style="--d:100;left:96px" data-sem-clique><span class="ar-t">📁 Pasta de trabalho</span><small>onde você edita</small><div id="aTrab"></div></div>
-    <div class="area en" style="--d:200;left:580px" data-sem-clique><span class="ar-t">📦 Área de preparação</span><small>o que vai na próxima foto</small><div id="aPrep"></div></div>
-    <div class="area repo en" style="--d:300;left:1064px" data-sem-clique><span class="ar-t">📸 Repositório</span><small>as fotos guardadas (commits)</small><div id="aRepo"></div></div>
-    <div class="a-cmd en" style="--d:400"><span class="c">$</span> <span id="aCmd">clique em um arquivo para prepará-lo</span></div>
-    <div class="acoes en" style="--d:500" data-sem-clique>
-      <input class="cx-in" id="aMsg" placeholder="mensagem do commit" maxlength="34">
-      <button class="btn" id="aCommit">📸 Commit</button>
-      <button class="btn sec" id="aEdita">✏️ Editar arquivos</button>
+  <!-- 5 TIPOS -->
+  <section class="slide" id="tipos" data-nome="Sintaxe ou execução">
+    <header class="cab"><span class="cod">// 05 · tipos de erro</span><h2 class="tit enx">Quebra antes ou durante?</h2></header>
+    <div class="cls en" style="--d:150" id="tLista" data-sem-clique></div>
+    <div class="leg en" style="--d:300">
+      <p><b>🛑 Antes de rodar</b> — erro de <b>sintaxe</b>: o Python nem começa, porque o código está escrito errado.</p>
+      <p><b>💥 Durante</b> — <b>exceção</b>: o código está certo, mas algo deu errado enquanto rodava.</p>
+      <p class="plac" id="tPlac">0/4</p>
     </div>
   </section>
 
-  <!-- 7 QUIZ 1 -->
-  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 07 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+  <!-- 6 TRACEBACK -->
+  <section class="slide" id="trace" data-nome="Ler o erro">
+    <header class="cab"><span class="cod">// 06 · ler o erro</span><h2 class="tit enx">A mensagem de erro é uma pista</h2></header>
+    <div class="tb en" style="--d:150" data-sem-clique><span class="pt" data-k="0">Traceback (most recent call last):</span>
+  <span class="pt" data-k="1">Cell In[1], line 2</span>
+    <span class="pt" data-k="2">idade = int(input("Idade: "))</span>
+<span class="pt r" data-k="3">ValueError</span><span class="r">: </span><span class="pt r" data-k="4">invalid literal for int() with base 10: 'vinte'</span></div>
+    <div class="exp en" style="--d:300"><b id="trT">Clique nas partes da mensagem</b><p id="trP">Cada pedaço conta uma coisa diferente sobre o erro.</p><p class="plac" id="trPlac">0/5</p></div>
+    <p class="dica-b en" style="--d:400">💡 Leia <b>de baixo para cima</b>: a última linha diz o que aconteceu.</p>
+  </section>
+
+  <!-- 7 ZOO -->
+  <section class="slide" id="zoo" data-nome="Erros comuns">
+    <header class="cab"><span class="cod">// 07 · os mais comuns</span><h2 class="tit enx">Os 5 erros que você mais vai ver</h2></header>
+    <div class="zoo en" style="--d:150" id="zLista" data-sem-clique></div>
+  </section>
+
+  <!-- 8 QUIZ 1 -->
+  <section class="slide quiz quizc" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
-    <p class="pergunta en" style="--d:150">Você editou <code>main.py</code> e rodou <code>git add main.py</code>. Onde ele está agora?</p>
+    <p class="pergunta en" style="--d:150">Que erro este código dá?</p>
+<pre class="code en" style="--d:250">notas = [<span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>]
+<span class="f">print</span>(notas[<span class="n">3</span>])</pre>
     <div class="ops en" style="--d:300">
-      <button class="op"><span class="l">A</span>No repositório, já guardado</button>
-      <button class="op" data-certa><span class="l">B</span>Na área de preparação</button>
-      <button class="op"><span class="l">C</span>Na lixeira</button>
-      <button class="op"><span class="l">D</span>Em lugar nenhum: o add apaga</button>
+      <button class="op"><span class="l">A</span><code>ValueError</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>IndexError</code></button>
+      <button class="op"><span class="l">C</span><code>NameError</code></button>
+      <button class="op"><span class="l">D</span><code>Nenhum: mostra 9</code></button>
     </div>
-    <p class="expl">✅ O <b>add</b> só prepara. Quem guarda a foto no repositório é o <b>commit</b>.</p>
+    <p class="expl">✅ A lista tem 3 itens: posições 0, 1 e 2. A posição 3 não existe → <b>IndexError</b>.</p>
   </section>
 
-  <!-- 8 IMPACTO 2 -->
-  <section class="slide impacto liso" id="impacto2" data-nome="Commit é uma foto">
-    <h1 class="mega"><span class="en">Commit é uma foto</span><span class="en" style="--d:200">do projeto.</span><span class="en destaque" style="--d:400">A mensagem é a legenda.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">E toda foto tem autor: é aí que entra o <b>git config</b>.</p>
+  <!-- 9 IMPACTO 2 -->
+  <section class="slide impacto liso" id="impacto2" data-nome="try e except">
+    <h1 class="mega"><span class="en"><span class="destaque">try:</span> tente fazer.</span><span class="en" style="--d:250"><span class="destaque">except:</span> se der errado,</span><span class="en" style="--d:400">faça o plano B.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">Como o <b>airbag</b>: a batida acontece, mas você sai inteiro e o programa continua.</p>
   </section>
 
-  <!-- 9 CONFIG -->
-  <section class="slide" id="config" data-nome="git config">
-    <header class="cab"><span class="cod">// 09 · git config</span><h2 class="tit enx">Quem tirou a foto?</h2></header>
-    <div class="form en" style="--d:150" data-sem-clique>
-      <label><span class="rot">SEU NOME</span><input class="cx-in" id="cNome" value="Ana Souza" maxlength="22"></label>
-      <label><span class="rot">SEU E-MAIL</span><input class="cx-in" id="cMail" value="ana@escola.com" maxlength="26"></label>
-      <p class="dica">Feito <b>uma vez</b> por computador. Todo commit leva essa assinatura.</p>
+  <!-- 10 FLUXO 1 -->
+  <section class="slide" id="fluxo1" data-nome="O caminho do try">
+    <header class="cab"><span class="cod">// 10 · try / except</span><h2 class="tit enx">Siga o caminho do programa</h2></header>
+<pre class="code vivo en" style="--d:150" id="f1Cod"></pre>
+    <div class="fx en" style="--d:250" data-sem-clique>
+      <p class="perg">O que a pessoa digita?</p>
+      <div class="bts"><button class="tg" data-v="15">15</button><button class="tg" data-v="quinze">quinze</button></div>
+      <pre class="console" id="f1Out"></pre>
+      <p class="msg" id="f1Msg"></p>
     </div>
-    <pre class="console en" style="--d:250" id="cTerm"></pre>
-    <div class="foto-c en" style="--d:350" id="cFoto"></div>
   </section>
 
-  <!-- 10 TERMINAL GIT -->
-  <section class="slide" id="gitterm" data-nome="Os comandos">
-    <header class="cab"><span class="cod">// 10 · comandos</span><h2 class="tit enx">Os comandos, um de cada vez</h2></header>
-    <div class="cmds en" style="--d:150" data-sem-clique>
-      <button class="tg" data-c="init">git init</button>
-      <button class="tg" data-c="status">git status</button>
-      <button class="tg" data-c="add">git add main.py</button>
-      <button class="tg" data-c="commit">git commit -m "..."</button>
-      <button class="tg" data-c="log">git log</button>
-      <button class="tg edita" data-c="edita">✏️ editar main.py</button>
+  <!-- 11 FLUXO 2 -->
+  <section class="slide" id="fluxo2" data-nome="except, else, finally">
+    <header class="cab"><span class="cod">// 11 · o try completo</span><h2 class="tit enx">except, else e finally</h2></header>
+<pre class="code vivo en" style="--d:150" id="f2Cod"></pre>
+    <div class="fx en" style="--d:250" data-sem-clique>
+      <p class="perg">Escolha a entrada:</p>
+      <div class="bts"><button class="tg" data-v="10|2">10 e 2</button><button class="tg" data-v="10|0">10 e 0</button><button class="tg" data-v="dez|2">dez e 2</button></div>
+      <pre class="console" id="f2Out"></pre>
+      <p class="msg" id="f2Msg"></p>
     </div>
-    <pre class="console en" style="--d:250" id="tOut"></pre>
-    <p class="obs en" style="--d:350">No DEV CODE o terminal bloqueia o git: lá você usa os <b>botões do painel</b>. Os comandos explicam o que cada botão faz.</p>
-  </section>
-
-  <!-- 11 MENSAGENS -->
-  <section class="slide" id="mensagens" data-nome="Boas mensagens">
-    <header class="cab"><span class="cod">// 11 · mensagens</span><h2 class="tit enx">Essa mensagem ajuda?</h2></header>
-    <div class="msgs en" style="--d:150" id="mLista" data-sem-clique></div>
-    <div class="regra en" style="--d:300"><b>Boa mensagem</b><p>Começa com um verbo e diz <b>o que mudou</b>: "Adiciona…", "Corrige…", "Pede…".</p><p class="plac" id="mPlac">0/6</p></div>
   </section>
 
   <!-- 12 QUIZ 2 -->
-  <section class="slide quiz" id="quiz2" data-nome="Quiz 2">
+  <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
-    <p class="pergunta en" style="--d:150">Você criou <code>media.py</code>. Qual a ordem certa para guardar essa versão?</p>
+    <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
+<pre class="code en" style="--d:250" id="q2Cod"></pre>
     <div class="ops en" style="--d:300">
-      <button class="op"><span class="l">A</span><code>git commit → git add</code></button>
-      <button class="op" data-certa><span class="l">B</span><code>git add → git commit</code></button>
-      <button class="op"><span class="l">C</span><code>git log → git add</code></button>
-      <button class="op"><span class="l">D</span><code>git commit → git init</code></button>
+      <button class="op" data-certa><span class="l">A</span><code>A e C</code></button>
+      <button class="op"><span class="l">B</span><code>A, B e C</code></button>
+      <button class="op"><span class="l">C</span><code>B e C</code></button>
+      <button class="op"><span class="l">D</span><code>Só A</code></button>
     </div>
-    <p class="expl">✅ Primeiro prepara (<b>add</b>), depois tira a foto (<b>commit</b>). O <b>init</b> é só uma vez, no começo.</p>
+    <p class="expl">✅ Deu erro → roda o <b>except</b> (A). O <b>else</b> só roda sem erro. O <b>finally</b> roda sempre (C).</p>
   </section>
 
-  <!-- 13 PAINEL DEV CODE -->
-  <section class="slide" id="painel" data-nome="Painel do DEV CODE">
-    <header class="cab"><span class="cod">// 13 · DEV CODE</span><h2 class="tit enx">Cada comando tem um botão</h2></header>
-    <div class="cmds en" style="--d:150" data-sem-clique id="pCmds">
-      <button class="tg" data-p="init">git init</button>
-      <button class="tg" data-p="status">git status</button>
-      <button class="tg" data-p="add">git add</button>
-      <button class="tg" data-p="commit">git commit</button>
-      <button class="tg" data-p="log">git log</button>
+  <!-- 13 VALIDAR -->
+  <section class="slide" id="validar" data-nome="Pergunte de novo">
+    <header class="cab"><span class="cod">// 13 · validar a entrada</span><h2 class="tit enx">Insista até dar certo</h2></header>
+<pre class="code vivo en" style="--d:150" id="vCod"></pre>
+    <div class="fx en" style="--d:250" data-sem-clique>
+      <p class="perg">Tente digitar texto, número quebrado… e depois um inteiro.</p>
+      <pre class="console" id="vOut"></pre>
+      <button class="btn" id="vVai">↺ Rodar de novo</button>
     </div>
-    <div class="painel en" style="--d:250" id="pPainel">
-      <div class="p-abas"><span data-a="alt">Alterações</span><span data-a="com">Commit</span><span data-a="his">Histórico</span></div>
-      <div class="p-corpo" id="pCorpo"></div>
-    </div>
-    <p class="p-exp en" style="--d:350" id="pExp">Clique em um comando para ver onde ele fica no painel GitHub.</p>
+    <p class="dica-b en" style="--d:400">O <b>break</b> só é alcançado se o <b>int()</b> deu certo. Se der erro, pula para o except e o while pergunta de novo.</p>
   </section>
 
-  <!-- 14 GITIGNORE -->
-  <section class="slide" id="ignore" data-nome=".gitignore">
-    <header class="cab"><span class="cod">// 14 · .gitignore</span><h2 class="tit enx">O que não vai na foto?</h2></header>
-    <div class="arqs en" style="--d:150" id="iArqs" data-sem-clique></div>
-    <div class="gi en" style="--d:250"><span class="rot">.gitignore</span><pre class="code" id="iTxt"></pre></div>
-    <p class="msg" id="iMsg">Clique nos itens que o Git deve <b>ignorar</b>.</p>
+  <!-- 14 RAISE -->
+  <section class="slide" id="raise" data-nome="raise">
+    <header class="cab"><span class="cod">// 14 · raise</span><h2 class="tit enx">Provocar um erro de propósito</h2></header>
+<pre class="code vivo en" style="--d:150" id="rCod"></pre>
+    <div class="fx en" style="--d:250" data-sem-clique>
+      <p class="perg">Saldo: <b>R$ 100</b>. Quanto quer sacar?</p>
+      <pre class="console" id="rOut"></pre>
+      <button class="btn" id="rVai">↺ Sacar de novo</button>
+      <p class="msg">O <b>raise</b> avisa quem chamou a função que algo não pode acontecer. Quem chama decide o que fazer, com o <b>except</b>.</p>
+    </div>
   </section>
 
-  <!-- 15 QUIZ 3 -->
+  <!-- 15 BOAS PRÁTICAS -->
+  <section class="slide" id="boas" data-nome="Boas práticas">
+    <header class="cab"><span class="cod">// 15 · boas práticas</span><h2 class="tit enx">Três regras de ouro</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>Diga qual erro</h3><pre class="code mau">except:</pre><pre class="code bom" data-s="1">except ValueError:</pre><p data-s="1">O <b>except</b> sozinho esconde qualquer erro, até um nome digitado errado.</p></div>
+      <div class="card canto pop" style="--d:250"><h3>try pequeno</h3><pre class="code mau">try:
+    # 20 linhas…</pre><pre class="code bom" data-s="2">try:
+    n = int(texto)</pre><p data-s="2">Coloque no try só a linha que pode falhar.</p></div>
+      <div class="card canto pop" style="--d:400"><h3>Mensagem que ajuda</h3><pre class="code mau">print("Erro!")</pre><pre class="code bom" data-s="3">print("Digite só números")</pre><p data-s="3">Diga para a pessoa <b>o que fazer</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 16 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Rode a célula">
+    <header class="cab"><span class="cod">// 16 · mão no teclado</span><h2 class="tit enx">Blinde a média</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false"># Média blindada
+try:
+    nota1 = float(input("Nota 1: "))
+    nota2 = float(input("Nota 2: "))
+    print(f"Média: {(nota1 + nota2) / 2}")
+except ValueError:
+    print("Use ponto, não vírgula. Ex.: 7.5")</textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Teste com a turma:</p>
+      <ul class="lista">
+        <li>Rode com 7.5 e 8</li>
+        <li>Rode com 7,5 (vírgula)</li>
+        <li>Apague o try/except e rode com 7,5: qual erro?</li>
+        <li>Troque ValueError por ZeroDivisionError e teste</li>
+        <li>Acrescente um finally com "Até logo!"</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 17 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 17 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
-    <p class="pergunta en" style="--d:150">Qual destes itens deve ficar no <code>.gitignore</code>?</p>
+    <p class="pergunta en" style="--d:150">Qual except pega o erro de <code>int("dez")</code>?</p>
     <div class="ops en" style="--d:300">
-      <button class="op"><span class="l">A</span><code>main.py</code></button>
-      <button class="op" data-certa><span class="l">B</span><code>.venv/</code></button>
-      <button class="op"><span class="l">C</span><code>requirements.txt</code></button>
-      <button class="op"><span class="l">D</span><code>.gitignore</code></button>
+      <button class="op"><span class="l">A</span><code>except ZeroDivisionError:</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>except ValueError:</code></button>
+      <button class="op"><span class="l">C</span><code>except IndexError:</code></button>
+      <button class="op"><span class="l">D</span><code>except NameError:</code></button>
     </div>
-    <p class="expl">✅ A <b>.venv</b> é grande e cada um recria a sua com o <b>requirements.txt</b>, que esse sim vai junto.</p>
+    <p class="expl">✅ O tipo está certo (é um texto), mas o <b>valor</b> "dez" não vira número → <b>ValueError</b>.</p>
   </section>
 
-  <!-- 16 DESAFIO -->
+  <!-- 18 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 16 · desafio</span><h2 class="tit enx">Desafio: 3 commits, 3 versões</h2></header>
-    <ol class="passos en" style="--d:150">
-      <li><b>1.</b> Célula <code># Boas-vindas</code> com <code>print("Bem-vindo!")</code>. Commit: <i>Cria mensagem de boas-vindas</i></li>
-      <li><b>2.</b> Peça o nome com <code>input</code> e mostre <code>f"Olá, {nome}!"</code>. Commit: <i>Pede o nome do usuário</i></li>
-      <li><b>3.</b> Peça a idade e use <code>if</code> para dizer se é maior de idade. Commit: <i>Verifica a maioridade</i></li>
-      <li class="chefao"><b>👑</b> No <b>Histórico</b>, abra o 1º commit e veja como o código era no começo.</li>
+    <header class="cab"><span class="cod">// 18 · desafio</span><h2 class="tit enx">Desafio: calculadora blindada</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>No DEV CODE, crie uma célula de código. Na 1ª linha, o comentário: <b># Calculadora que não quebra</b></span></li>
+      <li data-s="2"><b>2</b><span>Peça dois números com <b>float(input())</b> e mostre a divisão do primeiro pelo segundo.</span></li>
+      <li data-s="3"><b>3</b><span>Se a pessoa digitar texto, mostre <b>"Isso não é número!"</b> (except ValueError).</span></li>
+      <li data-s="4"><b>4</b><span>Se o divisor for zero, mostre <b>"Não dá para dividir por zero!"</b> (except ZeroDivisionError).</span></li>
+      <li data-s="5"><b>5</b><span>Coloque tudo num <b>while True</b> com <b>break</b>: pergunte de novo até a conta dar certo.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: conte as <b>tentativas erradas</b> e mostre no final.</span></li>
     </ol>
-    <div class="hist en" style="--d:250" id="dHist" data-sem-clique></div>
-    <pre class="code vivo en" style="--d:300" id="dCod"></pre>
-    <div class="console en" style="--d:350" id="dOut"></div>
-    <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="dRoda">▶ Rodar esta versão</button></div>
+    <div class="sim enr" style="--d:300" data-sem-clique>
+      <div class="topo"><span>🧮 TESTE AQUI</span><button id="dVai">▶ DE NOVO</button></div>
+      <div class="console" id="dOut"></div>
+      <p>Tente quebrar: digite texto, zero… A resposta aguenta tudo.</p>
+    </div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp vivo" id="fResp"></pre>
   </section>
 
-  <!-- 17 RELÂMPAGO -->
+  <!-- 19 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 17 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 19 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
     <div class="ops" id="rlOps"></div>
     <p class="expl" id="rlE"></p>
-    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Versão salva com sucesso! 📸</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Nenhum erro passou por você! 🛡️</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
   </section>
 
-  <!-- 18 RECAP -->
+  <!-- 20 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 18 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 20 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p>O Git guarda <b>fotos</b> do projeto (commits). Dá para ver o histórico e voltar a qualquer versão.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p>Pasta de trabalho → <b>add</b> → preparação → <b>commit</b> → repositório. O <b>status</b> mostra onde cada arquivo está.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p>Mensagem com verbo e o que mudou. <b>.venv</b> fica no <b>.gitignore</b>. No DEV CODE, tudo pelo painel GitHub.</p></div>
+      <div class="card canto pop" style="--d:100"><b>01</b><p>Leia o erro <b>de baixo para cima</b>: tipo, descrição e a linha onde quebrou.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p><b>try</b> tenta; <b>except Tipo</b> é o plano B; <b>else</b> roda se deu certo; <b>finally</b> roda sempre.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p><b>while True</b> + try + <b>break</b> pergunta de novo até a entrada ser válida. <b>raise</b> provoca um erro de propósito.</p></div>
     </div>
   </section>
 
-  <!-- 19 FIM -->
+  <!-- 21 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
-    <p class="prox en" style="--d:500">Próxima aula → GitHub: mandar seus commits para a nuvem e trabalhar em equipe.</p>
+    <p class="prox en" style="--d:500">Próxima aula → projeto final: juntar tudo o que vimos num programa só.</p>
   </section>
 
 </div>
@@ -470,7 +504,7 @@
     const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
     let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
   }
-  const hl = l => l.trim().startsWith("#") ? `<span class="cm">${esc(l)}</span>` : esc(l).replace(/("[^"]*"|'[^']*')|\b(if|elif|else|and|or|not|True|False|for|in|while|break|continue)\b|\b(print|input|int|float|str|type|range)\b|\b(\d+\.?\d*)\b/g,
+  const hl = l => l.trim().startsWith("#") ? `<span class="cm">${esc(l)}</span>` : esc(l).replace(/("[^"]*"|'[^']*')|\b(if|elif|else|and|or|not|True|False|for|in|while|break|continue|def|return|try|except|finally|raise|as|None)\b|\b(print|input|int|float|str|type|range|len|ValueError|ZeroDivisionError|IndexError|NameError|TypeError|Exception)\b|\b(\d+\.?\d*)\b/g,
     (m, s, k, f, n) => s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : f ? `<span class="f">${f}</span>` : `<span class="n">${n}</span>`);
   const pintaCod = (pre, cod, on = -1) => pre.innerHTML = cod.split("\n").map((l, k) => `<span class="ln ${k === on ? "on" : ""}">${hl(l) || " "}</span>`).join("");
   // roda e devolve o texto da saída (com end=)
@@ -492,193 +526,252 @@
   });
   $$(".slide").forEach(s => s.addEventListener("click", e => { if (!e.target.isConnected) e.stopPropagation(); }));
   $$("input").forEach(parar);
-  const hash = () => Math.random().toString(16).slice(2, 9);
-
-  // GANCHO: pasta bagunçada x histórico do Git
-  const V = [
-    ["trabalho.py", "seg 08:10", 'nota = 7\nprint("Passou")'],
-    ["trabalho_v2.py", "seg 21:40", 'nota = float(input("Nota: "))\nif nota >= 7:\n    print("Passou")'],
-    ["trabalho_final.py", "ter 19:02", 'nota = float(input("Nota: "))\nif nota >= 7:\n    print("Passou")\nelse:\n    print("Reprovou"'],
-    ["trabalho_final_v2_agora_vai.py", "ter 23:58", 'nota = float(input("Nota: "))\nif nota >= 7:\n    print("Passou")\nelse:\n    print("Reprovou")'],
-    ["trabalho_FINAL_mesmo.py", "qua 07:30", 'nota = float(input("Nota: ")\nif nota >= 7\n    print("Passou")']
-  ];
-  const MSGS = ["Cria o programa da nota", "Pede a nota com input", "Adiciona o else (com erro)", "Corrige o parêntese do print", "Teste rápido (quebrou tudo)"];
-  const HS = ["a1b2c3d", "c3d4e5f", "e5f6a7b", "77aa0c1", "9f8e2d4"];
-  let gModo = 0;
-  function gancho() {
-    gModo = 0; $("#gPerg").textContent = "Clique no arquivo que você entregaria ao professor."; $("#gMsg").textContent = ""; $("#gCod").innerHTML = ""; $("#gGit").disabled = false;
-    $("#gPasta").innerHTML = V.map((v, k) => `<button class="arq" data-k="${k}"><span>📄 ${v[0]}</span><small>${v[1]}</small></button>`).join("");
-    $$("#gPasta .arq").forEach(b => b.onclick = () => {
-      $$("#gPasta .arq").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
-      pintaCod($("#gCod"), V[+b.dataset.k][2]);
-      $("#gMsg").textContent = +b.dataset.k === 3 ? "Acertou… mas só porque abriu e leu. O nome não ajudou em nada." : "Será? Abra o código: o nome do arquivo não diz qual funciona.";
-    });
+  const tipoDe = e => (e.message.match(/^([A-Za-z_.]+)(?::|$)/) || [, "Erro"])[1];
+  function traceHTML(e) {
+    const m = e.message;
+    if (/^⚠/.test(m)) return `<span class="r">${esc(m)}</span>`;
+    const sint = /^(SyntaxError|IndentationError)/.test(m);
+    return `<span class="r">${sint ? "" : "Traceback (most recent call last):\n"}  Cell In[1], line ${e.linha ?? "?"}\n${esc(m)}</span>`;
   }
-  $("#gGit").onclick = () => {
-    gModo = 1; $("#gGit").disabled = true; $("#gCod").innerHTML = "";
-    $("#gPerg").innerHTML = "Com Git: <b>um</b> arquivo, <b>5</b> versões guardadas.";
-    $("#gPasta").innerHTML = `<div class="arq" style="cursor:default"><span>📄 trabalho.py</span><small>só um arquivo!</small></div>` +
-      V.map((v, k) => `<button class="arq cm" data-k="${k}"><span><span class="h">${HS[k]}</span> ${MSGS[k]}</span><small>Ana · ${v[1]}</small></button>`).join("");
-    $$("#gPasta .arq.cm").forEach(b => b.onclick = () => {
-      $$("#gPasta .arq").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
-      pintaCod($("#gCod"), V[+b.dataset.k][2]);
-      $("#gMsg").textContent = +b.dataset.k === 3 ? "A mensagem já conta: essa é a versão corrigida. ✅" : "Cada foto tem mensagem, autor e hora. Dá para voltar a qualquer uma.";
-    });
-  };
-  Deck.on("gancho", { entra: gancho });
-
-  // TRÊS ÁREAS
-  let aT, aP, aR;
-  function aDesenha() {
-    const f = (l, onde) => l.length ? l.map(a => `<button class="ficha" data-a="${a.n}" data-o="${onde}">${a.n}<i>${a.st}</i></button>`).join("") : `<p class="vazio">${onde === "t" ? "nada mudou" : "vazio"}</p>`;
-    $("#aTrab").innerHTML = f(aT, "t"); $("#aPrep").innerHTML = f(aP, "p");
-    $("#aRepo").innerHTML = aR.length ? aR.slice(-4).reverse().map(c => `<div class="foto"><span class="h">${c.h}</span> ${esc(c.m)}<br><small style="margin:0">${c.f.join(", ")}</small></div>`).join("") : `<p class="vazio">nenhum commit ainda</p>`;
-    $$("#areas .ficha").forEach(b => b.onclick = () => {
-      const de = b.dataset.o === "t" ? aT : aP, para = b.dataset.o === "t" ? aP : aT, i = de.findIndex(a => a.n === b.dataset.a);
-      para.push(...de.splice(i, 1));
-      $("#aCmd").textContent = b.dataset.o === "t" ? `git add ${b.dataset.a}` : `git restore --staged ${b.dataset.a}   (tirou da preparação)`;
-      aDesenha();
-    });
+  // roda gravando linhas e saídas; depois reproduz animado
+  async function grava(cod, entradas) {
+    const ev = [], ins = [...entradas];
+    const io = { linha: n => ev.push({ l: n }), print: (t, e = "\n") => ev.push({ o: t + e }), input: p => { const v = String(ins.shift() ?? ""); ev.push({ o: p + v + "\n" }); return Promise.resolve(v); } };
+    let erro = null; try { await roda(cod, io); } catch (e) { erro = e; }
+    return { ev, erro };
   }
-  function aInicio() { aT = [{ n: "main.py", st: "novo" }, { n: "notas.py", st: "novo" }, { n: "README.md", st: "novo" }]; aP = []; aR = []; $("#aMsg").value = ""; $("#aCmd").textContent = "clique em um arquivo para prepará-lo"; aDesenha(); }
-  $("#aCommit").onclick = () => {
-    const m = $("#aMsg").value.trim();
-    if (!aP.length) { $("#aCmd").textContent = "nada preparado: use o add antes do commit"; return; }
-    if (!m) { $("#aCmd").textContent = "escreva a mensagem do commit"; $("#aMsg").focus(); return; }
-    aR.push({ h: hash(), m, f: aP.map(a => a.n) }); $("#aCmd").textContent = `git commit -m "${m}"`; aP = []; $("#aMsg").value = ""; aDesenha();
-    if (aR.length === 1) confete($("#areas"));
-  };
-  $("#aEdita").onclick = () => {
-    ["main.py", "notas.py"].forEach(n => { if (!aT.some(a => a.n === n) && !aP.some(a => a.n === n)) aT.push({ n, st: "modificado" }); });
-    $("#aCmd").textContent = "você editou main.py e notas.py"; aDesenha();
-  };
-  Deck.on("areas", { entra: aInicio });
-
-  // CONFIG
-  function cAtualiza() {
-    const n = $("#cNome").value.trim() || "Seu Nome", e = $("#cMail").value.trim() || "voce@escola.com";
-    $("#cTerm").innerHTML = `<span class="c"># uma vez por computador:</span>\n$ git config --global user.name "${esc(n)}"\n$ git config --global user.email "${esc(e)}"`;
-    $("#cFoto").innerHTML = `<span class="h">commit 3f9a21c</span>\n<span class="au">Author: ${esc(n)} &lt;${esc(e)}&gt;</span>\nDate:   hoje\n\n    Adiciona cálculo da média`.replace(/\n/g, "<br>");
-  }
-  ["#cNome", "#cMail"].forEach(s => $(s).addEventListener("input", cAtualiza));
-  Deck.on("config", { entra: cAtualiza });
-
-  // TERMINAL GIT (simulado)
-  let G;
-  const tRes = () => G = { repo: false, est: "novo", log: [] };
-  const C = s => `<span class="c">${s}</span>`;
-  function tCmd(c) {
-    let o = "";
-    const prox = G.log.length ? "Pede o nome do usuário" : "Primeira versão";
-    const eco = c === "commit" ? `git commit -m "${prox}"` : c === "add" ? "git add main.py" : "git " + c;
-    if (c === "edita") { if (G.est === "limpo") G.est = "mod"; o = C(`# você mudou o main.py no editor`); }
-    else if (!G.repo && c !== "init") o = `<span class="rd">fatal: not a git repository</span>\n` + C("# a pasta ainda não é um repositório: comece pelo git init");
-    else if (c === "init") { if (G.repo) o = "Reinitialized existing Git repository\n" + C("# já era um repositório; não precisa repetir"); else { G.repo = true; o = `<span class="ok">Initialized empty Git repository in /aula/.git/</span>\n` + C("# nasceu a pasta escondida .git: é ali que ficam as fotos"); } }
-    else if (c === "status") {
-      o = G.est === "novo" ? `Untracked files:\n    <span class="rd">main.py</span>\n` + C("# arquivo novo: o Git ainda não acompanha")
-        : G.est === "mod" ? `Changes not staged for commit:\n    <span class="rd">modified:   main.py</span>\n` + C("# mudou, mas ainda não foi preparado")
-        : G.est === "prep" ? `Changes to be committed:\n    <span class="ok">${G.log.length ? "modified" : "new file"}:   main.py</span>\n` + C("# preparado: vai na próxima foto")
-        : `nothing to commit, working tree clean\n` + C("# tudo guardado, nada mudou desde o último commit");
+  const anim = {};
+  async function anima(chave, cod, pre, out, entradas, fimFn) {
+    const id = (anim[chave] = (anim[chave] || 0) + 1);
+    out.innerHTML = ""; const { ev, erro } = await grava(cod, entradas); const vistas = [];
+    for (const x of ev) {
+      if (anim[chave] !== id) return;
+      if (x.l != null) { pintaCod(pre, cod, x.l - 1); if (!vistas.includes(x.l)) vistas.push(x.l); await sleep(420); }
+      else out.insertAdjacentText("beforeend", x.o);
     }
-    else if (c === "add") { if (G.est === "novo" || G.est === "mod") { G.est = "prep"; o = C("# sem mensagem = deu certo. main.py foi para a preparação"); } else o = C("# nada novo para preparar"); }
-    else if (c === "commit") {
-      if (G.est !== "prep") o = (G.est === "limpo" ? "nothing to commit, working tree clean" : `<span class="rd">no changes added to commit</span>`) + "\n" + C("# faltou o git add antes");
-      else { const msg = prox, h = hash(); G.log.unshift([h, msg]); G.est = "limpo"; o = `[main${G.log.length === 1 ? " (root-commit)" : ""} ${h}] ${msg}\n 1 file changed\n` + C("# foto tirada! 📸"); }
-    }
-    else if (c === "log") o = G.log.length ? G.log.map(([h, m]) => `<span class="k">commit ${h}</span>\nAuthor: Ana Souza &lt;ana@escola.com&gt;\n\n    ${m}`).join("\n\n") : `<span class="rd">fatal: your current branch 'main' does not have any commits yet</span>\n` + C("# ainda não tem nenhuma foto");
-    const out = $("#tOut");
-    out.innerHTML += (out.innerHTML ? "\n\n" : "") + (c === "edita" ? "" : `<span class="k">$ ${eco}</span>\n`) + o;
-    const linhas = out.innerHTML.split("\n"); if (linhas.length > 13) out.innerHTML = linhas.slice(-13).join("\n");
+    if (erro) out.insertAdjacentHTML("beforeend", traceHTML(erro));
+    await sleep(300); if (anim[chave] !== id) return; pintaCod(pre, cod); fimFn && fimFn(vistas, erro);
   }
-  $$("#gitterm .tg").forEach(b => b.onclick = () => { b.classList.remove("foi"); void b.offsetWidth; b.classList.add("foi"); tCmd(b.dataset.c); });
-  Deck.on("gitterm", { entra() { tRes(); $("#tOut").innerHTML = C("# clique nos comandos à esquerda, na ordem que achar certa"); } });
+  // programa "ao vivo" no console
+  const vivo = {};
+  async function aoVivo(chave, cod, out, fimFn) {
+    const id = (vivo[chave] = (vivo[chave] || 0) + 1); out.innerHTML = "";
+    const base = ioEm(out), io = { print: (t, e = "\n") => { if (vivo[chave] === id) { base.print(t, e); while (out.childNodes.length > 40) out.firstChild.remove(); } }, input: p => base.input(p) };
+    try { await roda(cod, io); fimFn && vivo[chave] === id && fimFn(); } catch (e) { if (vivo[chave] === id) out.insertAdjacentHTML("beforeend", traceHTML(e)); }
+  }
 
-  // MENSAGENS
-  const MM = [["atualizações", 0, "Atualizou o quê?"], ["Adiciona cálculo da média", 1, "Verbo + o que mudou."], ["asdfgh", 0, "Ninguém vai entender."], ["Corrige divisão por zero na média", 1, "Diz qual erro foi corrigido."], ["mudei umas coisas", 0, "Quais coisas?"], ["Pede o nome do aluno com input", 1, "Clara e curta."]];
-  let mOk = 0;
-  function mensagens() {
-    mOk = 0; $("#mPlac").textContent = "0/6";
-    $("#mLista").innerHTML = MM.map(([t], k) => `<div class="mm" data-k="${k}"><code>${esc(t)}</code><span></span><button data-v="1">✓</button><button data-v="0">✗</button></div>`).join("");
-    $$("#mLista .mm").forEach(d => $$("button", d).forEach(b => b.onclick = () => {
-      if (d.classList.contains("ok")) return;
-      const [, bom, why] = MM[+d.dataset.k];
-      if (+b.dataset.v === bom) { d.classList.remove("no"); d.classList.add("ok"); $("span", d).textContent = (bom ? "✅ " : "🚫 ") + why; $$("button", d).forEach(x => x.style.visibility = "hidden"); mOk++; $("#mPlac").textContent = mOk + "/6"; if (mOk === 6) confete($("#mensagens")); }
-      else { d.classList.remove("no"); void d.offsetWidth; d.classList.add("no"); $("span", d).textContent = "Pense de novo…"; }
+  // GANCHO: quebre a calculadora
+  const GC = `a = int(input("Dividendo: "))
+b = int(input("Divisor: "))
+print(f"Resultado: {a / b}")`;
+  pintaCod($("#gCod"), GC);
+  let gAch = [];
+  const GD = { ValueError: "texto onde era número", ZeroDivisionError: "divisor zero" };
+  async function gRoda() {
+    const { txt, erro } = await saidaDe(GC, [$("#gA").value, $("#gB").value]);
+    $("#gOut").innerHTML = esc(txt) + (erro ? traceHTML(erro) : "");
+    if (!erro) { $("#gMsg").textContent = "Funcionou… tente fazer quebrar!"; return; }
+    const t = tipoDe(erro);
+    if (!gAch.includes(t)) { gAch.push(t); const el = $(gAch.length === 1 ? "#gT1" : "#gT2"); if (el) { el.classList.add("on"); el.innerHTML = `<b>💥</b><span>${t}<br><small style="font:500 17px var(--txt)">${GD[t] || "outro erro"}</small></span>`; } }
+    $("#gMsg").textContent = gAch.length >= 2 ? "Quebrou de 2 jeitos! Hoje vamos blindar esse programa. 🛡️" : "Quebrou! Agora ache outro jeito diferente.";
+    if (gAch.length === 2) confete($("#gancho"));
+  }
+  $("#gVai").onclick = gRoda;
+  ["#gA", "#gB"].forEach(s => $(s).addEventListener("keydown", e => e.key === "Enter" && gRoda()));
+  Deck.on("gancho", { entra() { gAch = []; $("#gA").value = "10"; $("#gB").value = "2"; $("#gOut").innerHTML = '<span class="c"># digite os valores e clique em Rodar</span>'; $("#gMsg").textContent = ""; $("#gT1").className = "tf"; $("#gT2").className = "tf"; $("#gT1").innerHTML = "<b>?</b><span>jeito nº 1</span>"; $("#gT2").innerHTML = "<b>?</b><span>jeito nº 2</span>"; } });
+
+  // TIPOS: sintaxe x execução
+  const TP = [['print("Olá"', 0, "SyntaxError: '(' was never closed"], ['nota = int("dez")', 1, "ValueError: invalid literal for int()…"], ["if nota >= 7", 0, "SyntaxError: expected ':'"], ["print(10 / 0)", 1, "ZeroDivisionError: division by zero"]];
+  let tOk = 0;
+  function tipos() {
+    tOk = 0; $("#tPlac").textContent = "0/4";
+    $("#tLista").innerHTML = TP.map(([c], k) => `<div class="ct" data-k="${k}"><code>${esc(c)}</code><button data-v="0">🛑 antes de rodar</button><button data-v="1">💥 durante</button><small></small></div>`).join("");
+    $$("#tLista .ct").forEach(d => $$("button", d).forEach(b => b.onclick = () => {
+      if (d.classList.contains("ok")) return; const [, v, msg] = TP[+d.dataset.k];
+      if (+b.dataset.v === v) { d.classList.remove("no"); d.classList.add("ok"); $("small", d).textContent = msg; $$("button", d).forEach(x => x.style.display = "none"); tOk++; $("#tPlac").textContent = tOk + "/4"; if (tOk === 4) confete($("#tipos")); }
+      else { d.classList.remove("no"); void d.offsetWidth; d.classList.add("no"); }
     }));
   }
-  Deck.on("mensagens", { entra: mensagens });
+  Deck.on("tipos", { entra: tipos });
 
-  // PAINEL DEV CODE
-  const P = {
-    init: ["alt", `<p>Esta pasta ainda não tem controle de versão.</p><div class="lin"><span class="b alvo">Inicializar repositório</span></div>`, "<code>git init</code> vira o botão que liga o controle de versão da pasta. Só uma vez por projeto."],
-    status: ["alt", `<div class="alvo"><div class="lin"><span class="mod">M  main.py</span><span>+</span></div><div class="lin"><span class="ok">U  notas.py</span><span>+</span></div></div>`, "<code>git status</code> é a própria aba <b>Alterações</b>: lista o que é novo (U) e o que mudou (M)."],
-    add: ["alt", `<div class="lin"><span class="mod">M  main.py</span><span class="b alvo">+</span></div><div class="lin"><span class="ok">U  notas.py</span><span>+</span></div><p style="color:#999">Preparadas: nenhuma</p>`, "<code>git add</code> é o <b>+</b> ao lado do arquivo: manda para a preparação."],
-    commit: ["com", `<p>Preparadas: main.py</p><div class="cx alvo">Adiciona cálculo da média</div><span class="b alvo">Commit</span>`, "<code>git commit -m</code>: escreva a mensagem na aba <b>Commit</b> e confirme no botão."],
-    log: ["his", `<div class="alvo"><div class="lin"><span><span class="h">3f9a21c</span> Adiciona cálculo da média</span><small>hoje</small></div><div class="lin"><span><span class="h">a1b2c3d</span> Primeira versão</span><small>ontem</small></div></div>`, "<code>git log</code> é a aba <b>Histórico</b>: mensagens, autor, data. Clique em um commit para ver como estava."]
-  };
-  function pMostra(c) {
-    $$("#pCmds .tg").forEach(b => b.classList.toggle("on", b.dataset.p === c));
-    const [aba, corpo, exp] = P[c];
-    $$("#pPainel .p-abas span").forEach(s => s.classList.toggle("on", s.dataset.a === aba));
-    $("#pCorpo").innerHTML = corpo; $("#pExp").innerHTML = exp;
-  }
-  $$("#pCmds .tg").forEach(b => b.onclick = () => pMostra(b.dataset.p));
-  Deck.on("painel", { entra() { $$("#pCmds .tg").forEach(b => b.classList.remove("on")); $$("#pPainel .p-abas span").forEach(s => s.classList.remove("on")); $("#pCorpo").innerHTML = ""; $("#pExp").textContent = "Clique em um comando para ver onde ele fica no painel GitHub."; } });
+  // TRACEBACK
+  const TR = [["Traceback", "O Python avisa: “vou mostrar o caminho até o erro”. É só o começo da mensagem."], ["Onde: line 2", "A linha onde o programa quebrou. É ali que você vai olhar primeiro."], ["A linha que quebrou", "O próprio código da linha 2, para você não precisar procurar."], ["O tipo: ValueError", "Que tipo de problema foi. ValueError = o valor não serve para aquilo."], ["A descrição", "int() não consegue transformar o texto 'vinte' em número inteiro."]];
+  let trV;
+  $$("#trace .pt").forEach(s => s.onclick = () => {
+    const k = +s.dataset.k; $$("#trace .pt").forEach(x => x.classList.remove("on")); s.classList.add("on", "visto");
+    trV.add(k); $("#trT").textContent = TR[k][0]; $("#trP").textContent = TR[k][1]; $("#trPlac").textContent = trV.size + "/5";
+    if (trV.size === 5 && !trV.feito) { trV.feito = 1; confete($("#trace")); }
+  });
+  Deck.on("trace", { entra() { trV = new Set(); $$("#trace .pt").forEach(x => x.classList.remove("on", "visto")); $("#trT").textContent = "Clique nas partes da mensagem"; $("#trP").textContent = "Cada pedaço conta uma coisa diferente sobre o erro."; $("#trPlac").textContent = "0/5"; } });
 
-  // GITIGNORE
-  const IA = [["main.py", "seu programa", 0], ["notas.py", "seu programa", 0], [".venv/", "bibliotecas instaladas (pesada!)", 1], ["requirements.txt", "lista das bibliotecas", 0], ["__pycache__/", "pasta que o Python cria sozinho", 1]];
-  let iSel;
-  function iDesenha() {
-    $("#iArqs").innerHTML = IA.map(([n, d], k) => `<button class="ia ${iSel.has(k) ? "ign" : ""}" data-k="${k}"><span>${n}</span><small>${d}</small></button>`).join("");
-    $("#iTxt").textContent = [...iSel].sort().map(k => IA[k][0]).join("\n") || "# vazio";
-    $$("#iArqs .ia").forEach(b => b.onclick = () => { const k = +b.dataset.k; iSel.has(k) ? iSel.delete(k) : iSel.add(k); iDesenha(); iConfere(); });
+  // ZOO
+  const ZO = [["ValueError", "O valor não serve. Ex.: transformar texto em número.", 'int("abc")'], ["ZeroDivisionError", "Divisão por zero.", "print(5 / 0)"], ["IndexError", "Posição que não existe na lista.", "lista = [1, 2]\nprint(lista[5])"], ["NameError", "Variável que não existe (ou nome digitado errado).", "print(nome)"], ["TypeError", "Misturou tipos que não combinam.", 'print("10" + 5)']];
+  function zoo() {
+    $("#zLista").innerHTML = ZO.map(([n, d, c], k) => `<div class="zc"><h3>${n}</h3><p>${d}</p><pre>${esc(c)}</pre><button data-k="${k}">💥 provocar</button><div class="zo" id="zo${k}"></div></div>`).join("");
+    $$("#zLista button").forEach(b => b.onclick = async () => { const { erro } = await saidaDe(ZO[+b.dataset.k][2]); $("#zo" + b.dataset.k).textContent = erro ? erro.message : "(não deu erro)"; });
   }
-  function iConfere() {
-    const certo = IA.every(([, , ig], k) => !!ig === iSel.has(k)), errado = [...iSel].find(k => !IA[k][2]);
-    $("#iMsg").innerHTML = certo ? "✅ Perfeito! Só vai para o repositório o que é <b>seu código</b> e a lista de bibliotecas." : errado !== undefined ? `🤔 <b>${IA[errado][0]}</b> é importante: sem ele, o projeto não funciona em outro computador.` : "Falta ignorar algo que o computador cria sozinho…";
-    if (certo) confete($("#ignore"));
-  }
-  Deck.on("ignore", { entra() { iSel = new Set(); iDesenha(); $("#iMsg").innerHTML = "Clique nos itens que o Git deve <b>ignorar</b>."; } });
-  // DESAFIO: 3 commits
-  const VS = [
-    ["a1b2c3d", "Cria mensagem de boas-vindas", `# Boas-vindas
-print("Bem-vindo!")`],
-    ["c3d4e5f", "Pede o nome do usuário", `# Boas-vindas
-print("Bem-vindo!")
-nome = input("Seu nome: ")
-print(f"Olá, {nome}!")`],
-    ["e5f6a7b", "Verifica a maioridade", `# Boas-vindas
-print("Bem-vindo!")
-nome = input("Seu nome: ")
-print(f"Olá, {nome}!")
-idade = int(input("Sua idade: "))
-if idade >= 18:
-    print("Maior de idade")
+  Deck.on("zoo", { entra: zoo });
+
+  // FLUXO 1
+  const F1 = `try:
+    idade = int(input("Idade: "))
+    print(f"Ano que vem: {idade + 1}")
+except ValueError:
+    print("Digite só números!")
+print("Fim do programa")`;
+  pintaCod($("#f1Cod"), F1);
+  $$("#fluxo1 .tg").forEach(b => b.onclick = () => {
+    $$("#fluxo1 .tg").forEach(x => x.classList.toggle("on", x === b)); $("#f1Msg").textContent = "";
+    anima("f1", F1, $("#f1Cod"), $("#f1Out"), [b.dataset.v], v => $("#f1Msg").innerHTML = v.includes(4) ? "💥 O int() deu erro na linha 2: o Python <b>pulou a linha 3</b> e foi direto para o except. Mas o programa <b>não parou</b>!" : "✅ Sem erro: o except foi <b>pulado</b>.");
+  });
+  Deck.on("fluxo1", { entra() { $$("#fluxo1 .tg").forEach(x => x.classList.remove("on")); $("#f1Out").innerHTML = '<span class="c"># escolha o que digitar</span>'; $("#f1Msg").textContent = ""; pintaCod($("#f1Cod"), F1); anim.f1 = (anim.f1 || 0) + 1; } });
+
+  // FLUXO 2
+  const F2 = `try:
+    a = int(input("Dividendo: "))
+    b = int(input("Divisor: "))
+    resultado = a / b
+except ValueError:
+    print("Isso não é número!")
+except ZeroDivisionError:
+    print("Não dá para dividir por zero!")
 else:
-    print("Menor de idade")`]
-  ];
-  let dSel = 2, dId = 0;
-  function dMostra(k) {
-    dSel = k; dId++; $("#dOut").innerHTML = '<span class="c"># clique em ▶ para rodar esta versão</span>';
-    $("#dHist").innerHTML = VS.map(([h, m], i) => `<button class="hc ${i === k ? "on" : ""}" data-k="${i}"><b>${h}</b>${m}</button>`).reverse().join("");
-    $$("#dHist .hc").forEach(b => b.onclick = () => dMostra(+b.dataset.k));
-    pintaCod($("#dCod"), VS[k][2]);
+    print(f"Resultado: {resultado}")
+finally:
+    print("Obrigado por usar!")`;
+  pintaCod($("#f2Cod"), F2);
+  const NOM = { 1: "try", 5: "except ValueError", 7: "except ZeroDivisionError", 10: "else", 12: "finally" };
+  $$("#fluxo2 .tg").forEach(b => b.onclick = () => {
+    $$("#fluxo2 .tg").forEach(x => x.classList.toggle("on", x === b)); $("#f2Msg").textContent = "";
+    anima("f2", F2, $("#f2Cod"), $("#f2Out"), b.dataset.v.split("|"), v => $("#f2Msg").innerHTML = "Caminho: " + [1, 5, 7, 10, 12].filter(n => v.includes(n)).map(n => `<b>${NOM[n]}</b>`).join(" → "));
+  });
+  Deck.on("fluxo2", { entra() { $$("#fluxo2 .tg").forEach(x => x.classList.remove("on")); $("#f2Out").innerHTML = '<span class="c"># escolha a entrada</span>'; $("#f2Msg").textContent = ""; pintaCod($("#f2Cod"), F2); anim.f2 = (anim.f2 || 0) + 1; } });
+
+  // QUIZ 2
+  pintaCod($("#q2Cod"), `try:
+    print(5 / 0)
+except ZeroDivisionError:
+    print("A")
+else:
+    print("B")
+finally:
+    print("C")`);
+
+  // VALIDAR
+  const VA = `while True:
+    try:
+        idade = int(input("Idade: "))
+        break
+    except ValueError:
+        print("Ops! Digite um número inteiro.")
+print(f"Você tem {idade} anos.")`;
+  pintaCod($("#vCod"), VA);
+  const vRoda = () => aoVivo("v", VA, $("#vOut"), () => confete($("#validar")));
+  $("#vVai").onclick = vRoda;
+  Deck.on("validar", { entra: vRoda });
+
+  // RAISE
+  const RA = `def sacar(saldo, valor):
+    if valor > saldo:
+        raise ValueError("saldo insuficiente")
+    return saldo - valor
+
+
+try:
+    novo = sacar(100, float(input("Sacar: R$ ")))
+    print(f"Saldo agora: R$ {novo}")
+except ValueError as erro:
+    print(f"Não deu: {erro}")`;
+  pintaCod($("#rCod"), RA);
+  const rRoda = () => aoVivo("r", RA, $("#rOut"));
+  $("#rVai").onclick = rRoda;
+  Deck.on("raise", { entra: rRoda });
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hlN = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hlN ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); aprovado = null; numera(); } });
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(), n = k + 1; if (!s) return; let m;
+      if (/^try\s*:/.test(s)) qs.push({ k, q: `O que o try da linha ${n} faz?`, ops: ["Tenta rodar o bloco; se der erro, vai para o except", "Repete o bloco até dar certo", "Ignora o bloco", "Apaga os erros do código"], c: 0 });
+      else if ((m = s.match(/^except\s+(\w+)/))) qs.push({ k, q: `Quando o bloco do except da linha ${n} roda?`, ops: [`Quando acontece um ${m[1]} no try`, "Sempre, depois do try", "Nunca", "Antes do try"], c: 0 });
+      else if (/^else\s*:/.test(s) && L.some(x => /^\s*try\s*:/.test(x))) qs.push({ k, q: `No try, quando o else da linha ${n} roda?`, ops: ["Quando o try não deu erro", "Quando o try deu erro", "Sempre", "Nunca"], c: 0 });
+      else if (/^finally\s*:/.test(s)) qs.push({ k, q: `Quando o finally da linha ${n} roda?`, ops: ["Sempre, com erro ou sem erro", "Só quando dá erro", "Só quando não dá erro", "Nunca"], c: 0 });
+      else if (/^raise\b/.test(s)) qs.push({ k, q: `O que o raise da linha ${n} faz?`, ops: ["Provoca um erro de propósito", "Corrige o erro", "Mostra um texto sem erro", "Repete a função"], c: 0 });
+      else if (/^def\s+(\w+)/.test(s)) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Cria a função ${s.match(/^def\s+(\w+)/)[1]}`, "Chama a função", "Apaga a função", "Mostra um texto"], c: 0 });
+      else if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((-?\d+)\s*,\s*(-?\d+)\s*(?:,\s*(-?\d+))?\)/))) { const a = +m[2]; qs.push({ k, q: `Na linha ${n}, qual é o primeiro valor de ${m[1]}?`, ops: [String(a), String(a - 1), String(a + 1), m[3]], c: 0 }); }
+      else if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((\d+)\)/))) qs.push({ k, q: `Quantas vezes o laço da linha ${n} repete?`, ops: [m[2], String(+m[2] + 1), String(+m[2] - 1), "Infinitas"], c: 0 });
+      else if (/^while\b/.test(s)) qs.push({ k, q: `O while da linha ${n} repete enquanto a condição for…`, ops: ["True", "False", "Igual a zero", "Um texto"], c: 0 });
+      else if (/^(if|elif)\b/.test(s)) qs.push({ k, q: `Quando o bloco embaixo da linha ${n} é executado?`, ops: ["Quando a condição da linha é True", "Quando a condição da linha é False", "Sempre", "Nunca"], c: 0 });
+      else if (/^\s+/.test(l) && /^print\(/.test(s)) qs.push({ k, q: `Por que a linha ${n} começa com espaços (recuo)?`, ops: ["Porque faz parte do bloco acima e vai se repetir", "Só para ficar bonito", "Para virar comentário", "Para o Python ler mais rápido"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*\+=\s*1$/))) qs.push({ k, q: `${m[1]} += 1 dentro do laço funciona como…`, ops: ["Um contador", "Um acumulador de notas", "Uma comparação", "Um erro"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${n}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${n}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Comparação"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
   }
-  $("#dRoda").onclick = async () => {
-    const out = $("#dOut"), id = ++dId; out.innerHTML = "";
-    const base = ioEm(out);
-    const io = { print: (t, e = "\n") => { if (id === dId) base.print(t, e); }, input: p => base.input(p) };
-    try { await roda(VS[dSel][2], io); if (id === dId && dSel === 0) confete($("#pratica")); } catch (e) { if (id === dId) out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
-  };
-  Deck.on("pratica", { entra() { dMostra(2); } });
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    const io = ioEm(outC), io2 = { ...io, print: (t, e) => { io.print(t, e); while (outC.childNodes.length > 40) outC.firstChild.remove(); } };
+    try { await roda(ta.value, io2); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", traceHTML(e)); numera(e.linha ? e.linha - 1 : -1); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+  // DESAFIO: calculadora que não quebra
+  const JOGO = `# Calculadora que não quebra
+tentativas_erradas = 0
+while True:
+    try:
+        a = float(input("Dividendo: "))
+        b = float(input("Divisor: "))
+        resultado = a / b
+        break
+    except ValueError:
+        print("Isso não é número!")
+        tentativas_erradas += 1
+    except ZeroDivisionError:
+        print("Não dá para dividir por zero!")
+        tentativas_erradas += 1
+print(f"Resultado: {resultado}")
+print(f"Tentativas erradas: {tentativas_erradas}")`;
+  const jogo = () => aoVivo("d", JOGO, $("#dOut"), () => confete($("#pratica")));
+  $("#dVai").onclick = jogo;
+  pintaCod($("#fResp"), JOGO);
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
 
   // Quiz relâmpago
   const QS = [
-    ["Quem criou o Git, em 2005?", ["Bill Gates", "Linus Torvalds", "Guido van Rossum", "Mark Zuckerberg"], 1, "Linus criou o Git para cuidar do código do Linux."],
-    ["Qual comando transforma a pasta em repositório?", ["git log", "git add", "git init", "git status"], 2, "O init cria a pasta escondida .git."],
-    ["Qual comando mostra o que mudou e o que está preparado?", ["git status", "git commit", "git config", "git init"], 0, "No DEV CODE, é a aba Alterações."],
-    ["Qual é a melhor mensagem de commit?", ["coisas", "Corrige cálculo da média", "versão final 2", "aaaa"], 1, "Verbo + o que mudou."],
-    ["No DEV CODE, onde você vê o git log?", ["Aba Histórico", "Aba Alterações", "No terminal", "No requirements.txt"], 0, "O Histórico mostra mensagem, autor e data de cada commit."]
+    ["Qual erro aparece em int(\"oi\")?", ["IndexError", "ValueError", "NameError", "TypeError"], 1, "O valor \"oi\" não vira número."],
+    ["Esqueceu os dois-pontos no if. Que erro é?", ["SyntaxError", "ValueError", "ZeroDivisionError", "IndexError"], 0, "Erro de escrita: o Python nem começa a rodar."],
+    ["Quando o finally roda?", ["Só sem erro", "Só com erro", "Sempre", "Nunca"], 2, "Com erro ou sem erro, o finally roda."],
+    ["O que o break faz no while True + try?", ["Para o laço quando a entrada deu certo", "Provoca um erro", "Repete o try", "Apaga a variável"], 0, "Ele só é alcançado se a linha de cima não deu erro."],
+    ["Para que serve o raise?", ["Esconder erros", "Provocar um erro de propósito", "Corrigir a sintaxe", "Repetir a função"], 1, "Ex.: raise ValueError(\"saldo insuficiente\")."]
   ];
   let qi = 0, pts = 0; const R = $("#relampago");
   function rl() {
