@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 585">
+<g transform="translate(500 70)">
+<rect x="0" y="40" width="420" height="440" fill="#fff" stroke="#111214" stroke-width="6"/>
+<rect x="0" y="40" width="420" height="80" fill="#D7141D" stroke="#111214" stroke-width="6"/>
+<path d="M0 40 q35 40 70 0 q35 40 70 0 q35 40 70 0 q35 40 70 0 q35 40 70 0 q35 40 70 0" fill="#F0F0EC" stroke="#111214" stroke-width="6"/>
+<g font-family="monospace" font-size="28" font-weight="700" fill="#111214"><text x="40" y="200">1. Pão de queijo</text><text x="40" y="260">2. Suco</text><text x="40" y="320">3. Coxinha</text><text x="40" y="380">4. Bolo</text></g>
+<g font-family="monospace" font-size="28" font-weight="700" fill="#0A8A94" text-anchor="end"><text x="390" y="200">4.5</text><text x="390" y="260">6.0</text><text x="390" y="320">7.0</text><text x="390" y="380">5.5</text></g>
+<line x1="40" y1="420" x2="380" y2="420" stroke="#111214" stroke-width="4" stroke-dasharray="10 8"/>
+</g>
+<g transform="translate(330 330)"><path d="M0 0 h120 l-14 140 h-92 z" fill="#C26A00" stroke="#111214" stroke-width="6" stroke-linejoin="round"/><rect x="-8" y="-16" width="136" height="20" fill="#111214"/><path d="M78 -16 l26 -70" stroke="#D7141D" stroke-width="10" stroke-linecap="round"/></g>
+</svg>

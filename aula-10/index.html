@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 10 — Projeto final: Cantina da escola</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
+  .code { font-variant-ligatures:none; }
+  .cab .tit { margin-top:24px; }
+  .img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 18s ease-out both; }
+  .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  .fallback { background:linear-gradient(135deg, var(--acento2), var(--papel2)); }
+  .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
+  .btn:hover { background:var(--acento); transform:translateY(-3px); }
+  .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
+  .btn[disabled] { opacity:.35; pointer-events:none; }
+  @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50% { transform:scale(1.04); } }
+  @keyframes popin { from { opacity:0; transform:scale(.7); } }
+  canvas.confete { position:absolute; inset:0; pointer-events:none; z-index:20; }
+  .k { color:#C7254E; } .s { color:#2E7D32; } .f { color:#1565C0; } .n { color:#E65100; }
+  .code .k { color:#ff7aa2; } .code .s { color:#8fe388; } .code .f { color:#7cc4ff; } .code .n { color:#ffb454; } .code .cm { color:#9aa0a6; }
+  .rot { display:block; font:700 15px/1 var(--mono); letter-spacing:.2em; color:var(--cinza); margin-bottom:10px; }
+  input.cx-in { all:unset; box-sizing:border-box; font:600 32px/1 var(--mono); padding:12px 16px; background:#fff; border:3px solid var(--tinta); }
+  .tg { all:unset; cursor:pointer; font:700 20px/1 var(--mono); padding:14px 18px; border:3px solid var(--tinta); background:#fff; text-align:center; transition:.2s var(--ease); }
+  .tg.on { background:var(--tinta); color:var(--papel); }
+  .vivo { white-space:pre; }
+  .vivo .ln { display:block; padding:0 10px; margin:0 -10px; transition:.25s; }
+  .vivo .ln.on { background:rgba(10,138,148,.5); }
+  .caixa { width:200px; border:3px solid var(--frio); background:#fff; box-shadow:var(--sombra); }
+  .caixa .et { background:var(--frio); color:#fff; font:700 20px/1 var(--mono); padding:10px 12px; }
+  .caixa .vl { font:600 40px/1.2 var(--mono); padding:18px 12px; text-align:center; }
+  .console { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 22px; white-space:pre-wrap; overflow:hidden; box-sizing:border-box; }
+  .console input { all:unset; border-bottom:2px solid #ffb454; min-width:120px; font:inherit; color:#ffb454; }
+  .console .r { color:#ff6b6b; } .console .c { color:#9aa0a6; }
+
+  /* IMPACTO */
+  .impacto h1 { left:96px; top:220px; width:1400px; font-size:140px; }
+  .impacto h1 > span { display:block; line-height:1.04; }
+  .impacto .rodape { left:96px; top:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+
+  /* ROTEIRO */
+  #roteiro .lista { left:96px; top:290px; width:820px; }
+  #roteiro .lista li { font-size:30px; }
+  #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
+  /* QUIZ */
+  .quiz .pergunta { left:96px; top:270px; width:1408px; font:800 44px/1.2 var(--txt); }
+  .quiz .pergunta code { font:700 40px/1 var(--mono); background:var(--branco); padding:4px 12px; }
+  .quiz .ops { left:96px; top:420px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .op { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:22px 26px; font:600 26px/1.3 var(--txt); display:flex; gap:18px; align-items:center; box-shadow:var(--sombra); transition:.3s var(--ease); }
+  .op:hover { border-color:var(--tinta); transform:translateY(-4px); }
+  .op .l { flex:none; width:48px; height:48px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:700 22px/1 var(--mono); }
+  .op code { font:600 26px/1.3 var(--mono); white-space:pre; }
+  .op.certa { border-color:var(--ok); background:#E3F5EA; animation:pulsa .6s var(--mola); }
+  .op.certa .l { background:var(--ok); }
+  .op.errada { border-color:var(--acento); background:var(--acento2); animation:treme .35s linear 2; }
+  .op.errada .l { background:var(--acento); }
+  .quiz.resp .op:not(.certa):not(.errada) { opacity:.4; }
+  .quiz .expl { left:96px; top:770px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(12px); transition:.5s var(--ease); }
+  .quiz.resp .expl { opacity:1; transform:none; }
+  .quiz .selo-quiz { left:1300px; top:120px; font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--papel); background:var(--acento); padding:12px 18px; transform:rotate(4deg); }
+  .quizc .pergunta { font-size:36px; }
+  .quizc .code { left:96px; top:340px; width:660px; font-size:26px; }
+  .quizc .ops { left:820px; top:340px; width:684px; grid-template-columns:1fr; gap:14px; }
+  .quizc .op { padding:16px 22px; }
+  /* CÉLULA COM PERGUNTA */
+  #terminal .cel { left:96px; top:270px; width:940px; background:#fff; border:1.5px solid #ddd; border-radius:8px; box-shadow:var(--sombra); padding:18px 24px 18px 80px; }
+  #terminal .play2 { all:unset; cursor:pointer; position:absolute; left:22px; top:20px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; font:700 22px/1 var(--txt); color:#fff; background:#D10A0A; transition:.25s var(--mola); }
+  #terminal .play2:hover { transform:scale(1.12); }
+  #terminal .cel-ed { display:flex; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; }
+  #terminal .nums { padding:12px 10px; font:500 21px/1.5 var(--mono); color:#999; text-align:right; white-space:pre; user-select:none; }
+  #terminal .nums .hl { color:#D10A0A; font-weight:800; }
+  #terminal textarea { all:unset; flex:1; min-height:110px; padding:12px 12px; font:500 21px/1.5 var(--mono); color:#1f2328; white-space:pre; caret-color:#D10A0A; tab-size:4; }
+  #terminal .cel-out { margin-top:12px; font:500 19px/1.45 var(--mono); color:#222; min-height:90px; max-height:330px; overflow:hidden; white-space:pre-wrap; }
+  #terminal .cel-out .c { color:#999; } #terminal .cel-out .r { color:#D10A0A; }
+  #terminal .cel-out input { all:unset; border-bottom:2px solid #D10A0A; min-width:200px; font:inherit; }
+  #terminal .modal { left:300px; top:240px; width:780px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 30px 80px -20px rgba(0,0,0,.45); padding:14px; display:none; z-index:10; }
+  #terminal .modal.on { display:block; animation:popin .4s var(--mola); }
+  #terminal .m-tit { text-align:center; font:600 17px/1.4 var(--txt); color:#333; margin-bottom:10px; }
+  #terminal .m-q { border:2px solid #D10A0A; border-radius:4px; padding:12px 14px; font:500 20px/1.4 var(--txt); color:#333; margin-bottom:8px; }
+  #terminal .m-ops button { all:unset; cursor:pointer; display:block; width:calc(100% - 28px); padding:10px 14px; font:500 20px/1.3 var(--txt); border-radius:4px; }
+  #terminal .m-ops button:hover { background:#D10A0A; color:#fff; }
+  #terminal .m-ops button.certa { background:var(--ok); color:#fff; } #terminal .m-ops button.errada { background:var(--acento2); }
+  #terminal .m-msg { font:700 19px/1.4 var(--txt); padding:8px 14px 2px; min-height:28px; }
+  #terminal .dicas { left:1090px; top:270px; width:414px; }
+  #terminal .dicas p { font:700 22px/1.3 var(--txt); margin:0 0 8px; }
+  #terminal .dicas .lista li { font-size:21px; }
+  .toast { position:absolute; left:50%; top:830px; transform:translateX(-50%); background:var(--tinta); color:var(--papel); font:700 20px/1 var(--mono); padding:16px 22px; z-index:30; }
+
+  /* RELÂMPAGO */
+  #relampago .barra { left:96px; top:250px; width:1408px; height:10px; background:var(--papel2); }
+  #relampago .barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .5s var(--ease); }
+  #relampago .pts { left:1300px; top:140px; font:400 80px/1 var(--tit); color:var(--acento); text-align:right; width:204px; }
+  #relampago .pergunta { top:300px; } #relampago .ops { top:440px; } #relampago .expl { top:760px; }
+  #relampago .fimq { left:96px; top:340px; width:1408px; text-align:center; display:none; }
+  #relampago .fimq b { display:block; font:400 220px/1 var(--tit); color:var(--acento); }
+  #relampago .fimq p { font:600 36px/1.3 var(--txt); }
+
+  /* RECAP / FIM */
+  #recap .grade3 { left:96px; top:300px; width:1408px; }
+  #recap .card { background:var(--branco); }
+  #recap .card > b { font:400 80px/1 var(--tit); color:var(--acento); }
+  #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
+  #fim h1 { left:96px; top:260px; }
+  #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+  /* CAPA */
+  #capa .olho { left:96px; top:250px; font:700 20px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:580px; width:470px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:770px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+  #capa h1 span + span { margin-top:36px; }
+  .console, .code, pre, code, .tb { font-variant-ligatures:none; }
+  #pratica .passos-d { left:96px; top:270px; width:690px; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  #pratica .passos-d li { display:flex; gap:18px; align-items:center; background:var(--branco); padding:12px 20px; box-shadow:var(--sombra); border-left:6px solid var(--acento); }
+  #pratica .passos-d li > b { flex:none; width:42px; height:42px; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 28px/1 var(--tit); }
+  #pratica .passos-d span { font:500 19px/1.35 var(--txt); }
+  #pratica .sim { left:830px; top:270px; width:674px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #pratica .sim .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; }
+  #pratica .sim .topo button { all:unset; cursor:pointer; background:var(--acento); padding:10px 14px; letter-spacing:.1em; }
+  #pratica .sim .console { margin:16px 16px 10px; height:380px; font-size:19px; display:flex; flex-direction:column; justify-content:flex-end; }
+  #pratica .sim .arq { margin:0 16px 12px; background:var(--papel); border-left:6px solid var(--ambar); padding:10px 14px; font:500 17px/1.4 var(--mono); height:96px; overflow:hidden; white-space:pre-wrap; }
+  #pratica .sim .arq b { color:var(--ambar); }
+  #pratica .sim p { margin:0 22px 14px; font:500 17px/1.35 var(--txt); color:var(--tinta2); }
+  #pratica .ver { all:unset; position:absolute; cursor:pointer; left:830px; top:820px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #pratica .ver:hover { color:var(--acento); }
+  #pratica .resp { left:96px; top:140px; width:1408px; font-size:18px; line-height:1.3; display:none; z-index:5; box-sizing:border-box; padding:18px 24px; }
+  #pratica .resp.on { display:block; }
+  #roteiro .lista li { font-size:28px; }
+  #roteiro .relogio { left:980px; top:300px; width:524px; height:400px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); display:grid; place-items:center; overflow:hidden; }
+  #roteiro .relogio img { width:110%; }
+  .console .r, .tbx .r { color:#ff6b6b; }
+  .dica-b { font:600 24px/1.4 var(--txt); color:var(--tinta); }
+  .fx { left:930px; top:270px; width:574px; display:flex; flex-direction:column; gap:14px; }
+  .fx .perg { margin:0; font:700 26px/1.3 var(--txt); }
+  .fx .bts { display:flex; gap:12px; }
+  .fx .tg { font-size:22px; }
+  .fx .console { height:230px; font-size:19px; margin:0; }
+  .fx .msg { margin:0; font:600 22px/1.4 var(--txt); color:var(--tinta2); }
+  .fx .btn { align-self:flex-start; }
+  /* GANCHO APP */
+  #gancho .app { left:96px; top:270px; width:860px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); }
+  #gancho .app .topo, #pratica .sim .topo { background:var(--tinta); color:var(--papel); font:700 18px/1 var(--mono); letter-spacing:.2em; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+  #gancho .app .topo button { all:unset; cursor:pointer; background:var(--acento); padding:10px 14px; letter-spacing:.1em; }
+  #gancho .app .console { margin:14px; height:440px; font-size:19px; }
+  #gancho .lado { left:1010px; top:270px; width:494px; }
+  #gancho .lado .perg { font:700 28px/1.3 var(--txt); margin:0 0 16px; }
+  #gancho .lado .lista li { font-size:23px; }
+  #gancho .lado .msg { font:600 23px/1.4 var(--txt); color:var(--tinta2); margin-top:20px; }
+
+  /* FERRAMENTAS */
+  #ferramentas .ferr { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  #ferramentas .fr { all:unset; cursor:pointer; background:#fff; box-shadow:var(--sombra); border-top:6px solid var(--frio); padding:16px; height:200px; box-sizing:border-box; display:flex; flex-direction:column; gap:6px; transition:.3s var(--ease); }
+  #ferramentas .fr:hover { transform:translateY(-4px); }
+  #ferramentas .fr .ic { font-size:34px; line-height:1; }
+  #ferramentas .fr b { font:800 22px/1.2 var(--txt); }
+  #ferramentas .fr small { font:600 16px/1 var(--mono); color:var(--cinza); }
+  #ferramentas .fr pre { display:none; margin:0; background:#0E1113; color:#E8EAE3; font:500 15px/1.4 var(--mono); padding:10px 12px; white-space:pre; overflow:hidden; }
+  #ferramentas .fr.on { border-top-color:var(--acento); }
+  #ferramentas .fr.on .ic, #ferramentas .fr.on small { display:none; }
+  #ferramentas .fr.on pre { display:block; }
+  #ferramentas .dica-b { left:96px; top:730px; width:1408px; }
+
+  /* PLANEJAR (reusa .ct) */
+  #planejar .cls { left:96px; top:270px; width:900px; display:flex; flex-direction:column; gap:12px; }
+  .ct { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#fff; border:3px solid var(--linha); padding:10px 14px; transition:.25s var(--ease); }
+  .ct code { flex:1; font:600 22px/1.2 var(--txt); }
+  .ct button { all:unset; cursor:pointer; width:54px; height:46px; display:grid; place-items:center; font-size:24px; border:2px solid var(--tinta); }
+  .ct button:hover { background:var(--papel2); }
+  .ct small { font:700 17px/1.2 var(--mono); color:var(--ok); }
+  .ct.ok { border-color:var(--ok); background:#E3F5EA; }
+  .ct.no { border-color:var(--acento); animation:treme .3s linear 2; }
+  .leg { left:1040px; top:270px; width:464px; }
+  .leg p { font:500 22px/1.4 var(--txt); margin:0 0 14px; background:#fff; padding:14px 16px; box-shadow:var(--sombra); }
+  .leg .plac { font:400 80px/1 var(--tit); color:var(--acento); background:none; box-shadow:none; padding:0; }
+
+  /* FLUXOGRAMA */
+  #fluxo .fl { position:absolute; inset:0; }
+  #fluxo .nb { position:absolute; width:180px; height:80px; display:grid; place-items:center; text-align:center; background:#fff; border:3px solid var(--tinta); font:700 22px/1.2 var(--txt); box-shadow:var(--sombra); z-index:2; }
+  #fluxo .nb.term { border-radius:40px; background:var(--tinta); color:var(--papel); }
+  #fluxo .nb.proc { width:236px; }
+  #fluxo .nb.es { width:236px; transform:skewX(-12deg); }
+  #fluxo .nb.dec { width:140px; height:140px; transform:rotate(45deg); background:#FFF3C4; }
+  #fluxo .nb.dec span { transform:rotate(-45deg); font-size:20px; }
+  #fluxo .nb.pq { width:240px; height:180px; }
+  #fluxo .nb.pq small { font:500 18px/1.2 var(--txt); }
+  #fluxo .nb.dec.on, #fluxo .nb.dec[data-s].on { transform:rotate(45deg); }
+  #fluxo .setas { position:absolute; left:0; top:0; width:1600px; height:900px; z-index:1; }
+  #fluxo .setas .volta { stroke:var(--acento); stroke-dasharray:10 8; }
+
+  /* ETAPAS */
+  .tabs { display:flex; gap:10px; }
+  .tabs .tg.on { background:var(--tinta); color:var(--papel); }
+  #etapas .tabs { left:96px; top:262px; }
+  #etapas .e-tit { left:440px; top:270px; width:1064px; font:500 24px/1.3 var(--txt); margin:0; }
+  #etapas .code { left:96px; top:340px; width:840px; height:450px; font-size:17px; line-height:1.45; padding:18px 22px; box-sizing:border-box; overflow:hidden; }
+  #etapas .fx { left:980px; top:340px; width:524px; }
+  #etapas .fx .console { height:370px; font-size:15px; }
+
+  /* DEPURAR */
+  #depurar .tabs { left:96px; top:262px; }
+  #depurar .code { left:96px; top:340px; width:760px; font-size:21px; padding:20px 24px; box-sizing:border-box; }
+  #depurar .console { left:96px; top:560px; width:760px; height:220px; font-size:18px; }
+  #depurar .bfix { left:910px; top:340px; width:594px; display:flex; flex-direction:column; gap:12px; }
+  #depurar .bfix .perg { margin:0; font:700 24px/1.3 var(--txt); }
+  #depurar #bOps { display:flex; flex-direction:column; gap:10px; }
+  #depurar .op { padding:12px 18px; }
+  #depurar .op code { font-size:21px; }
+  #depurar .op .l { width:40px; height:40px; font-size:18px; }
+  #depurar .msg { margin:0; font:600 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* TESTES */
+  #testes .casos { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #testes .leg { left:96px; top:650px; width:1408px; display:flex; align-items:center; gap:30px; }
+  #testes .leg p { margin:0; }
+  #testes .cs { display:grid; grid-template-columns:1fr auto; gap:4px 14px; background:#fff; border:3px solid var(--linha); padding:8px 14px; transition:.25s; }
+  #testes .cs-t b { display:block; font:700 21px/1.2 var(--txt); }
+  #testes .cs-t small { font:500 15px/1.2 var(--mono); color:var(--cinza); }
+  #testes .cs button { all:unset; cursor:pointer; align-self:center; padding:10px 14px; font:700 16px/1 var(--mono); background:var(--tinta); color:var(--papel); }
+  #testes .cs-o { grid-column:1 / -1; margin:0; font:600 16px/1.2 var(--mono); color:var(--tinta2); white-space:pre-wrap; }
+  #testes .cs-o:empty { display:none; }
+  #testes .cs.ok { border-color:var(--ok); background:#E3F5EA; }
+
+  /* REQUISITOS */
+  #requisitos .reqs { left:96px; top:270px; width:1100px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #requisitos .rq { all:unset; cursor:pointer; display:flex; align-items:center; gap:16px; background:#fff; box-shadow:var(--sombra); padding:18px 20px; font:600 23px/1.3 var(--txt); transition:.25s var(--ease); }
+  #requisitos .rq i { flex:none; width:34px; height:34px; border:3px solid var(--tinta); display:grid; place-items:center; font-style:normal; }
+  #requisitos .rq.on { background:#E3F5EA; }
+  #requisitos .rq.on i { background:var(--ok); border-color:var(--ok); }
+  #requisitos .rq.on i::after { content:"✓"; color:#fff; font:800 22px/1 var(--txt); }
+  #requisitos .plac-g { left:1260px; top:300px; font:400 140px/1 var(--tit); color:var(--acento); margin:0; }
+
+  /* RUBRICA */
+  #rubrica .rub { left:96px; top:270px; width:1408px; border-collapse:collapse; background:#fff; box-shadow:var(--sombra); }
+  #rubrica .rub th { background:var(--tinta); color:var(--papel); font:700 21px/1.2 var(--txt); padding:16px; text-align:left; }
+  #rubrica .rub td { border-bottom:2px solid var(--linha); padding:18px 16px; font:500 21px/1.35 var(--txt); vertical-align:top; }
+  #rubrica .rub td:first-child { width:220px; }
+
+  /* APRESENTAR */
+  #apresentar .grade4 { left:96px; top:290px; width:1408px; }
+  #apresentar .card { background:#fff; }
+  #apresentar .card > b { font:400 72px/1 var(--tit); color:var(--acento); }
+  #apresentar .card p { font:500 22px/1.4 var(--txt); }
+
+  /* PROJETO */
+  #pratica .resp { column-count:2; column-gap:40px; font-size:16px; line-height:1.35; }
+  #pratica .sim .console { display:block; }
+  code, pre, .console { font-variant-ligatures:none; }
+</style>
+</head>
+<body data-titulo="Lógica de Programação · Aula 10" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px;animation:none" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 10 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>PROJETO FINAL:</span><span class="en destaque" style="--d:380">CANTINA DA ESCOLA</span></h1>
+    <p class="sub en" style="--d:600">Um programa de verdade, com menu, que junta tudo o que você aprendeu.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; Opção: 2</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="Faça o pedido">
+    <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Faça seu pedido!</h2></header>
+    <div class="app en" style="--d:200" data-sem-clique>
+      <div class="topo"><span>🍽️ CANTINA DA ESCOLA</span><button id="gDeNovo">↺ RECOMEÇAR</button></div>
+      <pre class="console" id="gOut"></pre>
+    </div>
+    <div class="lado en" style="--d:350">
+      <p class="perg">Esse é o programa que <b>você</b> vai fazer hoje.</p>
+      <ul class="lista">
+        <li>Digite <b>1</b> para ver o cardápio</li>
+        <li><b>2</b> e o número do item para pedir</li>
+        <li><b>3</b> para ver o total</li>
+        <li>Tente quebrar: digite letras!</li>
+      </ul>
+      <p class="msg">Passe de <b>R$ 30</b> e ganhe 10% de desconto. 🎁</p>
+    </div>
+  </section>
+
+  <!-- 3 IMPACTO 1 -->
+  <section class="slide impacto" id="impacto1" data-nome="Você já sabe">
+    <h1 class="mega"><span class="en">Você já aprendeu</span><span class="en" style="--d:200">tudo o que precisa</span><span class="en destaque" style="--d:400">para fazer isso.</span></h1>
+    <p class="rodape" data-s="1" style="top:760px">Hoje não tem conteúdo novo: é hora de <b>juntar as peças</b>.</p>
+  </section>
+
+  <!-- 4 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="O que vamos fazer">
+    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos fazer hoje</h2></header>
+    <ul class="lista">
+      <li data-s="1">Abrir a caixa de ferramentas</li>
+      <li data-s="2">Planejar antes de programar</li>
+      <li data-s="3">Construir em 5 etapas, testando cada uma</li>
+      <li data-s="4">Caçar erros como um detetive</li>
+      <li data-s="5">Testar como um usuário bagunceiro</li>
+      <li data-s="6">Apresentar para a turma</li>
+    </ul>
+    <div class="relogio zoom" style="--d:300"><img src="img/capa.svg" alt=""></div>
+  </section>
+
+  <!-- 5 FERRAMENTAS -->
+  <section class="slide" id="ferramentas" data-nome="Caixa de ferramentas">
+    <header class="cab"><span class="cod">// 05 · revisão</span><h2 class="tit enx">Sua caixa de ferramentas</h2></header>
+    <div class="ferr en" style="--d:150" id="frLista" data-sem-clique></div>
+    <p class="dica-b en" style="--d:300" id="frMsg">Clique em cada ferramenta para ver onde ela aparece na cantina.</p>
+  </section>
+
+  <!-- 6 PLANEJAR -->
+  <section class="slide" id="planejar" data-nome="Planejar">
+    <header class="cab"><span class="cod">// 06 · planejar</span><h2 class="tit enx">Entrada, processamento ou saída?</h2></header>
+    <div class="cls en" style="--d:150" id="pLista" data-sem-clique></div>
+    <div class="leg en" style="--d:300">
+      <p><b>⌨️ Entrada</b> — o que o programa <b>recebe</b> (input).</p>
+      <p><b>⚙️ Processamento</b> — as <b>contas e decisões</b>.</p>
+      <p><b>🖥️ Saída</b> — o que ele <b>mostra</b> (print).</p>
+      <p class="plac" id="pPlac">0/6</p>
+    </div>
+  </section>
+
+  <!-- 7 FLUXOGRAMA -->
+  <section class="slide" id="fluxo" data-nome="Fluxograma do menu">
+    <header class="cab"><span class="cod">// 07 · fluxograma</span><h2 class="tit enx">O desenho do menu</h2></header>
+    <div class="fl">
+      <div class="nb term" data-s="1" style="left:96px;top:300px">Início</div>
+      <div class="nb proc" data-s="2" style="left:330px;top:300px">Mostra o menu</div>
+      <div class="nb es" data-s="3" style="left:620px;top:300px">Lê a opção</div>
+      <div class="nb dec" data-s="4" style="left:920px;top:270px"><span>Qual opção?</span></div>
+      <div class="nb proc pq" data-s="5" style="left:1240px;top:250px">1 · 2 · 3 · 4<br><small>faz a ação</small></div>
+      <div class="nb term" data-s="6" style="left:900px;top:600px">0 → Fim</div>
+      <svg class="setas" viewBox="0 0 1600 900" data-s="1">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111214"/></marker></defs>
+        <g stroke="#111214" stroke-width="4" fill="none" marker-end="url(#ar)">
+          <path d="M276 340 H326"/><path d="M566 340 H616"/><path d="M856 340 H886"/><path d="M1094 340 H1236"/>
+          <path d="M990 444 V594"/><path class="volta" d="M1360 432 V520 H448 V386"/>
+        </g>
+        <text x="1130" y="325" font-family="JetBrains Mono, monospace" font-size="20" fill="#111214">1–4</text>
+        <text x="1004" y="560" font-family="JetBrains Mono, monospace" font-size="20" fill="#111214">0</text>
+        <text x="560" y="552" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#D7141D">while True: volta para o menu</text>
+      </svg>
+    </div>
+    <p class="dica-b" data-s="6" style="left:96px;top:720px;width:1408px">O caminho que <b>volta</b> é o <b>while True</b>. A saída pelo <b>0</b> é o <b>break</b>.</p>
+  </section>
+
+  <!-- 8 QUIZ 1 -->
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 1/3</div>
+    <p class="pergunta en" style="--d:150">O que faz o menu aparecer de novo até a pessoa escolher sair?</p>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>if opcao == 0:</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>while True: … break</code></button>
+      <button class="op"><span class="l">C</span><code>for i in range(5):</code></button>
+      <button class="op"><span class="l">D</span><code>def menu():</code></button>
+    </div>
+    <p class="expl">✅ O <b>while True</b> repete sem parar; o <b>break</b> na opção 0 é a única saída.</p>
+  </section>
+
+  <!-- 9 ETAPAS -->
+  <section class="slide" id="etapas" data-nome="5 etapas">
+    <header class="cab"><span class="cod">// 09 · construir</span><h2 class="tit enx">Construa em 5 etapas</h2></header>
+    <div class="tabs en" style="--d:100" id="eTabs" data-sem-clique></div>
+    <p class="e-tit en" style="--d:150" id="eTit"></p>
+<pre class="code vivo en" style="--d:200" id="eCod"></pre>
+    <div class="fx en" style="--d:250" data-sem-clique>
+      <pre class="console" id="eOut"></pre>
+      <button class="btn" id="eVai">▶ Testar esta etapa</button>
+    </div>
+  </section>
+
+  <!-- 10 QUIZ 2 -->
+  <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// 10 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 2/3</div>
+    <p class="pergunta en" style="--d:150">O pedido é <code>[1, 2]</code>. O que <code>calcular_total</code> devolve?</p>
+<pre class="code en" style="--d:250" id="q2Cod"></pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>11.5</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>13.0</code></button>
+      <button class="op"><span class="l">C</span><code>10.5</code></button>
+      <button class="op"><span class="l">D</span><code>Dá erro</code></button>
+    </div>
+    <p class="expl">✅ Posição 1 é o Suco (6.0) e a 2 é a Coxinha (7.0): 13.0. Não passa de 30, então sem desconto.</p>
+  </section>
+
+  <!-- 11 DEPURAR -->
+  <section class="slide" id="depurar" data-nome="Caçar erros">
+    <header class="cab"><span class="cod">// 11 · depurar</span><h2 class="tit enx">Seja um detetive de erros</h2></header>
+    <div class="tabs en" style="--d:100" id="bTabs" data-sem-clique></div>
+<pre class="code vivo en" style="--d:150" id="bCod"></pre>
+    <pre class="console en" style="--d:200" id="bOut"></pre>
+    <div class="bfix en" style="--d:250" data-sem-clique><p class="perg" id="bPerg"></p><div id="bOps"></div><p class="msg" id="bMsg"></p></div>
+  </section>
+
+  <!-- 12 TESTES -->
+  <section class="slide" id="testes" data-nome="Testes">
+    <header class="cab"><span class="cod">// 12 · testar</span><h2 class="tit enx">Teste como um usuário bagunceiro</h2></header>
+    <div class="casos en" style="--d:150" id="cLista" data-sem-clique></div>
+    <div class="leg en" style="--d:300"><p>Um programa só está pronto quando aguenta <b>tudo</b> o que a pessoa pode digitar.</p><p class="plac" id="cPlac">0/6</p></div>
+  </section>
+
+  <!-- 13 QUIZ 3 -->
+  <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// 13 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <div class="selo-quiz carimbo">QUIZ 3/3</div>
+    <p class="pergunta en" style="--d:150">O pedido deu <b>exatamente R$ 30</b>. Qual é o total?</p>
+<pre class="code en" style="--d:250"><span class="f">DESCONTO_MINIMO</span> = <span class="n">30</span>
+
+<span class="k">if</span> total &gt; DESCONTO_MINIMO:
+    total = total * <span class="n">0.9</span></pre>
+    <div class="ops en" style="--d:300">
+      <button class="op"><span class="l">A</span><code>27.0</code></button>
+      <button class="op" data-certa><span class="l">B</span><code>30.0</code></button>
+      <button class="op"><span class="l">C</span><code>33.0</code></button>
+      <button class="op"><span class="l">D</span><code>Dá erro</code></button>
+    </div>
+    <p class="expl">✅ <b>&gt;</b> é “maior que”: 30 não é maior que 30. Para incluir o 30, seria <b>&gt;=</b>.</p>
+  </section>
+
+  <!-- 14 REQUISITOS -->
+  <section class="slide" id="requisitos" data-nome="Requisitos">
+    <header class="cab"><span class="cod">// 14 · checklist</span><h2 class="tit enx">Seu projeto precisa ter</h2></header>
+    <div class="reqs en" style="--d:150" id="rLista" data-sem-clique></div>
+    <p class="plac-g en" style="--d:300" id="rPlac">0/8</p>
+  </section>
+
+  <!-- 15 RUBRICA -->
+  <section class="slide" id="rubrica" data-nome="Avaliação">
+    <header class="cab"><span class="cod">// 15 · avaliação</span><h2 class="tit enx">Como o projeto será avaliado</h2></header>
+    <table class="rub en" style="--d:150">
+      <tr><th>Critério</th><th>🌱 Começando</th><th>🌿 Quase lá</th><th>🌳 Pronto</th></tr>
+      <tr><td><b>Funciona</b></td><td>O menu abre, mas falta opção</td><td>Todas as opções, com algum erro</td><td>Tudo funciona, com e sem desconto</td></tr>
+      <tr><td><b>Organização</b></td><td>Tudo solto, nomes como x</td><td>Algumas funções e nomes claros</td><td>Funções, constantes e PEP 8</td></tr>
+      <tr><td><b>Blindagem</b></td><td>Quebra com letra</td><td>Protege o menu</td><td>Protege menu e item; avisa o que fazer</td></tr>
+      <tr><td><b>Apresentação</b></td><td>Só mostra rodando</td><td>Explica o que faz</td><td>Explica, mostra um erro que resolveu</td></tr>
+    </table>
+  </section>
+
+  <!-- 16 CÉLULA DEV CODE -->
+  <section class="slide" id="terminal" data-nome="Comece agora">
+    <header class="cab"><span class="cod">// 16 · mão no teclado</span><h2 class="tit enx">Comece pela etapa 1</h2></header>
+    <div class="cel en" style="--d:200" data-sem-clique>
+      <button class="play2" id="celPlay" title="Executar célula">▷</button>
+      <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false"></textarea></div>
+      <div class="cel-out" id="celOut"><span class="c">[ ] ainda não executada</span></div>
+    </div>
+    <div class="modal" id="celModal" data-sem-clique>
+      <div class="m-tit">🎓 DEV CODE — responda para executar (aula.ipynb)</div>
+      <div class="m-q" id="mQ"></div>
+      <div class="m-ops" id="mOps"></div>
+      <div class="m-msg" id="mMsg"></div>
+    </div>
+    <div class="dicas enr" style="--d:300">
+      <p>Antes de seguir:</p>
+      <ul class="lista">
+        <li>Rode e confira o cardápio</li>
+        <li>Troque os produtos pelos da sua cantina</li>
+        <li>Acrescente um 5º item nas duas listas</li>
+        <li>Tire um preço só de PRECOS: qual erro?</li>
+        <li>Deu certo? Passe para a etapa 2</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 17 DESAFIO -->
+  <section class="slide" id="pratica" data-nome="O projeto">
+    <header class="cab"><span class="cod">// 17 · projeto</span><h2 class="tit enx">Projeto: Cantina da escola</h2></header>
+    <ol class="passos-d">
+      <li data-s="1"><b>1</b><span>Célula com <b># Cantina da escola</b>, as listas <b>NOMES</b> e <b>PRECOS</b> e a função <b>mostrar_cardapio()</b>.</span></li>
+      <li data-s="2"><b>2</b><span>Menu com <b>while True</b>: opção 1 mostra o cardápio, 0 sai com <b>break</b>, outra → "Opção inválida."</span></li>
+      <li data-s="3"><b>3</b><span>Opção 2: pede o número do item e guarda na lista <b>pedido</b> com append.</span></li>
+      <li data-s="4"><b>4</b><span>Função <b>calcular_total(pedido)</b>; opção 3 mostra pedido e total; opção 4 remove o último com pop.</span></li>
+      <li data-s="5"><b>5</b><span>Blinde com <b>try/except ValueError</b> as entradas do menu e do item.</span></li>
+      <li data-s="6"><b>6</b><span>Chefão: <b>10% de desconto</b> acima de R$ 30 (constante DESCONTO_MINIMO).</span></li>
+    </ol>
+    <div class="sim enr" style="--d:300" data-sem-clique>
+      <div class="topo"><span>🍽️ TESTE AQUI</span><button id="dVai">▶ DE NOVO</button></div>
+      <div class="console" id="dOut"></div>
+      <p>Esta é a versão completa. A sua deve fazer o mesmo.</p>
+    </div>
+    <button class="ver" id="fVer" data-sem-clique>👁 mostrar resposta (professor)</button>
+<pre class="code resp vivo" id="fResp"></pre>
+  </section>
+
+  <!-- 18 APRESENTAÇÃO -->
+  <section class="slide" id="apresentar" data-nome="Apresentar">
+    <header class="cab"><span class="cod">// 18 · apresentar</span><h2 class="tit enx">Mostre para a turma</h2></header>
+    <div class="grade4">
+      <div class="card canto" data-s="1"><b>1</b><h3>O que faz</h3><p>Em uma frase: qual problema o seu programa resolve?</p></div>
+      <div class="card canto" data-s="2"><b>2</b><h3>Demonstre</h3><p>Rode ao vivo: faça um pedido e feche a conta.</p></div>
+      <div class="card canto" data-s="3"><b>3</b><h3>Mostre o código</h3><p>A função de que você mais se orgulha.</p></div>
+      <div class="card canto" data-s="4"><b>4</b><h3>Conte um erro</h3><p>Um erro que apareceu e como você resolveu.</p></div>
+    </div>
+  </section>
+
+  <!-- 19 RELÂMPAGO -->
+  <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
+    <header class="cab"><span class="cod">// 19 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <div class="pts" id="rlPts">0</div>
+    <div class="barra"><i id="rlBarra"></i></div>
+    <p class="pergunta" id="rlP"></p>
+    <div class="ops" id="rlOps"></div>
+    <p class="expl" id="rlE"></p>
+    <div class="fimq" id="rlFim"><b id="rlNota">0/5</b><p>Pedido fechado com sucesso! 🍽️</p><button class="btn" id="rlDeNovo">↺ Jogar de novo</button></div>
+  </section>
+
+  <!-- 20 RECAP -->
+  <section class="slide" id="recap" data-nome="Resumo do curso">
+    <header class="cab"><span class="cod">// 20 · o curso</span><h2 class="tit enx">O que você leva do curso</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b>01</b><p><b>Pensar antes</b>: entender o problema, separar entrada, processamento e saída, desenhar o fluxo.</p></div>
+      <div class="card canto pop" style="--d:250"><b>02</b><p><b>As peças</b>: variáveis, if, laços, listas e funções resolvem quase tudo.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p><b>Construir aos poucos</b>: etapa pequena, testa, corrige, segue. O erro é uma pista, não um fracasso.</p></div>
+    </div>
+  </section>
+
+  <!-- 21 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Parabéns!</span><br><span class="en destaque" style="--d:200" data-digita="você programa." data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:500">Obrigado pelas 10 aulas. Continue criando: cada programa novo é uma aula a mais.</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="py.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const parar = el => el.addEventListener("keydown", e => e.stopPropagation());
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const { roda, ioEm } = window.Py;
+
+  function confete(slide) {
+    const c = document.createElement("canvas"); c.className = "confete"; c.width = 1600; c.height = 900; slide.appendChild(c);
+    const x = c.getContext("2d"), cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#6B3FA0"];
+    const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
+    let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+  }
+  const hl = l => l.trim().startsWith("#") ? `<span class="cm">${esc(l)}</span>` : esc(l).replace(/("[^"]*"|'[^']*')|\b(if|elif|else|and|or|not|True|False|for|in|while|break|continue|def|return|try|except|finally|raise|as|None)\b|\b(print|input|int|float|str|type|range|len|ValueError|ZeroDivisionError|IndexError|NameError|TypeError|Exception)\b|\b(\d+\.?\d*)\b/g,
+    (m, s, k, f, n) => s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : f ? `<span class="f">${f}</span>` : `<span class="n">${n}</span>`);
+  const pintaCod = (pre, cod, on = -1) => pre.innerHTML = cod.split("\n").map((l, k) => `<span class="ln ${k === on ? "on" : ""}">${hl(l) || " "}</span>`).join("");
+  // roda e devolve o texto da saída (com end=)
+  async function saidaDe(codigo, entradas = [], limite) {
+    let buf = ""; const ins = [...entradas];
+    const io = { limite, print: (t, e = "\n") => buf += t + e, input: p => { const v = String(ins.shift() ?? ""); buf += p + v + "\n"; return Promise.resolve(v); } };
+    try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
+  }
+
+  // Quizzes simples
+  $$(".quiz:not(#relampago)").forEach(q => {
+    $$(".op", q).forEach(o => o.addEventListener("click", () => {
+      if (q.classList.contains("resp")) return;
+      q.classList.add("resp");
+      $$(".op", q).forEach(b => b.hasAttribute("data-certa") && b.classList.add("certa"));
+      if (o.hasAttribute("data-certa")) confete(q); else o.classList.add("errada");
+    }));
+    Deck.on(q.id, { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
+  });
+  $$(".slide").forEach(s => s.addEventListener("click", e => { if (!e.target.isConnected) e.stopPropagation(); }));
+  $$("input").forEach(parar);
+  const tipoDe = e => (e.message.match(/^([A-Za-z_.]+)(?::|$)/) || [, "Erro"])[1];
+  function traceHTML(e) {
+    const m = e.message;
+    if (/^⚠/.test(m)) return `<span class="r">${esc(m)}</span>`;
+    const sint = /^(SyntaxError|IndentationError)/.test(m);
+    return `<span class="r">${sint ? "" : "Traceback (most recent call last):\n"}  Cell In[1], line ${e.linha ?? "?"}\n${esc(m)}</span>`;
+  }
+  // roda gravando linhas e saídas; depois reproduz animado
+  async function grava(cod, entradas) {
+    const ev = [], ins = [...entradas];
+    const io = { linha: n => ev.push({ l: n }), print: (t, e = "\n") => ev.push({ o: t + e }), input: p => { const v = String(ins.shift() ?? ""); ev.push({ o: p + v + "\n" }); return Promise.resolve(v); } };
+    let erro = null; try { await roda(cod, io); } catch (e) { erro = e; }
+    return { ev, erro };
+  }
+  const anim = {};
+  async function anima(chave, cod, pre, out, entradas, fimFn) {
+    const id = (anim[chave] = (anim[chave] || 0) + 1);
+    out.innerHTML = ""; const { ev, erro } = await grava(cod, entradas); const vistas = [];
+    for (const x of ev) {
+      if (anim[chave] !== id) return;
+      if (x.l != null) { pintaCod(pre, cod, x.l - 1); if (!vistas.includes(x.l)) vistas.push(x.l); await sleep(420); }
+      else out.insertAdjacentText("beforeend", x.o);
+    }
+    if (erro) out.insertAdjacentHTML("beforeend", traceHTML(erro));
+    await sleep(300); if (anim[chave] !== id) return; pintaCod(pre, cod); fimFn && fimFn(vistas, erro);
+  }
+  // programa "ao vivo" no console
+  const vivo = {};
+  async function aoVivo(chave, cod, out, fimFn) {
+    const id = (vivo[chave] = (vivo[chave] || 0) + 1); out.innerHTML = "";
+    const base = ioEm(out), io = { print: (t, e = "\n") => { if (vivo[chave] === id) { base.print(t, e); while (out.childNodes.length > 80) out.firstChild.remove(); out.scrollTop = out.scrollHeight; } }, input: p => { const pr = base.input(p); out.scrollTop = out.scrollHeight; return pr; } };
+    try { await roda(cod, io); fimFn && vivo[chave] === id && fimFn(); } catch (e) { if (vivo[chave] === id) out.insertAdjacentHTML("beforeend", traceHTML(e)); }
+  }
+
+  const ETAPAS = [{"cod": "# Cantina da escola\nNOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]\nPRECOS = [4.5, 6.0, 7.0, 5.5]\n\n\ndef mostrar_cardapio():\n    print(\"--- Cardápio ---\")\n    for i in range(len(NOMES)):\n        print(f\"{i + 1}. {NOMES[i]} - R$ {PRECOS[i]}\")\n\n\nmostrar_cardapio()", "novo": "# Cantina da escola\nNOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]\nPRECOS = [4.5, 6.0, 7.0, 5.5]\ndef mostrar_cardapio():\n    print(\"--- Cardápio ---\")\n    for i in range(len(NOMES)):\n        print(f\"{i + 1}. {NOMES[i]} - R$ {PRECOS[i]}\")\nmostrar_cardapio()"}, {"cod": "# Cantina da escola\nNOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]\nPRECOS = [4.5, 6.0, 7.0, 5.5]\n\n\ndef mostrar_cardapio():\n    print(\"--- Cardápio ---\")\n    for i in range(len(NOMES)):\n        print(f\"{i + 1}. {NOMES[i]} - R$ {PRECOS[i]}\")\n\n\nwhile True:\n    print(\"1 Cardápio | 2 Adicionar | 3 Pedido | 4 Remover | 0 Sair\")\n    opcao = int(input(\"Opção: \"))\n    if opcao == 1:\n        mostrar_cardapio()\n    elif opcao == 0:\n        print(\"Até logo!\")\n        break\n    else:\n        print(\"Opção inválida.\")", "novo": "while True:\n    print(\"1 Cardápio | 2 Adicionar | 3 Pedido | 4 Remover | 0 Sair\")\n    opcao = int(input(\"Opção: \"))\n    if opcao == 1:\n        mostrar_cardapio()\n    elif opcao == 0:\n        print(\"Até logo!\")\n        break\n    else:\n        print(\"Opção inválida.\")"}, {"cod": "# Cantina da escola\nNOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]\nPRECOS = [4.5, 6.0, 7.0, 5.5]\n\n\ndef mostrar_cardapio():\n    print(\"--- Cardápio ---\")\n    for i in range(len(NOMES)):\n        print(f\"{i + 1}. {NOMES[i]} - R$ {PRECOS[i]}\")\n\n\npedido = []\nwhile True:\n    print(\"1 Cardápio | 2 Adicionar | 3 Pedido | 4 Remover | 0 Sair\")\n    opcao = int(input(\"Opção: \"))\n    if opcao == 1:\n        mostrar_cardapio()\n    elif opcao == 2:\n        numero = int(input(\"Número do item: \"))\n        if 1 <= numero <= len(NOMES):\n            pedido.append(numero - 1)\n            print(f\"{NOMES[numero - 1]} adicionado!\")\n        else:\n            print(\"Item inválido.\")\n    elif opcao == 0:\n        print(\"Até logo!\")\n        break\n    else:\n        print(\"Opção inválida.\")", "novo": "pedido = []\n    elif opcao == 2:\n        numero = int(input(\"Número do item: \"))\n        if 1 <= numero <= len(NOMES):\n            pedido.append(numero - 1)\n            print(f\"{NOMES[numero - 1]} adicionado!\")\n        else:\n            print(\"Item inválido.\")"}, {"cod": "# Cantina da escola\nNOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]\nPRECOS = [4.5, 6.0, 7.0, 5.5]\n\n\ndef mostrar_cardapio():\n    print(\"--- Cardápio ---\")\n    for i in range(len(NOMES)):\n        print(f\"{i + 1}. {NOMES[i]} - R$ {PRECOS[i]}\")\n\n\ndef calcular_total(pedido):\n    total = 0.0\n    for item in pedido:\n        total += PRECOS[item]\n    return round(total, 2)\n\n\npedido = []\nwhile True:\n    print(\"1 Cardápio | 2 Adicionar | 3 Pedido | 4 Remover | 0 Sair\")\n    opcao = int(input(\"Opção: \"))\n    if opcao == 1:\n        mostrar_cardapio()\n    elif opcao == 2:\n        numero = int(input(\"Número do item: \"))\n        if 1 <= numero <= len(NOMES):\n            pedido.append(numero - 1)\n            print(f\"{NOMES[numero - 1]} adicionado!\")\n        else:\n            print(\"Item inválido.\")\n    elif opcao == 3:\n        for item in pedido:\n            print(f\"- {NOMES[item]}\")\n        print(f\"Total: R$ {calcular_total(pedido)}\")\n    elif opcao == 4:\n        if len(pedido) > 0:\n            pedido.pop()\n            print(\"Último item removido.\")\n        else:\n            print(\"O pedido está vazio.\")\n    elif opcao == 0:\n        print(f\"Conta fechada: R$ {calcular_total(pedido)}\")\n        break\n    else:\n        print(\"Opção inválida.\")", "novo": "def calcular_total(pedido):\n    total = 0.0\n    for item in pedido:\n        total += PRECOS[item]\n    return round(total, 2)\n    elif opcao == 3:\n        for item in pedido:\n            print(f\"- {NOMES[item]}\")\n        print(f\"Total: R$ {calcular_total(pedido)}\")\n    elif opcao == 4:\n        if len(pedido) > 0:\n            pedido.pop()\n            print(\"Último item removido.\")\n        else:\n            print(\"O pedido está vazio.\")\n        print(f\"Conta fechada: R$ {calcular_total(pedido)}\")"}, {"cod": "# Cantina da escola\nNOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]\nPRECOS = [4.5, 6.0, 7.0, 5.5]\nDESCONTO_MINIMO = 30\n\n\ndef mostrar_cardapio():\n    print(\"--- Cardápio ---\")\n    for i in range(len(NOMES)):\n        print(f\"{i + 1}. {NOMES[i]} - R$ {PRECOS[i]}\")\n\n\ndef calcular_total(pedido):\n    total = 0.0\n    for item in pedido:\n        total += PRECOS[item]\n    if total > DESCONTO_MINIMO:\n        total = total * 0.9\n    return round(total, 2)\n\n\npedido = []\nwhile True:\n    print(\"1 Cardápio | 2 Adicionar | 3 Pedido | 4 Remover | 0 Sair\")\n    try:\n        opcao = int(input(\"Opção: \"))\n    except ValueError:\n        print(\"Digite só o número da opção.\")\n        continue\n    if opcao == 1:\n        mostrar_cardapio()\n    elif opcao == 2:\n        try:\n            numero = int(input(\"Número do item: \"))\n        except ValueError:\n            print(\"Digite só o número do item.\")\n            continue\n        if 1 <= numero <= len(NOMES):\n            pedido.append(numero - 1)\n            print(f\"{NOMES[numero - 1]} adicionado!\")\n        else:\n            print(\"Item inválido.\")\n    elif opcao == 3:\n        for item in pedido:\n            print(f\"- {NOMES[item]}\")\n        print(f\"Total: R$ {calcular_total(pedido)}\")\n    elif opcao == 4:\n        if len(pedido) > 0:\n            pedido.pop()\n            print(\"Último item removido.\")\n        else:\n            print(\"O pedido está vazio.\")\n    elif opcao == 0:\n        print(f\"Conta fechada: R$ {calcular_total(pedido)}\")\n        break\n    else:\n        print(\"Opção inválida.\")", "novo": "DESCONTO_MINIMO = 30\n    if total > DESCONTO_MINIMO:\n        total = total * 0.9\n    try:\n        opcao = int(input(\"Opção: \"))\n    except ValueError:\n        print(\"Digite só o número da opção.\")\n        continue\n        try:\n            numero = int(input(\"Número do item: \"))\n        except ValueError:\n            print(\"Digite só o número do item.\")\n            continue"}];
+  const FINAL = ETAPAS[4].cod;
+
+  // GANCHO: programa pronto ao vivo
+  const gRoda = () => aoVivo("g", FINAL, $("#gOut"));
+  $("#gDeNovo").onclick = gRoda;
+  Deck.on("gancho", { entra: gRoda });
+
+  // FERRAMENTAS
+  const FR = [["📦", "Variáveis e constantes", "Aula 03", 'NOMES = ["Pão de queijo", "Suco"]\nDESCONTO_MINIMO = 30'], ["➕", "Operadores", "Aula 04", "total += PRECOS[item]\ntotal = total * 0.9"], ["🔀", "if / elif / else", "Aula 05", "if opcao == 1:\n    mostrar_cardapio()\nelif opcao == 0:\n    break"], ["🔁", "while e for", "Aula 06", "while True:\n    ...\nfor item in pedido:"], ["📋", "Listas", "Aula 07", "pedido = []\npedido.append(numero - 1)\npedido.pop()"], ["🧩", "Funções", "Aula 08", "def calcular_total(pedido):\n    ...\n    return round(total, 2)"], ["🛡️", "try / except", "Aula 09", "try:\n    opcao = int(input(\"Opção: \"))\nexcept ValueError:"], ["🧭", "Algoritmo e fluxograma", "Aula 01", "1. mostra o menu\n2. lê a opção\n3. decide e repete"]];
+  let frV;
+  function ferr() {
+    frV = new Set(); $("#frMsg").textContent = "Clique em cada ferramenta para ver onde ela aparece na cantina.";
+    $("#frLista").innerHTML = FR.map(([ic, n, a, c], k) => `<button class="fr" data-k="${k}"><span class="ic">${ic}</span><b>${n}</b><small>${a}</small><pre>${esc(c)}</pre></button>`).join("");
+    $$("#frLista .fr").forEach(b => b.onclick = () => { b.classList.toggle("on"); frV.add(+b.dataset.k); $("#frMsg").textContent = frV.size === 8 ? "Todas as 8 ferramentas entram no projeto! 🧰" : `${frV.size}/8 ferramentas abertas`; if (frV.size === 8 && !frV.f) { frV.f = 1; confete($("#ferramentas")); } });
+  }
+  Deck.on("ferramentas", { entra: ferr });
+
+  // PLANEJAR: E / P / S
+  const PL = [["Opção que a pessoa escolhe no menu", 0], ["Somar os preços do pedido", 1], ["Mostrar o total na tela", 2], ["Número do item pedido", 0], ["Aplicar 10% de desconto", 1], ["Mostrar o cardápio", 2]];
+  const PN = ["⌨️ Entrada", "⚙️ Processamento", "🖥️ Saída"];
+  let plOk;
+  function planejar() {
+    plOk = 0; $("#pPlac").textContent = "0/6";
+    $("#pLista").innerHTML = PL.map(([t], k) => `<div class="ct" data-k="${k}"><code>${esc(t)}</code>${PN.map((n, v) => `<button data-v="${v}">${n.split(" ")[0]}</button>`).join("")}<small></small></div>`).join("");
+    $$("#pLista .ct").forEach(d => $$("button", d).forEach(b => b.onclick = () => {
+      if (d.classList.contains("ok")) return; const v = PL[+d.dataset.k][1];
+      if (+b.dataset.v === v) { d.classList.remove("no"); d.classList.add("ok"); $("small", d).textContent = PN[v]; $$("button", d).forEach(x => x.style.display = "none"); plOk++; $("#pPlac").textContent = plOk + "/6"; if (plOk === 6) confete($("#planejar")); }
+      else { d.classList.remove("no"); void d.offsetWidth; d.classList.add("no"); }
+    }));
+  }
+  Deck.on("planejar", { entra: planejar });
+
+  // ETAPAS
+  const ET = ["Etapa 1 · Dados e cardápio", "Etapa 2 · Menu que repete", "Etapa 3 · Adicionar ao pedido", "Etapa 4 · Total e remover", "Etapa 5 · Blindagem e desconto"];
+  let eSel = 0;
+  function eMostra(k) {
+    eSel = k; vivo.e = (vivo.e || 0) + 1;
+    $$("#eTabs button").forEach((b, i) => b.classList.toggle("on", i === k));
+    $("#eTit").innerHTML = `<b>${ET[k]}</b> — linhas novas desta etapa:`;
+    pintaCod($("#eCod"), ETAPAS[k].novo);
+    $("#eOut").innerHTML = '<span class="c"># clique em Testar: roda o programa até esta etapa</span>';
+  }
+  $("#eTabs").innerHTML = ET.map((t, k) => `<button class="tg" data-k="${k}">${k + 1}</button>`).join("");
+  $$("#eTabs button").forEach(b => b.onclick = () => eMostra(+b.dataset.k));
+  $("#eVai").onclick = () => aoVivo("e", ETAPAS[eSel].cod, $("#eOut"));
+  Deck.on("etapas", { entra() { eMostra(0); } });
+
+  // QUIZ 2
+  pintaCod($("#q2Cod"), `PRECOS = [4.5, 6.0, 7.0, 5.5]
+
+def calcular_total(pedido):
+    total = 0.0
+    for item in pedido:
+        total += PRECOS[item]
+    if total > 30:
+        total = total * 0.9
+    return round(total, 2)`);
+
+  // DEPURAR
+  const BG = [
+    { t: "Bug 1", cod: `PRECOS = [4.5, 6.0, 7.0, 5.5]
+numero = int(input("Número do item: "))
+print(PRECOS[numero])`, ent: ["4"], p: "A pessoa pediu o item 4 (Bolo). Qual é a correção?", ops: ["PRECOS[numero - 1]", "PRECOS[numero + 1]", "PRECOS[4]"], c: 0, why: "A lista começa na posição 0: o item 4 está na posição 3." },
+    { t: "Bug 2", cod: `total = "0"
+total += 4.5
+print(total)`, ent: [], p: "Qual é a correção?", ops: ['total = "0.0"', "total = 0.0", "total = str(0)"], c: 1, why: "Com aspas, 0 vira texto. Texto + número = TypeError." },
+    { t: "Bug 3", cod: `opcao = input("Opção: ")
+if opcao == 1:
+    print("Cardápio")
+else:
+    print("Opção inválida.")`, ent: ["1"], p: "Digitou 1 e deu \"Opção inválida.\" Por quê?", ops: ["Faltou int(): input devolve texto", "Faltou um elif", "O if está com recuo errado"], c: 0, why: "\"1\" (texto) é diferente de 1 (número). Use int(input(...))." }
+  ];
+  let bSel = 0;
+  async function bMostra(k) {
+    bSel = k; const B = BG[k];
+    $$("#bTabs button").forEach((b, i) => b.classList.toggle("on", i === k));
+    pintaCod($("#bCod"), B.cod); $("#bPerg").textContent = B.p; $("#bMsg").textContent = "";
+    const { txt, erro } = await saidaDe(B.cod, B.ent); $("#bOut").innerHTML = esc(txt) + (erro ? traceHTML(erro) : "");
+    $("#bOps").innerHTML = B.ops.map((o, i) => `<button class="op" data-i="${i}"><span class="l">${"ABC"[i]}</span><code>${esc(o)}</code></button>`).join("");
+    $$("#bOps .op").forEach(b => b.onclick = () => {
+      if ($("#bOps").classList.contains("resp")) return;
+      const ok = +b.dataset.i === B.c; $$("#bOps .op")[B.c].classList.add("certa"); if (!ok) b.classList.add("errada");
+      $("#bMsg").innerHTML = (ok ? "✅ " : "❌ ") + esc(B.why); if (ok) confete($("#depurar"));
+      setTimeout(() => $$("#bOps .op").forEach(x => x.classList.remove("certa", "errada")), 2600);
+    });
+  }
+  $("#bTabs").innerHTML = BG.map((B, k) => `<button class="tg" data-k="${k}">🐞 ${B.t}</button>`).join("");
+  $$("#bTabs button").forEach(b => b.onclick = () => bMostra(+b.dataset.k));
+  Deck.on("depurar", { entra() { bMostra(0); } });
+
+  // TESTES
+  const CS = [["Letra no menu", ["x", "0"], /Digite só o número da opção/], ["Item que não existe (9)", ["2", "9", "0"], /Item inválido/], ["Remover com pedido vazio", ["4", "0"], /O pedido está vazio/], ["Total exatamente R$ 30", ["2", "3", "2", "3", "2", "2", "2", "4", "2", "1", "0"], /Conta fechada: R\$ 30\.0\b/], ["Total acima de R$ 30", ["2", "3", "2", "3", "2", "3", "2", "3", "2", "3", "0"], /Conta fechada: R\$ 31\.5\b/], ["Fechar sem pedir nada", ["0"], /Conta fechada: R\$ 0\.0/]];
+  let cOk;
+  function testes() {
+    cOk = new Set(); $("#cPlac").textContent = "0/6";
+    $("#cLista").innerHTML = CS.map(([t, ins], k) => `<div class="cs" data-k="${k}"><div class="cs-t"><b>${t}</b><small>digita: ${ins.join(" → ")}</small></div><button data-k="${k}">▶ testar</button><pre class="cs-o"></pre></div>`).join("");
+    $$("#cLista button").forEach(b => b.onclick = async () => {
+      const k = +b.dataset.k, [, ins, re] = CS[k], { txt, erro } = await saidaDe(FINAL, ins);
+      const linhas = txt.trim().split("\n").filter(l => !/^1 Cardápio/.test(l)), ult = linhas.filter(l => re.test(l)).pop() || linhas.pop();
+      const d = $(`#cLista .cs[data-k="${k}"]`), ok = !erro && re.test(txt);
+      $(".cs-o", d).textContent = (ok ? "✅ " : "❌ ") + (erro ? erro.message : ult); d.classList.toggle("ok", ok);
+      if (ok) cOk.add(k); $("#cPlac").textContent = cOk.size + "/6"; if (cOk.size === 6 && !cOk.f) { cOk.f = 1; confete($("#testes")); }
+    });
+  }
+  Deck.on("testes", { entra: testes });
+
+  // REQUISITOS
+  const RQ = ["Comentário com o título na 1ª linha", "Listas NOMES e PRECOS", "Função mostrar_cardapio()", "Menu com while True e break", "Lista pedido com append e pop", "Função calcular_total(pedido) com return", "try/except ValueError nas entradas", "Nomes claros em snake_case (PEP 8)"];
+  function reqs() {
+    $("#rLista").innerHTML = RQ.map((t, k) => `<button class="rq" data-k="${k}"><i></i>${esc(t)}</button>`).join(""); $("#rPlac").textContent = "0/8";
+    $$("#rLista .rq").forEach(b => b.onclick = () => { b.classList.toggle("on"); const n = $$("#rLista .rq.on").length; $("#rPlac").textContent = n + "/8"; if (n === 8) confete($("#requisitos")); });
+  }
+  Deck.on("requisitos", { entra: reqs });
+
+  // CÉLULA: etapa 1
+  $("#celCod").value = ETAPAS[0].cod;
+  // CÉLULA COM PERGUNTA (simulação do DEV CODE)
+  const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
+  let aprovado = null, espera = 0;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; S.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function numera(hlN = -1) { nums.innerHTML = ta.value.split("\n").map((_, k) => k === hlN ? `<span class="hl">${k + 1}</span>` : k + 1).join("\n"); }
+  ta.addEventListener("input", () => { aprovado = null; numera(); });
+  ta.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); aprovado = null; numera(); } });
+  ["paste", "drop", "copy", "cut"].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); toast("🚫 DEV CODE: copiar e colar estão bloqueados. Digite!"); }));
+  const emb = a => a.sort(() => Math.random() - .5);
+  function geraPergunta() {
+    const L = ta.value.split("\n"), qs = [];
+    L.forEach((l, k) => {
+      const s = l.trim(), n = k + 1; if (!s) return; let m;
+      if (/^try\s*:/.test(s)) qs.push({ k, q: `O que o try da linha ${n} faz?`, ops: ["Tenta rodar o bloco; se der erro, vai para o except", "Repete o bloco até dar certo", "Ignora o bloco", "Apaga os erros do código"], c: 0 });
+      else if ((m = s.match(/^except\s+(\w+)/))) qs.push({ k, q: `Quando o bloco do except da linha ${n} roda?`, ops: [`Quando acontece um ${m[1]} no try`, "Sempre, depois do try", "Nunca", "Antes do try"], c: 0 });
+      else if (/^else\s*:/.test(s) && L.some(x => /^\s*try\s*:/.test(x))) qs.push({ k, q: `No try, quando o else da linha ${n} roda?`, ops: ["Quando o try não deu erro", "Quando o try deu erro", "Sempre", "Nunca"], c: 0 });
+      else if (/^finally\s*:/.test(s)) qs.push({ k, q: `Quando o finally da linha ${n} roda?`, ops: ["Sempre, com erro ou sem erro", "Só quando dá erro", "Só quando não dá erro", "Nunca"], c: 0 });
+      else if (/^raise\b/.test(s)) qs.push({ k, q: `O que o raise da linha ${n} faz?`, ops: ["Provoca um erro de propósito", "Corrige o erro", "Mostra um texto sem erro", "Repete a função"], c: 0 });
+      else if (/^def\s+(\w+)/.test(s)) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Cria a função ${s.match(/^def\s+(\w+)/)[1]}`, "Chama a função", "Apaga a função", "Mostra um texto"], c: 0 });
+      else if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((-?\d+)\s*,\s*(-?\d+)\s*(?:,\s*(-?\d+))?\)/))) { const a = +m[2]; qs.push({ k, q: `Na linha ${n}, qual é o primeiro valor de ${m[1]}?`, ops: [String(a), String(a - 1), String(a + 1), m[3]], c: 0 }); }
+      else if ((m = s.match(/^for\s+(\w+)\s+in\s+range\((\d+)\)/))) qs.push({ k, q: `Quantas vezes o laço da linha ${n} repete?`, ops: [m[2], String(+m[2] + 1), String(+m[2] - 1), "Infinitas"], c: 0 });
+      else if (/^while\b/.test(s)) qs.push({ k, q: `O while da linha ${n} repete enquanto a condição for…`, ops: ["True", "False", "Igual a zero", "Um texto"], c: 0 });
+      else if (/^(if|elif)\b/.test(s)) qs.push({ k, q: `Quando o bloco embaixo da linha ${n} é executado?`, ops: ["Quando a condição da linha é True", "Quando a condição da linha é False", "Sempre", "Nunca"], c: 0 });
+      else if (/^\s+/.test(l) && /^print\(/.test(s)) qs.push({ k, q: `Por que a linha ${n} começa com espaços (recuo)?`, ops: ["Porque faz parte do bloco acima e vai se repetir", "Só para ficar bonito", "Para virar comentário", "Para o Python ler mais rápido"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*\+=\s*1$/))) qs.push({ k, q: `${m[1]} += 1 dentro do laço funciona como…`, ops: ["Um contador", "Um acumulador de notas", "Uma comparação", "Um erro"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=\s*(int|float)\(input\(/))) qs.push({ k, q: `Qual o tipo de ${m[1]} depois da linha ${n}?`, ops: [m[2], "str", m[2] === "int" ? "float" : "int", "bool"], c: 0 });
+      else if (/^print\(/.test(s)) qs.push({ k, q: `Qual comando é usado na linha ${n}?`, ops: ["Saída de dados (mostrar na tela)", "Entrada de dados (ler do teclado)", "Conversão de tipo", "Comparação"], c: 0 });
+      else if ((m = s.match(/^(\w+)\s*=/))) qs.push({ k, q: `O que a linha ${n} faz?`, ops: [`Guarda um valor na variável ${m[1]}`, `Compara ${m[1]} com outro valor`, `Mostra ${m[1]} na tela`, `Apaga ${m[1]}`], c: 0 });
+    });
+    if (!qs.length) qs.push({ k: 0, q: "Quantas linhas de código esta célula tem?", ops: [String(L.filter(x => x.trim()).length), "0", "10", "100"], c: 0 });
+    const p = qs[Math.random() * qs.length | 0], certa = p.ops[p.c];
+    return { ...p, ops: emb([...new Set(p.ops)]), certa };
+  }
+  function pergunta() {
+    const p = geraPergunta(); numera(p.k);
+    $("#mQ").textContent = p.q; $("#mMsg").textContent = "";
+    $("#mOps").innerHTML = p.ops.map((o, k) => `<button>${"ABCD"[k]}) ${esc(o)}</button>`).join("");
+    modal.classList.add("on");
+    $$("#mOps button").forEach((b, k) => b.onclick = () => {
+      if (espera) return;
+      if (p.ops[k] === p.certa) { b.classList.add("certa"); $("#mMsg").innerHTML = '<span style="color:var(--ok)">✅ Certo! Executando…</span>'; aprovado = ta.value; setTimeout(() => { modal.classList.remove("on"); numera(); executa(); }, 700); }
+      else {
+        b.classList.add("errada"); $$("#mOps button").find(x => x.textContent.slice(3) === p.certa).classList.add("certa");
+        let s = 5; espera = 1; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`;
+        const t = setInterval(() => { s--; $("#mMsg").innerHTML = `<span style="color:var(--acento)">❌ Resposta certa em verde. Aguarde ${s} s…</span>`; if (!s) { clearInterval(t); espera = 0; pergunta(); } }, 1000);
+      }
+    });
+  }
+  async function executa() {
+    outC.innerHTML = "";
+    const io = ioEm(outC), io2 = { ...io, print: (t, e) => { io.print(t, e); while (outC.childNodes.length > 40) outC.firstChild.remove(); } };
+    try { await roda(ta.value, io2); confete(S); }
+    catch (e) { outC.insertAdjacentHTML("beforeend", traceHTML(e)); numera(e.linha ? e.linha - 1 : -1); }
+  }
+  $("#celPlay").onclick = () => { if (aprovado === ta.value) executa(); else pergunta(); };
+  Deck.on("terminal", { entra() { numera(); modal.classList.remove("on"); } });
+  // PROJETO
+  const jogo = () => aoVivo("d", FINAL, $("#dOut"));
+  $("#dVai").onclick = jogo;
+  pintaCod($("#fResp"), FINAL);
+  $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+
+  // Quiz relâmpago
+  const QS = [
+    ["Qual a primeira coisa a fazer num projeto?", ["Escrever o código todo", "Entender o problema e planejar", "Pedir o código pronto", "Escolher as cores"], 1, "Planejar: entradas, processamento, saídas e o fluxo."],
+    ["Em NOMES = [\"Suco\", \"Bolo\"], qual a posição do Bolo?", ["0", "1", "2", "-2"], 1, "A lista começa na posição 0."],
+    ["O que pedido.pop() faz?", ["Apaga a lista toda", "Remove o último item", "Adiciona um item", "Mostra a lista"], 1, "pop() tira o último item da lista."],
+    ["O menu quebrou quando digitaram \"abc\". Qual erro foi?", ["ValueError", "IndexError", "NameError", "SyntaxError"], 0, "int(\"abc\") dá ValueError: proteja com try/except."],
+    ["Por que construir em etapas?", ["Para testar cada parte e achar erros cedo", "Porque o Python exige", "Para o código ficar maior", "Não precisa"], 0, "Etapa pequena: testa, corrige e segue."]
+  ];
+  let qi = 0, pts = 0; const R = $("#relampago");
+  function rl() {
+    R.classList.remove("resp"); $("#rlBarra").style.width = (qi / QS.length * 100) + "%"; $("#rlPts").textContent = pts;
+    if (qi >= QS.length) { ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = "none"); $("#rlFim").style.display = "block"; $("#rlNota").textContent = pts + "/" + QS.length; if (pts >= 4) confete(R); return; }
+    ["#rlP", "#rlOps", "#rlE"].forEach(s => $(s).style.display = ""); $("#rlFim").style.display = "none";
+    const [p, ops, c, e] = QS[qi]; $("#rlP").textContent = `${qi + 1}. ${p}`; $("#rlE").innerHTML = "✅ " + esc(e);
+    $("#rlOps").innerHTML = ops.map((o, k) => `<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span><code>${esc(o)}</code></button>`).join("");
+    $$("#rlOps .op").forEach(b => b.onclick = () => {
+      if (R.classList.contains("resp")) return; R.classList.add("resp");
+      const ok = +b.dataset.k === c; $$("#rlOps .op")[c].classList.add("certa"); if (!ok) b.classList.add("errada"); else pts++;
+      $("#rlPts").textContent = pts; setTimeout(() => { qi++; rl(); }, 1800);
+    });
+  }
+  $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
+  Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+})();
+</script>
+</body>
+</html>
