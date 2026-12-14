@@ -269,6 +269,66 @@
   #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
   #fim h1 { left:96px; top:260px; }
   #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  /* = e == */
+  #igual .igCod { left:96px; top:316px; width:700px; height:272px; font-size:21px; }
+  #igual .igOps { left:96px; top:604px; }
+  #igual .memX { left:840px; top:316px; width:664px; height:130px; }
+  #igual .igTela { left:840px; top:460px; width:664px; height:120px; font-size:20px; white-space:pre-wrap; border-left-color:var(--frio); }
+  #igual .igExp { left:96px; top:680px; width:1408px; height:140px; }
+  #igual .placX { left:840px; top:600px; }
+  /* troco */
+  #troco .trIn { left:96px; top:316px; display:flex; gap:12px; align-items:center; }
+  #troco .trIn .inX { width:110px; }
+  #troco .trCod { left:96px; top:376px; width:700px; height:366px; font-size:17px; line-height:1.35; }
+  #troco .trRow { left:96px; top:756px; }
+  #troco .memX { left:840px; top:316px; width:664px; height:110px; gap:6px; } #troco .memX h4 { display:none; } #troco .bx { min-width:0; } #troco .bx span { font-size:18px; padding:4px 8px; } #troco .bx b { font-size:13px; padding:4px 8px; } #troco .bx i { display:none; }
+  #troco .gaveta { left:840px; top:440px; width:664px; height:170px; background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; }
+  .nt { font:700 17px/1 var(--mono); padding:10px 12px; border:2px solid var(--tinta); animation:bxPop .5s cubic-bezier(.34,1.56,.64,1); }
+  .n50 { background:#F4C9A8; } .n20 { background:#F7E39A; } .n10 { background:#F4B3B3; } .n5 { background:#C9B6E8; } .n2 { background:#A9D3EA; } .n1 { background:#E2E2DA; border-radius:50%; }
+  #troco .trExp { left:840px; top:624px; width:664px; height:210px; }
+  #troco .trExp code { font-size:.9em; }
+  /* tabela-verdade */
+  #tabela .tvTabs { left:96px; top:316px; display:flex; gap:8px; }
+  #tabela .tvGrid { left:96px; top:376px; width:700px; display:grid; grid-template-columns:1fr 1fr 1.4fr; border:3px solid var(--tinta); background:var(--branco); }
+  .tvH { font:700 20px/1 var(--mono); padding:14px; background:var(--tinta); color:var(--papel); text-align:center; }
+  .tvC { font:600 24px/1 var(--mono); padding:16px; text-align:center; border-top:2px solid var(--linha); }
+  .tvC.T { color:#128A4A; } .tvC.F { color:var(--acento); }
+  .tvR { all:unset; cursor:pointer; font:700 24px/1 var(--mono); padding:16px; text-align:center; border-top:2px solid var(--linha); border-left:3px solid var(--tinta); background:#FFF8E6; transition:.2s; }
+  .tvR:hover { background:#FFF3C4; } .tvR.vazio { color:#aaa; }
+  .tvR.ok { background:#E3F5EA; } .tvR.no { background:#FDECEC; animation:treme .4s; }
+  @keyframes treme { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  #tabela .tvRow { left:96px; top:700px; }
+  #tabela .tvCaso { left:840px; top:316px; width:664px; height:250px; font-size:21px; }
+  #tabela .tvExp { left:840px; top:580px; width:664px; height:250px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 04" data-tema="papel">
@@ -352,9 +412,20 @@
     <div class="leg" id="pzLeg"></div>
   </section>
 
+  <section class="slide" id="troco" data-nome="Máquina do troco">
+    <header class="cab"><span class="cod">// 07 · simulador</span><h2 class="tit enx">A máquina do troco: // e %</h2></header>
+    <p class="guiaX en" style="--d:100">Dar <b>R$ <span id="trV2">87</span></b> de troco com o <b>menor número de notas</b>: o <b>//</b> diz quantas cabem e o <b>%</b> quanto sobra.</p>
+    <div class="trIn en" style="--d:150" data-sem-clique><span class="lbX">valor do troco (R$)</span><input class="inX" id="trIn" value="87"><button class="btn sec" id="trNovo" style="padding:12px 16px;font-size:15px">usar este valor</button></div>
+    <div class="escuro2 trCod en" style="--d:200" id="trCod"></div>
+    <div class="rowX trRow en" style="--d:250"><button class="btn" id="trVai">⏭ Próximo passo</button><button class="btn sec" id="trTudo">⏩ Tudo</button><button class="btn sec" id="trZera">↺</button></div>
+    <div class="memX enr" style="--d:250" id="trMem"></div>
+    <div class="gaveta enr" style="--d:300" id="trGav"></div>
+    <div class="caixaX trExp enr" style="--d:350" id="trExp"></div>
+  </section>
+
   <!-- 7 ORDEM -->
   <section class="slide" id="ordem" data-nome="A ordem das contas">
-    <header class="cab"><span class="cod">// 07 · precedência</span><h2 class="tit enx">Quem vem primeiro?</h2></header>
+    <header class="cab"><span class="cod">// 08 · precedência</span><h2 class="tit enx">Quem vem primeiro?</h2></header>
     <div class="esc">
       <div class="enx" style="--d:150"><b>1</b><code>( )</code><span>parênteses: sempre primeiro</span></div>
       <div class="enx" style="--d:280"><b>2</b><code>**</code><span>potência</span></div>
@@ -368,7 +439,7 @@
 
   <!-- 8 QUIZ 1 -->
   <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 09 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">Quanto o Python mostra em <code>print(10 - 2 * 3)</code>?</p>
     <div class="ops en" style="--d:300">
@@ -390,7 +461,7 @@
 
   <!-- 10 BALANÇA -->
   <section class="slide" id="balanca" data-nome="Operadores relacionais">
-    <header class="cab"><span class="cod">// 10 · relacionais</span><h2 class="tit enx">A balança das comparações</h2></header>
+    <header class="cab"><span class="cod">// 11 · relacionais</span><h2 class="tit enx">A balança das comparações</h2></header>
     <div class="ab en" style="--d:200" data-sem-clique>
       <div><span class="rot">A</span><input class="cx-in" id="bA" value="7" spellcheck="false"></div>
       <div><span class="rot">B</span><input class="cx-in" id="bB" value="10" spellcheck="false"></div>
@@ -407,23 +478,21 @@
 
   <!-- 11 = x == -->
   <section class="slide" id="igual" data-nome="= guarda, == pergunta">
-    <header class="cab"><span class="cod">// 11 · cuidado!</span><h2 class="tit enx">Um = guarda. Dois == perguntam.</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>=</h3><p><b>Atribuição</b>: coloca o valor na caixa.</p>
-<pre class="code"><span class="f">idade</span> = <span class="n">18</span></pre>
-<div class="saida">(não mostra nada: só guardou)</div></div>
-      <div class="card canto pop" style="--d:250"><h3>==</h3><p><b>Comparação</b>: pergunta “é igual?” e responde com bool.</p>
-<pre class="code"><span class="f">print</span>(idade == <span class="n">18</span>)
-<span class="f">print</span>(idade == <span class="n">20</span>)</pre>
-<div class="saida">True
-False</div></div>
+    <header class="cab"><span class="cod">// 12 · cuidado!</span><h2 class="tit enx">Um = guarda. Dois == perguntam.</h2></header>
+    <p class="guiaX en" style="--d:100">Para cada linha, decida: ela <b>guarda</b> um valor, <b>pergunta</b> algo ou <b>dá erro</b>? Depois veja a memória e a tela.</p>
+    <div class="escuro2 igCod en" style="--d:150" id="igCod"></div>
+    <div class="rowX igOps en" style="--d:200" id="igOps">
+      <button class="opX" data-v="g">📦 Guarda (=)</button><button class="opX" data-v="p">❓ Pergunta (==)</button><button class="opX" data-v="e">💥 Dá erro</button>
     </div>
-    <p class="nota" data-s="1">Leia em voz alta: <b>idade = 18</b> → “idade <b>recebe</b> 18”. <b>idade == 18</b> → “idade <b>é igual a</b> 18?”</p>
+    <div class="memX enr" style="--d:250" id="igMem"></div>
+    <div class="escuro2 igTela enr" style="--d:250" id="igTela"></div>
+    <div class="caixaX igExp en" style="--d:300" id="igExp"></div>
+    <p class="placX en" style="--d:350" id="igPlac"></p>
   </section>
 
   <!-- 12 QUIZ 2: V ou F -->
   <section class="slide" id="vf" data-nome="Quiz 2: True ou False?">
-    <header class="cab"><span class="cod">// 12 · quiz 2/3</span><h2 class="tit enx">True ou False?</h2></header>
+    <header class="cab"><span class="cod">// 13 · quiz 2/3</span><h2 class="tit enx">True ou False?</h2></header>
     <div class="cards en" style="--d:200" data-sem-clique id="vfCards"></div>
     <div class="placar" id="vfPlacar">Acertos: 0 / 8</div>
     <p class="regras" data-s="1">Número com número compara o valor (10 == 10.0). Texto diferencia maiúscula. Texto e número nunca são iguais.</p>
@@ -439,7 +508,7 @@ False</div></div>
 
   <!-- 14 LÂMPADA -->
   <section class="slide" id="lampada" data-nome="and, or, not">
-    <header class="cab"><span class="cod">// 14 · lógicos</span><h2 class="tit enx">Acende ou não acende?</h2></header>
+    <header class="cab"><span class="cod">// 15 · lógicos</span><h2 class="tit enx">Acende ou não acende?</h2></header>
     <div class="opsl en" style="--d:200" data-sem-clique><button data-o="and">and</button><button data-o="or">or</button><button data-o="not">not</button></div>
     <div class="chaves en" style="--d:300" data-sem-clique><div><label>A</label><button class="tg" id="lA"></button></div><div id="lBw"><label>B</label><button class="tg" id="lB"></button></div></div>
     <div class="expr" id="lExpr"></div>
@@ -448,9 +517,19 @@ False</div></div>
     <table class="tab enr" style="--d:400" id="lTab"></table>
   </section>
 
+  <section class="slide" id="tabela" data-nome="Tabela-verdade">
+    <header class="cab"><span class="cod">// 16 · simulador</span><h2 class="tit enx">Monte a tabela-verdade</h2></header>
+    <p class="guiaX en" style="--d:100">Clique na coluna <b>resultado</b> para escolher <b>True</b> ou <b>False</b> e aperte <b>Conferir</b>. <b>and</b> = “as duas” · <b>or</b> = “pelo menos uma”.</p>
+    <div class="tvTabs en" style="--d:150" id="tvTabs"></div>
+    <div class="tvGrid en" style="--d:200" id="tvGrid"></div>
+    <div class="rowX tvRow en" style="--d:250"><button class="btn" id="tvConf">✔ Conferir</button><button class="btn sec" id="tvZera">↺</button></div>
+    <div class="caixaX tvCaso enr" style="--d:250" id="tvCaso"></div>
+    <div class="caixaX tvExp enr" style="--d:300" id="tvExp"></div>
+  </section>
+
   <!-- 15 CINEMA -->
   <section class="slide" id="cinema" data-nome="Caso real: o cinema">
-    <header class="cab"><span class="cod">// 15 · caso real</span><h2 class="tit enx">A catraca do cinema</h2></header>
+    <header class="cab"><span class="cod">// 17 · caso real</span><h2 class="tit enx">A catraca do cinema</h2></header>
     <div class="ctl en" style="--d:200" data-sem-clique>
       <div><span class="rot">IDADE</span><b class="idade" id="ciIdV">16</b><br><input type="range" min="8" max="25" value="16" id="ciId"></div>
       <div><span class="rot">TEM_INGRESSO</span><button class="tg" id="ciIng"></button></div>
@@ -462,7 +541,7 @@ False</div></div>
 
   <!-- 16 PLACAR -->
   <section class="slide" id="placar" data-nome="+= e -=">
-    <header class="cab"><span class="cod">// 16 · atribuição</span><h2 class="tit enx">O placar do jogo: += e -=</h2></header>
+    <header class="cab"><span class="cod">// 18 · atribuição</span><h2 class="tit enx">O placar do jogo: += e -=</h2></header>
 <pre class="code en" style="--d:200" id="plCod"></pre>
     <div class="tela enr" style="--d:300"><small>PONTOS</small><b id="plN">?</b><code id="plEq"></code></div>
     <p class="nota en" style="--d:400"><b>pontos += 10</b> é um atalho para <b>pontos = pontos + 10</b>. Pega o valor que já está na caixa e atualiza.</p>
@@ -471,7 +550,7 @@ False</div></div>
 
   <!-- 17 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 17 · mão no teclado</span><h2 class="tit enx">Quanto cada um paga?</h2></header>
+    <header class="cab"><span class="cod">// 19 · mão no teclado</span><h2 class="tit enx">Quanto cada um paga?</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">preco = float(input("Preço da pizza: "))
@@ -500,7 +579,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 18 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 18 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 20 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">Com <code>nota = 7</code>, o que mostra <code>print(nota &gt;= 6 and nota &lt; 9)</code>?</p>
     <div class="ops en" style="--d:300">
@@ -514,7 +593,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 19 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 19 · desafio</span><h2 class="tit enx">Desafio: o rolê da pizza</h2></header>
+    <header class="cab"><span class="cod">// 21 · desafio</span><h2 class="tit enx">Desafio: o rolê da pizza</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Rolê da pizza</b></span></li>
       <li data-s="2"><b>2</b><span>Crie as constantes <b>FATIAS_POR_PIZZA = 8</b> e <b>ENTREGA = 10</b>.</span></li>
@@ -550,7 +629,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 20 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 20 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 22 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -561,7 +640,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 21 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 21 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p>Contas: + - * / // % **. Parênteses primeiro. <b>/</b> sempre dá float; <b>//</b> descarta a parte decimal; <b>%</b> é o resto.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p>Comparações (== != &gt; &lt; &gt;= &lt;=) respondem True ou False. <b>=</b> guarda, <b>==</b> pergunta.</p></div>
@@ -1001,6 +1080,91 @@ print(cada &lt;= 20)</textarea></div>
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== helpers novos
+  const slp = ms => new Promise(r => setTimeout(r, ms));
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const tipoDe = v => typeof v === "string" ? "str" : typeof v === "boolean" ? "bool" : "int";
+  const repr = v => typeof v === "string" ? `"${escX(v)}"` : typeof v === "boolean" ? (v ? "True" : "False") : String(v);
+  function memHTML(m, novo, velhos = {}) { const ks = Object.keys(m); return "<h4>MEMÓRIA</h4>" + (ks.length ? ks.map(k => `<div class="bx t-${tipoDe(m[k])}${k === novo ? " novo" : ""}"><b>${k}</b><span>${velhos[k] !== undefined ? `<s>${repr(velhos[k])}</s>` : ""}${repr(m[k])}</span><i>${tipoDe(m[k])}</i></div>`).join("") : '<small style="color:var(--tinta2);font:500 18px var(--txt)">(vazia)</small>'); }
+
+  // ===== = guarda, == pergunta
+  const IG = [
+    { c: "idade = 18", r: "g", mem: { idade: 18 }, novo: "idade", tela: "", e: "Um <b>=</b> sozinho: a caixa <b>idade recebe</b> 18. Não aparece nada na tela — só guardou." },
+    { c: "print(idade == 18)", r: "p", tela: "True", e: "Dois <b>==</b>: pergunta “idade <b>é igual a</b> 18?”. A resposta é um <b>bool</b>: <b>True</b>. A caixa não mudou." },
+    { c: "print(idade == 20)", r: "p", tela: "False", e: "Mesma pergunta com 20: <b>False</b>. Perguntar <b>nunca muda</b> a caixa." },
+    { c: "idade = 20", r: "g", mem: { idade: 20 }, velho: 18, novo: "idade", tela: "", e: "Agora sim mudou: o <b>=</b> jogou o 18 fora e guardou 20." },
+    { c: "idade == 25", r: "p", tela: "", e: "Pergunta feita… e <b>ninguém ouviu</b>! Sem print, o True/False some. E a caixa <b>continua 20</b>: quem queria mudar para 25 precisava de <b>um =</b> só." },
+    { c: "20 = idade", r: "e", tela: "SyntaxError: cannot assign to literal.\nMaybe you meant '==' instead of '='?", e: "O <b>=</b> guarda na caixa da <b>esquerda</b> — e <b>20</b> não é uma caixa! O Python até sugere: “Maybe you meant '=='?”" }
+  ];
+  let igI = 0, igAc = 0, igM = {}, igT = "", igResp = false;
+  function igCod() { $("#igCod").innerHTML = "<small># leia de cima para baixo</small>" + IG.map((L, i) => `<span class="ln${i === igI ? " at" : ""}" style="${i > igI ? "opacity:.3" : ""}">${escX(L.c)}</span>`).join(""); }
+  function igZera() { igI = 0; igAc = 0; igM = {}; igT = ""; igResp = false; igCod(); $("#igMem").innerHTML = memHTML({}); $("#igTela").innerHTML = "<small># tela</small>"; $$("#igOps .opX").forEach(b => b.classList.remove("certa", "errada"));
+    $("#igExp").className = "caixaX igExp on"; $("#igExp").innerHTML = "Leia em voz alta: <b>=</b> → “<b>recebe</b>”. <b>==</b> → “<b>é igual a</b>?”. Linha 1: o que ela faz?"; $("#igPlac").textContent = `Acertos: 0/${IG.length}`; }
+  $$("#igOps .opX").forEach(b => b.onclick = async () => {
+    if (igResp || igI >= IG.length) return; igResp = true; const L = IG[igI], ok = b.dataset.v === L.r;
+    $(`#igOps .opX[data-v="${L.r}"]`).classList.add("certa"); if (!ok) b.classList.add("errada"); if (ok) igAc++;
+    if (L.mem) { const vv = L.velho !== undefined ? { idade: L.velho } : {}; Object.assign(igM, L.mem); $("#igMem").innerHTML = memHTML(igM, L.novo, vv); }
+    if (L.tela) { igT += L.tela + "\n"; $("#igTela").innerHTML = "<small># tela</small>" + `<span class="${L.r === "e" ? "r" : "g"}">${escX(igT)}</span>`; }
+    $("#igExp").className = "caixaX igExp on " + (ok ? "ok" : "erro"); $("#igExp").innerHTML = (ok ? "✅ " : "❌ ") + L.e;
+    $("#igPlac").textContent = `Acertos: ${igAc}/${IG.length}`;
+    await slp(2600); $$("#igOps .opX").forEach(x => x.classList.remove("certa", "errada")); igI++; igResp = false;
+    if (igI < IG.length) { igCod(); $("#igExp").innerHTML += `<br><small>👉 Linha ${igI + 1}: o que ela faz?</small>`; }
+    else { igI = IG.length; igCod(); $("#igExp").className = "caixaX igExp on ok"; $("#igExp").innerHTML = `🏁 Fim! ${igAc}/${IG.length} acertos. Resumo: <b>=</b> muda a caixa e não mostra nada · <b>==</b> só pergunta e devolve True/False · usar = no lugar de == dá <b>erro</b>.`; if (igAc === IG.length) confete($("#igual")); }
+  });
+  Deck.on("igual", { entra: igZera });
+
+  // ===== Máquina do troco
+  const NOTAS = [50, 20, 10, 5, 2, 1];
+  let trV = 87, trP, trM, trRod = false;
+  function trCodH(at) { const L = ["troco = " + trV, "", ...NOTAS.flatMap(n => [`n${n} = troco // ${n}`, `troco = troco % ${n}`])];
+    return "<small># cada nota: quantas cabem (//) e quanto sobra (%)</small>" + L.map((t, i) => `<span class="ln${i === at || (at > 1 && i === at + 1) ? " at" : ""}">${t || " "}</span>`).join(""); }
+  function trZera() { trP = 0; trM = {}; trRod = false; $("#trV2").textContent = trV; $("#trCod").innerHTML = trCodH(-1); $("#trMem").innerHTML = memHTML({}); $("#trGav").innerHTML = '<small style="font:600 15px var(--mono);color:var(--tinta2)">GAVETA DO TROCO</small>';
+    $("#trExp").className = "caixaX trExp on"; $("#trExp").innerHTML = `Palpite: quantas notas de R$ 50 cabem em R$ ${trV}? E quanto sobra? Aperte <b>⏭ Próximo passo</b>.`; }
+  function trLinha(k) { return k === 0 ? 0 : k * 2 + 0; }
+  async function trPasso() {
+    if (trP > NOTAS.length) { trZera(); return; }
+    if (trP === 0) { trM = { troco: trV }; $("#trMem").innerHTML = memHTML(trM, "troco"); $("#trCod").innerHTML = trCodH(0); $("#trExp").className = "caixaX trExp on"; $("#trExp").innerHTML = `Guardamos <b>${trV}</b> na caixa <b>troco</b>. Agora, nota por nota, da <b>maior</b> para a <b>menor</b>.`; trP++; return; }
+    const n = NOTAS[trP - 1], t = trM.troco, q = Math.floor(t / n), r = t % n, velho = t;
+    $("#trCod").innerHTML = trCodH(trP * 2);
+    trM["n" + n] = q; trM.troco = r; $("#trMem").innerHTML = memHTML(trM, "troco", { troco: velho });
+    for (let i = 0; i < q; i++) $("#trGav").insertAdjacentHTML("beforeend", `<span class="nt n${n}">${n === 1 ? "R$1" : "R$ " + n}</span>`);
+    $("#trExp").className = "caixaX trExp on"; $("#trExp").innerHTML = `<b>R$ ${n}:</b> <code>${velho} // ${n} = ${q}</code> → ${q === 1 ? "cabe" : "cabem"} <b>${q}</b> ${q === 1 ? "nota" : "notas"}. <code>${velho} % ${n} = ${r}</code> → sobram <b>R$ ${r}</b> para as próximas.` + (r === 0 ? "<br>🎯 Sobrou 0: troco completo!" : "");
+    trP++;
+    if (trP > NOTAS.length || r === 0) { trP = NOTAS.length + 1; const tot = Object.keys(trM).filter(k => k[0] === "n").reduce((a, k) => a + trM[k], 0);
+      $("#trExp").className = "caixaX trExp on ok"; $("#trExp").innerHTML += `<br>✅ Total: <b>${tot}</b> ${tot === 1 ? "peça" : "peças"}. O <b>//</b> contou as notas e o <b>%</b> guardou o resto. Troque o valor e teste de novo!`; }
+  }
+  $("#trVai").onclick = () => { if (!trRod) trPasso(); };
+  $("#trTudo").onclick = async () => { if (trRod) return; trRod = true; if (trP > NOTAS.length) trZera(), trRod = true; while (trP <= NOTAS.length) { await trPasso(); await slp(900); } trRod = false; };
+  $("#trZera").onclick = () => { if (!trRod) trZera(); };
+  $("#trNovo").onclick = () => { const v = parseInt($("#trIn").value, 10); if (v > 0 && v < 1000) { trV = v; trZera(); } else { $("#trExp").className = "caixaX trExp on erro"; $("#trExp").innerHTML = "Use um número inteiro de 1 a 999."; } };
+  $("#trIn").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#trNovo").onclick(); });
+  Deck.on("troco", { entra() { trV = +$("#trIn").value || 87; trZera(); } });
+
+  // ===== Tabela-verdade
+  const TV = { and: { f: (a, b) => a && b, caso: "🎬 <b>Cinema:</b> entra quem tem <b>ingresso and</b> tem <b>idade</b>.<br>Precisa das <b>duas</b> coisas verdadeiras. Faltou uma → não entra.", dica: "<b>and</b> só dá True quando <b>as duas</b> são True. Basta um False para tudo virar False." },
+    or: { f: (a, b) => a || b, caso: "🍕 <b>Lanche:</b> fico feliz se tiver <b>pizza or</b> tiver <b>hambúrguer</b>.<br>Basta <b>um</b> dos dois. Só fico triste se não tiver <b>nenhum</b>.", dica: "<b>or</b> dá True quando <b>pelo menos uma</b> é True. Só é False quando as <b>duas</b> são False." } };
+  const LIN = [[true, true], [true, false], [false, true], [false, false]];
+  let tvO = "and", tvR;
+  $("#tvTabs").innerHTML = ["and", "or"].map(o => `<button class="tgX" data-o="${o}">A ${o} B</button>`).join("");
+  $$("#tvTabs .tgX").forEach(b => b.onclick = () => tvMostra(b.dataset.o));
+  const TF2 = v => v ? "True" : "False";
+  function tvMostra(o) {
+    tvO = o; tvR = [null, null, null, null]; $$("#tvTabs .tgX").forEach(b => b.classList.toggle("on", b.dataset.o === o));
+    $("#tvGrid").innerHTML = `<div class="tvH">A</div><div class="tvH">B</div><div class="tvH">A ${o} B</div>` + LIN.map(([a, b], i) => `<div class="tvC ${a ? "T" : "F"}">${TF2(a)}</div><div class="tvC ${b ? "T" : "F"}">${TF2(b)}</div><button class="tvR vazio" data-i="${i}">?</button>`).join("");
+    $$("#tvGrid .tvR").forEach(c => c.onclick = () => { const i = +c.dataset.i; tvR[i] = tvR[i] === null ? true : !tvR[i]; c.textContent = TF(tvR[i]); c.className = "tvR"; });
+    $("#tvCaso").className = "caixaX tvCaso on"; $("#tvCaso").innerHTML = TV[o].caso;
+    $("#tvExp").className = "caixaX tvExp on"; $("#tvExp").innerHTML = "Pense em cada linha como uma <b>situação</b> do exemplo ao lado. Preencha as 4 e confira.";
+  }
+  $("#tvConf").onclick = () => {
+    if (tvR.includes(null)) { $("#tvExp").className = "caixaX tvExp on erro"; $("#tvExp").innerHTML = "Ainda tem célula com <b>?</b>. Clique para escolher True ou False."; return; }
+    let erros = 0, msg = "";
+    $$("#tvGrid .tvR").forEach((c, i) => { const [a, b] = LIN[i], certo = TV[tvO].f(a, b), ok = tvR[i] === certo; c.className = "tvR " + (ok ? "ok" : "no"); if (!ok) { erros++; if (!msg) msg = `Linha ${i + 1}: <code>${TF2(a)} ${tvO} ${TF2(b)}</code> dá <b>${TF(certo)}</b>.`; } });
+    if (!erros) { $("#tvExp").className = "caixaX tvExp on ok"; $("#tvExp").innerHTML = `✅ Tabela de <b>${tvO}</b> completa! ${TV[tvO].dica}` + (tvO === "and" ? "<br><small>👉 Agora clique em <b>A or B</b>.</small>" : ""); confete($("#tabela")); }
+    else { $("#tvExp").className = "caixaX tvExp on erro"; $("#tvExp").innerHTML = `❌ ${erros} ${erros === 1 ? "célula errada" : "células erradas"} (em vermelho). ${msg}<br>${TV[tvO].dica}`; }
+  };
+  $("#tvZera").onclick = () => tvMostra(tvO);
+  Deck.on("tabela", { entra() { tvMostra("and"); } });
 })();
 </script>
 </body>
