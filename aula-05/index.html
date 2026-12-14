@@ -293,6 +293,26 @@
   .ind:hover { background:#C26A00; color:#fff; }
   #montar .mpRow { left:780px; top:674px; }
   #montar .mpExp { left:96px; top:740px; width:1408px; height:104px; font-size:19px; }
+  /* mude o recuo */
+  #mudarecuo .mrTg { left:96px; top:316px; display:flex; gap:8px; }
+  #mudarecuo .mrTg button { all:unset; cursor:pointer; font:600 16px/1.2 var(--mono); padding:10px 14px; border:2px solid var(--tinta); background:var(--branco); }
+  #mudarecuo .mrTg button.on { background:var(--tinta); color:var(--papel); }
+  #mudarecuo .mrCod { left:96px; top:376px; width:700px; height:280px; font-size:22px; white-space:pre; }
+  #mudarecuo .mrCod .ln.mv { background:rgba(255,180,84,.35); transition:.3s; }
+  #mudarecuo .mrSaidas { left:840px; top:316px; width:664px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .mrS { background:#14161A; color:#6be39a; padding:14px 16px; font:500 20px/1.45 var(--mono); white-space:pre-wrap; height:200px; box-sizing:border-box; }
+  .mrS small { display:block; color:#ffb454; font-size:15px; margin-bottom:8px; }
+  #mudarecuo .mrExp { left:840px; top:532px; width:664px; height:290px; }
+  /* cobertura */
+  #cobertura .cbIn { left:96px; top:316px; display:flex; gap:10px; align-items:center; }
+  #cobertura .cbIn .inX { width:100px; }
+  #cobertura .cbCod { left:96px; top:390px; width:760px; height:420px; font-size:21px; }
+  #cobertura .cbCod .ln .tag { float:right; font-size:14px; padding:2px 8px; border-radius:4px; background:#2a2c31; color:#6B6F76; }
+  #cobertura .cbCod .ln .tag.ok { background:#128A4A; color:#fff; }
+  #cobertura .cbCod .ln.v { background:rgba(18,138,74,.45); }
+  #cobertura .cbLog { left:900px; top:316px; width:604px; height:240px; background:var(--branco); border:3px solid var(--tinta); padding:12px 16px; box-sizing:border-box; font:600 18px/1.6 var(--mono); overflow:hidden; }
+  #cobertura .cbLog small { color:var(--tinta2); }
+  #cobertura .cbExp { left:900px; top:572px; width:604px; height:256px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 05" data-tema="papel">
@@ -378,9 +398,18 @@
     <p class="nota en" style="--d:500">São <b>4 espaços</b> (ou Tab). Tudo que está recuado embaixo do <b>if</b> faz parte do bloco. O <b>:</b> no fim da linha avisa que um bloco vai começar.</p>
   </section>
 
+  <section class="slide" id="mudarecuo" data-nome="Mude o recuo">
+    <header class="cab"><span class="cod">// 07 · simulador</span><h2 class="tit enx">Mude o recuo, mude o programa</h2></header>
+    <p class="guiaX en" style="--d:100">É o <b>mesmo código</b> — só muda o recuo do último print. Escolha onde ele fica e veja a saída para <b>duas notas</b>.</p>
+    <div class="mrTg en" style="--d:150" id="mrTg"></div>
+    <div class="escuro2 mrCod en" style="--d:200" id="mrCod"></div>
+    <div class="mrSaidas enr" style="--d:200" id="mrSaidas"></div>
+    <div class="caixaX mrExp enr" style="--d:250" id="mrExp"></div>
+  </section>
+
   <!-- 7 QUIZ 1 -->
   <section class="slide quiz quizc" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 07 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="f">temperatura</span> = <span class="n">25</span>
@@ -402,7 +431,7 @@ Bom passeio!</code></button>
 
   <!-- 8 IF/ELSE -->
   <section class="slide" id="senao" data-nome="if / else">
-    <header class="cab"><span class="cod">// 08 · if/else</span><h2 class="tit enx">else: o outro caminho</h2></header>
+    <header class="cab"><span class="cod">// 09 · if/else</span><h2 class="tit enx">else: o outro caminho</h2></header>
     <svg class="flux zoom" style="--d:200" viewBox="0 0 560 500">
       <polygon class="nd" id="snD" points="280,30 440,110 280,190 120,110"/><text x="280" y="110">media &gt;= 7?</text>
       <path class="ar" id="snT" d="M440 110H465V240"/><text class="lb" x="490" y="95" style="fill:var(--ok)">True</text>
@@ -428,7 +457,7 @@ Bom passeio!</code></button>
 
   <!-- 10 ELIF: IMC -->
   <section class="slide" id="imc" data-nome="elif: classificação do IMC">
-    <header class="cab"><span class="cod">// 10 · elif</span><h2 class="tit enx">elif: o primeiro True vence</h2></header>
+    <header class="cab"><span class="cod">// 11 · elif</span><h2 class="tit enx">elif: o primeiro True vence</h2></header>
     <div class="ctl en" style="--d:200" data-sem-clique>
       <div><span class="rot">PESO (kg) · <b id="imP">70</b></span><input type="range" min="40" max="130" value="70" id="imPr"></div>
       <div><span class="rot">ALTURA (m) · <b id="imA">1.75</b></span><input type="range" min="140" max="200" value="175" id="imAr"></div>
@@ -440,7 +469,7 @@ Bom passeio!</code></button>
 
   <!-- 11 ORDEM DOS ELIF -->
   <section class="slide" id="ordem5" data-nome="A ordem importa">
-    <header class="cab"><span class="cod">// 11 · cuidado!</span><h2 class="tit enx">A ordem dos elif importa</h2></header>
+    <header class="cab"><span class="cod">// 12 · cuidado!</span><h2 class="tit enx">A ordem dos elif importa</h2></header>
     <div class="ctl en" style="--d:200" data-sem-clique><span class="rot" style="margin:0">NOTA</span><input type="range" min="0" max="10" value="10" id="o5R"><b class="big-v" id="o5V">10</b></div>
     <div class="lado en" style="--d:300;left:96px"><h3 style="color:var(--acento)">Versão 1</h3><pre class="code vivo" id="o5A"></pre><div class="res" id="o5Ar"></div></div>
     <div class="lado en" style="--d:450;left:814px"><h3 style="color:var(--ok)">Versão 2</h3><pre class="code vivo" id="o5B"></pre><div class="res" id="o5Br"></div></div>
@@ -448,7 +477,7 @@ Bom passeio!</code></button>
   </section>
 
   <section class="slide" id="raiox" data-nome="Raio-X das decisões">
-    <header class="cab"><span class="cod">// 12 · simulador</span><h2 class="tit enx">Raio-X do if / elif / else</h2></header>
+    <header class="cab"><span class="cod">// 13 · simulador</span><h2 class="tit enx">Raio-X do if / elif / else</h2></header>
     <p class="guiaX en" style="--d:100">Escolha a nota e aperte <b>⏭ Próximo passo</b>. Veja cada condição virar <b>True</b> ou <b>False</b> — e quais linhas o Python <b>pula</b>.</p>
     <div class="rxIn en" style="--d:150" data-sem-clique><span class="lbX">nota</span><input class="inX" id="rxN" value="6.5"><span class="chs" id="rxChips"></span></div>
     <div class="escuro2 rxCod en" style="--d:200" id="rxCod"></div>
@@ -460,7 +489,7 @@ Bom passeio!</code></button>
 
   <!-- 12 QUIZ 2 -->
   <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
-    <header class="cab"><span class="cod">// 13 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 14 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">Com <code>idade = 15</code>, o que aparece?</p>
 <pre class="code en" style="--d:250"><span class="k">if</span> idade &gt;= <span class="n">18</span>:
@@ -481,7 +510,7 @@ Criança</code></button>
 
   <!-- 13 ANINHADO -->
   <section class="slide" id="ninho" data-nome="if dentro de if">
-    <header class="cab"><span class="cod">// 14 · aninhado</span><h2 class="tit enx">if dentro de if</h2></header>
+    <header class="cab"><span class="cod">// 15 · aninhado</span><h2 class="tit enx">if dentro de if</h2></header>
     <div class="ctl en" style="--d:200" data-sem-clique>
       <div><span class="rot">TEM_INGRESSO</span><button class="tg" id="niIng"></button></div>
       <div><span class="rot">IDADE · <b id="niV">16</b></span><input type="range" min="8" max="25" value="16" id="niR"></div>
@@ -495,7 +524,7 @@ Criança</code></button>
   </section>
 
   <section class="slide" id="montar" data-nome="Monte o programa">
-    <header class="cab"><span class="cod">// 15 · simulador</span><h2 class="tit enx">Monte o programa</h2></header>
+    <header class="cab"><span class="cod">// 16 · simulador</span><h2 class="tit enx">Monte o programa</h2></header>
     <p class="guiaX en" style="--d:100"><b>Ingresso:</b> menor de 12 paga <b>10</b>, 60 ou mais paga <b>15</b>, o resto paga <b>30</b>. Clique nas peças <b>na ordem</b> e use <b>⇥</b> para recuar o que fica <b>dentro</b>.</p>
     <div class="pool en" style="--d:150" id="mpPool"></div>
     <div class="escuro2 mpProg enr" style="--d:200" id="mpProg"></div>
@@ -503,9 +532,18 @@ Criança</code></button>
     <div class="caixaX mpExp en" style="--d:300" id="mpExp"></div>
   </section>
 
+  <section class="slide" id="cobertura" data-nome="Teste os caminhos">
+    <header class="cab"><span class="cod">// 17 · simulador</span><h2 class="tit enx">Teste todos os caminhos</h2></header>
+    <p class="guiaX en" style="--d:100">Faça <b>cada caminho</b> rodar ao menos uma vez: acenda os <b>4 caminhos</b> com o <b>menor número</b> de testes.</p>
+    <div class="cbIn en" style="--d:150" data-sem-clique><span class="lbX">idade</span><input class="inX" id="cbV" value="10"><button class="btn" id="cbVai">▶ Testar</button><button class="btn sec" id="cbZera">↺</button></div>
+    <div class="escuro2 cbCod en" style="--d:200" id="cbCod"></div>
+    <div class="cbLog enr" style="--d:200" id="cbLog"></div>
+    <div class="caixaX cbExp enr" style="--d:250" id="cbExp"></div>
+  </section>
+
   <!-- 14 ERROS -->
   <section class="slide" id="erros5" data-nome="Erros comuns">
-    <header class="cab"><span class="cod">// 16 · deu ruim?</span><h2 class="tit enx">Os 4 erros: provoque e conserte</h2></header>
+    <header class="cab"><span class="cod">// 18 · deu ruim?</span><h2 class="tit enx">Os 4 erros: provoque e conserte</h2></header>
     <p class="guiaX en" style="--d:100">Rode a célula, leia a <b>última linha do erro</b> e escolha a <b>correção certa</b> para a linha marcada.</p>
     <div class="tabsX en" style="--d:150" id="e5Tabs"></div>
     <div class="escuro2 erCod en" style="--d:200" id="e5Cod"></div>
@@ -519,7 +557,7 @@ Criança</code></button>
 
   <!-- 15 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 17 · mão no teclado</span><h2 class="tit enx">A calculadora que decide</h2></header>
+    <header class="cab"><span class="cod">// 19 · mão no teclado</span><h2 class="tit enx">A calculadora que decide</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">a = float(input("A: "))
@@ -560,7 +598,7 @@ else:
 
   <!-- 16 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 18 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 20 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">Qual linha está escrita certo?</p>
     <div class="ops en" style="--d:300">
@@ -574,7 +612,7 @@ else:
 
   <!-- 17 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 19 · desafio</span><h2 class="tit enx">Desafio: o boletim inteligente</h2></header>
+    <header class="cab"><span class="cod">// 21 · desafio</span><h2 class="tit enx">Desafio: o boletim inteligente</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Boletim inteligente</b></span></li>
       <li data-s="2"><b>2</b><span>Crie a constante <b>MEDIA_MINIMA = 7</b>. Leia <b>nota1</b> e <b>nota2</b> (float) e <b>faltas</b> (int).</span></li>
@@ -600,7 +638,7 @@ else:
 
   <!-- 18 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 20 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 22 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -611,7 +649,7 @@ else:
 
   <!-- 19 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 21 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p><b>if</b> condição<b>:</b> e o bloco recuado com 4 espaços. Só roda se a condição for True.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>else</b> pega o resto (sem condição). <b>elif</b> cria mais caminhos; o primeiro True vence, então a ordem importa.</p></div>
@@ -905,6 +943,40 @@ else:
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== Mude o recuo
+  const MR = [
+    { t: "⇥ recuado 4 espaços", pad: "    ", dentro: true, e: "Com <b>4 espaços</b>, o print entra no <b>bloco do else</b>: só roda quando a nota é <b>menor que 7</b>. Para a nota 8, “Fim do boletim” <b>nem aparece</b>!" },
+    { t: "⇤ sem recuo", pad: "", dentro: false, e: "<b>Sem recuo</b>, o print fica <b>fora</b> do if/else: roda <b>sempre</b>, para qualquer nota. É o lugar certo para “Fim do boletim”." }];
+  let mrK = 0;
+  $("#mrTg").innerHTML = MR.map((M, i) => `<button data-k="${i}">${M.t}</button>`).join("");
+  $$("#mrTg button").forEach(b => b.onclick = () => { mrK = +b.dataset.k; mrMostra(); });
+  function mrMostra() { const M = MR[mrK]; $$("#mrTg button").forEach((b, i) => b.classList.toggle("on", i === mrK));
+    const L = ["if nota >= 7:", '    print("Aprovado")', "else:", '    print("Reprovado")', M.pad + 'print("Fim do boletim")'];
+    $("#mrCod").innerHTML = "<small># boletim.py — só a última linha muda</small>" + L.map((t, i) => `<span class="ln${i === 4 ? " mv" : ""}">${escX(t)}</span>`).join("");
+    const roda = n => [n >= 7 ? "Aprovado" : "Reprovado", ...(!M.dentro || n < 7 ? ["Fim do boletim"] : [])].join("\n");
+    $("#mrSaidas").innerHTML = [8, 5].map(n => `<div class="mrS"><small>nota = ${n}</small>${roda(n)}</div>`).join("");
+    $("#mrExp").className = "caixaX mrExp on" + (M.dentro ? " erro" : " ok"); $("#mrExp").innerHTML = M.e + "<br><br>💡 No Python, o recuo <b>não é enfeite</b>: ele decide o que está <b>dentro</b> de quê. Alterne os botões e compare as duas saídas."; }
+  Deck.on("mudarecuo", { entra() { mrK = 0; mrMostra(); } });
+
+  // ===== Teste todos os caminhos
+  const CB_L = ["idade = int(input(\"Idade: \"))", "if idade < 12:", '    print("Infantil")', "elif idade < 18:", '    print("Adolescente")', "elif idade < 60:", '    print("Adulto")', "else:", '    print("Sênior")'];
+  const CB_C = { 2: "A", 4: "B", 6: "C", 8: "D" };
+  let cbFeitos, cbTestes;
+  function cbCam(i) { return i < 12 ? 2 : i < 18 ? 4 : i < 60 ? 6 : 8; }
+  function cbCod(at) { $("#cbCod").innerHTML = "<small># faixa.py — 4 caminhos possíveis</small>" + CB_L.map((t, i) => `<span class="ln${at === i ? " v" : ""}">${escX(t)}${CB_C[i] ? `<span class="tag${cbFeitos.has(i) ? " ok" : ""}">caminho ${CB_C[i]} ${cbFeitos.has(i) ? "✔" : ""}</span>` : ""}</span>`).join(""); }
+  function cbZera() { cbFeitos = new Set(); cbTestes = []; cbCod(-1); $("#cbLog").innerHTML = "<small># testes feitos</small>";
+    $("#cbExp").className = "caixaX cbExp on"; $("#cbExp").innerHTML = "Cada <b>print</b> é um caminho. Pense: que idade faz cada um rodar? Dá para acender os 4 com <b>4 testes</b> — nem mais, nem menos."; }
+  $("#cbVai").onclick = () => { const v = parseInt($("#cbV").value, 10), E = $("#cbExp");
+    if (isNaN(v)) { E.className = "caixaX cbExp on erro"; E.innerHTML = "Digite uma idade inteira. (No programa real, isso daria ValueError!)"; return; }
+    const c = cbCam(v), novo = !cbFeitos.has(c); cbFeitos.add(c); cbTestes.push(v); cbCod(c);
+    $("#cbLog").innerHTML = "<small># testes feitos</small><br>" + cbTestes.map(t => `idade ${t} → caminho ${CB_C[cbCam(t)]} ${CB_L[cbCam(t)].trim()}`).slice(-7).join("<br>");
+    const lim = c === 2 ? "< 12" : c === 4 ? "< 18" : c === 6 ? "< 60" : "nenhuma (else)";
+    if (cbFeitos.size === 4) { E.className = "caixaX cbExp on ok"; E.innerHTML = `🏆 Os 4 caminhos testados com <b>${cbTestes.length}</b> teste${cbTestes.length > 1 ? "s" : ""}${cbTestes.length === 4 ? " — o mínimo possível!" : ". Dá para fazer com 4: um por caminho."}<br>💡 Bônus: teste as <b>bordas</b> (11, 12, 17, 18, 59, 60): é onde os bugs de &lt; e &lt;= se escondem.`; confete($("#cobertura")); return; }
+    E.className = "caixaX cbExp on " + (novo ? "ok" : "erro"); E.innerHTML = (novo ? `✅ Caminho <b>${CB_C[c]}</b> acendeu! A primeira condição True foi <b>${lim}</b>.` : `🔁 Caminho ${CB_C[c]} já estava testado: esse teste <b>não acrescentou nada</b>.`) + ` Faltam <b>${4 - cbFeitos.size}</b>.`; };
+  $("#cbV").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#cbVai").onclick(); });
+  $("#cbZera").onclick = cbZera;
+  Deck.on("cobertura", { entra: cbZera });
 
   // ===== helpers novos
   const slp = ms => new Promise(r => setTimeout(r, ms));

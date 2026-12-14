@@ -329,6 +329,27 @@
   #tabela .tvRow { left:96px; top:700px; }
   #tabela .tvCaso { left:840px; top:316px; width:664px; height:250px; font-size:21px; }
   #tabela .tvExp { left:840px; top:580px; width:664px; height:250px; }
+  /* preveja */
+  #preveja .pjCod { left:96px; top:316px; width:700px; height:110px; font-size:30px; }
+  #preveja .pjOps { left:96px; top:444px; width:700px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #preveja .pjOps .opX { font:600 24px/1.2 var(--mono); }
+  #preveja .pjOps .opX small { display:block; font:600 13px/1 var(--mono); color:var(--tinta2); margin-top:6px; }
+  #preveja .pjPassos { left:840px; top:316px; width:664px; height:200px; background:#14161A; color:#E8EAE3; padding:16px 20px; box-sizing:border-box; font:500 22px/1.6 var(--mono); }
+  #preveja .pjPassos small { color:#6B6F76; font-size:14px; display:block; } #preveja .pjPassos b { color:#ffb454; }
+  #preveja .pjExp { left:840px; top:532px; width:664px; height:250px; }
+  #preveja .placX { left:96px; top:640px; }
+  /* porteiro */
+  #porteiro .ptIn { left:96px; top:316px; display:flex; gap:8px; align-items:center; width:780px; }
+  #porteiro .ptIn .inX { width:80px; }
+  .ptT { all:unset; cursor:pointer; font:700 15px/1 var(--mono); padding:12px 10px; border:2px solid var(--tinta); background:var(--branco); }
+  .ptT.on { background:#128A4A; color:#fff; border-color:#128A4A; } .ptT.mau.on { background:var(--acento); border-color:var(--acento); }
+  #porteiro .ptCod { left:96px; top:390px; width:760px; height:210px; font-size:20px; white-space:pre-wrap; }
+  #porteiro .ptPassos { left:96px; top:616px; width:760px; height:212px; background:var(--branco); border:3px solid var(--tinta); padding:12px 18px; box-sizing:border-box; font:600 19px/1.55 var(--mono); }
+  #porteiro .ptPassos .T { color:#128A4A; } #porteiro .ptPassos .F { color:var(--acento); } #porteiro .ptPassos small { color:var(--tinta2); font-size:14px; }
+  #porteiro .ptPorta { left:900px; top:316px; width:604px; height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; font:400 64px/1 var(--tit); border:4px solid var(--tinta); transition:.3s; }
+  #porteiro .ptPorta small { font:700 18px/1.3 var(--mono); margin-top:14px; text-align:center; padding:0 16px; }
+  #porteiro .ptPorta.sim { background:#E3F5EA; color:#128A4A; border-color:#128A4A; } #porteiro .ptPorta.nao { background:#FDECEC; color:var(--acento); border-color:var(--acento); }
+  #porteiro .ptExp { left:900px; top:572px; width:604px; height:256px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 04" data-tema="papel">
@@ -423,9 +444,19 @@
     <div class="caixaX trExp enr" style="--d:350" id="trExp"></div>
   </section>
 
+  <section class="slide" id="preveja" data-nome="Preveja o resultado">
+    <header class="cab"><span class="cod">// 08 · simulador</span><h2 class="tit enx">Preveja o resultado</h2></header>
+    <p class="guiaX en" style="--d:100">O que o Python mostra? Escolha o <b>valor</b> — e repare no <b>tipo</b>: int, float ou str. Os parecidos são as pegadinhas!</p>
+    <div class="escuro2 pjCod en" style="--d:150" id="pjCod"></div>
+    <div class="pjOps en" style="--d:200" id="pjOps"></div>
+    <div class="pjPassos enr" style="--d:250" id="pjPassos"></div>
+    <div class="caixaX pjExp enr" style="--d:300" id="pjExp"></div>
+    <p class="placX en" style="--d:350" id="pjPlac"></p>
+  </section>
+
   <!-- 7 ORDEM -->
   <section class="slide" id="ordem" data-nome="A ordem das contas">
-    <header class="cab"><span class="cod">// 08 · precedência</span><h2 class="tit enx">Quem vem primeiro?</h2></header>
+    <header class="cab"><span class="cod">// 09 · precedência</span><h2 class="tit enx">Quem vem primeiro?</h2></header>
     <div class="esc">
       <div class="enx" style="--d:150"><b>1</b><code>( )</code><span>parênteses: sempre primeiro</span></div>
       <div class="enx" style="--d:280"><b>2</b><code>**</code><span>potência</span></div>
@@ -439,7 +470,7 @@
 
   <!-- 8 QUIZ 1 -->
   <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 09 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 10 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">Quanto o Python mostra em <code>print(10 - 2 * 3)</code>?</p>
     <div class="ops en" style="--d:300">
@@ -461,7 +492,7 @@
 
   <!-- 10 BALANÇA -->
   <section class="slide" id="balanca" data-nome="Operadores relacionais">
-    <header class="cab"><span class="cod">// 11 · relacionais</span><h2 class="tit enx">A balança das comparações</h2></header>
+    <header class="cab"><span class="cod">// 12 · relacionais</span><h2 class="tit enx">A balança das comparações</h2></header>
     <div class="ab en" style="--d:200" data-sem-clique>
       <div><span class="rot">A</span><input class="cx-in" id="bA" value="7" spellcheck="false"></div>
       <div><span class="rot">B</span><input class="cx-in" id="bB" value="10" spellcheck="false"></div>
@@ -478,7 +509,7 @@
 
   <!-- 11 = x == -->
   <section class="slide" id="igual" data-nome="= guarda, == pergunta">
-    <header class="cab"><span class="cod">// 12 · cuidado!</span><h2 class="tit enx">Um = guarda. Dois == perguntam.</h2></header>
+    <header class="cab"><span class="cod">// 13 · cuidado!</span><h2 class="tit enx">Um = guarda. Dois == perguntam.</h2></header>
     <p class="guiaX en" style="--d:100">Para cada linha, decida: ela <b>guarda</b> um valor, <b>pergunta</b> algo ou <b>dá erro</b>? Depois veja a memória e a tela.</p>
     <div class="escuro2 igCod en" style="--d:150" id="igCod"></div>
     <div class="rowX igOps en" style="--d:200" id="igOps">
@@ -492,7 +523,7 @@
 
   <!-- 12 QUIZ 2: V ou F -->
   <section class="slide" id="vf" data-nome="Quiz 2: True ou False?">
-    <header class="cab"><span class="cod">// 13 · quiz 2/3</span><h2 class="tit enx">True ou False?</h2></header>
+    <header class="cab"><span class="cod">// 14 · quiz 2/3</span><h2 class="tit enx">True ou False?</h2></header>
     <div class="cards en" style="--d:200" data-sem-clique id="vfCards"></div>
     <div class="placar" id="vfPlacar">Acertos: 0 / 8</div>
     <p class="regras" data-s="1">Número com número compara o valor (10 == 10.0). Texto diferencia maiúscula. Texto e número nunca são iguais.</p>
@@ -508,7 +539,7 @@
 
   <!-- 14 LÂMPADA -->
   <section class="slide" id="lampada" data-nome="and, or, not">
-    <header class="cab"><span class="cod">// 15 · lógicos</span><h2 class="tit enx">Acende ou não acende?</h2></header>
+    <header class="cab"><span class="cod">// 16 · lógicos</span><h2 class="tit enx">Acende ou não acende?</h2></header>
     <div class="opsl en" style="--d:200" data-sem-clique><button data-o="and">and</button><button data-o="or">or</button><button data-o="not">not</button></div>
     <div class="chaves en" style="--d:300" data-sem-clique><div><label>A</label><button class="tg" id="lA"></button></div><div id="lBw"><label>B</label><button class="tg" id="lB"></button></div></div>
     <div class="expr" id="lExpr"></div>
@@ -518,7 +549,7 @@
   </section>
 
   <section class="slide" id="tabela" data-nome="Tabela-verdade">
-    <header class="cab"><span class="cod">// 16 · simulador</span><h2 class="tit enx">Monte a tabela-verdade</h2></header>
+    <header class="cab"><span class="cod">// 17 · simulador</span><h2 class="tit enx">Monte a tabela-verdade</h2></header>
     <p class="guiaX en" style="--d:100">Clique na coluna <b>resultado</b> para escolher <b>True</b> ou <b>False</b> e aperte <b>Conferir</b>. <b>and</b> = “as duas” · <b>or</b> = “pelo menos uma”.</p>
     <div class="tvTabs en" style="--d:150" id="tvTabs"></div>
     <div class="tvGrid en" style="--d:200" id="tvGrid"></div>
@@ -527,9 +558,19 @@
     <div class="caixaX tvExp enr" style="--d:300" id="tvExp"></div>
   </section>
 
+  <section class="slide" id="porteiro" data-nome="Porteiro da festa">
+    <header class="cab"><span class="cod">// 18 · simulador</span><h2 class="tit enx">Porteiro: and, or e not</h2></header>
+    <p class="guiaX en" style="--d:100">Entra quem tem <b>18+</b> e tem <b>convite ou é VIP</b> — e <b>não</b> está barrado. Mude os dados e veja a conta.</p>
+    <div class="ptIn en" style="--d:150" data-sem-clique id="ptIn"></div>
+    <div class="escuro2 ptCod en" style="--d:200" id="ptCod"></div>
+    <div class="ptPassos enr" style="--d:200" id="ptPassos"></div>
+    <div class="ptPorta enr" style="--d:250" id="ptPorta"></div>
+    <div class="caixaX ptExp enr" style="--d:300" id="ptExp"></div>
+  </section>
+
   <!-- 15 CINEMA -->
   <section class="slide" id="cinema" data-nome="Caso real: o cinema">
-    <header class="cab"><span class="cod">// 17 · caso real</span><h2 class="tit enx">A catraca do cinema</h2></header>
+    <header class="cab"><span class="cod">// 19 · caso real</span><h2 class="tit enx">A catraca do cinema</h2></header>
     <div class="ctl en" style="--d:200" data-sem-clique>
       <div><span class="rot">IDADE</span><b class="idade" id="ciIdV">16</b><br><input type="range" min="8" max="25" value="16" id="ciId"></div>
       <div><span class="rot">TEM_INGRESSO</span><button class="tg" id="ciIng"></button></div>
@@ -541,7 +582,7 @@
 
   <!-- 16 PLACAR -->
   <section class="slide" id="placar" data-nome="+= e -=">
-    <header class="cab"><span class="cod">// 18 · atribuição</span><h2 class="tit enx">O placar do jogo: += e -=</h2></header>
+    <header class="cab"><span class="cod">// 20 · atribuição</span><h2 class="tit enx">O placar do jogo: += e -=</h2></header>
 <pre class="code en" style="--d:200" id="plCod"></pre>
     <div class="tela enr" style="--d:300"><small>PONTOS</small><b id="plN">?</b><code id="plEq"></code></div>
     <p class="nota en" style="--d:400"><b>pontos += 10</b> é um atalho para <b>pontos = pontos + 10</b>. Pega o valor que já está na caixa e atualiza.</p>
@@ -550,7 +591,7 @@
 
   <!-- 17 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 19 · mão no teclado</span><h2 class="tit enx">Quanto cada um paga?</h2></header>
+    <header class="cab"><span class="cod">// 21 · mão no teclado</span><h2 class="tit enx">Quanto cada um paga?</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">preco = float(input("Preço da pizza: "))
@@ -579,7 +620,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 18 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 20 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 22 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">Com <code>nota = 7</code>, o que mostra <code>print(nota &gt;= 6 and nota &lt; 9)</code>?</p>
     <div class="ops en" style="--d:300">
@@ -593,7 +634,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 19 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 21 · desafio</span><h2 class="tit enx">Desafio: o rolê da pizza</h2></header>
+    <header class="cab"><span class="cod">// 23 · desafio</span><h2 class="tit enx">Desafio: o rolê da pizza</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Rolê da pizza</b></span></li>
       <li data-s="2"><b>2</b><span>Crie as constantes <b>FATIAS_POR_PIZZA = 8</b> e <b>ENTREGA = 10</b>.</span></li>
@@ -629,7 +670,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 20 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 22 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 24 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -640,7 +681,7 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 21 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 25 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p>Contas: + - * / // % **. Parênteses primeiro. <b>/</b> sempre dá float; <b>//</b> descarta a parte decimal; <b>%</b> é o resto.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p>Comparações (== != &gt; &lt; &gt;= &lt;=) respondem True ou False. <b>=</b> guarda, <b>==</b> pergunta.</p></div>
@@ -1080,6 +1121,45 @@ print(cada &lt;= 20)</textarea></div>
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== Preveja o resultado
+  const PJ = [
+    { c: "print(7 / 2)", o: [["3.5", "float"], ["3", "int"], ["3.0", "float"], ["1", "int"]], r: 0, p: ["7 / 2", "<b>3.5</b>  (a barra simples sempre dá float)"], e: "A <b>/</b> faz a divisão “de verdade” e devolve <b>float</b>, com casas decimais." },
+    { c: "print(7 // 2)", o: [["3.5", "float"], ["3", "int"], ["4", "int"], ["1", "int"]], r: 1, p: ["7 // 2", "quantas vezes o 2 cabe no 7?", "<b>3</b>  (sobra 1, que é jogado fora)"], e: "<b>//</b> é a divisão inteira: corta a parte decimal. Não arredonda: 3.5 vira <b>3</b>, não 4." },
+    { c: "print(7 % 2)", o: [["3", "int"], ["0", "int"], ["1", "int"], ["3.5", "float"]], r: 2, p: ["7 % 2", "7 = 2 × 3 + <b>1</b>", "<b>1</b>  (o que sobra)"], e: "<b>%</b> devolve o <b>resto</b>. Resto 1 na divisão por 2 = número <b>ímpar</b>." },
+    { c: "print(2 ** 3)", o: [["6", "int"], ["8", "int"], ["9", "int"], ["5", "int"]], r: 1, p: ["2 ** 3", "2 × 2 × 2", "<b>8</b>"], e: "<b>**</b> é potência: 2 elevado a 3 = 2 × 2 × 2 = <b>8</b> (não 2 × 3!)." },
+    { c: "print(10 / 2)", o: [["5", "int"], ["5.0", "float"], ["5.5", "float"], ["2", "int"]], r: 1, p: ["10 / 2", "<b>5.0</b>  (mesmo exata, a / dá float)"], e: "Pegadinha! Mesmo dando conta exata, a <b>/</b> sempre devolve <b>float</b>: <b>5.0</b>." },
+    { c: 'print("3" + "4")', o: [["7", "int"], ["34", "str"], ["3 4", "str"], ["erro", "TypeError"]], r: 1, p: ['"3" + "4"', "texto + texto = <b>juntar</b>", '<b>"34"</b>'], e: "Entre aspas são <b>textos</b>. O + com textos <b>junta</b> (concatena): <b>34</b>. Para somar, converta com int()." },
+    { c: 'print("3" * 3)', o: [["9", "int"], ["333", "str"], ["3 3 3", "str"], ["erro", "TypeError"]], r: 1, p: ['"3" * 3', "repete o texto 3 vezes", '<b>"333"</b>'], e: "Texto × número = <b>repetir</b> o texto. Útil para desenhar linhas: <code>\"-\" * 20</code>." },
+    { c: "print(2 + 3 * 4)", o: [["20", "int"], ["14", "int"], ["24", "int"], ["9", "int"]], r: 1, p: ["2 + 3 * 4", "primeiro a multiplicação: 3 * 4 = 12", "2 + 12 = <b>14</b>"], e: "Precedência: <b>* antes de +</b>, como na matemática. Para somar primeiro, use parênteses: (2 + 3) * 4 = 20." }
+  ];
+  let pjI = 0, pjAc = 0, pjResp = false;
+  function pjMostra() { const P = PJ[pjI]; pjResp = false; $("#pjCod").innerHTML = `<small># ${pjI + 1} de ${PJ.length}</small><span class="ln">${escX(P.c)}</span>`;
+    $("#pjOps").innerHTML = P.o.map(([v, t], i) => `<button class="opX" data-i="${i}">${escX(v)}<small>${t}</small></button>`).join(""); $$("#pjOps .opX").forEach(b => b.onclick = () => pjEsc(+b.dataset.i, b));
+    $("#pjPassos").innerHTML = "<small># passo a passo do Python</small>?"; $("#pjExp").className = "caixaX pjExp on"; $("#pjExp").innerHTML = "Olhe o <b>operador</b> e os <b>tipos</b> (tem aspas? tem ponto?). Depois escolha."; $("#pjPlac").textContent = `Acertos: ${pjAc}/${PJ.length}`; }
+  async function pjEsc(i, b) { if (pjResp) return; pjResp = true; const P = PJ[pjI], ok = i === P.r; if (ok) pjAc++;
+    $$("#pjOps .opX")[P.r].classList.add("certa"); if (!ok) b.classList.add("errada");
+    $("#pjPassos").innerHTML = "<small># passo a passo do Python</small>"; for (const s of P.p) { $("#pjPassos").insertAdjacentHTML("beforeend", `<div>→ ${s}</div>`); await slp(500); }
+    $("#pjExp").className = "caixaX pjExp on " + (ok ? "ok" : "erro"); $("#pjExp").innerHTML = (ok ? "✅ " : "❌ ") + P.e; $("#pjPlac").textContent = `Acertos: ${pjAc}/${PJ.length}`;
+    await slp(3800); if (pjI < PJ.length - 1) { pjI++; pjMostra(); } else { $("#pjExp").className = "caixaX pjExp on ok"; $("#pjExp").innerHTML = `🏁 ${pjAc}/${PJ.length}! Resumo: <b>/</b> dá float · <b>//</b> corta · <b>%</b> resto · <b>**</b> potência · com <b>texto</b>, + junta e * repete.`; if (pjAc === PJ.length) confete($("#preveja")); } }
+  Deck.on("preveja", { entra() { pjI = 0; pjAc = 0; pjMostra(); } });
+
+  // ===== Porteiro da festa
+  let ptD = { idade: 17, convite: true, vip: false, barrado: false };
+  const TFp = v => v ? "True" : "False";
+  function ptIn() { $("#ptIn").innerHTML = `<span class="lbX">idade</span><input class="inX" id="ptId" value="${ptD.idade}">` + [["convite", "🎟 convite"], ["vip", "⭐ vip"], ["barrado", "🚫 barrado"]].map(([k, t]) => `<button class="ptT${k === "barrado" ? " mau" : ""}${ptD[k] ? " on" : ""}" data-k="${k}">${t}: ${TFp(ptD[k])}</button>`).join("");
+    $$("#ptIn .ptT").forEach(b => b.onclick = () => { ptD[b.dataset.k] = !ptD[b.dataset.k]; ptIn(); ptCalc(); });
+    const inp = $("#ptId"); inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { ptD.idade = parseInt(inp.value, 10) || 0; ptCalc(); } }); inp.addEventListener("change", () => { ptD.idade = parseInt(inp.value, 10) || 0; ptCalc(); }); }
+  async function ptCalc() { const { idade, convite, vip, barrado } = ptD, a = idade >= 18, b = convite || vip, c = !barrado, r = a && b && c;
+    $("#ptCod").innerHTML = `<small># festa.py</small><span class="ln">idade = ${idade}; convite = ${TFp(convite)}; vip = ${TFp(vip)}; barrado = ${TFp(barrado)}</span><span class="ln"> </span><span class="ln">entra = idade >= 18 and (convite or vip) and not barrado</span><span class="ln">print("Pode entrar?", entra)</span>`;
+    const S = [`① <b>idade >= 18</b> → ${idade} >= 18 → <span class="${a ? "T" : "F"}">${TFp(a)}</span>`, `② <b>(convite or vip)</b> → ${TFp(convite)} or ${TFp(vip)} → <span class="${b ? "T" : "F"}">${TFp(b)}</span> <small>(parênteses primeiro)</small>`, `③ <b>not barrado</b> → not ${TFp(barrado)} → <span class="${c ? "T" : "F"}">${TFp(c)}</span>`, `④ ${TFp(a)} and ${TFp(b)} and ${TFp(c)} → <span class="${r ? "T" : "F"}">${TFp(r)}</span>`];
+    $("#ptPassos").innerHTML = ""; $("#ptPorta").className = "ptPorta"; $("#ptPorta").innerHTML = "…";
+    for (const s of S) { $("#ptPassos").insertAdjacentHTML("beforeend", `<div>${s}</div>`); await slp(350); }
+    const pq = !a ? "menor de 18" : !b ? "sem convite e não é VIP" : !c ? "está na lista de barrados" : "";
+    $("#ptPorta").className = "ptPorta " + (r ? "sim" : "nao"); $("#ptPorta").innerHTML = (r ? "🎉 ENTRA!" : "⛔ NÃO ENTRA") + `<small>${r ? "as três condições deram True" : "motivo: " + pq}</small>`;
+    $("#ptExp").className = "caixaX ptExp on " + (r ? "ok" : "erro");
+    $("#ptExp").innerHTML = r ? "Com <b>and</b>, todas as partes precisam ser True — e foram! Agora tente fazer o <b>or</b> dar False: desligue convite <b>e</b> vip." : `Basta <b>uma</b> parte False para o <b>and</b> inteiro virar False. ` + (!b ? "O <b>or</b> só dá False quando convite <b>e</b> vip são False." : !c ? "O <b>not</b> inverte: barrado True vira False." : "Mude a idade para 18: o <b>&gt;=</b> inclui o próprio 18!"); }
+  Deck.on("porteiro", { entra() { ptD = { idade: 17, convite: true, vip: false, barrado: false }; ptIn(); ptCalc(); } });
 
   // ===== helpers novos
   const slp = ms => new Promise(r => setTimeout(r, ms));
