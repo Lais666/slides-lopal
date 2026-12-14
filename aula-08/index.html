@@ -202,13 +202,6 @@
   #ide .nota { left:96px; top:770px; width:1408px; font:500 21px/1.4 var(--txt); color:var(--tinta2); }
 
   /* VENV */
-  #venv .grade3 { left:96px; top:270px; width:1408px; }
-  #venv .card { background:var(--branco); }
-  #venv .card h3 { text-transform:none; letter-spacing:0; font:700 28px/1.1 var(--mono); margin:0 0 6px; color:var(--frio); }
-  #venv .card p { font:500 21px/1.4 var(--txt); margin:0; color:var(--tinta2); }
-  #venv .console { position:absolute; left:96px; top:560px; width:900px; height:220px; font-size:19px; }
-  #venv .acoes { left:1040px; top:560px; display:flex; flex-direction:column; gap:12px; width:464px; }
-  #venv .acoes p { margin:0; font:600 22px/1.4 var(--txt); }
 
   /* ARQUIVOS (célula) */
   #terminal .arqs { left:1060px; top:270px; width:444px; background:#fff; box-shadow:var(--sombra); border-top:6px solid var(--ambar); }
@@ -312,6 +305,18 @@
   #errosf .erOps .opX { font:600 19px/1.3 var(--mono); white-space:pre; text-align:left; }
   #errosf .erExp { left:840px; top:600px; width:664px; height:226px; }
   #errosf .placX { left:96px; top:800px; }
+  /* frete */
+  #frete .ftIn { left:96px; top:316px; display:flex; gap:10px; align-items:center; }
+  #frete .ftIn .inX { width:80px; }
+  #frete .ftCod { left:96px; top:380px; width:760px; height:392px; font-size:18px; line-height:1.3; } .chs { display:flex; gap:6px; } .chs button { all:unset; cursor:pointer; font:600 16px/1 var(--mono); padding:8px 10px; border:1.5px solid var(--linha); background:var(--branco); } .chs button:hover { border-color:var(--tinta); }
+  #frete .ftCod .ln.v { background:rgba(18,138,74,.55); } #frete .ftCod .ln.f { background:rgba(215,20,29,.4); } #frete .ftCod .ln.pula { opacity:.3; text-decoration:line-through; } #frete .ftCod .ln.ida { background:rgba(10,138,148,.5); }
+  #frete .ftRow { left:96px; top:786px; }
+  #frete .ftAval { left:900px; top:316px; width:604px; height:170px; background:var(--branco); border:3px solid var(--tinta); display:flex; flex-direction:column; justify-content:center; align-items:center; font:600 26px/1.35 var(--mono); text-align:center; }
+  #frete .ftAval small { font:600 15px/1 var(--mono); color:var(--tinta2); margin-bottom:8px; }
+  #frete .ftAval .T { color:#128A4A; } #frete .ftAval .F { color:var(--acento); }
+  #frete .ftHist { left:900px; top:500px; width:604px; height:90px; background:#14161A; color:#E8EAE3; padding:10px 16px; box-sizing:border-box; font:500 19px/1.4 var(--mono); overflow:hidden; }
+  #frete .ftHist small { color:#6B6F76; display:block; font-size:13px; }
+  #frete .ftExp { left:900px; top:604px; width:604px; height:226px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 08" data-tema="papel">
@@ -356,7 +361,7 @@
       <li data-s="2">PEP 8: o jeito Python de escrever</li>
       <li data-s="3">Funções: def e return</li>
       <li data-s="4">A IDE trabalhando por você</li>
-      <li data-s="5">.venv e requirements.txt</li>
+      <li data-s="5">funções com decisão: a calculadora de frete</li>
       <li data-s="6">Desafio: diário de notas 📒</li>
     </ul>
     <figure class="foto zoom" style="--d:300;margin:0"><img src="img/vassoura.svg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 08</span></figure>
@@ -517,18 +522,15 @@
   </section>
 
   <!-- 14 VENV -->
-  <section class="slide" id="venv" data-nome=".venv e requirements">
-    <header class="cab"><span class="cod">// 18 · dependências</span><h2 class="tit enx">A caixa de ferramentas do projeto</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><h3>.venv</h3><p>Uma caixa de ferramentas <b>só deste projeto</b>. O que você coloca nela não bagunça os outros projetos.</p></div>
-      <div class="card canto pop" style="--d:250"><h3>requirements.txt</h3><p>A <b>lista de compras</b>: quais bibliotecas o projeto usa. Quem abrir o projeto sabe o que precisa.</p></div>
-      <div class="card canto pop" style="--d:400"><h3>pip install</h3><p>O <b>entregador</b>: lê a lista e coloca as bibliotecas dentro da .venv.</p></div>
-    </div>
-    <div class="console en" style="--d:500" id="vOut"></div>
-    <div class="acoes en" style="--d:500" data-sem-clique>
-      <p>No DEV CODE o projeto Colab <b>já vem pronto</b>: você não precisa instalar nada. Veja como seria:</p>
-      <button class="btn" id="vVai">▶ pip install -r requirements.txt</button>
-    </div>
+  <section class="slide" id="frete" data-nome="Calculadora de frete">
+    <header class="cab"><span class="cod">// 18 · simulador</span><h2 class="tit enx">Função com decisão: o frete</h2></header>
+    <p class="guiaX en" style="--d:100">Digite o <b>peso</b> do pacote e aperte <b>⏭</b>. Veja qual <b>return</b> dispara — e por que as linhas de baixo <b>nem rodam</b>.</p>
+    <div class="ftIn en" style="--d:150" data-sem-clique><span class="lbX">frete(</span><input class="inX" id="ftP" value="3"><span class="lbX">kg )</span><span class="chs" id="ftChips"></span></div>
+    <div class="escuro2 ftCod en" style="--d:200" id="ftCod"></div>
+    <div class="rowX ftRow en" style="--d:250"><button class="btn" id="ftVai">⏭ Próximo passo</button><button class="btn sec" id="ftTudo">⏩ Tudo</button><button class="btn sec" id="ftZera">↺</button></div>
+    <div class="ftAval enr" style="--d:200" id="ftAval"></div>
+    <div class="ftHist enr" style="--d:250" id="ftHist"></div>
+    <div class="caixaX ftExp enr" style="--d:300" id="ftExp"></div>
   </section>
 
   <!-- 15 CÉLULA DEV CODE -->
@@ -619,7 +621,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p>Nomes claros em <b>snake_case</b>, 4 espaços de recuo, espaço em volta dos operadores. Comente o <b>porquê</b>.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>def nome(parâmetros):</b> cria a função; <b>return</b> devolve o resultado. Repetiu? Vira função.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p>A IDE avisa os erros antes de rodar. <b>.venv</b> + <b>requirements.txt</b> guardam as bibliotecas do projeto.</p></div>
+      <div class="card canto pop" style="--d:400"><b>03</b><p>A IDE avisa os erros antes de rodar. Função pode ter <b>vários return</b>: o primeiro que rodar encerra.</p></div>
     </div>
   </section>
 
@@ -754,14 +756,12 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
   // IDE
   const ARQ = {
     "aula.py": 'NOTA_MINIMA = 7\nnome = input("Nome: ")\nnota = float(input("Nota: "))\nif nota >= NOTA_MINIMA:\n    print(f"{nme} passou!")\nelse:\n    print(f"{nome} vai para a recuperação.")',
-    "requirements.txt": "requests==2.32.3\nmatplotlib==3.9.2",
-    "notas.txt": "Ana;8.5\nBia;9.0\nCaio;6.5"
+    "funcoes.py": 'def media(a, b):\n    return (a + b) / 2\n\ndef situacao(m):\n    if m >= 7:\n        return "aprovado"\n    return "recuperação"'
   };
   let eArq = "aula.py", eFix = false;
   function ePinta() {
-    $("#eExp").innerHTML = '<div class="t">EXPLORADOR</div><button class="pasta">📁 .venv</button>' + Object.keys(ARQ).map(a => `<button class="${a === eArq ? "on" : ""}" data-a="${a}">${a.endsWith(".py") ? "🐍" : "📄"} ${a}</button>`).join("");
+    $("#eExp").innerHTML = '<div class="t">EXPLORADOR</div>' + Object.keys(ARQ).map(a => `<button class="${a === eArq ? "on" : ""}" data-a="${a}">${a.endsWith(".py") ? "🐍" : "📄"} ${a}</button>`).join("");
     $$("#eExp button[data-a]").forEach(b => b.onclick = () => { eArq = b.dataset.a; ePinta(); });
-    $("#eExp .pasta").onclick = () => { $("#eProb").innerHTML = '<span style="color:#666">.venv: a caixa de ferramentas do projeto (não mexa aqui dentro).</span>'; };
     $("#eAba").textContent = eArq;
     let txt = ARQ[eArq]; if (eArq === "aula.py" && eFix) txt = txt.replace("{nme}", "{nome}");
     let h = eArq.endsWith(".py") ? txt.split("\n").map(hl).join("\n") : esc(txt);
@@ -782,14 +782,6 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
   parar($("#eBusca")); $("#eBusca").addEventListener("input", ePinta);
   Deck.on("ide", { entra() { eArq = "aula.py"; eFix = false; $("#eBusca").value = ""; ePinta(); } }); ePinta();
 
-  // VENV (simulação)
-  let vId = 0;
-  $("#vVai").onclick = async () => {
-    const id = ++vId, o = $("#vOut"); o.innerHTML = "";
-    const L = ["(.venv) $ pip install -r requirements.txt", "Collecting requests==2.32.3", "  Downloading requests-2.32.3-py3-none-any.whl (64 kB)", "Collecting matplotlib==3.9.2", "  Downloading matplotlib-3.9.2.whl (8.3 MB)", "Installing collected packages: requests, matplotlib", "Successfully installed matplotlib-3.9.2 requests-2.32.3"];
-    for (const l of L) { if (id !== vId) return; o.insertAdjacentHTML("beforeend", `<div${l.startsWith("Success") ? ' style="color:#8fe388"' : l.startsWith("(") ? ' style="color:#ffb454"' : ""}>${esc(l)}</div>`); await sleep(450); }
-  };
-  Deck.on("venv", { entra() { vId++; $("#vOut").innerHTML = '<span class="c"># demonstração: no DEV CODE isso já vem feito</span>'; } });
 
   // clique em item que se redesenha não deve avançar o slide
   $$(".slide").forEach(s => s.addEventListener("click", e => { if (!e.target.isConnected) e.stopPropagation(); }));
@@ -897,7 +889,7 @@ for aluno in range(1, 3):
     ["Quantos espaços tem o recuo padrão do Python?", ["2", "4", "8", "Tanto faz"], 1, "4 espaços (o Tab do DEV CODE já faz isso)."],
     ["O que o return faz?", ["Mostra na tela", "Devolve um valor para quem chamou", "Repete a função", "Apaga a função"], 1, "Quem mostra na tela é o print."],
     ["Uma função sem return devolve…", ["0", "None", "Um erro", "O último print"], 1, "Sem return, a função devolve None."],
-    ["Para que serve o requirements.txt?", ["Guardar as notas", "Listar as bibliotecas do projeto", "Rodar o programa", "Corrigir erros"], 1, "É a lista de compras que o pip lê."]
+    ["O que uma função SEM return devolve?", ["0", "None", "Um erro", "O último print"], 1, "Sem return, a função devolve None: “nada”."]
   ];
   let qi = 0, pts = 0; const R = $("#relampago");
   function rl() {
@@ -1044,6 +1036,49 @@ for aluno in range(1, 3):
     $("#efExp").className = "caixaX erExp on " + (ok ? "ok" : "erro"); $("#efExp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why;
     if (ok) { efResp = true; efAc.add(efK); $$("#efTabs .tgX")[efK].classList.add("feito"); $("#efPlac").textContent = `Consertados: ${efAc.size}/4`; if (efAc.size === 4) confete($("#errosf")); } }
   Deck.on("errosf", { entra() { efMostra(0); } });
+
+  // ===== Calculadora de frete
+  const FT_L = ["def frete(peso):", "    if peso <= 1:", "        return 10", "    elif peso <= 5:", "        return 20", "    else:", "        extra = (peso - 5) * 3", "        return 20 + extra", "", "valor = frete(P)", 'print("Frete: R$", valor)'];
+  let ftP, ftPl, ftK, ftEst, ftRod = false, ftHist = [];
+  const ftN = v => String(Math.round(v * 100) / 100);
+  $("#ftChips").innerHTML = ["0.5", "1", "3", "5", "8"].map(v => `<button>${v}</button>`).join("");
+  $$("#ftChips button").forEach(b => b.onclick = () => { $("#ftP").value = b.textContent; ftZera(); });
+  $("#ftP").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") ftZera(); });
+  $("#ftP").addEventListener("change", () => ftZera());
+  function ftMonta() { const p = ftP, P = [{ t: "chama" }, { t: "par" }];
+    if (p <= 1) P.push({ t: "q", i: 1, ok: true, q: `${ftN(p)} <= 1` }, { t: "ret", i: 2, v: 10 });
+    else { P.push({ t: "q", i: 1, ok: false, q: `${ftN(p)} <= 1` });
+      if (p <= 5) P.push({ t: "q", i: 3, ok: true, q: `${ftN(p)} <= 5` }, { t: "ret", i: 4, v: 20 });
+      else P.push({ t: "q", i: 3, ok: false, q: `${ftN(p)} <= 5` }, { t: "else" }, { t: "extra", v: (p - 5) * 3 }, { t: "ret", i: 7, v: 20 + (p - 5) * 3 }); }
+    P.push({ t: "volta" }, { t: "print" }); return P; }
+  function ftCodH() { return "<small># frete.py</small>" + FT_L.map((t, i) => `<span class="ln ${ftEst[i] || ""}">${escX(t.replace("P", ftN(ftP))) || " "}</span>`).join(""); }
+  function ftZera() { ftP = parseFloat(String($("#ftP").value).replace(",", ".")); if (isNaN(ftP) || ftP < 0) ftP = 0; ftPl = ftMonta(); ftK = 0; ftEst = {};
+    $("#ftCod").innerHTML = ftCodH(); $("#ftAval").innerHTML = "<small>AGORA</small>—"; ftHistD();
+    $("#ftExp").className = "caixaX ftExp on"; $("#ftExp").innerHTML = `Regra da transportadora: até <b>1 kg</b> = R$ 10 · até <b>5 kg</b> = R$ 20 · acima disso, R$ 20 + <b>R$ 3 por kg extra</b>.<br>Palpite: quanto custa <b>${ftN(ftP)} kg</b>?`; }
+  function ftHistD() { $("#ftHist").innerHTML = "<small>histórico de chamadas</small>" + (ftHist.length ? ftHist.slice(-3).join("   ") : '<span style="color:#6B6F76">—</span>'); }
+  function ftPasso() {
+    if (ftK >= ftPl.length) { ftZera(); return; }
+    const S = ftPl[ftK++], A = $("#ftAval"), E = $("#ftExp"); E.className = "caixaX ftExp on"; Object.keys(ftEst).forEach(k => { if (ftEst[k] === "at") delete ftEst[k]; });
+    if (S.t === "chama") { ftEst[9] = "at"; A.innerHTML = `<small>CHAMADA</small>frete(${ftN(ftP)})`; E.innerHTML = "O programa começa na linha <b>valor = frete(...)</b>. O def lá em cima só <b>ensinou</b> a receita; agora ela é <b>usada</b>."; }
+    else if (S.t === "par") { ftEst[9] = "ida"; ftEst[0] = "at"; A.innerHTML = `<small>PARÂMETRO</small>peso = ${ftN(ftP)}`; E.innerHTML = `<b>Pulo</b> para o def: o parâmetro <b>peso</b> recebe <b>${ftN(ftP)}</b>. A linha da chamada (azul) fica <b>esperando</b> a resposta.`; }
+    else if (S.t === "q") { ftEst[S.i] = S.ok ? "v" : "f"; if (!S.ok) ftEst[S.i + 1] = "pula";
+      A.innerHTML = `<small>PERGUNTA</small>${S.q}<br><span class="${S.ok ? "T" : "F"}">${S.ok ? "True" : "False"}</span>`;
+      E.innerHTML = S.ok ? "✅ <b>True</b>: entra no bloco logo abaixo." : "❌ <b>False</b>: pula o bloco e desce para a próxima pergunta."; }
+    else if (S.t === "else") { ftEst[5] = "v"; A.innerHTML = "<small>ELSE</small>nenhuma deu True"; E.innerHTML = "Mais de 5 kg: o <b>else</b> pega tudo o que sobrou."; }
+    else if (S.t === "extra") { ftEst[6] = "at"; A.innerHTML = `<small>CALCULA</small>extra = (${ftN(ftP)} - 5) * 3<br>= <b>${ftN(S.v)}</b>`; E.innerHTML = `Os kg que passaram de 5: <b>${ftN(ftP - 5)}</b>. Cada um custa R$ 3 → extra = <b>${ftN(S.v)}</b>. A caixa <b>extra</b> só existe aqui dentro.`; }
+    else if (S.t === "ret") { ftEst[S.i] = "at"; for (let i = S.i + 1; i <= 7; i++) if (!ftEst[i]) ftEst[i] = "pula";
+      A.innerHTML = `<small>RETURN</small>devolve <b>${ftN(S.v)}</b>`; E.innerHTML = `<b>return ${ftN(S.v)}</b>: a função <b>termina na hora</b>. Tudo que está abaixo dela no def é <b>ignorado</b> (riscado) — mesmo que ainda tenha código!`; }
+    else if (S.t === "volta") { Object.keys(ftEst).forEach(k => { if (ftEst[k] === "ida") delete ftEst[k]; }); ftEst[9] = "at"; const v = ftPl.find(x => x.t === "ret").v;
+      A.innerHTML = `<small>DE VOLTA</small>valor = ${ftN(v)}`; E.innerHTML = `De volta à chamada: <code>frete(${ftN(ftP)})</code> é <b>trocado</b> por ${ftN(v)}. Agora <b>valor = ${ftN(v)}</b>.`; }
+    else if (S.t === "print") { ftEst[10] = "at"; const v = ftPl.find(x => x.t === "ret").v; A.innerHTML = `<small>TELA</small>Frete: R$ ${ftN(v)}`;
+      ftHist.push(`frete(${ftN(ftP)})→${ftN(v)}`); ftHistD();
+      E.className = "caixaX ftExp on ok"; E.innerHTML = `🏁 <b>Frete: R$ ${ftN(v)}</b>. Teste os limites: <b>1</b> e <b>5</b> (o &lt;= inclui o próprio número!) e algo acima de 5. Uma função, <b>3 caminhos</b>, e só <b>um return</b> roda por chamada.`; }
+    $("#ftCod").innerHTML = ftCodH();
+  }
+  $("#ftVai").onclick = () => { if (!ftRod) ftPasso(); };
+  $("#ftTudo").onclick = async () => { if (ftRod) return; ftRod = true; if (ftK >= ftPl.length) ftZera(); while (ftK < ftPl.length) { ftPasso(); await slp(1400); } ftRod = false; };
+  $("#ftZera").onclick = () => { if (!ftRod) ftZera(); };
+  Deck.on("frete", { entra() { ftHist = []; ftZera(); } });
 })();
 </script>
 </body>
