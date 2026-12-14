@@ -61,6 +61,96 @@
   #roteiro .foto { left:980px; top:290px; width:524px; height:520px; }
 
   /* DEF VARIÁVEL */
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  /* variável: adivinhe */
+  #variavel .vaCod { left:96px; top:356px; width:660px; height:210px; font-size:28px; }
+  #variavel .vaPerg { left:96px; top:586px; font:700 22px/1 var(--txt); margin:0; }
+  #variavel .vaOps { left:96px; top:626px; }
+  #variavel .memX { left:800px; top:356px; width:704px; height:250px; }
+  #variavel .vaExp { left:800px; top:626px; width:704px; height:200px; }
+  #variavel .placX { left:96px; top:720px; }
+  /* constantes */
+  #constantes .ctA { left:96px; top:316px; width:680px; height:180px; font-size:19px; }
+  #constantes .ctB { left:824px; top:316px; width:680px; height:180px; font-size:19px; border-left-color:var(--frio); }
+  .tk { all:unset; cursor:pointer; background:#ffb454; color:#111; padding:0 4px; border-radius:3px; }
+  .tk.mud { background:#6be39a; }
+  #constantes .ctOA { left:96px; top:506px; width:680px; height:140px; font-size:18px; }
+  #constantes .ctOB { left:824px; top:506px; width:680px; height:140px; font-size:18px; border-left-color:var(--frio); }
+  #constantes .rowX { left:96px; top:666px; }
+  #constantes .ctExp { left:96px; top:730px; width:1408px; height:112px; }
+  /* detector de tipos */
+  #tipos .tpIn { left:96px; top:316px; display:flex; gap:12px; align-items:center; }
+  #tipos .tpIn .inX { width:300px; }
+  #tipos .chips { left:96px; top:384px; width:1408px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chX { all:unset; cursor:pointer; font:600 18px/1 var(--mono); padding:8px 12px; border:1.5px solid var(--linha); background:var(--branco); }
+  .chX:hover { border-color:var(--tinta); }
+  #tipos .potes { left:96px; top:448px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .pote { background:var(--branco); border:3px solid var(--linha); height:200px; padding:14px 18px; transition:.35s cubic-bezier(.34,1.56,.64,1); }
+  .pote h3 { margin:0; font:400 48px/1 var(--tit); } .pote p { margin:4px 0 0; font:600 16px/1.3 var(--mono); color:var(--tinta2); }
+  .pote .vals { margin-top:10px; font:600 20px/1.4 var(--mono); color:var(--tinta); word-break:break-all; }
+  .pote.on { transform:translateY(-10px) scale(1.03); border-color:var(--tinta); background:#FFF3C4; }
+  .pote.t-int { border-top:10px solid #0A8A94; } .pote.t-float { border-top:10px solid #C26A00; } .pote.t-str { border-top:10px solid #D7141D; } .pote.t-bool { border-top:10px solid #6A4BC4; }
+  #tipos .tpExp { left:96px; top:680px; width:1408px; height:126px; }
+  #tipos .placX { left:96px; top:820px; }
+  /* console io */
+  #io .ioCod { left:96px; top:316px; width:700px; height:160px; font-size:22px; }
+  #io .rowX { left:96px; top:490px; }
+  #io .ioEnt { left:96px; top:560px; display:flex; gap:12px; align-items:center; opacity:.3; pointer-events:none; transition:.3s; }
+  #io .ioEnt.on { opacity:1; pointer-events:auto; } #io .ioEnt .inX { width:300px; }
+  #io .memX { left:96px; top:630px; width:700px; height:180px; }
+  #io .ioCon { left:840px; top:316px; width:664px; height:300px; font-size:22px; border-left-color:var(--frio); white-space:pre-wrap; }
+  #io .ioExp { left:840px; top:636px; width:664px; height:190px; }
+  .cur { display:inline-block; width:12px; height:24px; background:#E8EAE3; vertical-align:middle; animation:pisca 1s steps(1) infinite; }
+  @keyframes pisca { 50% { opacity:0; } }
+  /* 2020 */
+  #sempretexto .stIn { left:96px; top:316px; display:flex; gap:14px; align-items:center; }
+  #sempretexto .stIn .inX { width:120px; }
+  #sempretexto .stA, #sempretexto .stB { top:384px; width:680px; height:150px; font-size:20px; }
+  #sempretexto .stA { left:96px; } #sempretexto .stB { left:824px; border-left-color:var(--frio); }
+  #sempretexto .memA, #sempretexto .memB { top:544px; width:680px; height:100px; }
+  #sempretexto .memA { left:96px; } #sempretexto .memB { left:824px; }
+  #sempretexto .memX .bx span { font-size:18px; padding:4px 10px; } #sempretexto .memX h4 { display:none; }
+  #sempretexto .oA, #sempretexto .oB { top:654px; width:680px; height:70px; font-size:22px; }
+  #sempretexto .oA { left:96px; } #sempretexto .oA small, #sempretexto .oB small { display:none; } #sempretexto .oA, #sempretexto .oB { padding:16px 24px; } #sempretexto .oB { left:824px; border-left-color:var(--frio); }
+  #sempretexto .stExp { left:96px; top:738px; width:1408px; height:104px; }
+  /* provoque o erro */
+  #erros .erCod { left:96px; top:356px; width:700px; height:130px; font-size:24px; }
+  #erros .rowX { left:96px; top:500px; }
+  #erros .erTb { left:96px; top:566px; width:700px; height:150px; font-size:19px; white-space:pre-wrap; }
+  #erros .erRot { left:840px; top:356px; font:700 16px/1 var(--mono); letter-spacing:.1em; color:var(--tinta2); margin:0; }
+  #erros .erOps { left:840px; top:384px; width:664px; display:flex; flex-direction:column; gap:10px; opacity:.35; pointer-events:none; transition:.3s; }
+  #erros.lib .erOps { opacity:1; pointer-events:auto; }
+  #erros .erOps .opX { font:600 19px/1.3 var(--mono); }
+  #erros .erExp { left:840px; top:600px; width:664px; height:226px; }
+  #erros .placX { left:96px; top:740px; }
   #variavel .cx { left:96px; top:300px; width:700px; padding:40px; background:var(--branco); }
   #variavel .cx p { font:500 32px/1.4 var(--txt); margin:0; }
   #variavel .cx p b { color:var(--acento); }
@@ -308,11 +398,15 @@
 
   <!-- 5 VARIÁVEL -->
   <section class="slide" id="variavel" data-nome="O que é variável">
-    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">O que é uma variável?</h2></header>
-    <div class="cx canto en" style="--d:200"><p>Um <b>nome</b> que aponta para um <b>valor</b> guardado na memória. Como uma <b>caixa com etiqueta</b>: a etiqueta é o nome, o conteúdo é o valor.</p></div>
-<pre class="code en" style="--d:400"><span class="f">nome</span> = <span class="s">"Ana"</span>
-<span class="f">idade</span> = <span class="n">16</span></pre>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/capa.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">o = guarda, não compara</span></figure>
+    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">Variável: adivinhe o valor</h2></header>
+    <p class="guiaX en" style="--d:100">O <b>=</b> não compara: ele <b>guarda</b> o valor da direita na caixa da esquerda. Adivinhe o valor final e veja a memória mudar linha por linha.</p>
+    <div class="tabsX en" style="--d:150" id="vaTabs"></div>
+    <div class="escuro2 vaCod en" style="--d:200" id="vaCod"></div>
+    <p class="vaPerg en" style="--d:250" id="vaPerg"></p>
+    <div class="rowX vaOps en" style="--d:250" id="vaOps"></div>
+    <div class="memX enr" style="--d:300" id="vaMem"></div>
+    <div class="caixaX vaExp enr" style="--d:350" id="vaExp"></div>
+    <p class="placX en" style="--d:400" id="vaPlac"></p>
   </section>
 
   <!-- 6 MEMÓRIA -->
@@ -343,16 +437,14 @@
 
   <!-- 8 CONSTANTES -->
   <section class="slide" id="constantes" data-nome="Constantes">
-    <header class="cab"><span class="cod">// 08 · constantes</span><h2 class="tit enx">Variável × constante</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>Variável</h3><p>O valor pode <b>mudar</b> durante o programa.</p>
-<pre class="code"><span class="f">pontos</span> = <span class="n">10</span>
-<span class="f">pontos</span> = <span class="n">25</span>   <span class="c"># agora vale 25</span></pre></div>
-      <div class="card canto pop" style="--d:250"><h3>Constante</h3><p>Um valor que <b>não deve mudar</b>. Em Python é um combinado: nome em <b>MAIÚSCULAS</b>.</p>
-<pre class="code"><span class="f">ESCOLA</span> = <span class="s">"SENAI"</span>
-<span class="f">PI</span> = <span class="n">3.14</span></pre></div>
-    </div>
-    <p class="nota" data-s="1">O Python não impede você de mudar <b>ESCOLA</b>, mas o nome em maiúsculas avisa quem lê: “não mexa”.</p>
+    <header class="cab"><span class="cod">// 08 · constantes</span><h2 class="tit enx">Constante: aumentou a passagem!</h2></header>
+    <p class="guiaX en" style="--d:100">A passagem subiu de <b>4.40</b> para <b>5.00</b>! Clique em cada <b>4.40</b> laranja para atualizar e rode os dois programas. Qual deu menos trabalho?</p>
+    <div class="escuro2 ctA en" style="--d:150" id="ctA"></div>
+    <div class="escuro2 ctB enr" style="--d:200" id="ctB"></div>
+    <div class="escuro2 ctOA en" style="--d:250" id="ctOA"></div>
+    <div class="escuro2 ctOB enr" style="--d:250" id="ctOB"></div>
+    <div class="rowX en" style="--d:300"><button class="btn" id="ctRoda">▶ Rodar os dois</button><button class="btn sec" id="ctZera">↺ Voltar para 4.40</button></div>
+    <div class="caixaX ctExp en" style="--d:350" id="ctExp"></div>
   </section>
 
   <!-- 9 IMPACTO 2 -->
@@ -363,14 +455,18 @@
 
   <!-- 10 TIPOS -->
   <section class="slide" id="tipos" data-nome="Os 4 tipos básicos">
-    <header class="cab"><span class="cod">// 10 · tipos de dados</span><h2 class="tit enx">Os 4 tipos básicos</h2></header>
-    <div class="grade4">
-      <div class="card canto pop t-int" style="--d:100"><h3>int</h3><b>inteiro</b><p>Números sem vírgula.</p><code>16 · -3 · 2026</code></div>
-      <div class="card canto pop t-float" style="--d:220"><h3>float</h3><b>decimal</b><p>Números com ponto (não vírgula!).</p><code>1.75 · 9.5 · -0.5</code></div>
-      <div class="card canto pop t-str" style="--d:340"><h3>str</h3><b>texto</b><p>Qualquer coisa entre aspas.</p><code>"Ana" · "20" · ""</code></div>
-      <div class="card canto pop t-bool" style="--d:460"><h3>bool</h3><b>lógico</b><p>Só dois valores, com maiúscula.</p><code>True · False</code></div>
+    <header class="cab"><span class="cod">// 10 · tipos de dados</span><h2 class="tit enx">Detector de tipos</h2></header>
+    <p class="guiaX en" style="--d:100">Digite um valor <b>do jeito que escreveria no Python</b> (ou clique num exemplo). O detector mostra em qual caixa ele cai — e <b>por quê</b>.</p>
+    <div class="tpIn en" style="--d:150" data-sem-clique><span class="lbX">valor</span><input class="inX" id="tpIn" spellcheck="false" autocomplete="off" placeholder='ex.: "16"'><button class="btn" id="tpVai" style="padding:12px 18px;font-size:16px">Detectar</button></div>
+    <div class="chips en" style="--d:200" id="tpChips"></div>
+    <div class="potes en" style="--d:250">
+      <div class="pote t-int" data-t="int"><h3>int</h3><p>inteiro · sem ponto</p><div class="vals"></div></div>
+      <div class="pote t-float" data-t="float"><h3>float</h3><p>decimal · com ponto</p><div class="vals"></div></div>
+      <div class="pote t-str" data-t="str"><h3>str</h3><p>texto · entre aspas</p><div class="vals"></div></div>
+      <div class="pote t-bool" data-t="bool"><h3>bool</h3><p>lógico · True / False</p><div class="vals"></div></div>
     </div>
-    <p class="nota" data-s="1">Atenção: <b>"20"</b> com aspas é <b>str</b>. Sem aspas, <b>20</b> é <b>int</b>.</p>
+    <div class="caixaX tpExp en" style="--d:300" id="tpExp"></div>
+    <p class="placX en" style="--d:350" id="tpPlac"></p>
   </section>
 
   <!-- 11 LAB type() -->
@@ -407,34 +503,32 @@
 
   <!-- 14 PRINT e INPUT -->
   <section class="slide" id="io" data-nome="print() e input()">
-    <header class="cab"><span class="cod">// 14 · entrada e saída</span><h2 class="tit enx">print() e input()</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>print() · saída</h3><p>Mostra na tela. Vírgula separa os itens com espaço.</p>
-<pre class="code"><span class="f">print</span>(<span class="s">"Nota:"</span>, <span class="n">9.5</span>)</pre>
-<div class="saida">Nota: 9.5</div></div>
-      <div class="card canto pop" style="--d:250"><h3>input() · entrada</h3><p>Mostra a pergunta, espera o Enter e <b>devolve o que foi digitado</b>.</p>
-<pre class="code"><span class="f">cidade</span> = <span class="f">input</span>(<span class="s">"Cidade: "</span>)
-<span class="f">print</span>(<span class="s">"Você mora em"</span>, cidade)</pre>
-<div class="saida">Cidade: Campinas
-Você mora em Campinas</div></div>
-    </div>
+    <header class="cab"><span class="cod">// 14 · entrada e saída</span><h2 class="tit enx">Entrada e saída: siga o programa</h2></header>
+    <p class="guiaX en" style="--d:100">Aperte <b>⏭ Próxima linha</b> e siga o programa. Quando aparecer o <b>input()</b>, <b>você</b> digita a resposta.</p>
+    <div class="escuro2 ioCod en" style="--d:150" id="ioCod"></div>
+    <div class="rowX en" style="--d:200"><button class="btn" id="ioVai">⏭ Próxima linha</button><button class="btn sec" id="ioZera">↺ Recomeçar</button></div>
+    <div class="ioEnt" id="ioEnt" data-sem-clique><span class="lbX">teclado</span><input class="inX" id="ioIn" spellcheck="false" autocomplete="off"><button class="btn" id="ioOk" style="padding:12px 18px;font-size:16px">Enter ⏎</button></div>
+    <div class="memX en" style="--d:300" id="ioMem"></div>
+    <div class="escuro2 ioCon enr" style="--d:200" id="ioCon"></div>
+    <div class="caixaX ioExp enr" style="--d:300" id="ioExp"></div>
   </section>
 
   <!-- 15 INPUT É SEMPRE TEXTO -->
   <section class="slide" id="sempretexto" data-nome="input() devolve texto">
-    <header class="cab"><span class="cod">// 15 · mistério resolvido</span><h2 class="tit enx">Por que deu 2020?</h2></header>
-    <div class="cel3 en" style="--d:200">
-      <div class="ed"><span class="f">idade</span> = <span class="f">input</span>(<span class="s">"Sua idade: "</span>)
-<span class="f">print</span>(<span class="f">type</span>(idade))</div>
-      <div class="out">Sua idade: 20
-&lt;class 'str'&gt;</div>
-    </div>
-    <div class="lado enr" style="--d:300">
-      <p>O <b>input()</b> sempre devolve <b>str</b>, mesmo que você digite um número.</p>
-      <p data-s="1">E <b>+</b> entre textos não soma: <b>junta</b>.</p>
-      <p data-s="2"><span class="chip">"20" + "20"</span> → <span class="chip">"2020"</span></p>
-      <p data-s="3">Solução? <b>Converter</b> o tipo. 👉</p>
-    </div>
+    <header class="cab"><span class="cod">// 15 · mistério resolvido</span><h2 class="tit enx">Por que deu 2020? Teste você</h2></header>
+    <p class="guiaX en" style="--d:100">Digite dois números e rode os <b>dois programas</b>. Olhe a <b>etiqueta de tipo</b> na memória: é ela que decide se o <b>+</b> soma ou junta.</p>
+    <div class="stIn en" style="--d:150" data-sem-clique><span class="lbX">1º número</span><input class="inX" id="stN1" value="20"><span class="lbX">2º número</span><input class="inX" id="stN2" value="20"><button class="btn" id="stVai" style="padding:12px 18px;font-size:16px">▶ Rodar os dois</button></div>
+    <div class="escuro2 stA en" style="--d:200"><small># programa A — sem conversão</small>a = input("1º número: ")
+b = input("2º número: ")
+print(a + b)</div>
+    <div class="escuro2 stB enr" style="--d:200"><small># programa B — com int()</small>a = int(input("1º número: "))
+b = int(input("2º número: "))
+print(a + b)</div>
+    <div class="memX memA en" style="--d:250" id="stMA"></div>
+    <div class="memX memB enr" style="--d:250" id="stMB"></div>
+    <div class="escuro2 oA en" style="--d:300" id="stOA"></div>
+    <div class="escuro2 oB enr" style="--d:300" id="stOB"></div>
+    <div class="caixaX stExp en" style="--d:350" id="stExp"></div>
   </section>
 
   <!-- 16 CONVERSOR -->
@@ -449,18 +543,16 @@ Você mora em Campinas</div></div>
 
   <!-- 17 ERROS -->
   <section class="slide" id="erros" data-nome="Erros comuns">
-    <header class="cab"><span class="cod">// 17 · deu ruim?</span><h2 class="tit enx">Os 3 erros mais comuns</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><h3>ValueError</h3><pre class="code">int("abc")
-ValueError: invalid literal
-for int() with base 10: 'abc'</pre><p>Tentou converter um texto que não é número.</p></div>
-      <div class="card canto pop" style="--d:250"><h3>TypeError</h3><pre class="code">"Idade: " + 16
-TypeError: can only concatenate
-str (not "int") to str</pre><p>Juntou texto com número. Use vírgula no print, <b>str()</b> ou f-string.</p></div>
-      <div class="card canto pop" style="--d:400"><h3>NameError</h3><pre class="code">print(Nome)
-NameError: name 'Nome'
-is not defined</pre><p>Nome escrito diferente (maiúscula conta!) ou variável ainda não criada.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 17 · deu ruim?</span><h2 class="tit enx">Provoque e conserte o erro</h2></header>
+    <p class="guiaX en" style="--d:100">Rode o código, leia a <b>última linha do erro</b> (ela diz o tipo e o motivo) e escolha a <b>correção certa</b>.</p>
+    <div class="tabsX en" style="--d:150" id="erTabs"></div>
+    <div class="escuro2 erCod en" style="--d:200" id="erCod"></div>
+    <div class="rowX en" style="--d:250"><button class="btn" id="erRoda">▶ Rodar</button></div>
+    <div class="escuro2 erTb en" style="--d:300" id="erTb"></div>
+    <p class="erRot enr" style="--d:250">COMO CONSERTAR?</p>
+    <div class="erOps enr" style="--d:300" id="erOps"></div>
+    <div class="caixaX erExp enr" style="--d:350" id="erExp"></div>
+    <p class="placX en" style="--d:400" id="erPlac"></p>
   </section>
 
   <!-- 18 F-STRING -->
@@ -714,6 +806,170 @@ print(type(idade))</textarea></div>
   };
   $("#memReset").onclick = memReset;
   Deck.on("memoria", { entra: memReset });
+
+  // ===== helpers novos
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const pyN = n => Number.isInteger(n) ? n + ".0" : String(+n.toFixed(10));
+  const tipoDe = v => typeof v === "string" ? "str" : typeof v === "boolean" ? "bool" : v.f ? "float" : "int";
+  const repr = v => typeof v === "string" ? `"${escX(v)}"` : typeof v === "boolean" ? (v ? "True" : "False") : v.f ? pyN(v.n) : String(v.n);
+  function memHTML(m, novo, velhos = {}) { const ks = Object.keys(m); return "<h4>MEMÓRIA</h4>" + (ks.length ? ks.map(k => `<div class="bx t-${tipoDe(m[k])}${k === novo ? " novo" : ""}"><b>${k}</b><span>${velhos[k] !== undefined ? `<s>${repr(velhos[k])}</s>` : ""}${repr(m[k])}</span><i>${tipoDe(m[k])}</i></div>`).join("") : '<small style="color:var(--tinta2);font:500 18px var(--txt)">(vazia)</small>'); }
+
+  // ===== Variável: adivinhe o valor
+  const VA = [
+    { l: ["pontos = 10", "pontos = 25"], q: "Quanto vale <code>pontos</code> no final?", o: ["10", "25", "35"], c: 1, w: "Uma caixa guarda <b>um valor por vez</b>. O 25 <b>substituiu</b> o 10 — não somou." },
+    { l: ["a = 5", "a = a + 2"], q: "Quanto vale <code>a</code> no final?", o: ["5", "7", "a + 2"], c: 1, w: "Leia da <b>direita para a esquerda</b>: o Python calcula <code>a + 2</code> (5 + 2 = 7) e <b>guarda de volta</b> em a." },
+    { l: ["x = 3", "y = x", "x = 10"], q: "Quanto vale <code>y</code> no final?", o: ["3", "10", "x"], c: 0, w: "<code>y = x</code> copiou o <b>valor</b> 3 naquele momento. Mudar x depois <b>não mexe</b> em y." },
+    { l: ['nome = "Ana"', 'Nome = "Bia"', "print(nome)"], q: "O que aparece na tela?", o: ["Ana", "Bia", "Erro"], c: 0, w: "<code>nome</code> e <code>Nome</code> são <b>caixas diferentes</b>: maiúscula conta! O print mostrou a caixa <code>nome</code>." }
+  ];
+  const vaAc = new Set(); let vaK = 0, vaResp = false;
+  function vaVal(r, m) { r = r.trim(); let x;
+    if ((x = r.match(/^"(.*)"$/))) return x[1]; if (/^\d+$/.test(r)) return { n: +r };
+    if ((x = r.match(/^(\w+) \+ (\d+)$/))) return { n: m[x[1]].n + +x[2] }; return m[r]; }
+  function vaCodHTML(at) { return `<small># programa ${vaK + 1}</small>` + VA[vaK].l.map((t, i) => `<span class="ln${i === at ? " at" : ""}">${escX(t)}</span>`).join(""); }
+  $("#vaTabs").innerHTML = VA.map((_, k) => `<button class="tgX" data-k="${k}">${k + 1}</button>`).join("");
+  $$("#vaTabs .tgX").forEach(b => b.onclick = () => vaMostra(+b.dataset.k));
+  function vaMostra(k) {
+    vaK = k; vaResp = false; const V = VA[k];
+    $$("#vaTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", vaAc.has(i)); });
+    $("#vaCod").innerHTML = vaCodHTML(-1); $("#vaPerg").innerHTML = "🤔 " + V.q;
+    $("#vaOps").innerHTML = V.o.map((t, i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
+    $$("#vaOps .opX").forEach(b => b.onclick = () => vaRoda(+b.dataset.i, b));
+    $("#vaMem").innerHTML = memHTML({}); $("#vaExp").className = "caixaX vaExp on"; $("#vaExp").innerHTML = "Leia o código <b>de cima para baixo</b>, como o computador. Escolha sua resposta: depois a gente roda linha por linha.";
+    $("#vaPlac").textContent = `Acertos: ${vaAc.size}/${VA.length}`;
+  }
+  async function vaRoda(i, b) {
+    if (vaResp) return; vaResp = true; const V = VA[vaK], m = {};
+    $("#vaExp").innerHTML = `Sua resposta: <b>${escX(V.o[i])}</b>. ▶ Rodando…`;
+    for (let n = 0; n < V.l.length; n++) {
+      $("#vaCod").innerHTML = vaCodHTML(n); const t = V.l[n], pr = t.match(/^print\((\w+)\)$/);
+      if (pr) { const tela = typeof m[pr[1]] === "string" ? m[pr[1]] : repr(m[pr[1]]); $("#vaExp").innerHTML = `Linha ${n + 1}: o print mostra o que está na caixa <b>${pr[1]}</b> → <b>${escX(tela)}</b>`; $("#vaMem").innerHTML = memHTML(m) + `<div style="width:100%;font:600 20px var(--mono)">🖥️ tela: <b>${escX(tela)}</b></div>`; }
+      else { const [, k, r] = t.match(/^(\w+) = (.*)$/), velho = m[k], v = vaVal(r, m); m[k] = v; const vv = {}; if (velho !== undefined) vv[k] = velho;
+        $("#vaMem").innerHTML = memHTML(m, k, vv);
+        $("#vaExp").innerHTML = `Linha ${n + 1}: ` + (velho !== undefined ? `a caixa <b>${k}</b> já existia (${repr(velho)}). O valor velho é <b>jogado fora</b> e entra <b>${repr(v)}</b>.` : `cria a caixa <b>${k}</b> e guarda <b>${repr(v)}</b> dentro.`); }
+      await sleep(1500);
+    }
+    $("#vaCod").innerHTML = vaCodHTML(-1); const ok = i === V.c; if (ok) { vaAc.add(vaK); $$("#vaTabs .tgX")[vaK].classList.add("feito"); }
+    $$("#vaOps .opX")[V.c].classList.add("certa"); if (!ok) b.classList.add("errada");
+    $("#vaExp").className = "caixaX vaExp on " + (ok ? "ok" : "erro"); $("#vaExp").innerHTML = (ok ? "✅ <b>Acertou!</b> " : `❌ A resposta é <b>${escX(V.o[V.c])}</b>. `) + V.w;
+    $("#vaPlac").textContent = `Acertos: ${vaAc.size}/${VA.length}`; if (vaAc.size === VA.length) confete($("#variavel"));
+  }
+  Deck.on("variavel", { entra() { vaMostra(0); } });
+
+  // ===== Constante: aumentou a passagem
+  let ctV;
+  function ctDesenha() {
+    const t = k => `<button class="tk${ctV[k] === "5.00" ? " mud" : ""}" data-k="${k}">${ctV[k]}</button>`;
+    $("#ctA").innerHTML = `<small># A — número repetido (sem constante)</small>print("Ida:", ${t(0)})\nprint("Ida e volta:", ${t(1)} * 2)\nprint("Semana:", ${t(2)} * 10)`;
+    $("#ctB").innerHTML = `<small># B — com constante (MAIÚSCULAS)</small>PASSAGEM = ${t(3)}\nprint("Ida:", PASSAGEM)\nprint("Ida e volta:", PASSAGEM * 2)\nprint("Semana:", PASSAGEM * 10)`;
+    $$("#constantes .tk").forEach(b => b.onclick = () => { ctV[+b.dataset.k] = "5.00"; ctDesenha(); ctConta(); });
+  }
+  function ctConta() { const a = ctV.slice(0, 3).filter(v => v === "5.00").length, b = ctV[3] === "5.00" ? 1 : 0;
+    $("#ctExp").className = "caixaX ctExp on"; $("#ctExp").innerHTML = `Programa A: <b>${a} de 3</b> lugares atualizados · Programa B: <b>${b} de 1</b>. Quando quiser, aperte <b>▶ Rodar os dois</b>.`; }
+  const ctSai = (v1, v2, v3) => `<span class="g">Ida: ${pyN(+v1)}\nIda e volta: ${pyN(+v2 * 2)}\nSemana: ${pyN(+v3 * 10)}</span>`;
+  $("#ctRoda").onclick = () => {
+    $("#ctOA").innerHTML = "<small># saída A</small>" + ctSai(ctV[0], ctV[1], ctV[2]); $("#ctOB").innerHTML = "<small># saída B</small>" + ctSai(ctV[3], ctV[3], ctV[3]);
+    const a = ctV.slice(0, 3).filter(v => v === "5.00").length, b = ctV[3] === "5.00", e = $("#ctExp");
+    if (a > 0 && a < 3) { e.className = "caixaX ctExp on erro"; e.innerHTML = `⚠️ No programa A você trocou <b>${a}</b> de 3 lugares: os resultados ficaram <b>misturados</b> (preço novo e velho). Esse é o perigo do número repetido: é fácil <b>esquecer um</b>.`; }
+    else if (a === 3 && b) { e.className = "caixaX ctExp on ok"; e.innerHTML = "✅ Os dois deram certo. Mas compare: no A foram <b>3 cliques</b>, no B <b>só 1</b>. Com a <b>constante</b>, o valor fica em <b>um lugar só</b> — e o nome em MAIÚSCULAS avisa: “não mude no meio do programa”."; confete($("#constantes")); }
+    else { e.className = "caixaX ctExp on"; e.innerHTML = "Clique nos <b>4.40</b> laranja para trocar pelo preço novo e rode de novo."; }
+  };
+  $("#ctZera").onclick = () => { ctV = ["4.40", "4.40", "4.40", "4.40"]; ctDesenha(); $("#ctOA").innerHTML = "<small># saída A</small>"; $("#ctOB").innerHTML = "<small># saída B</small>"; $("#ctExp").className = "caixaX ctExp on"; $("#ctExp").innerHTML = "Os dois programas calculam a mesma coisa. A diferença é <b>onde</b> o preço está escrito."; };
+  Deck.on("constantes", { entra() { $("#ctZera").onclick(); } });
+
+  // ===== Detector de tipos
+  const TPX = ['16', '"16"', '9.5', '9,5', 'True', 'true', '"Ana"', 'Ana', '-3', '0.0', '"True"', '""'];
+  const tpVis = new Set();
+  function tpClass(v) { v = v.trim();
+    if (/^".*"$|^'.*'$/.test(v) && v.length >= 2) return ["str", `Está entre <b>aspas</b> → é <b>texto</b>${/^["']-?\d/.test(v) ? ", mesmo parecendo número! <code>" + escX(v) + " + 1</code> daria erro" : ""}${/^["']True["']$/.test(v) ? ", não bool: as aspas mandam" : ""}${v.length === 2 ? " (um texto <b>vazio</b> também é str)" : ""}.`];
+    if (v === "True" || v === "False") return ["bool", "<b>True</b> ou <b>False</b>, com a primeira letra <b>maiúscula</b>: valor lógico (sim/não)."];
+    if (/^-?\d+$/.test(v)) return ["int", "Só dígitos (pode ter sinal de menos), <b>sem ponto</b> → número <b>inteiro</b>."];
+    if (/^-?\d+\.\d+$/.test(v)) return ["float", "Tem <b>ponto decimal</b> → número <b>decimal</b>. Até <code>0.0</code> é float."];
+    if (/^-?\d+,\d+$/.test(v)) return [null, "⚠️ <b>Vírgula!</b> Em Python o decimal usa <b>ponto</b>. <code>" + v + "</code> vira <b>dois números separados</b>. Escreva <code>" + v.replace(",", ".") + "</code>."];
+    if (v === "true" || v === "false") return [null, "⚠️ <b>NameError</b>: em Python é <code>" + v[0].toUpperCase() + v.slice(1) + "</code>, com maiúscula. Minúsculo, o Python acha que é o nome de uma variável."];
+    if (!v) return [null, "Digite algo primeiro. 🙂"];
+    return [null, `⚠️ <b>NameError</b>: sem aspas, o Python acha que <code>${escX(v)}</code> é o <b>nome de uma variável</b> que não existe. Para texto, use aspas: <code>"${escX(v)}"</code>.`];
+  }
+  function tpDetecta(v) {
+    const [t, e] = tpClass(v); $$("#tipos .pote").forEach(p => p.classList.toggle("on", p.dataset.t === t));
+    if (t) { tpVis.add(t); const vals = $(`#tipos .pote[data-t="${t}"] .vals`), it = v.trim(); if (!vals.dataset.l) vals.dataset.l = ""; const l = vals.dataset.l.split("\u0001").filter(Boolean); if (!l.includes(it)) l.push(it); vals.dataset.l = l.join("\u0001"); vals.textContent = l.join("  "); }
+    $("#tpExp").className = "caixaX tpExp on " + (t ? "ok" : "erro"); $("#tpExp").innerHTML = (t ? `<code>${escX(v.trim())}</code> → <b>${t}</b>. ` : "") + e;
+    $("#tpPlac").textContent = `Caixas descobertas: ${tpVis.size}/4`; if (t && tpVis.size === 4 && !tpVis.f) { tpVis.f = 1; confete($("#tipos")); }
+  }
+  $("#tpChips").innerHTML = TPX.map(v => `<button class="chX">${escX(v)}</button>`).join("");
+  $$("#tpChips .chX").forEach(b => b.onclick = () => { $("#tpIn").value = b.textContent; tpDetecta(b.textContent); });
+  $("#tpVai").onclick = () => tpDetecta($("#tpIn").value);
+  $("#tpIn").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") tpDetecta($("#tpIn").value); });
+  Deck.on("tipos", { entra() { $$("#tipos .vals").forEach(v => { v.textContent = ""; v.dataset.l = ""; }); $$("#tipos .pote").forEach(p => p.classList.remove("on")); tpVis.clear(); tpVis.f = 0; $("#tpPlac").textContent = "Caixas descobertas: 0/4"; $("#tpExp").className = "caixaX tpExp on"; $("#tpExp").innerHTML = "Dica: experimente <code>16</code> e <code>\"16\"</code>. Parecem iguais… mas caem em caixas diferentes!"; } });
+
+  // ===== Entrada e saída: siga o programa
+  const IO = ['nome = input("Seu nome: ")', 'cidade = input("Sua cidade: ")', 'print("Olá,", nome, "de", cidade)'];
+  let ioL, ioM, ioCon, ioEsp;
+  const ioCodH = at => "<small># programa.py</small>" + IO.map((t, i) => `<span class="ln${i === at ? " at" : ""}">${escX(t)}</span>`).join("");
+  function ioTela(cursor) { $("#ioCon").innerHTML = "<small># tela (console)</small>" + escX(ioCon) + (cursor ? '<span class="cur"></span>' : ""); }
+  function ioZera() { ioL = 0; ioM = {}; ioCon = ""; ioEsp = false; $("#ioCod").innerHTML = ioCodH(-1); ioTela(true); $("#ioMem").innerHTML = memHTML({}); $("#ioEnt").classList.remove("on"); $("#ioIn").value = "";
+    $("#ioExp").className = "caixaX ioExp on"; $("#ioExp").innerHTML = "📺 A tela está vazia. Aperte <b>⏭ Próxima linha</b> para o computador ler a linha 1."; }
+  $("#ioVai").onclick = () => {
+    if (ioEsp) { $("#ioExp").className = "caixaX ioExp on erro"; $("#ioExp").innerHTML = "⏸️ O programa está <b>parado esperando</b> você digitar e apertar <b>Enter</b>. O <code>input()</code> não continua sozinho!"; $("#ioIn").focus(); return; }
+    if (ioL >= IO.length) { ioZera(); return; }
+    $("#ioCod").innerHTML = ioCodH(ioL);
+    if (ioL < 2) { const perg = ioL ? "Sua cidade: " : "Seu nome: "; ioCon += perg; ioTela(true); ioEsp = true; $("#ioEnt").classList.add("on"); setTimeout(() => $("#ioIn").focus(), 50);
+      $("#ioExp").className = "caixaX ioExp on"; $("#ioExp").innerHTML = `⌨️ O <b>input()</b> mostrou a pergunta <code>${perg}</code> e <b>parou</b>. O programa fica esperando… Digite no <b>teclado</b> ao lado e aperte <b>Enter</b>.`; }
+    else { const linha = `Olá, ${ioM.nome} de ${ioM.cidade}`; ioCon += linha + "\n"; ioTela(false); ioL++;
+      $("#ioExp").className = "caixaX ioExp on ok"; $("#ioExp").innerHTML = `🖨️ O <b>print()</b> pegou os 4 itens e mostrou na tela. Cada <b>vírgula</b> virou <b>um espaço</b>, e as variáveis viraram o que estava <b>guardado</b> nelas.<br><small>Fim do programa. Aperte ⏭ para recomeçar.</small>`; }
+  };
+  function ioEnter() { if (!ioEsp) return; const v = $("#ioIn").value, k = ioL ? "cidade" : "nome"; ioCon += v + "\n"; ioTela(false); ioM[k] = v; $("#ioMem").innerHTML = memHTML(ioM, k); ioEsp = false; ioL++; $("#ioEnt").classList.remove("on"); $("#ioIn").value = "";
+    $("#ioExp").className = "caixaX ioExp on"; $("#ioExp").innerHTML = `✅ Você apertou Enter. O <b>input()</b> devolveu <code>"${escX(v)}"</code> e o <b>=</b> guardou na caixa <b>${k}</b>. Repare na etiqueta: <b>str</b> — o input sempre devolve <b>texto</b>.<br><small>Aperte ⏭ para a próxima linha.</small>`; }
+  $("#ioOk").onclick = ioEnter;
+  $("#ioIn").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") ioEnter(); });
+  $("#ioZera").onclick = ioZera;
+  Deck.on("io", { entra: ioZera });
+
+  // ===== Por que deu 2020?
+  ["#stN1", "#stN2"].forEach(id => $(id).addEventListener("keydown", e => e.stopPropagation()));
+  $("#stVai").onclick = async () => {
+    const a = $("#stN1").value.trim(), b = $("#stN2").value.trim(), ehInt = x => /^-?\d+$/.test(x);
+    $("#stMA").innerHTML = memHTML({}); $("#stMB").innerHTML = memHTML({}); $("#stOA").innerHTML = '<small># saída A</small>…'; $("#stOB").innerHTML = '<small># saída B</small>…';
+    $("#stExp").className = "caixaX stExp on"; $("#stExp").innerHTML = "▶ Rodando… os dois programas recebem <b>exatamente</b> o mesmo que você digitou.";
+    await sleep(700); $("#stMA").innerHTML = memHTML({ a, b }, "b");
+    if (ehInt(a) && ehInt(b)) $("#stMB").innerHTML = memHTML({ a: { n: +a }, b: { n: +b } }, "b");
+    await sleep(900); $("#stOA").innerHTML = `<small># saída A</small><span class="r">${escX(a + b)}</span>`;
+    if (ehInt(a) && ehInt(b)) { $("#stOB").innerHTML = `<small># saída B</small><span class="g">${+a + +b}</span>`;
+      $("#stExp").className = "caixaX stExp on ok"; $("#stExp").innerHTML = `Mesmo teclado, resultados diferentes! Em A as caixas são <b>str</b>, e <b>+</b> entre textos <b>junta</b>: “${escX(a)}” + “${escX(b)}” = “${escX(a + b)}”. Em B o <b>int()</b> converteu, as caixas viraram <b>int</b> e o <b>+</b> <b>somou</b>: ${+a + +b}.`; }
+    else { $("#stOB").innerHTML = `<small># saída B</small><span class="r">ValueError: invalid literal for int()</span>`;
+      $("#stExp").className = "caixaX stExp on erro"; $("#stExp").innerHTML = `Em A o texto foi juntado sem reclamar. Em B o <b>int()</b> não consegue converter <code>${escX(ehInt(a) ? b : a)}</code> em inteiro → <b>ValueError</b>. Converter só funciona com texto que <b>tem cara de número</b>.`; }
+  };
+  Deck.on("sempretexto", { entra() { $("#stMA").innerHTML = memHTML({}); $("#stMB").innerHTML = memHTML({}); $("#stOA").innerHTML = "<small># saída A</small>"; $("#stOB").innerHTML = "<small># saída B</small>"; $("#stExp").className = "caixaX stExp on"; $("#stExp").innerHTML = "Palpite primeiro: com <b>20</b> e <b>20</b>, o que cada programa vai mostrar? Depois aperte <b>▶ Rodar os dois</b>. Teste também uma letra!"; } });
+
+  // ===== Provoque e conserte o erro
+  const ERX = [
+    { n: "ValueError", c: 'idade = int("dezesseis")\nprint(idade)', tb: "Traceback (most recent call last):\n  line 1, in <module>\nValueError: invalid literal for int()\nwith base 10: 'dezesseis'", sig: "<b>ValueError</b> = erro de <b>valor</b>: o tipo até está certo (é texto), mas o <b>conteúdo</b> não dá para converter.",
+      o: [['idade = int("16")', 1, "16", "O texto <code>\"16\"</code> tem cara de número: o int() converte sem problema."], ["idade = int(dezesseis)", 0, "NameError: name 'dezesseis' is not defined", "Sem aspas, <code>dezesseis</code> virou nome de variável — trocou um erro por outro!"], ['idade = str("dezesseis")', 0, "dezesseis", "Rodou, mas <code>idade</code> virou <b>texto</b>: não dá mais para fazer contas com ela."]] },
+    { n: "TypeError", c: 'idade = 16\nprint("Idade: " + idade)', tb: "Traceback (most recent call last):\n  line 2, in <module>\nTypeError: can only concatenate str\n(not \"int\") to str", sig: "<b>TypeError</b> = erro de <b>tipo</b>: o <b>+</b> não sabe juntar <b>str</b> com <b>int</b>.",
+      o: [['print("Idade: " + "idade")', 0, "Idade: idade", "Com aspas, juntou a <b>palavra</b> “idade”, não o valor da caixa."], ['print("Idade:", idade)', 1, "Idade: 16", "A <b>vírgula</b> no print mostra itens de tipos diferentes, separados por espaço."], ['print("Idade: " - idade)', 0, "TypeError: unsupported operand type(s) for -", "Trocar + por − não resolve: continua misturando texto e número."]] },
+    { n: "NameError", c: 'nome = "Ana"\nprint(Nome)', tb: "Traceback (most recent call last):\n  line 2, in <module>\nNameError: name 'Nome' is not defined", sig: "<b>NameError</b> = erro de <b>nome</b>: o Python não achou nenhuma caixa chamada <code>Nome</code>.",
+      o: [['print("Nome")', 0, "Nome", "Com aspas, mostrou a <b>palavra</b> Nome, não a variável."], ["Print(nome)", 0, "NameError: name 'Print' is not defined", "Agora o erro é no <code>Print</code>: maiúscula conta até nas funções!"], ["print(nome)", 1, "Ana", "Mesmo nome, mesma letra minúscula da linha 1: achou a caixa."]] }
+  ];
+  const erAc = new Set(); let erK = 0, erResp = false;
+  $("#erTabs").innerHTML = ERX.map((E, k) => `<button class="tgX" data-k="${k}">${E.n}</button>`).join("");
+  $$("#erTabs .tgX").forEach(b => b.onclick = () => erMostra(+b.dataset.k));
+  function erMostra(k) {
+    erK = k; erResp = false; const E = ERX[k]; $("#erros").classList.remove("lib");
+    $$("#erTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", erAc.has(i)); });
+    $("#erCod").innerHTML = "<small># célula</small>" + escX(E.c); $("#erTb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
+    $("#erOps").innerHTML = E.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
+    $$("#erOps .opX").forEach(b => b.onclick = () => erEscolhe(+b.dataset.i, b));
+    $("#erExp").className = "caixaX erExp on"; $("#erExp").innerHTML = "Primeiro <b>provoque</b> o erro: aperte <b>▶ Rodar</b>.";
+    $("#erPlac").textContent = `Consertados: ${erAc.size}/3`;
+  }
+  $("#erRoda").onclick = async () => { const E = ERX[erK]; $("#erTb").innerHTML = "<small># saída</small>▶ rodando…"; await sleep(600);
+    $("#erTb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#erros").classList.add("lib");
+    $("#erExp").className = "caixaX erExp on erro"; $("#erExp").innerHTML = `💥 ${E.sig}<br><small>Dica: comece lendo a <b>última linha</b> do erro, depois veja o número da <b>linha</b>. Agora escolha a correção ao lado.</small>`; };
+  function erEscolhe(i, b) { if (erResp) return; const [t, ok, out, why] = ERX[erK].o[i];
+    $("#erTb").innerHTML = `<small># saída da versão: ${escX(t)}</small>` + `<span class="${ok ? "g" : "r"}">${escX(out)}</span>`;
+    b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
+    $("#erExp").className = "caixaX erExp on " + (ok ? "ok" : "erro"); $("#erExp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why;
+    if (ok) { erResp = true; erAc.add(erK); $$("#erTabs .tgX")[erK].classList.add("feito"); $("#erPlac").textContent = `Consertados: ${erAc.size}/3`; if (erAc.size === 3) confete($("#erros")); } }
+  Deck.on("erros", { entra() { erMostra(0); } });
 
   // NOMES: vale / não vale
   let acN = 0;
