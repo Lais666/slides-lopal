@@ -214,6 +214,94 @@
   #pratica .ver:hover { color:var(--acento); }
   #pratica .resp { left:96px; top:150px; width:1408px; font-size:18px; line-height:1.3; display:none; z-index:5; box-sizing:border-box; padding:16px 20px; }
   #pratica .resp.on { display:block; }
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  /* erros7 */
+  #erros7 .tabsX { left:96px; top:312px; }
+  #erros7 .erCod { left:96px; top:362px; width:700px; height:190px; font-size:22px; }
+  #erros7 .erCod .ln.alvo { background:rgba(215,20,29,.45); }
+  #erros7 .erRow { left:96px; top:566px; }
+  #erros7 .erTb { left:96px; top:632px; width:700px; height:150px; font-size:18px; white-space:pre-wrap; }
+  #erros7 .erRot { left:840px; top:362px; font:700 16px/1 var(--mono); letter-spacing:.1em; color:var(--tinta2); margin:0; }
+  #erros7 .erOps { left:840px; top:390px; width:664px; display:flex; flex-direction:column; gap:10px; opacity:.35; pointer-events:none; transition:.3s; }
+  #erros7.lib .erOps { opacity:1; pointer-events:auto; }
+  #erros7 .erOps .opX { font:600 19px/1.3 var(--mono); white-space:pre; text-align:left; }
+  #erros7 .erExp { left:840px; top:600px; width:664px; height:226px; }
+  #erros7 .placX { left:96px; top:800px; }
+  /* acerte o índice */
+  #alvo .alCod { left:96px; top:316px; width:1408px; height:120px; font-size:26px; }
+  #alvo .alTrem { left:96px; top:460px; width:1408px; display:flex; gap:12px; }
+  .alV { all:unset; cursor:pointer; flex:1; background:var(--branco); border:3px solid var(--tinta); text-align:center; padding:18px 0 12px; font:700 26px/1 var(--mono); position:relative; transition:.2s; }
+  .alV:hover { transform:translateY(-5px); background:#FFF8E6; }
+  .alV small { display:block; margin-top:12px; font:600 15px/1.5 var(--mono); color:var(--tinta2); }
+  .alV small b { color:var(--frio); } .alV small i { color:#C26A00; font-style:normal; }
+  .alV.certa { background:#E3F5EA; border-color:#128A4A; } .alV.errada { background:#FDECEC; border-color:var(--acento); }
+  #alvo .alRow { left:96px; top:600px; }
+  #alvo .alExp { left:840px; top:316px; width:664px; height:120px; }
+  #alvo .alExp2 { }
+  #alvo .placX { left:96px; top:680px; }
+  #alvo .alExp { left:96px; top:680px; width:1408px; height:150px; } #alvo .placX { left:840px; top:612px; }
+  /* maior */
+  #maior .maCod { left:96px; top:316px; width:700px; height:300px; font-size:22px; }
+  #maior .maRow { left:96px; top:632px; }
+  #maior .maBar { left:840px; top:316px; width:664px; height:220px; display:flex; gap:12px; align-items:flex-end; border-bottom:3px solid var(--tinta); }
+  .maB { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .maB div { width:100%; background:#E2E2DA; border:2px solid var(--tinta); transition:.4s; } .maB span { font:700 20px/1 var(--mono); margin-bottom:6px; }
+  .maB.olha div { background:#F7E39A; } .maB.campeao div { background:#128A4A; } .maB.campeao span::after { content:" 👑"; }
+  .maB i { font:600 14px/1 var(--mono); font-style:normal; color:var(--tinta2); margin-top:6px; position:absolute; bottom:-24px; }
+  .maB { position:relative; }
+  #maior .memX { left:840px; top:566px; width:664px; height:110px; }
+  #maior .maExp { left:96px; top:700px; width:1408px; height:130px; }
+  /* filtro */
+  #filtro .fiCod { left:96px; top:316px; width:700px; height:280px; font-size:21px; }
+  #filtro .fiRow { left:96px; top:612px; }
+  #filtro .fiFila { left:840px; top:316px; width:664px; height:70px; display:flex; gap:8px; align-items:center; }
+  .fiA { font:700 17px/1.2 var(--mono); padding:8px 10px; border:2px solid var(--tinta); background:var(--branco); text-align:center; transition:.4s; }
+  .fiA small { display:block; font-size:14px; color:var(--tinta2); } .fiA.foi { opacity:.2; transform:scale(.85); }
+  #filtro .fiCat { left:840px; top:400px; width:664px; height:110px; background:var(--branco); border:3px solid var(--tinta); display:block; padding:20px 16px; box-sizing:border-box; font:600 23px/1.4 var(--mono); text-align:center; }
+  #filtro .fiCat .T { color:#128A4A; } #filtro .fiCat .F { color:var(--acento); }
+  #filtro .fiLista { left:840px; top:524px; width:664px; height:90px; background:#14161A; color:#E8EAE3; padding:12px 18px; font:500 20px/1.4 var(--mono); }
+  #filtro .fiLista small { color:#6B6F76; font-size:14px; display:block; } #filtro .fiLista .novo { color:#6be39a; }
+  #filtro .fiExp { left:96px; top:690px; width:1408px; height:140px; }
+  /* batalha naval */
+  #naval .nvIn { left:96px; top:316px; display:flex; gap:12px; align-items:center; }
+  .nvC { font:700 28px/1 var(--mono); display:flex; align-items:center; } .nvC .inX { width:64px; text-align:center; margin:0 4px; }
+  #naval .nvGrade { left:96px; top:396px; display:grid; grid-template-columns:50px repeat(5,84px); grid-auto-rows:66px; gap:4px; }
+  .nvH { font:700 17px/66px var(--mono); text-align:center; color:var(--tinta2); }
+  .nvQ { all:unset; cursor:pointer; background:#DCEBF2; border:2px solid #A9D3EA; font-size:30px; display:flex; align-items:center; justify-content:center; transition:.2s; }
+  .nvQ:hover { background:#C3E0EE; } .nvQ.agua { background:#A9D3EA; } .nvQ.fogo { background:#F4B3B3; border-color:var(--acento); animation:treme .4s; }
+  .nvQ.mira { outline:4px solid #C26A00; outline-offset:-4px; }
+  @keyframes treme { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  #naval .nvLog { left:640px; top:396px; width:864px; height:170px; font-size:20px; white-space:pre-wrap; }
+  #naval .nvExp { left:640px; top:582px; width:864px; height:240px; }
+  #naval .placX { left:96px; top:760px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 07" data-tema="papel">
@@ -269,9 +357,19 @@
     <p class="nota en" style="--d:500">O primeiro é o <b>[0]</b> e o último é o <b>[-1]</b>. Teste o 2, o -1 e depois o 5: o que acontece?</p>
   </section>
 
+  <section class="slide" id="alvo" data-nome="Acerte o índice">
+    <header class="cab"><span class="cod">// 06 · simulador</span><h2 class="tit enx">Acerte o índice</h2></header>
+    <p class="guiaX en" style="--d:100">O que o Python devolve? Clique no <b>vagão certo</b> — ou em <b>💥 IndexError</b> se o endereço não existir. Índices negativos contam <b>do fim</b>.</p>
+    <div class="escuro2 alCod en" style="--d:150" id="alCod"></div>
+    <div class="alTrem en" style="--d:200" id="alTrem"></div>
+    <div class="rowX alRow en" style="--d:250"><button class="opX" id="alErro">💥 IndexError</button><button class="btn sec" id="alProx">Próximo →</button></div>
+    <div class="caixaX alExp en" style="--d:300" id="alExp"></div>
+    <p class="placX en" style="--d:350" id="alPlac"></p>
+  </section>
+
   <!-- 6 QUIZ 1 -->
   <section class="slide quiz quizc" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 06 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 07 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="f">cores</span> = [<span class="s">"azul"</span>, <span class="s">"verde"</span>, <span class="s">"rosa"</span>]
@@ -287,7 +385,7 @@
 
   <!-- 7 MEXER -->
   <section class="slide" id="mexer" data-nome="append, trocar e len">
-    <header class="cab"><span class="cod">// 07 · mexendo na lista</span><h2 class="tit enx">Coloque, troque e conte</h2></header>
+    <header class="cab"><span class="cod">// 08 · mexendo na lista</span><h2 class="tit enx">Coloque, troque e conte</h2></header>
     <div class="ops7 en" style="--d:200" data-sem-clique>
       <div>compras.append("<input class="cx-in" id="xAp" value="pão">")<button class="btn" id="xBAp">▶</button></div>
       <div>compras[<input class="cx-in p" id="xI" value="0">] = "<input class="cx-in" id="xV" value="leite">"<button class="btn" id="xBTr">▶</button></div>
@@ -301,7 +399,7 @@
 
   <!-- 8 PERCORRER -->
   <section class="slide" id="perc" data-nome="Percorrer com for">
-    <header class="cab"><span class="cod">// 08 · for na lista</span><h2 class="tit enx">for passa por cada item</h2></header>
+    <header class="cab"><span class="cod">// 09 · for na lista</span><h2 class="tit enx">for passa por cada item</h2></header>
 <pre class="code vivo en" style="--d:200" id="pCod"></pre>
     <div class="vag enr" style="--d:300" id="pVag"></div>
     <div class="caixas enr" style="--d:350">
@@ -314,6 +412,27 @@
     <p class="nota en" style="--d:500">A cada volta, <b>n</b> recebe o próximo item da lista. Sem índice, sem range: o for anda sozinho.</p>
   </section>
 
+  <section class="slide" id="maior" data-nome="Caça ao maior">
+    <header class="cab"><span class="cod">// 10 · simulador</span><h2 class="tit enx">Caça ao maior: for + if</h2></header>
+    <p class="guiaX en" style="--d:100">Quem tirou a <b>maior nota</b>? O for olha <b>um item por vez</b> e a caixa <b>maior</b> guarda o campeão até agora. Aperte <b>⏭</b>.</p>
+    <div class="escuro2 maCod en" style="--d:150" id="maCod"></div>
+    <div class="rowX maRow en" style="--d:200"><button class="btn" id="maVai">⏭ Próximo passo</button><button class="btn sec" id="maTudo">⏩ Tudo</button><button class="btn sec" id="maSort">🎲 Sortear notas</button><button class="btn sec" id="maZera">↺</button></div>
+    <div class="maBar enr" style="--d:150" id="maBar"></div>
+    <div class="memX enr" style="--d:200" id="maMem"></div>
+    <div class="caixaX maExp enr" style="--d:250" id="maExp"></div>
+  </section>
+
+  <section class="slide" id="filtro" data-nome="Filtro de aprovados">
+    <header class="cab"><span class="cod">// 11 · simulador</span><h2 class="tit enx">Filtro de aprovados: append no for</h2></header>
+    <p class="guiaX en" style="--d:100">Cada aluno passa pela <b>catraca</b>: se a nota for <b>&gt;= 7</b>, o nome entra na lista <b>aprovados</b> com <b>append</b>. Aperte <b>⏭</b>.</p>
+    <div class="escuro2 fiCod en" style="--d:150" id="fiCod"></div>
+    <div class="rowX fiRow en" style="--d:200"><button class="btn" id="fiVai">⏭ Próximo aluno</button><button class="btn sec" id="fiTudo">⏩ Tudo</button><button class="btn sec" id="fiZera">↺</button></div>
+    <div class="fiFila enr" style="--d:150" id="fiFila"></div>
+    <div class="fiCat enr" style="--d:200" id="fiCat"></div>
+    <div class="fiLista enr" style="--d:250" id="fiLista"></div>
+    <div class="caixaX fiExp enr" style="--d:300" id="fiExp"></div>
+  </section>
+
   <!-- 9 IMPACTO 2 -->
   <section class="slide impacto liso" id="impacto2" data-nome="E uma tabela?">
     <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/grade.svg" alt="" onerror="this.remove()">
@@ -324,7 +443,7 @@
 
   <!-- 10 MATRIZ -->
   <section class="slide" id="matriz" data-nome="Matriz: o cinema">
-    <header class="cab"><span class="cod">// 10 · matriz</span><h2 class="tit enx">O cinema: sala[fila][cadeira]</h2></header>
+    <header class="cab"><span class="cod">// 13 · matriz</span><h2 class="tit enx">O cinema: sala[fila][cadeira]</h2></header>
     <div class="tela en" style="--d:150">TELA</div>
     <div class="sala en" style="--d:200" id="cSala" data-sem-clique></div>
     <p class="leg en" style="--d:400">Clique numa cadeira para reservar (ou liberar). Fila = <b>linha</b>, cadeira = <b>coluna</b>.</p>
@@ -336,9 +455,19 @@
     <p class="nota en" style="--d:500">Primeiro escolhe a <b>lista</b> (a fila), depois o <b>item</b> dentro dela (a cadeira).</p>
   </section>
 
+  <section class="slide" id="naval" data-nome="Batalha naval">
+    <header class="cab"><span class="cod">// 14 · simulador</span><h2 class="tit enx">Batalha naval: mapa[linha][coluna]</h2></header>
+    <p class="guiaX en" style="--d:100">Há <b>3 barcos</b> escondidos. Digite <b>linha</b> e <b>coluna</b> e dispare: o Python consulta <b>mapa[linha][coluna]</b>. Lembre: tudo começa em <b>0</b>!</p>
+    <div class="nvIn en" style="--d:150" data-sem-clique><code class="nvC">mapa[<input class="inX" id="nvL" value="0">][<input class="inX" id="nvCol" value="0">]</code><button class="btn" id="nvFogo">🎯 Disparar</button><button class="btn sec" id="nvNovo">↺ Novo jogo</button></div>
+    <div class="nvGrade en" style="--d:200" id="nvGrade"></div>
+    <div class="escuro2 nvLog enr" style="--d:200" id="nvLog"></div>
+    <div class="caixaX nvExp enr" style="--d:250" id="nvExp"></div>
+    <p class="placX en" style="--d:300" id="nvPlac"></p>
+  </section>
+
   <!-- 11 FOR ANINHADO -->
   <section class="slide" id="forfor" data-nome="for dentro de for">
-    <header class="cab"><span class="cod">// 11 · for aninhado</span><h2 class="tit enx">for dentro de for</h2></header>
+    <header class="cab"><span class="cod">// 15 · for aninhado</span><h2 class="tit enx">for dentro de for</h2></header>
 <pre class="code vivo en" style="--d:200" id="fCod"></pre>
     <div class="g3 enr" style="--d:300" id="fG"></div>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="fVai">▶ Rodar devagar</button></div>
@@ -348,7 +477,7 @@
 
   <!-- 12 QUIZ 2 -->
   <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
-    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 16 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="f">m</span> = [[<span class="n">1</span>, <span class="n">2</span>],
@@ -365,22 +494,21 @@
 
   <!-- 13 ERROS -->
   <section class="slide" id="erros7" data-nome="Erros comuns">
-    <header class="cab"><span class="cod">// 13 · erros</span><h2 class="tit enx">4 erros que todo mundo comete</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><pre class="code"><span class="f">nomes</span> = [<span class="s">"Ana"</span>, <span class="s">"Bia"</span>, <span class="s">"Caio"</span>]
-<span class="f">print</span>(nomes[<span class="n">3</span>])</pre><div class="msg">IndexError: list index out of range</div><p>3 itens vão do [0] ao [2]. O último é <b>len - 1</b> (ou [-1]).</p></div>
-      <div class="card canto pop" style="--d:200"><pre class="code"><span class="f">i</span> = <span class="f">input</span>(<span class="s">"Posição: "</span>)
-<span class="f">print</span>(nomes[i])</pre><div class="msg">TypeError: list indices must be integers or slices, not str</div><p>O índice precisa ser int: use <b>int(input(...))</b>.</p></div>
-      <div class="card canto pop" style="--d:300"><pre class="code"><span class="f">notas</span> = [<span class="n">7</span>, <span class="n">8</span>]
-notas.add(<span class="n">9</span>)</pre><div class="msg">AttributeError: 'list' object has no attribute 'add'</div><p>Para colocar no fim, o nome é <b>append</b>.</p></div>
-      <div class="card canto pop" style="--d:400"><pre class="code"><span class="f">notas</span> = []
-<span class="f">print</span>(<span class="f">sum</span>(notas) / <span class="f">len</span>(notas))</pre><div class="msg">ZeroDivisionError: division by zero</div><p>Lista vazia tem len 0. Confira com <b>if len(notas) &gt; 0:</b> antes.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 17 · erros</span><h2 class="tit enx">4 erros: provoque e conserte</h2></header>
+    <p class="guiaX en" style="--d:100">Rode a célula, leia a <b>última linha do erro</b> e escolha a <b>correção certa</b> para a linha marcada.</p>
+    <div class="tabsX en" style="--d:150" id="e7Tabs"></div>
+    <div class="escuro2 erCod en" style="--d:200" id="e7Cod"></div>
+    <div class="rowX erRow en" style="--d:250"><button class="btn" id="e7Roda">▶ Rodar</button></div>
+    <div class="escuro2 erTb en" style="--d:300" id="e7Tb"></div>
+    <p class="erRot enr" style="--d:250">TROQUE A LINHA MARCADA POR:</p>
+    <div class="erOps enr" style="--d:300" id="e7Ops"></div>
+    <div class="caixaX erExp enr" style="--d:350" id="e7Exp"></div>
+    <p class="placX en" style="--d:400" id="e7Plac"></p>
   </section>
 
   <!-- 14 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 14 · mão no teclado</span><h2 class="tit enx">Lista de compras</h2></header>
+    <header class="cab"><span class="cod">// 18 · mão no teclado</span><h2 class="tit enx">Lista de compras</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">compras = []
@@ -411,7 +539,7 @@ print(f"Total: {len(compras)} itens")</textarea></div>
 
   <!-- 15 QUIZ 3 -->
   <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 19 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="f">nums</span> = [<span class="n">4</span>, <span class="n">7</span>, <span class="n">1</span>]
@@ -428,7 +556,7 @@ nums.append(<span class="n">3</span>)
 
   <!-- 16 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 16 · desafio</span><h2 class="tit enx">Desafio: jogo da velha</h2></header>
+    <header class="cab"><span class="cod">// 20 · desafio</span><h2 class="tit enx">Desafio: jogo da velha</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Jogo da velha</b></span></li>
       <li data-s="2"><b>2</b><span>Crie <b>tabuleiro</b>: uma lista com 3 listas de 3 <b>" "</b> (matriz 3×3). E <b>jogador = "X"</b>.</span></li>
@@ -448,7 +576,7 @@ nums.append(<span class="n">3</span>)
 
   <!-- 17 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 17 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 21 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -459,7 +587,7 @@ nums.append(<span class="n">3</span>)
 
   <!-- 18 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 18 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 22 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p><b>lista = [a, b, c]</b>. Índice começa no 0; [-1] é o último. len() conta os itens.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>append</b> coloca no fim, <b>lista[i] = x</b> troca. <b>for item in lista:</b> passa por todos.</p></div>
@@ -758,6 +886,137 @@ for jogada in range(9):
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== helpers novos
+  const slp = ms => new Promise(r => setTimeout(r, ms));
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  // ===== 4 erros: provoque e conserte
+  const E7 = [
+    { n: "IndexError", c: ['nomes = ["Ana", "Bia", "Caio"]', "print(nomes[3])"], alvo: 1, tb: "IndexError: list index out of range", sig: "<b>out of range</b> = “fora do alcance”. A lista tem 3 itens: os endereços são <b>0, 1 e 2</b>. O [3] <b>não existe</b>.",
+      o: [["print(nomes[2])", 1, "Caio", "O último item fica em <b>len - 1</b> = 3 - 1 = <b>2</b>."], ["print(nomes[-1])", 1, "Caio", "<b>[-1]</b> sempre pega o <b>último</b>, não importa o tamanho. Também vale!"], ["print(nomes(3))", 0, "TypeError: 'list' object is not callable", "Parênteses são para <b>chamar funções</b>. Lista usa <b>colchetes [ ]</b>."]] },
+    { n: "índice str", c: ['nomes = ["Ana", "Bia", "Caio"]', 'i = input("Posição: ")', "print(nomes[i])"], alvo: 1, tb: "Posição: 1\nTypeError: list indices must be integers\nor slices, not str", sig: "O <b>input</b> sempre devolve <b>texto</b> (str). Mesmo digitando 1, chega <b>\"1\"</b> — e índice precisa ser <b>int</b>.",
+      o: [['i = int(input("Posição: "))', 1, "Posição: 1\nBia", "<b>int()</b> converte o texto \"1\" no número 1. Agora nomes[1] funciona."], ['i = str(input("Posição: "))', 0, "TypeError: list indices must be integers", "<b>str</b> é justamente o problema: continua texto."], ['i = input(int("Posição: "))', 0, "ValueError: invalid literal for int()", "O int() ficou <b>dentro</b> do input, tentando converter a frase “Posição: ”."]] },
+    { n: "add", c: ["notas = [7, 8]", "notas.add(9)", "print(notas)"], alvo: 1, tb: "AttributeError: 'list' object has no attribute 'add'", sig: "<b>no attribute 'add'</b> = a lista <b>não conhece</b> nenhum comando chamado add. O nome certo é outro.",
+      o: [["notas.push(9)", 0, "AttributeError: 'list' object has no attribute 'push'", "<b>push</b> é de outra linguagem. Em Python também não existe."], ["notas.append(9)", 1, "[7, 8, 9]", "<b>append</b> = “anexar”: coloca o 9 <b>no fim</b> da lista."], ["notas[2] = 9", 0, "IndexError: list assignment index out of range", "Só dá para <b>trocar</b> um endereço que <b>já existe</b>. O [2] ainda não existe."]] },
+    { n: "lista vazia", c: ["notas = []", "media = sum(notas) / len(notas)", "print(media)"], alvo: 1, tb: "ZeroDivisionError: division by zero", sig: "Lista vazia: <b>sum = 0</b> e <b>len = 0</b>. A conta vira <b>0 / 0</b> — e ninguém divide por zero.",
+      o: [["media = sum(notas) / len(notas) + 1", 0, "ZeroDivisionError: division by zero", "O +1 vem <b>depois</b> da divisão: ela continua sendo por 0."], ["if len(notas) > 0: media = sum(notas) / len(notas)", 1, "(sem erro: a conta só roda\nquando há notas)", "Primeiro <b>confere</b> se tem itens; só então divide. Proteção clássica!"], ["media = sum(notas) // len(notas)", 0, "ZeroDivisionError: integer division by zero", "<b>//</b> também é divisão: por 0 continua proibido."]] }
+  ];
+  const e7Ac = new Set(); let e7K = 0, e7Resp = false;
+  $("#e7Tabs").innerHTML = E7.map((E, k) => `<button class="tgX" data-k="${k}">${E.n}</button>`).join("");
+  $$("#e7Tabs .tgX").forEach(b => b.onclick = () => e7Mostra(+b.dataset.k));
+  const e7Cod = (lin, alvo) => "<small># célula</small>" + lin.map((t, i) => `<span class="ln${i === alvo ? " alvo" : ""}">${escX(t)}</span>`).join("");
+  function e7Mostra(k) { e7K = k; e7Resp = false; const E = E7[k]; $("#erros7").classList.remove("lib");
+    $$("#e7Tabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", e7Ac.has(i)); });
+    $("#e7Cod").innerHTML = e7Cod(E.c, -1); $("#e7Tb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
+    $("#e7Ops").innerHTML = E.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
+    $$("#e7Ops .opX").forEach(b => b.onclick = () => e7Escolhe(+b.dataset.i, b));
+    $("#e7Exp").className = "caixaX erExp on"; $("#e7Exp").innerHTML = "Primeiro <b>provoque</b> o erro: aperte <b>▶ Rodar</b> e leia a última linha da mensagem — é ela que diz o <b>tipo</b> do erro."; $("#e7Plac").textContent = `Consertados: ${e7Ac.size}/4`; }
+  $("#e7Roda").onclick = async () => { const E = E7[e7K]; $("#e7Tb").innerHTML = "<small># saída</small>▶ rodando…"; await slp(600);
+    $("#e7Cod").innerHTML = e7Cod(E.c, E.alvo); $("#e7Tb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#erros7").classList.add("lib");
+    $("#e7Exp").className = "caixaX erExp on erro"; $("#e7Exp").innerHTML = `💥 ${E.sig}<br><small>A linha culpada ficou <b>vermelha</b>. Escolha ao lado como ela deveria ser.</small>`; };
+  function e7Escolhe(i, b) { if (e7Resp) return; const E = E7[e7K], [t, ok, out, why] = E.o[i], lin = E.c.slice(); lin[E.alvo] = t;
+    $("#e7Cod").innerHTML = e7Cod(lin, ok ? -1 : E.alvo); $("#e7Tb").innerHTML = "<small># saída da nova versão</small>" + `<span class="${ok ? "g" : "r"}">${escX(out)}</span>`;
+    b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
+    $("#e7Exp").className = "caixaX erExp on " + (ok ? "ok" : "erro"); $("#e7Exp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why;
+    if (ok) { e7Resp = true; e7Ac.add(e7K); $$("#e7Tabs .tgX")[e7K].classList.add("feito"); $("#e7Plac").textContent = `Consertados: ${e7Ac.size}/4`; if (e7Ac.size === 4) confete($("#erros7")); } }
+  Deck.on("erros7", { entra() { e7Mostra(0); } });
+
+  // ===== Acerte o índice
+  const AL_L = ["Ana", "Bia", "Caio", "Davi", "Eva"];
+  const AL = [2, 0, -1, 4, 5, -2, -5, -6];
+  let alI = 0, alAc = 0, alResp = false;
+  function alMostra() { alResp = false; const k = AL[alI];
+    $("#alCod").innerHTML = `<small># desafio ${alI + 1} de ${AL.length}</small><span class="ln">nomes = ${escX(JSON.stringify(AL_L).replace(/,/g, ", "))}</span><span class="ln">print(nomes[${k}])</span>`;
+    $("#alTrem").innerHTML = AL_L.map((n, i) => `<button class="alV" data-i="${i}">${n}<small><b>[${i}]</b> · <i>[${i - AL_L.length}]</i></small></button>`).join("");
+    $$("#alTrem .alV").forEach(b => b.onclick = () => alResp1(+b.dataset.i, b)); $("#alErro").classList.remove("certa", "errada");
+    $("#alExp").className = "caixaX alExp on"; $("#alExp").innerHTML = `Em cada vagão: <b style="color:var(--frio)">azul</b> = índice positivo (conta do começo, a partir de 0) · <b style="color:#C26A00">laranja</b> = negativo (conta do fim, a partir de -1). Onde está <b>[${k}]</b>?`;
+    $("#alPlac").textContent = `Acertos: ${alAc}/${AL.length}`; }
+  function alResp1(esc, b) { if (alResp) return; alResp = true; const k = AL[alI], n = AL_L.length, ok_i = k >= -n && k < n ? (k + n) % n : -1, ok = esc === ok_i;
+    if (ok) alAc++;
+    if (ok_i >= 0) $$("#alTrem .alV")[ok_i].classList.add("certa"); else $("#alErro").classList.add("certa");
+    if (!ok) (b || $("#alErro")).classList.add("errada");
+    const why = ok_i < 0 ? `A lista tem <b>${n}</b> itens: positivos vão de <b>0 a ${n - 1}</b>, negativos de <b>-1 a -${n}</b>. O [${k}] está <b>fora</b> → <b>IndexError: list index out of range</b>.`
+      : k >= 0 ? `<b>[${k}]</b>: conta do começo, e o primeiro é o 0 → ${Array.from({ length: k + 1 }, (_, j) => j).join(", ")} → <b>"${AL_L[ok_i]}"</b>.`
+      : `<b>[${k}]</b>: negativo conta <b>do fim</b>. [-1] é o último, [-2] o penúltimo… Por dentro o Python faz <code>${n} + (${k}) = ${ok_i}</code> → <b>"${AL_L[ok_i]}"</b>.`;
+    $("#alExp").className = "caixaX alExp on " + (ok ? "ok" : "erro"); $("#alExp").innerHTML = (ok ? "✅ " : "❌ ") + why + "<br><small>👉 Aperte <b>Próximo →</b></small>";
+    $("#alPlac").textContent = `Acertos: ${alAc}/${AL.length}`; if (alI === AL.length - 1 && alAc === AL.length) confete($("#alvo")); }
+  $("#alErro").onclick = () => alResp1(-1, null);
+  $("#alProx").onclick = () => { alI = (alI + 1) % AL.length; if (!alI) alAc = 0; alMostra(); };
+  Deck.on("alvo", { entra() { alI = 0; alAc = 0; alMostra(); } });
+
+  // ===== Caça ao maior
+  let maN = [6, 9, 4, 10, 7], maP, maMaior, maI, maRod = false, maFim;
+  const maL = ["notas = " + "N", "maior = notas[0]", "for n in notas:", "    if n > maior:", "        maior = n", 'print("Maior:", maior)'];
+  function maCodH(at) { return "<small># maior.py</small>" + maL.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t.replace("N", "[" + maN.join(", ") + "]"))}</span>`).join(""); }
+  function maBar(olha) { $("#maBar").innerHTML = maN.map((v, i) => `<div class="maB${i === olha ? " olha" : ""}${maMaior !== null && i === maI ? " campeao" : ""}"><span>${v}</span><div style="height:${v * 15}px"></div><i>[${i}]</i></div>`).join(""); }
+  function maMem(novo, velho) { const m = maMaior === null ? {} : maP > 1 && maP <= maN.length + 1 && !maFim ? { n: maN[maP - 2], maior: maMaior } : { maior: maMaior };
+    $("#maMem").innerHTML = "<h4>MEMÓRIA</h4>" + (Object.keys(m).length ? Object.keys(m).map(k => `<div class="bx t-int${k === novo ? " novo" : ""}"><b>${k}</b><span>${k === "maior" && velho !== undefined ? `<s>${velho}</s>` : ""}${m[k]}</span><i>int</i></div>`).join("") : '<small style="color:var(--tinta2);font:500 18px var(--txt)">(vazia)</small>'); }
+  function maZera() { maP = 0; maMaior = null; maI = -1; maFim = false; $("#maCod").innerHTML = maCodH([0]); maBar(-1); maMem();
+    $("#maExp").className = "caixaX maExp on"; $("#maExp").innerHTML = `Palpite: qual é a maior de <b>${maN.join(", ")}</b>? Fácil de olho… mas o computador <b>não vê a lista inteira de uma vez</b>: ele olha <b>um por um</b> e lembra do campeão. Aperte <b>⏭</b>.`; }
+  function maPasso() {
+    if (maFim) { maZera(); return; }
+    if (maP === 0) { maMaior = maN[0]; maI = 0; $("#maCod").innerHTML = maCodH([1]); maBar(0); maMem("maior");
+      $("#maExp").className = "caixaX maExp on"; $("#maExp").innerHTML = `<code>maior = notas[0]</code>: o <b>primeiro</b> vira campeão provisório (<b>${maMaior}</b>). Por que não começar com 0? Porque se todas as notas fossem negativas, o 0 ganharia sem estar na lista!`; maP++; return; }
+    const k = maP - 1;
+    if (k < maN.length) { const n = maN[k], ganha = n > maMaior, velho = maMaior; maP++;
+      if (ganha) { maMaior = n; maI = k; }
+      $("#maCod").innerHTML = maCodH(ganha ? [2, 3, 4] : [2, 3]); maBar(k); maMem(ganha ? "maior" : "n", ganha ? velho : undefined);
+      $("#maExp").className = "caixaX maExp on"; $("#maExp").innerHTML = `Volta ${k + 1}: <b>n = ${n}</b> (item [${k}]). Pergunta: <code>${n} &gt; ${velho}</code>? ` + (ganha ? `<b style="color:#128A4A">True</b> → <b>${n}</b> vira o novo campeão 👑. O ${velho} é esquecido.` : `<b style="color:var(--acento)">False</b> → o if é pulado: <b>${velho}</b> continua campeão.` + (n === velho ? " (Empate não troca: é &gt;, não &gt;=.)" : ""));
+      return; }
+    maFim = true; $("#maCod").innerHTML = maCodH([5]); maBar(-1); maMem();
+    $("#maExp").className = "caixaX maExp on ok"; $("#maExp").innerHTML = `A lista acabou: o for sai e mostra <b>Maior: ${maMaior}</b>. A ideia serve para qualquer tamanho de lista — 5 ou 5 mil notas. Troque <b>&gt;</b> por <b>&lt;</b> e vira <b>caça ao menor</b>!`; confete($("#maior"));
+  }
+  $("#maVai").onclick = () => { if (!maRod) maPasso(); };
+  $("#maTudo").onclick = async () => { if (maRod) return; maRod = true; if (maFim) maZera(); while (!maFim) { maPasso(); await slp(1500); } maRod = false; };
+  $("#maSort").onclick = () => { if (maRod) return; maN = Array.from({ length: 5 }, () => 2 + Math.floor(Math.random() * 9)); maZera(); };
+  $("#maZera").onclick = () => { if (!maRod) maZera(); };
+  Deck.on("maior", { entra: maZera });
+
+  // ===== Filtro de aprovados
+  const FI = [["Ana", 8], ["Bia", 5.5], ["Caio", 7], ["Davi", 6.9], ["Eva", 10]];
+  let fiK, fiAp, fiFim, fiRod = false;
+  const fiL = ['alunos = ["Ana", "Bia", "Caio", "Davi", "Eva"]', "notas  = [8, 5.5, 7, 6.9, 10]", "aprovados = []", "for i in range(len(alunos)):", "    if notas[i] >= 7:", "        aprovados.append(alunos[i])", "print(aprovados)"];
+  function fiCodH(at) { return "<small># filtro.py</small>" + fiL.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t)}</span>`).join(""); }
+  function fiFila() { $("#fiFila").innerHTML = FI.map(([n, v], i) => `<span class="fiA${i < fiK ? " foi" : ""}">${n}<small>${String(v).replace(".", ",")}</small></span>`).join(""); }
+  function fiLista(novo) { $("#fiLista").innerHTML = "<small>aprovados</small>[" + fiAp.map((n, i) => `<span class="${novo && i === fiAp.length - 1 ? "novo" : ""}">"${n}"</span>`).join(", ") + "]" + `  <small style="display:inline">len = ${fiAp.length}</small>`; }
+  function fiZera() { fiK = 0; fiAp = []; fiFim = false; $("#fiCod").innerHTML = fiCodH([0, 1, 2]); fiFila(); fiLista(); $("#fiCat").innerHTML = "🚧 catraca: nota &gt;= 7?";
+    $("#fiExp").className = "caixaX fiExp on"; $("#fiExp").innerHTML = "Duas listas <b>lado a lado</b>: o aluno no índice [i] tem a nota no mesmo índice [i]. A lista <b>aprovados começa vazia</b> <code>[]</code> e vai crescendo. Palpite: quem passa? (Atenção na Davi e no Caio!)"; }
+  function fiPasso() {
+    if (fiFim) { fiZera(); return; }
+    if (fiK < FI.length) { const [n, v] = FI[fiK], ok = v >= 7, i = fiK; fiK++; if (ok) fiAp.push(n);
+      $("#fiCod").innerHTML = fiCodH(ok ? [3, 4, 5] : [3, 4]); fiFila(); fiLista(ok);
+      $("#fiCat").innerHTML = `i = ${i} → alunos[${i}] = "${n}"<br>notas[${i}] &gt;= 7 → ${String(v)} &gt;= 7 → <span class="${ok ? "T" : "F"}">${ok ? "True ✔" : "False ✘"}</span>`;
+      $("#fiExp").className = "caixaX fiExp on"; $("#fiExp").innerHTML = ok ? `✅ <b>${n}</b> passou: <code>aprovados.append("${n}")</code> coloca o nome <b>no fim</b> da lista, que agora tem <b>${fiAp.length}</b> ${fiAp.length === 1 ? "item" : "itens"}.` + (v === 7 ? " Repare: 7 &gt;= 7 é <b>True</b> — com <b>&gt;</b> o Caio ficaria de fora!" : "")
+        : `🚫 <b>${n}</b> não passou: ${v} &gt;= 7 é False, então o <b>append é pulado</b> e a lista não muda.` + (v === 6.9 ? " Quase! 6,9 ainda é menor que 7." : ""); return; }
+    fiFim = true; $("#fiCod").innerHTML = fiCodH([6]); $("#fiCat").innerHTML = `🏁 ${fiAp.length} de ${FI.length} aprovados`;
+    $("#fiExp").className = "caixaX fiExp on ok"; $("#fiExp").innerHTML = `Saída: <b>${escX(JSON.stringify(fiAp).replace(/,/g, ", "))}</b>. Esse é o padrão <b>filtro</b>: lista vazia + for + if + append. Serve para qualquer critério: maiores de idade, produtos baratos, palavras grandes…`; confete($("#filtro"));
+  }
+  $("#fiVai").onclick = () => { if (!fiRod) fiPasso(); };
+  $("#fiTudo").onclick = async () => { if (fiRod) return; fiRod = true; if (fiFim) fiZera(); while (!fiFim) { fiPasso(); await slp(1500); } fiRod = false; };
+  $("#fiZera").onclick = () => { if (!fiRod) fiZera(); };
+  Deck.on("filtro", { entra: fiZera });
+
+  // ===== Batalha naval
+  let nvM, nvTiros, nvAc;
+  function nvNovo() { nvM = Array.from({ length: 4 }, () => Array(5).fill(0)); let k = 0; while (k < 3) { const l = Math.floor(Math.random() * 4), c = Math.floor(Math.random() * 5); if (!nvM[l][c]) { nvM[l][c] = 1; k++; } }
+    nvTiros = new Set(); nvAc = 0; nvDesenha(); $("#nvLog").innerHTML = "<small># console</small><span class=\"cin\">mapa é uma lista de 4 listas (4 linhas × 5 colunas)</span>";
+    $("#nvExp").className = "caixaX nvExp on"; $("#nvExp").innerHTML = "O <b>mapa</b> é uma <b>lista de listas</b>: <code>mapa[linha]</code> pega uma linha inteira (uma lista) e <code>[coluna]</code> pega um item dela. Barco = <b>1</b>, água = <b>0</b>. Você também pode clicar direto na grade."; nvPlac(); }
+  function nvPlac() { $("#nvPlac").textContent = `Tiros: ${nvTiros.size} · Barcos: ${nvAc}/3`; }
+  function nvDesenha(mira) { $("#nvGrade").innerHTML = '<span></span>' + [0, 1, 2, 3, 4].map(c => `<span class="nvH">[${c}]</span>`).join("") + nvM.map((L, l) => `<span class="nvH">[${l}]</span>` + L.map((v, c) => { const t = nvTiros.has(l + "," + c); return `<button class="nvQ${t ? (v ? " fogo" : " agua") : ""}${mira === l + "," + c ? " mira" : ""}" data-l="${l}" data-c="${c}">${t ? (v ? "🚢" : "🌊") : ""}</button>`; }).join("")).join("");
+    $$("#nvGrade .nvQ").forEach(b => b.onclick = () => { $("#nvL").value = b.dataset.l; $("#nvCol").value = b.dataset.c; $("#nvFogo").onclick(); }); }
+  $("#nvFogo").onclick = () => { const l = parseInt($("#nvL").value, 10), c = parseInt($("#nvCol").value, 10), E = $("#nvExp");
+    if (isNaN(l) || isNaN(c)) { E.className = "caixaX nvExp on erro"; E.innerHTML = "Digite números inteiros."; return; }
+    if (l < 0 || l > 3 || c < 0 || c > 4) { $("#nvLog").innerHTML = `<small># console</small>>>> mapa[${l}][${c}]\n<span class="r">IndexError: list index out of range</span>`; E.className = "caixaX nvExp on erro";
+      E.innerHTML = `💥 Fora do mapa! Linhas vão de <b>[0] a [3]</b> (4 linhas) e colunas de <b>[0] a [4]</b> (5 colunas). ` + (l > 3 || l < 0 ? `A linha [${l}] não existe: <code>len(mapa)</code> é 4.` : `A coluna [${c}] não existe: <code>len(mapa[${l}])</code> é 5.`); return; }
+    const k = l + "," + c, v = nvM[l][c], rep = nvTiros.has(k); nvTiros.add(k); if (v && !rep) nvAc++; nvDesenha(k); nvPlac();
+    $("#nvLog").innerHTML = `<small># console</small>>>> mapa[${l}]\n<span class="cin">[${nvM[l].join(", ")}]</span>   ← a linha ${l} inteira\n>>> mapa[${l}][${c}]\n<span class="${v ? "r" : "g"}">${v}</span>`;
+    E.className = "caixaX nvExp on " + (v ? "ok" : "");
+    E.innerHTML = rep ? "Você já atirou aí! 😅" : v ? `🔥 <b>Fogo!</b> Primeiro <code>mapa[${l}]</code> pegou a linha ${l}; depois <code>[${c}]</code> pegou a coluna ${c} dessa linha: valor <b>1</b> = barco.` + (nvAc === 3 ? `<br>🏆 Afundou os 3 em <b>${nvTiros.size}</b> tiros!` : "") : `🌊 Água. <code>mapa[${l}][${c}]</code> vale <b>0</b>. Lembre: a <b>linha vem primeiro</b>, depois a coluna.`;
+    if (v && nvAc === 3 && !rep) confete($("#naval")); };
+  $("#nvNovo").onclick = nvNovo;
+  ["#nvL", "#nvCol"].forEach(s => $(s).addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#nvFogo").onclick(); }));
+  Deck.on("naval", { entra: nvNovo });
 })();
 </script>
 </body>
