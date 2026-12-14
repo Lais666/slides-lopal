@@ -23,22 +23,83 @@
 
   /* ROBO */
   #robo .cab { }
-  #robo .passos { left:96px; top:290px; width:560px; display:flex; flex-direction:column; gap:12px; }
-  .passo-btn { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:16px 20px; font:600 24px/1.2 var(--txt); color:var(--tinta); display:flex; gap:14px; align-items:center; transition:.3s var(--ease); box-shadow:var(--sombra); }
-  .passo-btn:hover { border-color:var(--tinta); transform:translateX(6px); }
+  #robo .guia { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  #robo .guia b { color:var(--acento); }
+  #robo .passos { left:96px; top:318px; width:590px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .passo-btn { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:9px 14px; min-height:40px; font:600 17px/1.2 var(--txt); color:var(--tinta); display:flex; gap:10px; align-items:center; transition:.3s var(--ease); box-shadow:var(--sombra); }
+  .passo-btn:hover { border-color:var(--tinta); transform:translateX(4px); }
   .passo-btn.usado { opacity:.25; pointer-events:none; }
-  .passo-btn i { font:700 16px/1 var(--mono); color:var(--acento); font-style:normal; }
-  #robo .fila { left:720px; top:290px; width:784px; height:420px; background:#0E1113; color:#E8EAE3; font:500 23px/1.6 var(--mono); padding:28px 32px; border-left:6px solid var(--acento); overflow:hidden; }
-  #robo .fila .ln { opacity:0; transform:translateX(-10px); transition:.4s var(--ease); }
-  #robo .fila .ln.on { opacity:1; transform:none; }
-  #robo .fila .erro { color:#ff6b6b; } #robo .fila .okk { color:#6be39a; }
-  #robo .acoes { left:720px; top:740px; display:flex; gap:16px; }
+  .passo-btn i { font:700 15px/1 var(--mono); color:var(--acento); font-style:normal; min-width:18px; }
+  #robo .acoes { left:96px; top:752px; display:flex; gap:12px; }
   .btn { all:unset; cursor:pointer; font:700 20px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; padding:18px 26px; background:var(--tinta); color:var(--papel); transition:.25s var(--ease); }
   .btn:hover { background:var(--acento); transform:translateY(-3px); }
   .btn.sec { background:transparent; color:var(--tinta); border:2px solid var(--tinta); }
-  #robo .bot { left:1384px; top:716px; width:120px; height:120px; }
-  #robo .bot.anda { animation: pula .5s var(--mola) infinite alternate; }
-  #robo .bot.triste { animation: treme .4s linear 3; }
+  #robo .acoes .btn { padding:16px 20px; font-size:18px; }
+  #robo .cena { left:730px; top:318px; width:774px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .obj { background:var(--branco); border:2px solid var(--linha); padding:10px 12px; display:flex; gap:10px; align-items:center; transition:.35s var(--ease); }
+  .obj span { font-size:34px; line-height:1; }
+  .obj div { font:600 14px/1.2 var(--mono); color:var(--tinta2); text-transform:uppercase; letter-spacing:.04em; }
+  .obj div b { display:block; font:600 18px/1.25 var(--txt); color:var(--tinta); text-transform:none; letter-spacing:0; }
+  .obj.muda { border-color:var(--frio); background:#E6F5F6; transform:scale(1.04); }
+  .obj.fim { border-color:var(--ok); background:#E3F5EA; }
+  #robo .fila { left:730px; top:490px; width:774px; height:244px; background:#0E1113; color:#E8EAE3; font:500 18px/1.55 var(--mono); padding:16px 22px; border-left:6px solid var(--acento); overflow:hidden; column-count:2; column-gap:24px; }
+  #robo .fila .ln { opacity:0; transform:translateX(-10px); transition:.4s var(--ease); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; }
+  #robo .fila .ln.on { opacity:1; transform:none; }
+  #robo .fila .ln.exec { background:#C26A00; color:#fff; }
+  #robo .fila .ln.feito { color:#6be39a; }
+  #robo .fila .ln.falha { background:#7a1414; color:#fff; }
+  #robo .narra { left:830px; top:748px; width:674px; height:108px; background:var(--branco); border:2px solid var(--tinta); padding:12px 18px; font:500 17px/1.35 var(--txt); color:var(--tinta); overflow:hidden; }
+  #robo .narra.erro { border-color:var(--acento); background:#FDECEC; }
+  #robo .narra.ok { border-color:var(--ok); background:#E3F5EA; }
+  #robo .bot { left:730px; top:756px; width:90px; height:90px; }
+  #robo .acoes .btn, .bt2 { padding:14px 16px; font-size:16px; }
+  .guia2 { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guia2 b { color:var(--acento); }
+  .tabs2 { left:96px; top:306px; display:flex; gap:10px; }
+  .tg2 { all:unset; cursor:pointer; padding:8px 16px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tg2.on { background:var(--tinta); color:var(--papel); }
+  .tg2.feito::after { content:" ✓"; color:var(--ok); }
+  .cenaG { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .caixa { background:var(--branco); border:2px solid var(--tinta); padding:16px 20px; font:500 20px/1.4 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixa.erro { border-color:var(--acento); background:#FDECEC; } .caixa.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixa small { font-size:17px; color:var(--tinta2); }
+  /* ao pé da letra */
+  #literal .ordem { left:96px; top:370px; width:640px; height:130px; background:#0E1113; color:#fff; font:600 34px/1.25 var(--mono); padding:22px 28px; border-left:6px solid var(--acento); }
+  #literal .ordem small { display:block; font-size:16px; color:#6B6F76; margin-bottom:8px; }
+  #literal #litVai { position:absolute; left:96px; top:522px; }
+  #literal .bot { left:96px; top:640px; width:110px; height:110px; }
+  #literal .balao { left:236px; top:600px; width:500px; height:230px; font-size:21px; }
+  #literal .balao .big { font-size:52px; line-height:1.1; margin-bottom:8px; }
+  #literal .rot { left:800px; top:370px; font:700 18px/1 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--tinta2); }
+  #literal .ops2 { left:800px; top:410px; width:704px; display:flex; flex-direction:column; gap:12px; opacity:.35; pointer-events:none; transition:.4s var(--ease); }
+  #literal.lib .ops2 { opacity:1; pointer-events:auto; }
+  .op2 { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:16px 20px; font:600 21px/1.3 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .op2:hover { border-color:var(--tinta); transform:translateX(6px); }
+  .op2.certa { border-color:var(--ok); background:#E3F5EA; } .op2.errada { border-color:var(--acento); background:#FDECEC; }
+  #literal .expl { left:800px; top:690px; width:704px; height:140px; }
+  /* caça ao bug */
+  #cacabug .linhas { left:96px; top:362px; width:620px; display:flex; flex-direction:column; gap:3px; }
+  .bl { all:unset; cursor:pointer; padding:5px 12px; font:500 18px/1.35 var(--mono); background:var(--branco); border:1.5px solid var(--linha); transition:.2s var(--ease); }
+  .bl:hover { border-color:var(--tinta); }
+  .bl.exec { background:#C26A00; color:#fff; } .bl.feito { color:var(--ok); } .bl.falha { background:#7a1414; color:#fff; }
+  .bl.palpite { outline:3px dashed var(--frio); outline-offset:2px; }
+  #cacabug .tg2.nao { border-color:var(--frio); color:var(--frio); margin-left:24px; }
+  #cacabug .tg2.nao.palpite { background:var(--frio); color:#fff; }
+  #cacabug .cenaG { left:780px; top:362px; width:724px; }
+  #cacabug .obj span { font-size:28px; }
+  #cacabug .narraB { left:780px; top:536px; width:724px; height:250px; }
+  #cacabug .plac { left:780px; top:806px; font:700 18px/1 var(--mono); color:var(--tinta2); }
+  /* lições */
+  #licoes .cards { left:96px; top:320px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .lic { all:unset; cursor:pointer; height:400px; background:var(--branco); border:2px solid var(--tinta); box-shadow:var(--sombra); padding:28px; display:flex; flex-direction:column; justify-content:center; text-align:center; transition:.45s var(--mola); }
+  .lic .f span { font-size:84px; display:block; } .lic .f b { font:400 40px/1.1 var(--tit); text-transform:uppercase; display:block; margin-top:16px; }
+  .lic .f small { display:block; margin-top:18px; font:600 15px/1 var(--mono); color:var(--tinta2); }
+  .lic .v { display:none; font:500 22px/1.45 var(--txt); text-align:left; }
+  .lic .v i { display:block; margin-top:18px; padding-top:14px; border-top:2px dashed var(--linha); color:var(--frio); font-style:normal; font-weight:600; }
+  .lic.virou { background:#FFF8E6; transform:rotate(-1deg) scale(1.02); } .lic.virou .f { display:none; } .lic.virou .v { display:block; }
+  #licoes .plac { left:96px; top:802px; font:700 20px/1 var(--mono); color:var(--tinta2); }
+  #robo .bot.anda, .slide .bot.anda { animation: pula .5s var(--mola) infinite alternate; }
+  #robo .bot.triste, .slide .bot.triste { animation: treme .4s linear 3; }
   @keyframes pula { to { transform: translateY(-14px) rotate(4deg); } }
   @keyframes treme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
 
@@ -194,16 +255,59 @@
   <!-- 2 GANCHO: ROBÔ -->
   <section class="slide" id="robo" data-nome="Desafio: o robô literal">
     <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Programe o robô: faça um sanduíche</h2></header>
+    <p class="guia en" style="--d:100">Clique nos <b>12 passos</b> na ordem certa. <b>▶ Executar</b> roda tudo · <b>⏭ 1 passo</b> vai devagar · <b>💡 Dica</b> ajuda quando travar.</p>
     <svg class="bot flutua" viewBox="0 0 120 120"><rect x="20" y="30" width="80" height="64" rx="10" fill="#111214"/><circle cx="45" cy="60" r="9" fill="#F0F0EC"/><circle cx="75" cy="60" r="9" fill="#F0F0EC"/><rect x="42" y="78" width="36" height="6" fill="#D7141D"/><line x1="60" y1="30" x2="60" y2="12" stroke="#111214" stroke-width="4"/><circle cx="60" cy="10" r="6" fill="#D7141D"/></svg>
     <div class="passos en" style="--d:200">
-      <button class="passo-btn" data-p="3"><i>?</i>Passar a manteiga no pão</button>
-      <button class="passo-btn" data-p="1"><i>?</i>Pegar duas fatias de pão</button>
-      <button class="passo-btn" data-p="5"><i>?</i>Fechar o sanduíche</button>
-      <button class="passo-btn" data-p="2"><i>?</i>Abrir o pote de manteiga</button>
-      <button class="passo-btn" data-p="4"><i>?</i>Colocar o queijo sobre o pão</button>
+      <button class="passo-btn" data-p="8"><i>?</i>Passar a manteiga no pão</button>
+      <button class="passo-btn" data-p="3"><i>?</i>Pegar duas fatias de pão</button>
+      <button class="passo-btn" data-p="11"><i>?</i>Colocar o queijo sobre o pão</button>
+      <button class="passo-btn" data-p="1"><i>?</i>Pegar o prato no armário</button>
+      <button class="passo-btn" data-p="6"><i>?</i>Abrir o pote de manteiga</button>
+      <button class="passo-btn" data-p="10"><i>?</i>Pegar uma fatia de queijo</button>
+      <button class="passo-btn" data-p="4"><i>?</i>Colocar as fatias no prato</button>
+      <button class="passo-btn" data-p="12"><i>?</i>Fechar com a outra fatia</button>
+      <button class="passo-btn" data-p="2"><i>?</i>Colocar o prato na mesa</button>
+      <button class="passo-btn" data-p="7"><i>?</i>Pegar manteiga com a faca</button>
+      <button class="passo-btn" data-p="5"><i>?</i>Pegar a faca na gaveta</button>
+      <button class="passo-btn" data-p="9"><i>?</i>Fechar o pote de manteiga</button>
     </div>
-    <div class="fila enr" style="--d:300" id="filaRobo"><div class="ln on" style="color:#6B6F76"># clique nos passos na ordem certa…</div></div>
-    <div class="acoes en" style="--d:400"><button class="btn" id="rodaRobo">▶ Executar</button><button class="btn sec" id="limpaRobo">↺ Limpar</button></div>
+    <div class="cena enr" style="--d:250" id="cenaRobo"></div>
+    <div class="fila enr" style="--d:300" id="filaRobo"></div>
+    <div class="narra en" style="--d:400" id="narraRobo"></div>
+    <div class="acoes en" style="--d:400"><button class="btn" id="rodaRobo">▶ Executar</button><button class="btn sec" id="passoRobo">⏭ 1 passo</button><button class="btn sec" id="dicaRobo">💡 Dica</button><button class="btn sec" id="apagaRobo" title="Apagar o último passo">⌫</button><button class="btn sec" id="limpaRobo" title="Limpar tudo">↺</button></div>
+  </section>
+
+  <!-- AO PÉ DA LETRA -->
+  <section class="slide" id="literal" data-nome="O robô ao pé da letra">
+    <header class="cab"><span class="cod">// 03 · ambiguidade</span><h2 class="tit enx">O robô entende ao pé da letra</h2></header>
+    <p class="guia2 en" style="--d:100">Ordem com <b>duplo sentido</b> vira bagunça. Mande a ordem, veja o que o robô faz e escolha a versão <b>sem ambiguidade</b>.</p>
+    <div class="tabs2 en" style="--d:150" id="litTabs"></div>
+    <div class="ordem en" style="--d:200" id="litOrdem"></div>
+    <button class="btn bt2 en" style="--d:250" id="litVai">▶ Mandar o robô</button>
+    <svg class="bot flutua" viewBox="0 0 120 120"><rect x="20" y="30" width="80" height="64" rx="10" fill="#111214"/><circle cx="45" cy="60" r="9" fill="#F0F0EC"/><circle cx="75" cy="60" r="9" fill="#F0F0EC"/><rect x="42" y="78" width="36" height="6" fill="#D7141D"/><line x1="60" y1="30" x2="60" y2="12" stroke="#111214" stroke-width="4"/><circle cx="60" cy="10" r="6" fill="#D7141D"/></svg>
+    <div class="caixa balao en" style="--d:300" id="litBalao"></div>
+    <p class="rot enr" style="--d:300">Qual ordem não deixa dúvida?</p>
+    <div class="ops2 enr" style="--d:350" id="litOps"></div>
+    <div class="caixa expl enr" style="--d:400" id="litExpl"></div>
+  </section>
+
+  <!-- CAÇA AO BUG -->
+  <section class="slide" id="cacabug" data-nome="Caça ao bug">
+    <header class="cab"><span class="cod">// 04 · depuração</span><h2 class="tit enx">Caça ao bug 🐞</h2></header>
+    <p class="guia2 en" style="--d:100">Cada algoritmo tem um <b>bug</b> (erro). Aposte: em qual <b>linha</b> o robô vai travar? Clique nela — ou em <b>“Não trava”</b>.</p>
+    <div class="tabs2 en" style="--d:150" id="bugTabs"></div>
+    <div class="linhas en" style="--d:200" id="bugLinhas"></div>
+    <div class="cenaG enr" style="--d:250" id="bugCena"></div>
+    <div class="caixa narraB enr" style="--d:300" id="bugNarra"></div>
+    <p class="plac en" style="--d:350" id="bugPlac"></p>
+  </section>
+
+  <!-- LIÇÕES DO ROBÔ -->
+  <section class="slide" id="licoes" data-nome="O que o robô ensinou">
+    <header class="cab"><span class="cod">// 05 · conclusão</span><h2 class="tit enx">O que o robô nos ensinou</h2></header>
+    <p class="guia2 en" style="--d:100">Clique em cada cartão para <b>virar</b> e ler a explicação.</p>
+    <div class="cards en" style="--d:200" id="licCards"></div>
+    <p class="plac en" style="--d:300" id="licPlac"></p>
   </section>
 
   <!-- 3 IMPACTO -->
@@ -214,7 +318,7 @@
 
   <!-- 4 ROTEIRO -->
   <section class="slide" id="roteiro" data-nome="O que vamos ver">
-    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <header class="cab"><span class="cod">// 07 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
     <ul class="lista">
       <li data-s="1">O que é lógica e o que é algoritmo</li>
       <li data-s="2">De Al-Khwarizmi a Python: a história</li>
@@ -227,7 +331,7 @@
 
   <!-- 5 LÓGICA -->
   <section class="slide def" id="logica" data-nome="O que é lógica">
-    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">O que é lógica?</h2></header>
+    <header class="cab"><span class="cod">// 08 · conceito</span><h2 class="tit enx">O que é lógica?</h2></header>
     <div class="cx canto en" style="--d:200"><p>Lógica é a arte de <b>organizar o pensamento</b> para chegar a uma conclusão válida. Na programação: colocar ideias em uma <b>ordem que faz sentido</b>.</p></div>
     <p class="fonte en" style="--d:400">Ex.: “Todo aluno do SENAI estuda lógica. Ana é aluna do SENAI. Logo, Ana estuda lógica.”</p>
     <figure class="foto zoom" style="--d:300;margin:0"><img src="img/capa.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">pensamento em passos</span></figure>
@@ -235,7 +339,7 @@
 
   <!-- 6 ALGORITMO -->
   <section class="slide def" id="algoritmo" data-nome="O que é algoritmo">
-    <header class="cab"><span class="cod">// 06 · conceito</span><h2 class="tit enx">O que é algoritmo?</h2></header>
+    <header class="cab"><span class="cod">// 09 · conceito</span><h2 class="tit enx">O que é algoritmo?</h2></header>
     <div class="cx canto en" style="--d:200"><p>Uma <b>sequência finita</b> de passos <b>bem definidos</b> que resolve um problema. Uma receita de bolo é um algoritmo.</p></div>
     <div class="chips">
       <span class="chip" data-s="1">✓ finito</span><span class="chip" data-s="2">✓ ordenado</span><span class="chip" data-s="3">✓ sem ambiguidade</span><span class="chip" data-s="4">✓ entrada → saída</span>
@@ -246,7 +350,7 @@
   <!-- 7 HISTÓRIA -->
   <section class="slide liso" id="historia" data-nome="Linha do tempo">
     <img class="img-bg" src="img/historia.jpg" alt="" onerror="this.remove()">
-    <header class="cab"><span class="cod">// 07 · história</span><h2 class="tit enx">De onde vem a palavra?</h2></header>
+    <header class="cab"><span class="cod">// 10 · história</span><h2 class="tit enx">De onde vem a palavra?</h2></header>
     <div class="trilho cortina"></div>
     <div class="marco" data-s="1" style="left:96px"><b>~825</b><h3>Al-Khwarizmi</h3><p>Matemático persa. Seu nome em latim virou “algoritmo”.</p></div>
     <div class="marco" data-s="2" style="left:456px"><b>1843</b><h3>Ada Lovelace</h3><p>Escreve o 1º algoritmo para uma máquina: a Máquina Analítica.</p></div>
@@ -256,7 +360,7 @@
 
   <!-- 8 QUIZ 1 -->
   <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 11 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">Qual destes NÃO é um algoritmo?</p>
     <div class="ops en" style="--d:300">
@@ -276,7 +380,7 @@
 
   <!-- 10 ESTRUTURAS -->
   <section class="slide" id="estruturas" data-nome="As 3 estruturas">
-    <header class="cab"><span class="cod">// 10 · estruturas</span><h2 class="tit enx">As 3 estruturas</h2></header>
+    <header class="cab"><span class="cod">// 13 · estruturas</span><h2 class="tit enx">As 3 estruturas</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><img src="img/receita.jpg" alt="" onerror="this.remove()"><h3>Sequência</h3><p>Um passo depois do outro, na ordem.</p></div>
       <div class="card canto pop" style="--d:250"><img src="img/caminhos.jpg" alt="" onerror="this.remove()"><h3>Seleção</h3><p>Decide o caminho: <b>se</b> … <b>senão</b> …</p></div>
@@ -286,7 +390,7 @@
 
   <!-- 11 SEQUENCIA -->
   <section class="slide" id="sequencia" data-nome="Sequência">
-    <header class="cab"><span class="cod">// 11 · sequência</span><h2 class="tit enx">Sequência: linha por linha</h2></header>
+    <header class="cab"><span class="cod">// 14 · sequência</span><h2 class="tit enx">Sequência: linha por linha</h2></header>
 <pre class="code en" style="--d:200"><span class="lnx"><span class="c"># calcula a média de 2 notas</span></span><span class="lnx">nota1 = <span class="n">8</span></span><span class="lnx">nota2 = <span class="n">6</span></span><span class="lnx">media = (nota1 + nota2) / <span class="n">2</span></span><span class="lnx"><span class="f">print</span>(<span class="s">"Média:"</span>, media)</span></pre>
     <div class="saida enr" style="--d:300"><div class="t">MEMÓRIA / SAÍDA</div><div id="seqOut">—</div></div>
     <div class="acoes en" style="--d:400"><button class="btn" id="seqPasso">▶ Próxima linha</button><button class="btn sec" id="seqReset">↺</button></div>
@@ -296,7 +400,7 @@
   <!-- 12 SELEÇÃO -->
   <section class="slide liso" id="selecao" data-nome="Seleção">
     <img class="img-bg" src="img/caminhos.jpg" alt="" onerror="this.remove()">
-    <header class="cab"><span class="cod">// 12 · seleção</span><h2 class="tit enx">Seleção: escolher o caminho</h2></header>
+    <header class="cab"><span class="cod">// 15 · seleção</span><h2 class="tit enx">Seleção: escolher o caminho</h2></header>
     <div class="painel en" style="--d:200"><label>ARRASTE: IDADE DO ALUNO</label><input type="range" min="10" max="30" value="16" id="idade"><div class="valor" id="idadeV">16</div></div>
 <pre class="code en" style="--d:300"><span class="k">if</span> idade &gt;= <span class="n">18</span>:
 <span class="r" id="rSim">    <span class="f">print</span>(<span class="s">"Pode tirar a CNH"</span>)</span>
@@ -307,7 +411,7 @@
 
   <!-- 13 REPETIÇÃO -->
   <section class="slide" id="repeticao" data-nome="Repetição">
-    <header class="cab"><span class="cod">// 13 · repetição</span><h2 class="tit enx">Repetição: de novo, de novo…</h2></header>
+    <header class="cab"><span class="cod">// 16 · repetição</span><h2 class="tit enx">Repetição: de novo, de novo…</h2></header>
 <pre class="code en" style="--d:200"><span class="k">for</span> volta <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">11</span>):
     <span class="f">print</span>(<span class="s">"Volta"</span>, volta)</pre>
     <ul class="lista">
@@ -321,7 +425,7 @@
 
   <!-- 14 CLASSIFICA (QUIZ 2) -->
   <section class="slide" id="classifica" data-nome="Quiz 2: classifique">
-    <header class="cab"><span class="cod">// 14 · quiz 2/3</span><h2 class="tit enx">Qual estrutura é essa?</h2></header>
+    <header class="cab"><span class="cod">// 17 · quiz 2/3</span><h2 class="tit enx">Qual estrutura é essa?</h2></header>
     <div class="cards en" style="--d:200">
       <div class="sit" data-r="rep"><p>Lavar cada prato da pia até acabar.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
       <div class="sit" data-r="sel"><p>Se estiver chovendo, levar guarda-chuva.</p><div class="bt"><button data-v="seq">Sequência</button><button data-v="sel">Seleção</button><button data-v="rep">Repetição</button></div></div>
@@ -341,7 +445,7 @@
 
   <!-- 16 SÍMBOLOS -->
   <section class="slide" id="simbolos" data-nome="Símbolos do fluxograma">
-    <header class="cab"><span class="cod">// 16 · fluxograma</span><h2 class="tit enx">Os símbolos</h2></header>
+    <header class="cab"><span class="cod">// 19 · fluxograma</span><h2 class="tit enx">Os símbolos</h2></header>
     <div class="grade4">
       <div class="card canto pop" style="--d:100"><svg viewBox="0 0 200 100"><ellipse class="desenha" cx="100" cy="50" rx="90" ry="38" stroke="#D7141D" stroke-width="4" fill="none"/></svg><h3>Terminal</h3><p>Início e fim</p></div>
       <div class="card canto pop" style="--d:200"><svg viewBox="0 0 200 100"><rect class="desenha" x="15" y="15" width="170" height="70" stroke="#111214" stroke-width="4" fill="none"/></svg><h3>Processo</h3><p>Uma ação / cálculo</p></div>
@@ -354,7 +458,7 @@
 
   <!-- 17 SIMULADOR -->
   <section class="slide" id="fluxo" data-nome="Simulador de fluxograma">
-    <header class="cab"><span class="cod">// 17 · simulador</span><h2 class="tit enx">Rode o fluxograma</h2></header>
+    <header class="cab"><span class="cod">// 20 · simulador</span><h2 class="tit enx">Rode o fluxograma</h2></header>
     <svg class="diag en" style="--d:200" viewBox="0 0 860 640">
       <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111214"/></marker></defs>
       <path class="seta" d="M330 70 V110"/><path class="seta" d="M330 180 V220"/><path class="seta" d="M330 360 V400"/>
@@ -376,7 +480,7 @@
 
   <!-- 18 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 18 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 21 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">No fluxograma, qual símbolo representa uma DECISÃO?</p>
     <div class="ops en" style="--d:300">
@@ -390,7 +494,7 @@
 
   <!-- 19 PRÁTICA -->
   <section class="slide" id="pratica" data-nome="Mão na massa">
-    <header class="cab"><span class="cod">// 19 · prática</span><h2 class="tit enx">Mão na massa</h2></header>
+    <header class="cab"><span class="cod">// 22 · prática</span><h2 class="tit enx">Mão na massa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><div class="icw" data-ic="pessoas"></div><span class="tempo">20 MIN · DUPLAS</span><h3>Robô humano</h3><p>Um colega é o “robô”: só faz exatamente o que você disser. Leve-o até a porta.</p></div>
       <div class="card canto pop" style="--d:250"><div class="icw" data-ic="caneta"></div><span class="tempo">30 MIN · INDIVIDUAL</span><h3>Fluxograma do café</h3><p>Desenhe o fluxograma de passar café, com 1 decisão (tem pó?) e 1 repetição.</p></div>
@@ -400,7 +504,7 @@
 
   <!-- 20 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 20 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 23 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -411,7 +515,7 @@
 
   <!-- 21 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 21 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 24 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p>Algoritmo = passos finitos, ordenados e sem ambiguidade.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p>Tudo se monta com sequência, seleção e repetição.</p></div>
@@ -452,26 +556,184 @@
   Deck.on("quiz1", { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
   Deck.on("quiz3", { entra(s) { s.classList.remove("resp"); $$(".op", s).forEach(b => b.classList.remove("certa", "errada")); } });
 
-  // Robô
-  const fila = $("#filaRobo"); let ordem = [];
-  $$(".passo-btn").forEach(b => b.addEventListener("click", () => {
-    ordem.push(+b.dataset.p); b.classList.add("usado"); b.querySelector("i").textContent = ordem.length;
-    if (ordem.length === 1) fila.innerHTML = "";
-    fila.insertAdjacentHTML("beforeend", `<div class="ln on">${ordem.length}. ${b.textContent.slice(1)}</div>`);
-  }));
-  $("#limpaRobo").onclick = () => { ordem = []; $$(".passo-btn").forEach(b => { b.classList.remove("usado"); b.querySelector("i").textContent = "?"; }); fila.innerHTML = '<div class="ln on" style="color:#6B6F76"># clique nos passos na ordem certa…</div>'; $("#robo .bot").className = "bot flutua"; };
-  $("#rodaRobo").onclick = () => {
-    const bot = $("#robo .bot"); if (!ordem.length) return;
-    const ok = ordem.length === 5 && ordem.every((v, i) => v === i + 1);
-    bot.className = "bot anda";
-    setTimeout(() => {
-      const msg = ok ? '<div class="ln on okk">&gt; 🥪 Sanduíche pronto! Algoritmo correto.</div>'
-        : ordem.length < 5 ? '<div class="ln on erro">&gt; ERRO: faltaram passos. O robô travou 🤖💥</div>'
-        : '<div class="ln on erro">&gt; ERRO: passou manteiga no ar?! A ordem importa 🤖💥</div>';
-      fila.insertAdjacentHTML("beforeend", msg); bot.className = ok ? "bot flutua" : "bot triste";
-      if (ok) confete($("#robo"));
-    }, 1400);
+  // Robô: simulação da cozinha
+  const esp = ms => new Promise(r => setTimeout(r, ms));
+  const fila = $("#filaRobo"), narra = $("#narraRobo"), cena = $("#cenaRobo"); let ordem = [], rodando = false, E;
+  const NOMES = {}; $$(".passo-btn").forEach(b => NOMES[b.dataset.p] = b.textContent.slice(1));
+  const OBJ = [["prato","🍽️","Prato"],["pao","🍞","Pão"],["pote","🫙","Pote de manteiga"],["faca","🔪","Faca"],["queijo","🧀","Queijo"],["sand","🥪","Sanduíche"]];
+  const novo = () => ({ prato:"no armário", pao:"no saco", pote:"fechado", faca:"na gaveta", queijo:"na geladeira", sand:"ainda não existe" });
+  // cada passo: [condição que precisa ser verdade, explicação se falhar, o que muda, explicação do que aconteceu]
+  const REGRA = {
+    1: [e => e.prato === "no armário", "o prato já foi pego.", e => e.prato = "na mão do robô", "O robô abriu o armário e pegou o prato."],
+    2: [e => e.prato === "na mão do robô", "não tem prato na mão! Primeiro é preciso PEGAR o prato.", e => e.prato = "na mesa", "O prato agora está na mesa, pronto para receber o pão."],
+    3: [e => e.pao === "no saco", "o pão já foi pego.", e => e.pao = "2 fatias na mão", "O robô tirou duas fatias do saco."],
+    4: [e => e.pao === "2 fatias na mão" && e.prato === "na mesa", e => e.pao !== "2 fatias na mão" ? "não tem pão na mão para colocar no prato!" : "o prato não está na mesa! Onde o robô vai pôr o pão?", e => e.pao = "no prato", "As duas fatias estão no prato."],
+    5: [e => e.faca === "na gaveta", "a faca já foi pega.", e => e.faca = "na mão do robô", "O robô abriu a gaveta e pegou a faca."],
+    6: [e => e.pote === "fechado", "o pote já foi aberto antes.", e => e.pote = "aberto", "Tampa fora: agora dá para pegar a manteiga."],
+    7: [e => e.faca === "na mão do robô" && e.pote === "aberto", e => e.faca !== "na mão do robô" ? "o robô não tem faca! Ele vai pegar manteiga com o quê?" : "o pote está FECHADO! A faca bateu na tampa.", e => e.faca = "com manteiga", "A faca agora tem manteiga na ponta."],
+    8: [e => e.faca === "com manteiga" && e.pao === "no prato", e => e.faca !== "com manteiga" ? "a faca não tem manteiga! Passou faca vazia no pão." : e.pao === "com queijo" ? "o queijo já está em cima do pão! A manteiga vem ANTES do queijo." : "o pão não está no prato! Passou manteiga no ar.", e => { e.pao = "com manteiga"; e.faca = "suja (usada)"; }, "Pão com manteiga! A faca ficou suja."],
+    9: [e => e.pote === "aberto", "o pote já está fechado (ou nunca foi aberto).", e => e.pote = "fechado e guardado", "Tampa de volta: a manteiga não estraga."],
+    10: [e => e.queijo === "na geladeira", "o queijo já foi pego.", e => e.queijo = "na mão do robô", "O robô abriu a geladeira e pegou o queijo."],
+    11: [e => e.queijo === "na mão do robô" && e.pao === "com manteiga", e => e.queijo !== "na mão do robô" ? "não tem queijo na mão! Primeiro é preciso PEGAR o queijo." : "o pão ainda não tem manteiga! Nesta receita a manteiga vem primeiro.", e => { e.queijo = "sobre o pão"; e.pao = "com queijo"; }, "Queijo em cima do pão com manteiga."],
+    12: [e => e.pao === "com queijo", "o recheio ainda não está pronto! Não dá para fechar um sanduíche vazio.", e => { e.pao = "virou sanduíche"; e.sand = "pronto! 😋"; }, "Fatia de cima no lugar: sanduíche fechado!"]
   };
+  const cenaHTML = (e, mudou) => OBJ.map(([k, ic, n]) => `<div class="obj${k === mudou ? " muda" : ""}${k === "sand" && e.sand.startsWith("pronto") ? " fim" : ""}"><span>${ic}</span><div>${n}<b>${e[k]}</b></div></div>`).join("");
+  function desenha(mudou) { cena.innerHTML = cenaHTML(E, mudou); }
+  function falar(t, c = "") { narra.className = "narra on " + c; narra.innerHTML = t; }
+  function lista(at = -1, cls = "") {
+    fila.innerHTML = ordem.length ? ordem.map((p, i) => `<div class="ln on ${i < at ? "feito" : ""} ${i === at ? cls : ""}">${i + 1}. ${NOMES[p]}</div>`).join("") : '<div class="ln on" style="color:#6B6F76"># seu algoritmo aparece aqui…</div>';
+  }
+  function zera() {
+    ordem = []; E = novo(); $$(".passo-btn").forEach(b => { b.classList.remove("usado"); b.querySelector("i").textContent = "?"; });
+    lista(); desenha(); $("#robo .bot").className = "bot flutua";
+    falar("👆 Veja a cozinha: tudo está guardado. O robô <b>não sabe</b> fazer sanduíche — ele só segue a sua lista.");
+  }
+  $$(".passo-btn").forEach(b => b.addEventListener("click", () => {
+    if (rodando) return; ordem.push(+b.dataset.p); b.classList.add("usado"); b.querySelector("i").textContent = ordem.length; lista();
+    falar(ordem.length < 12 ? `Passo ${ordem.length} anotado. Faltam ${12 - ordem.length}. Pense: o que <b>precisa existir antes</b> deste passo?` : "Lista completa! Aperte <b>▶ Executar</b> e veja o robô seguir cada passo.");
+  }));
+  let pi = 0; const bot = $("#robo .bot");
+  const QUAL = { 1:"prato", 2:"prato", 3:"pao", 4:"pao", 5:"faca", 6:"pote", 7:"faca", 8:"pao", 9:"pote", 10:"queijo", 11:"queijo", 12:"sand" };
+  const POR = { 1:"sem prato, onde o sanduíche vai ficar?", 2:"o prato precisa estar na mesa para receber o pão.", 3:"sem pão não existe sanduíche!", 4:"o pão precisa estar no prato antes da manteiga.", 5:"a faca é a ferramenta para pegar a manteiga.", 6:"com o pote fechado, a faca bate na tampa.", 7:"a faca precisa de manteiga antes de ir ao pão.", 8:"nesta receita a manteiga vem antes do queijo.", 9:"um bom algoritmo termina com tudo arrumado: pote fechado!", 10:"o queijo está guardado na geladeira.", 11:"o recheio vai em cima do pão com manteiga.", 12:"só falta fechar com a outra fatia!" };
+  const motivo = (r, e) => typeof r === "function" ? r(e) : r;
+  function simula(lst) { const e = novo(); for (let i = 0; i < lst.length; i++) { const [pode, porque, faz] = REGRA[lst[i]]; if (!pode(e)) return { e, falha: i, motivo: motivo(porque, e) }; faz(e); } return { e, falha: -1 }; }
+  const pronto = e => e.sand.startsWith("pronto") && e.pote === "fechado e guardado";
+  async function exec1(i) {
+    const [pode, porque, faz, txt] = REGRA[ordem[i]];
+    lista(i, "exec"); await esp(450);
+    if (!pode(E)) {
+      lista(i, "falha"); bot.className = "bot triste";
+      falar(`💥 Travou no passo ${i + 1} — “${NOMES[ordem[i]]}”: ${motivo(porque, E)}<br><small>O computador não adivinha: não pula nem troca passos. Use ⌫ (apagar o último) ou ↺ (limpar), ou peça uma 💡 Dica.</small>`, "erro");
+      return false;
+    }
+    faz(E); desenha(QUAL[ordem[i]]); lista(i + 1); falar(`✔ Passo ${i + 1}: ${REGRA[ordem[i]][3]}`); return true;
+  }
+  function final() {
+    lista(ordem.length);
+    if (pronto(E) && ordem.length === 12) {
+      bot.className = "bot flutua"; confete($("#robo"));
+      falar("🥪 <b>Sanduíche pronto!</b> Você escreveu um <b>algoritmo</b>: passos finitos, em ordem, sem ambiguidade. Repare: alguns passos podiam trocar de lugar (faca antes do pão), outros <b>não</b> (manteiga antes do queijo).", "ok");
+    } else {
+      bot.className = "bot triste";
+      const falta = Object.keys(REGRA).filter(p => !ordem.includes(+p)).map(p => NOMES[p]);
+      falar(`🤔 A lista acabou, mas ${E.sand.startsWith("pronto") ? "o pote de manteiga ficou aberto" : "não tem sanduíche"}. ${falta.length ? "Faltou: <b>" + falta.join(", ") + "</b>." : ""} O robô para quando os passos acabam.`, "erro");
+    }
+  }
+  $("#apagaRobo").onclick = () => { if (rodando || !ordem.length) return; pi = 0; const p = ordem.pop(), b = $(`.passo-btn[data-p="${p}"]`); b.classList.remove("usado"); b.querySelector("i").textContent = "?"; lista(); falar(`Apaguei o passo “${NOMES[p]}”. Agora são ${ordem.length} passos.`); };
+  $("#limpaRobo").onclick = () => { if (!rodando) { pi = 0; zera(); } };
+  $("#rodaRobo").onclick = async () => {
+    if (rodando) return; if (!ordem.length) { falar("A lista está vazia: um computador sem instruções não faz <b>nada</b>.", "erro"); return; }
+    rodando = true; pi = 0; E = novo(); desenha(); bot.className = "bot anda";
+    falar("▶ Executando… o robô lê a lista <b>de cima para baixo</b>, um passo por vez.");
+    await esp(1000);
+    for (let i = 0; i < ordem.length; i++) { if (!await exec1(i)) { rodando = false; return; } await esp(1200); }
+    rodando = false; final();
+  };
+  $("#passoRobo").onclick = async () => {
+    if (rodando) return; if (!ordem.length) { falar("Monte pelo menos um passo antes de executar.", "erro"); return; }
+    if (pi < 0) { falar("O robô está travado. Corrija com ⌫ ou ↺ — ou peça uma 💡 Dica.", "erro"); return; }
+    if (pi === 0) { E = novo(); desenha(); bot.className = "bot flutua"; }
+    if (pi >= ordem.length) { pi = 0; final(); return; }
+    rodando = true; const ok = await exec1(pi); rodando = false;
+    if (!ok) { pi = -1; return; }
+    pi++; narra.insertAdjacentHTML("beforeend", pi < ordem.length ? `<br><small>⏭ Modo devagar: olhe a cozinha mudar. Clique de novo para o passo ${pi + 1}.</small>` : "<br><small>⏭ Era o último passo. Clique mais uma vez para ver o resultado.</small>");
+  };
+  $("#dicaRobo").onclick = () => {
+    if (rodando) return; const r = simula(ordem);
+    if (r.falha >= 0) { falar(`💡 Seu algoritmo trava no passo ${r.falha + 1} (“${NOMES[ordem[r.falha]]}”): ${r.motivo} Apague com ⌫ até antes dele e repense.`, "erro"); return; }
+    const p = Object.keys(REGRA).map(Number).find(k => !ordem.includes(k) && REGRA[k][0](r.e));
+    if (p) falar(`💡 Um bom próximo passo: <b>“${NOMES[p]}”</b> — porque ${POR[p]}`);
+    else if (ordem.length === 12) falar("💡 Sua lista está completa e não trava. Aperte <b>▶ Executar</b>!");
+    else falar("💡 Nenhum passo que sobrou funciona agora: algum passo veio <b>cedo demais</b> (ex.: fechar o pote antes de pegar manteiga). Apague com ⌫ e repense.", "erro");
+  };
+  $$(".passo-btn").forEach(b => b.addEventListener("click", () => { pi = 0; }));
+  zera();
+
+  // Ao pé da letra
+  const LIT = [
+    { o: "Coloque o pão.", em: "🍞➡️🧊", lit: "Coloquei o pão… dentro da geladeira! Você não disse <b>onde</b>.", ops: [["Coloque o pão no lugar certo.", "“Lugar certo” para quem? O robô não sabe qual é."], ["Coloque as 2 fatias de pão no prato que está na mesa.", ""], ["Coloque o pão com cuidado.", "Com cuidado… mas onde? Continua sem dizer o lugar."]], c: 1, okEm: "🍞🍞🍽️", ok: "Disse <b>o quê</b> (2 fatias), <b>quanto</b> e <b>onde</b> (no prato). Não sobra dúvida." },
+    { o: "Passe a manteiga.", em: "🫙➡️🙋", lit: "Passei o pote de manteiga para o colega do lado! “Passar” tem <b>dois sentidos</b>.", ops: [["Passe a manteiga rapidinho.", "Rapidinho… mas ainda pode entregar o pote para alguém."], ["Passe a manteiga, por favor.", "Educado, mas tão ambíguo quanto antes."], ["Com a faca, espalhe a manteiga em um lado de uma fatia.", ""]], c: 2, okEm: "🔪🧈🍞", ok: "Ação exata (<b>espalhar</b>), ferramenta (<b>faca</b>) e lugar (<b>um lado da fatia</b>)." },
+    { o: "Coloque bastante queijo.", em: "🧀 × 47", lit: "Coloquei 47 fatias de queijo. Para mim, “bastante” é… bastante!", ops: [["Coloque 1 fatia de queijo sobre o pão.", ""], ["Coloque queijo suficiente.", "“Suficiente” é quanto? O robô não sabe medir gosto."], ["Coloque um pouco mais de queijo.", "Mais do que o quê? Falta um número."]], c: 0, okEm: "🧀🍞", ok: "Um <b>número exato</b>: 1 fatia. O computador precisa de quantidades." },
+    { o: "Mexa o achocolatado até ficar bom.", em: "🥄 ♾️", lit: "Estou mexendo há 3 horas… o que é “bom”? Vou mexer <b>para sempre</b>.", ops: [["Mexa até ficar ótimo.", "“Ótimo” também não dá para medir."], ["Mexa 10 vezes.", ""], ["Mexa bastante.", "“Bastante” de novo! Quantas vezes?"]], c: 1, okEm: "🥄 × 10 ✅", ok: "Toda repetição precisa de um <b>fim claro</b>: um número que o robô consegue contar." }
+  ];
+  const litBot = $("#literal .bot"), litFeitos = new Set(); let litK = 0, litResp = false;
+  $("#litTabs").innerHTML = LIT.map((_, k) => `<button class="tg2" data-k="${k}">Ordem ${k + 1}</button>`).join("");
+  $$("#litTabs button").forEach(b => b.onclick = () => litMostra(+b.dataset.k));
+  function litMostra(k) {
+    litK = k; litResp = false; const L = LIT[k]; $("#literal").classList.remove("lib"); litBot.className = "bot flutua";
+    $$("#litTabs button").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", litFeitos.has(i)); });
+    $("#litOrdem").innerHTML = `<small># ordem para o robô</small>“${L.o}”`;
+    $("#litBalao").className = "caixa balao on"; $("#litBalao").innerHTML = '<div class="big">🤖💭</div>Esperando a ordem… Aperte <b>▶ Mandar o robô</b>.';
+    $("#litOps").innerHTML = L.ops.map(([t], i) => `<button class="op2" data-i="${i}">${t}</button>`).join("");
+    $$("#litOps .op2").forEach(b => b.onclick = () => litEscolhe(+b.dataset.i, b));
+    $("#litExpl").className = "caixa expl on"; $("#litExpl").innerHTML = "Pense como o robô: ele faz <b>exatamente</b> o que a frase diz — e, se der para entender de dois jeitos, pode escolher o errado.";
+  }
+  $("#litVai").onclick = async () => {
+    const L = LIT[litK]; litBot.className = "bot anda"; $("#litBalao").innerHTML = '<div class="big">⚙️</div>Executando a ordem…'; await esp(1100);
+    litBot.className = "bot triste"; $("#litBalao").className = "caixa balao on erro"; $("#litBalao").innerHTML = `<div class="big">${L.em}</div>${L.lit}`;
+    $("#literal").classList.add("lib"); $("#litExpl").innerHTML = "😅 A ordem era <b>ambígua</b>. Agora escolha ao lado a versão que <b>não deixa dúvida</b>.";
+  };
+  function litEscolhe(i, b) {
+    if (litResp) return; const L = LIT[litK];
+    if (i === L.c) {
+      litResp = true; b.classList.add("certa"); litFeitos.add(litK); litBot.className = "bot flutua";
+      $("#litBalao").className = "caixa balao on ok"; $("#litBalao").innerHTML = `<div class="big">${L.okEm}</div>✅ Agora sim! Fiz exatamente isso.`;
+      $("#litExpl").className = "caixa expl on ok"; $("#litExpl").innerHTML = `✅ ${L.ok}` + (litFeitos.size === LIT.length ? "<br><b>Todas as 4 ordens corrigidas! 🎉</b>" : `<br><small>Vá para a próxima ordem (${litFeitos.size}/4).</small>`);
+      $$("#litTabs button")[litK].classList.add("feito"); if (litFeitos.size === LIT.length) confete($("#literal"));
+    } else {
+      b.classList.add("errada"); setTimeout(() => b.classList.remove("errada"), 1500);
+      $("#litExpl").className = "caixa expl on erro"; $("#litExpl").innerHTML = `❌ Ainda ambígua: ${L.ops[i][1]}`;
+    }
+  }
+  Deck.on("literal", { entra() { litMostra(0); } });
+
+  // Caça ao bug
+  const BUGS = [
+    { l: [1, 2, 3, 4, 5, 7, 6, 8, 9, 10, 11, 12], fix: "“Abrir o pote” (linha 7) tem que vir <b>antes</b> de “Pegar manteiga com a faca” (linha 6). Troque as duas de lugar." },
+    { l: [3, 4, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12], fix: "O prato precisa estar na mesa <b>antes</b> de receber o pão: as linhas 3 e 4 devem vir primeiro." },
+    { l: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8, 12], fix: "“Passar a manteiga” (linha 11) precisa vir <b>antes</b> de “Colocar o queijo” (linha 10)." },
+    { l: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], fix: "Faltou a linha “Fechar o pote de manteiga”. <b>Nem todo bug trava</b>: alguns só deixam o resultado errado ou incompleto." }
+  ];
+  const bugAc = new Set(); let bugK = 0, bugResp = false;
+  $("#bugTabs").innerHTML = BUGS.map((_, k) => `<button class="tg2" data-k="${k}">🐞 ${k + 1}</button>`).join("") + '<button class="tg2 nao" id="bugNao">🤔 Não trava</button>';
+  $$("#bugTabs button[data-k]").forEach(b => b.onclick = () => bugMostra(+b.dataset.k));
+  $("#bugNao").onclick = () => bugAposta(-1);
+  function bugMostra(k) {
+    bugK = k; bugResp = false; $$("#bugTabs button[data-k]").forEach((b, i) => b.classList.toggle("on", i === k)); $("#bugNao").classList.remove("palpite");
+    $("#bugLinhas").innerHTML = BUGS[k].l.map((p, i) => `<button class="bl" data-i="${i}">${String(i + 1).padStart(2, " ")}. ${NOMES[p]}</button>`).join("");
+    $$("#bugLinhas .bl").forEach(b => b.onclick = () => bugAposta(+b.dataset.i));
+    $("#bugCena").innerHTML = cenaHTML(novo());
+    $("#bugNarra").className = "caixa narraB on"; $("#bugNarra").innerHTML = "🔍 Leia o algoritmo <b>linha por linha</b>, como o robô faria. Para cada linha, pergunte: <i>o que precisa existir antes?</i><br><br>Depois clique na linha onde você acha que ele <b>trava</b>.";
+    $("#bugPlac").textContent = `Acertos: ${bugAc.size}/4`;
+  }
+  async function bugAposta(g) {
+    if (bugResp) return; bugResp = true; const B = BUGS[bugK], bs = $$("#bugLinhas .bl");
+    (g < 0 ? $("#bugNao") : bs[g]).classList.add("palpite");
+    $("#bugNarra").innerHTML = `Sua aposta: <b>${g < 0 ? "não trava" : "linha " + (g + 1)}</b>. ▶ Simulando…`;
+    const e = novo(); let real = -1, mot = "";
+    for (let i = 0; i < B.l.length; i++) {
+      bs.forEach((x, j) => { x.classList.toggle("exec", j === i); x.classList.toggle("feito", j < i); }); await esp(550);
+      const [pode, porque, faz] = REGRA[B.l[i]];
+      if (!pode(e)) { real = i; mot = motivo(porque, e); bs[i].classList.remove("exec"); bs[i].classList.add("falha"); break; }
+      faz(e); $("#bugCena").innerHTML = cenaHTML(e, QUAL[B.l[i]]);
+    }
+    if (real < 0) bs.forEach(x => { x.classList.remove("exec"); x.classList.add("feito"); });
+    const ac = g === real; if (ac) bugAc.add(bugK);
+    const oque = real < 0 ? `O robô foi até o fim <b>sem travar</b>… mas olhe a cozinha: ${pronto(e) ? "tudo certo" : "o pote de manteiga ficou <b>aberto</b>"}!` : `O robô travou na <b>linha ${real + 1}</b>: ${mot}`;
+    $("#bugNarra").className = "caixa narraB on " + (ac ? "ok" : "erro");
+    $("#bugNarra").innerHTML = `${ac ? "✅ <b>Acertou!</b>" : "❌ <b>Não foi dessa vez.</b>"} ${oque}<br><br>🔧 <b>Como corrigir:</b> ${B.fix}<br><small>Achar a linha, entender o porquê e corrigir = <b>depurar</b>.</small>`;
+    $("#bugPlac").textContent = `Acertos: ${bugAc.size}/4`; if (bugAc.size === 4) confete($("#cacabug"));
+  }
+  Deck.on("cacabug", { entra() { bugMostra(0); } });
+
+  // O que o robô ensinou
+  const LIC = [["🧾", "Algoritmo", "Uma lista de passos <b>finitos</b>, em <b>ordem</b>, para resolver um problema.", "Seus 12 passos do sanduíche são um algoritmo!"], ["⬇️", "Sequência", "O computador executa <b>de cima para baixo</b>, um passo por vez. Não pula e não troca.", "Pegar manteiga antes de abrir o pote = travou."], ["🎯", "Sem ambiguidade", "Cada instrução diz <b>o quê, onde e quanto</b>. Nada de “bastante” ou “no lugar certo”.", "“1 fatia de queijo”, e não “bastante queijo”."], ["🐞", "Bug e depuração", "<b>Bug</b> é um erro no algoritmo. <b>Depurar</b> é achar a linha, entender o porquê e corrigir.", "Foi o que você fez no Caça ao bug!"]];
+  Deck.on("licoes", { entra() {
+    $("#licCards").innerHTML = LIC.map(([ic, t, d, ex]) => `<button class="lic"><div class="f"><span>${ic}</span><b>${t}</b><small>clique para virar</small></div><div class="v"><b>${t}:</b> ${d}<i>Exemplo: ${ex}</i></div></button>`).join("");
+    const plac = () => { const n = $$("#licCards .lic.virou").length; $("#licPlac").textContent = `${n}/4 cartões lidos`; if (n === 4) confete($("#licoes")); };
+    $$("#licCards .lic").forEach(b => b.onclick = () => { b.classList.toggle("virou"); plac(); }); plac();
+  } });
+
 
   // Sequência passo a passo
   const linhas = $$("#sequencia .lnx"); let li = 0;
