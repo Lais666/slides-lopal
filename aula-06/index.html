@@ -199,6 +199,89 @@
   #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
   #fim h1 { left:96px; top:260px; }
   #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  /* for ou while */
+  #forwhile .fwCard { left:96px; top:316px; width:700px; height:200px; background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); padding:26px 30px; font:600 30px/1.3 var(--txt); display:flex; flex-direction:column; justify-content:center; }
+  #forwhile .fwCard small { font:600 15px/1 var(--mono); color:var(--tinta2); letter-spacing:.1em; margin-bottom:14px; }
+  #forwhile .fwOps { left:96px; top:540px; }
+  #forwhile .fwCod { left:840px; top:316px; width:664px; height:200px; font-size:21px; }
+  #forwhile .fwExp { left:840px; top:532px; width:664px; height:220px; }
+  #forwhile .placX { left:96px; top:620px; }
+  /* preveja o range */
+  #prever .pvCod { left:96px; top:316px; width:700px; height:130px; font-size:26px; }
+  #prever .pvNums { left:96px; top:462px; width:700px; display:grid; grid-template-columns:repeat(8,1fr); gap:8px; }
+  .pvN { all:unset; cursor:pointer; text-align:center; font:700 22px/1 var(--mono); padding:13px 0; background:var(--branco); border:2px solid var(--linha); transition:.15s; position:relative; }
+  .pvN:hover { border-color:var(--tinta); } .pvN.on { background:var(--tinta); color:var(--papel); }
+  .pvN i { position:absolute; top:2px; right:4px; font:600 11px/1 var(--mono); color:#ffb454; font-style:normal; }
+  .pvN.ok { background:#128A4A; color:#fff; } .pvN.no { background:var(--acento); color:#fff; } .pvN.faltou { border:2px dashed #128A4A; }
+  #prever .pvRow { left:96px; top:650px; }
+  #prever .pvSai { left:840px; top:316px; width:664px; height:130px; font-size:22px; white-space:pre-wrap; }
+  #prever .pvExp { left:840px; top:462px; width:664px; height:250px; }
+  #prever .placX { left:96px; top:730px; }
+  /* cofrinho */
+  #cofre .cfIn { left:96px; top:316px; display:flex; gap:12px; align-items:center; }
+  #cofre .cfIn .inX { width:100px; }
+  #cofre .cfCod { left:96px; top:384px; width:620px; height:262px; font-size:20px; }
+  #cofre .cfRow { left:96px; top:664px; }
+  #cofre .cfPote { left:740px; top:384px; width:150px; height:230px; border:4px solid var(--tinta); border-top:none; border-radius:0 0 24px 24px; background:var(--branco); overflow:hidden; display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--mono); }
+  #cofre .cfAgua { position:absolute; left:0; right:0; bottom:0; height:0; background:#F7E39A; transition:height .6s var(--ease); border-top:3px dashed #C26A00; }
+  #cofre .cfPote span { position:relative; }
+  #cofre .cfTab { left:920px; top:316px; width:584px; height:300px; background:var(--branco); border:3px solid var(--tinta); overflow:hidden; font:500 19px/1 var(--mono); }
+  .cfTab table { width:100%; border-collapse:collapse; } .cfTab th { background:var(--tinta); color:var(--papel); padding:10px; font-size:16px; } .cfTab td { padding:7px 10px; text-align:center; border-top:1px solid var(--linha); }
+  .cfTab tr.nova td { background:#FFF3C4; } .cfTab td.T { color:#128A4A; font-weight:700; } .cfTab td.F { color:var(--acento); font-weight:700; }
+  #cofre .cfExp { left:740px; top:632px; width:764px; height:200px; }
+  /* média */
+  #media .mdIn { left:96px; top:316px; display:flex; gap:12px; align-items:center; }
+  #media .mdIn .inX { width:300px; }
+  #media .mdCod { left:96px; top:384px; width:700px; height:300px; font-size:21px; }
+  #media .mdRow { left:96px; top:700px; }
+  #media .memX { left:840px; top:316px; width:664px; height:130px; }
+  #media .mdFila { left:840px; top:460px; width:664px; height:70px; display:flex; gap:10px; align-items:center; }
+  .mdF { font:700 22px/1 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:var(--branco); transition:.4s; }
+  .mdF.usada { opacity:.25; transform:scale(.85); } .mdF.at { background:#F7E39A; transform:translateY(-6px); }
+  #media .mdExp { left:840px; top:544px; width:664px; height:290px; }
+  /* conserte o infinito */
+  #conserta .tabsX { left:96px; top:316px; }
+  #conserta .ciCod { left:96px; top:376px; width:700px; height:210px; font-size:22px; }
+  #conserta .ciCod .ln.alvo { background:rgba(215,20,29,.45); }
+  #conserta .ciRow { left:96px; top:602px; }
+  #conserta .ciCont { left:96px; top:672px; width:700px; height:110px; background:var(--branco); border:3px solid var(--tinta); display:flex; align-items:center; gap:24px; padding:0 24px; }
+  #conserta .ciCont small { font:700 14px/1 var(--mono); letter-spacing:.1em; color:var(--tinta2); }
+  #conserta .ciCont b { font:700 52px/1 var(--mono); min-width:170px; } #conserta .ciCont span { font:600 20px/1.3 var(--mono); color:var(--tinta2); }
+  #conserta .ciCont.quente b { color:var(--acento); }
+  #conserta .ciOps { left:840px; top:376px; width:664px; display:flex; flex-direction:column; gap:10px; opacity:.35; pointer-events:none; transition:.3s; }
+  #conserta.lib .ciOps { opacity:1; pointer-events:auto; }
+  #conserta .ciOps .opX { font:600 19px/1.3 var(--mono); white-space:pre; text-align:left; }
+  #conserta .ciExp { left:840px; top:574px; width:664px; height:250px; }
+  #conserta .placX { left:96px; top:800px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 06" data-tema="papel">
@@ -278,14 +361,36 @@
     <p class="expl">✅ Começa no 1 e para <b>antes</b> do 5. Com um número só, <b>range(5)</b> começa no 0: 0 1 2 3 4.</p>
   </section>
 
+  <section class="slide" id="prever" data-nome="Preveja o range">
+    <header class="cab"><span class="cod">// 07 · simulador</span><h2 class="tit enx">Preveja o range</h2></header>
+    <p class="guiaX en" style="--d:100">Clique nos números que o <b>for</b> vai mostrar, na ordem. Lembre: o range <b>para antes</b> do fim e anda de <b>passo</b> em <b>passo</b>.</p>
+    <div class="escuro2 pvCod en" style="--d:150" id="pvCod"></div>
+    <div class="pvNums en" style="--d:200" id="pvNums"></div>
+    <div class="rowX pvRow en" style="--d:250"><button class="btn" id="pvConf">✔ Conferir</button><button class="btn sec" id="pvLimpa">⌫ Limpar</button><button class="btn sec" id="pvProx">Próximo →</button></div>
+    <div class="escuro2 pvSai enr" style="--d:250" id="pvSai"></div>
+    <div class="caixaX pvExp enr" style="--d:300" id="pvExp"></div>
+    <p class="placX en" style="--d:350" id="pvPlac"></p>
+  </section>
+
   <!-- 7 TESTE DE MESA -->
   <section class="slide" id="mesa" data-nome="Acumulador e teste de mesa">
-    <header class="cab"><span class="cod">// 07 · acumulador</span><h2 class="tit enx">Teste de mesa: soma de 1 a 5</h2></header>
+    <header class="cab"><span class="cod">// 08 · acumulador</span><h2 class="tit enx">Teste de mesa: soma de 1 a 5</h2></header>
 <pre class="code vivo en" style="--d:200" id="mCod"></pre>
     <table class="enr" style="--d:300" id="mTab"></table>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="mProx">▶ Próximo passo</button><button class="btn sec" id="mReset">↺</button></div>
     <p class="nota en" style="--d:500"><b>Acumulador</b>: começa em 0 e vai somando (<b>total += n</b>). <b>Contador</b>: soma de 1 em 1 (<b>cont += 1</b>).</p>
     <div class="saida" id="mOut"></div>
+  </section>
+
+  <section class="slide" id="media" data-nome="Média da turma">
+    <header class="cab"><span class="cod">// 09 · simulador</span><h2 class="tit enx">Média da turma: somador e contador</h2></header>
+    <p class="guiaX en" style="--d:100">Duas caixas trabalham juntas: o <b>somador</b> junta as notas e o <b>contador</b> conta quantas vieram. Aperte <b>⏭ Próxima volta</b> e acompanhe.</p>
+    <div class="mdIn en" style="--d:150" data-sem-clique><span class="lbX">notas digitadas</span><input class="inX" id="mdNotas" value="8, 6.5, 10, 7"><button class="btn sec" id="mdUsa" style="padding:12px 16px;font-size:15px">usar</button></div>
+    <div class="escuro2 mdCod en" style="--d:200" id="mdCod"></div>
+    <div class="rowX mdRow en" style="--d:250"><button class="btn" id="mdVai">⏭ Próxima volta</button><button class="btn sec" id="mdTudo">⏩ Tudo</button><button class="btn sec" id="mdZera">↺</button></div>
+    <div class="memX enr" style="--d:200" id="mdMem"></div>
+    <div class="mdFila enr" style="--d:250" id="mdFila"></div>
+    <div class="caixaX mdExp enr" style="--d:300" id="mdExp"></div>
   </section>
 
   <!-- 8 IMPACTO 2 -->
@@ -298,7 +403,7 @@
 
   <!-- 9 WHILE: senha -->
   <section class="slide" id="senha" data-nome="while: a senha">
-    <header class="cab"><span class="cod">// 09 · while</span><h2 class="tit enx">while: só sai com a senha</h2></header>
+    <header class="cab"><span class="cod">// 11 · while</span><h2 class="tit enx">while: só sai com a senha</h2></header>
 <pre class="code en" style="--d:200"><span class="f">senha</span> = <span class="s">""</span>
 <span class="f">tentativas</span> = <span class="n">0</span>
 <span class="k">while</span> senha != <span class="s">"python"</span>:
@@ -317,29 +422,50 @@
 
   <!-- 10 INFINITO -->
   <section class="slide" id="infinito" data-nome="Laço infinito">
-    <header class="cab"><span class="cod">// 10 · cuidado!</span><h2 class="tit enx">O laço que nunca acaba</h2></header>
+    <header class="cab"><span class="cod">// 12 · cuidado!</span><h2 class="tit enx">O laço que nunca acaba</h2></header>
 <pre class="code vivo en" style="--d:200" id="iCod"></pre>
     <div class="ctl en" style="--d:300" data-sem-clique><span>Linha <b>x += 1</b>:</span><button class="tg on" id="iTg">tem</button><button class="btn" id="iVai">▶ Rodar</button></div>
     <p class="nota en" style="--d:400">Se nada muda dentro do while, a condição é <b>True para sempre</b> e o programa não termina: você precisa parar a célula. Sempre atualize a variável da condição!</p>
     <div class="console enr" style="--d:300" id="iOut"></div>
   </section>
 
+  <section class="slide" id="cofre" data-nome="Cofrinho com while">
+    <header class="cab"><span class="cod">// 13 · simulador</span><h2 class="tit enx">O cofrinho: teste de mesa do while</h2></header>
+    <p class="guiaX en" style="--d:100">Todo mês guardo um valor até chegar na <b>meta</b>. Quantos meses? Aperte <b>⏭ Próxima volta</b> e veja a tabela crescer.</p>
+    <div class="cfIn en" style="--d:150" data-sem-clique><span class="lbX">meta</span><input class="inX" id="cfMeta" value="100"><span class="lbX">guardo/mês</span><input class="inX" id="cfMes" value="30"><button class="btn sec" id="cfUsa" style="padding:12px 16px;font-size:15px">usar</button></div>
+    <div class="escuro2 cfCod en" style="--d:200" id="cfCod"></div>
+    <div class="rowX cfRow en" style="--d:250"><button class="btn" id="cfVai">⏭ Próxima volta</button><button class="btn sec" id="cfTudo">⏩ Tudo</button><button class="btn sec" id="cfZera">↺</button></div>
+    <div class="cfPote enr" style="--d:200"><div class="cfAgua" id="cfAgua"></div><span id="cfTxt">R$ 0</span></div>
+    <div class="cfTab enr" style="--d:250" id="cfTab"></div>
+    <div class="caixaX cfExp enr" style="--d:300" id="cfExp"></div>
+  </section>
+
+  <section class="slide" id="conserta" data-nome="Conserte o infinito">
+    <header class="cab"><span class="cod">// 14 · simulador</span><h2 class="tit enx">Conserte o laço infinito</h2></header>
+    <p class="guiaX en" style="--d:100">Cada programa abaixo <b>nunca para</b>. Rode, veja o contador disparar, descubra <b>por quê</b> e escolha o conserto.</p>
+    <div class="tabsX en" style="--d:150" id="ciTabs"></div>
+    <div class="escuro2 ciCod en" style="--d:200" id="ciCod"></div>
+    <div class="rowX ciRow en" style="--d:250"><button class="btn" id="ciRoda">▶ Rodar</button><button class="btn sec" id="ciPara">■ Parar</button></div>
+    <div class="ciCont enr" style="--d:200"><small>VOLTAS</small><b id="ciN">0</b><span id="ciVar"></span></div>
+    <div class="ciOps enr" style="--d:250" id="ciOps"></div>
+    <div class="caixaX ciExp enr" style="--d:300" id="ciExp"></div>
+    <p class="placX en" style="--d:350" id="ciPlac"></p>
+  </section>
+
   <!-- 11 FOR x WHILE -->
   <section class="slide" id="forwhile" data-nome="for ou while?">
-    <header class="cab"><span class="cod">// 11 · comparação</span><h2 class="tit enx">for ou while?</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>for</h3><p>Quando você <b>sabe quantas vezes</b>: 10 voltas, 100 alunos, a tabuada.</p>
-<pre class="code"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">11</span>):
-    <span class="f">print</span>(<span class="n">5</span> * i)</pre></div>
-      <div class="card canto pop" style="--d:250"><h3>while</h3><p>Quando repete <b>até algo acontecer</b>: acertar a senha, o usuário digitar “sair”.</p>
-<pre class="code"><span class="k">while</span> resposta != <span class="s">"sair"</span>:
-    <span class="f">resposta</span> = <span class="f">input</span>(<span class="s">"&gt; "</span>)</pre></div>
-    </div>
+    <header class="cab"><span class="cod">// 15 · comparação</span><h2 class="tit enx">for ou while: classifique</h2></header>
+    <p class="guiaX en" style="--d:100">Leia a situação e decida: o número de voltas é <b>conhecido</b> (for) ou repete <b>até algo acontecer</b> (while)?</p>
+    <div class="fwCard en" style="--d:150" id="fwCard"></div>
+    <div class="rowX fwOps en" style="--d:200" id="fwOps"><button class="opX" data-v="for">🔢 for — sei quantas vezes</button><button class="opX" data-v="while">⏳ while — até acontecer</button></div>
+    <div class="escuro2 fwCod enr" style="--d:250" id="fwCod"></div>
+    <div class="caixaX fwExp enr" style="--d:300" id="fwExp"></div>
+    <p class="placX en" style="--d:350" id="fwPlac"></p>
   </section>
 
   <!-- 12 QUIZ 2 -->
   <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
-    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 16 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">Faça o teste de mesa: o que aparece?</p>
 <pre class="code en" style="--d:250"><span class="f">x</span> = <span class="n">10</span>
@@ -357,7 +483,7 @@
 
   <!-- 13 BREAK / CONTINUE -->
   <section class="slide" id="pula" data-nome="break e continue">
-    <header class="cab"><span class="cod">// 13 · controle</span><h2 class="tit enx">break para, continue pula</h2></header>
+    <header class="cab"><span class="cod">// 17 · controle</span><h2 class="tit enx">break para, continue pula</h2></header>
     <div class="regras en" style="--d:200" data-sem-clique>
       <button class="tg on" data-r="0">sem nada</button><button class="tg" data-r="1">break quando i == 6</button><button class="tg" data-r="2">continue quando i % 2 == 0</button>
     </div>
@@ -370,7 +496,7 @@
 
   <!-- 14 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 14 · mão no teclado</span><h2 class="tit enx">A tabuada em 3 linhas</h2></header>
+    <header class="cab"><span class="cod">// 18 · mão no teclado</span><h2 class="tit enx">A tabuada em 3 linhas</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">numero = int(input("Tabuada do: "))
@@ -398,7 +524,7 @@ for i in range(1, 11):
 
   <!-- 15 QUIZ 3 -->
   <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 19 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">10</span>):
@@ -416,7 +542,7 @@ for i in range(1, 11):
 
   <!-- 16 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 16 · desafio</span><h2 class="tit enx">Desafio: adivinhe o número</h2></header>
+    <header class="cab"><span class="cod">// 20 · desafio</span><h2 class="tit enx">Desafio: adivinhe o número</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Adivinhe o número</b></span></li>
       <li data-s="2"><b>2</b><span>Crie <b>MAX_TENTATIVAS = 5</b>. O jogador 1 digita o <b>número secreto</b> (int) sem o colega ver.</span></li>
@@ -436,7 +562,7 @@ for i in range(1, 11):
 
   <!-- 17 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 17 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 21 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -447,7 +573,7 @@ for i in range(1, 11):
 
   <!-- 18 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 18 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 22 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p><b>for i in range(início, fim, passo)</b>: repete um número certo de vezes. O fim não entra.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>while condição:</b> repete enquanto for True. Atualize a variável, senão vira laço infinito.</p></div>
@@ -700,6 +826,137 @@ if palpite != secreto:
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== helpers novos
+  const slp = ms => new Promise(r => setTimeout(r, ms));
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  // ===== for ou while: classifique
+  const FW = [
+    { s: "Mostrar a tabuada do 7, de 1 a 10.", r: "for", c: "for i in range(1, 11):\n    print(7 * i)", e: "Sabemos <b>exatamente</b> quantas voltas: 10. Número conhecido → <b>for</b>." },
+    { s: "Pedir a senha até a pessoa acertar.", r: "while", c: 'senha = ""\nwhile senha != "1234":\n    senha = input("Senha: ")', e: "Ninguém sabe se a pessoa acerta na 1ª ou na 10ª tentativa. Repete <b>até acontecer</b> → <b>while</b>." },
+    { s: "Somar as notas dos 30 alunos da turma.", r: "for", c: "soma = 0\nfor i in range(30):\n    soma = soma + float(input())", e: "30 alunos = 30 voltas, número conhecido antes de começar → <b>for</b>." },
+    { s: "Ler números até a pessoa digitar 0.", r: "while", c: "n = int(input())\nwhile n != 0:\n    n = int(input())", e: "Não dá para saber quando virá o 0. A parada depende de um <b>acontecimento</b> → <b>while</b>." },
+    { s: "Contagem regressiva de 10 até 1.", r: "for", c: "for i in range(10, 0, -1):\n    print(i)", e: "10 voltas, conhecidas. O range com passo <b>-1</b> conta para trás → <b>for</b>." },
+    { s: "Guardar dinheiro todo mês até juntar R$ 500.", r: "while", c: "saldo = 0\nwhile saldo < 500:\n    saldo = saldo + 70", e: "A parada é uma <b>condição</b> (saldo chegar em 500), não um número de voltas escrito → <b>while</b>." }
+  ];
+  let fwI = 0, fwAc = 0, fwResp = false;
+  function fwMostra() { const F = FW[fwI]; fwResp = false; $$("#fwOps .opX").forEach(b => b.classList.remove("certa", "errada"));
+    $("#fwCard").innerHTML = `<small>SITUAÇÃO ${fwI + 1} DE ${FW.length}</small>${F.s}`; $("#fwCod").innerHTML = '<small># código</small><span class="cin">responda para ver</span>';
+    $("#fwExp").className = "caixaX fwExp on"; $("#fwExp").innerHTML = "Pergunta-chave: <b>antes de começar</b>, eu já sei quantas vezes vai repetir?"; $("#fwPlac").textContent = `Acertos: ${fwAc}/${FW.length}`; }
+  $$("#fwOps .opX").forEach(b => b.onclick = async () => { if (fwResp) return; fwResp = true; const F = FW[fwI], ok = b.dataset.v === F.r; if (ok) fwAc++;
+    $(`#fwOps .opX[data-v="${F.r}"]`).classList.add("certa"); if (!ok) b.classList.add("errada");
+    $("#fwCod").innerHTML = "<small># código</small>" + escX(F.c).split("\n").map(l => `<span class="ln">${l}</span>`).join("");
+    $("#fwExp").className = "caixaX fwExp on " + (ok ? "ok" : "erro"); $("#fwExp").innerHTML = (ok ? "✅ " : "❌ ") + F.e; $("#fwPlac").textContent = `Acertos: ${fwAc}/${FW.length}`;
+    await slp(3200); if (fwI < FW.length - 1) { fwI++; fwMostra(); } else { $("#fwExp").className = "caixaX fwExp on ok"; $("#fwExp").innerHTML = `🏁 ${fwAc}/${FW.length}! Regra de bolso: <b>sei quantas vezes → for</b>. <b>Até algo acontecer → while</b>.`; if (fwAc === FW.length) confete($("#forwhile")); } });
+  Deck.on("forwhile", { entra() { fwI = 0; fwAc = 0; fwMostra(); } });
+
+  // ===== Preveja o range
+  const PV = [[0, 5, 1], [2, 7, 1], [1, 10, 2], [0, 16, 5], [10, 0, -2], [5, 5, 1]];
+  let pvI = 0, pvSel = [], pvAc = 0, pvFeito = false;
+  const pvGera = ([a, b, p]) => { const r = []; for (let i = a; p > 0 ? i < b : i > b; i += p) r.push(i); return r; };
+  const pvTxt = ([a, b, p]) => p === 1 ? (a === 0 && pvI === 0 ? `range(${b})` : `range(${a}, ${b})`) : `range(${a}, ${b}, ${p})`;
+  function pvMostra() { const R = PV[pvI]; pvSel = []; pvFeito = false;
+    $("#pvCod").innerHTML = `<small># desafio ${pvI + 1} de ${PV.length}</small><span class="ln">for i in ${pvTxt(R)}:</span><span class="ln">    print(i)</span>`;
+    pvDesenha(); $("#pvSai").innerHTML = '<small># tela</small><span class="cin">…</span>';
+    $("#pvExp").className = "caixaX pvExp on"; $("#pvExp").innerHTML = `Começa em <b>${R[0]}</b>, para <b>antes</b> de <b>${R[1]}</b>, passo <b>${R[2]}</b>. Clique nos números na ordem.` + (R[0] === R[1] ? " <small>(Pode ser que não mostre nada!)</small>" : "");
+    $("#pvPlac").textContent = `Acertos: ${pvAc}/${PV.length}`; }
+  function pvDesenha(marca) { $("#pvNums").innerHTML = Array.from({ length: 16 }, (_, n) => { const k = pvSel.indexOf(n); return `<button class="pvN${k >= 0 ? " on" : ""}${marca ? " " + (marca[n] || "") : ""}" data-n="${n}">${n}${k >= 0 ? `<i>${k + 1}º</i>` : ""}</button>`; }).join("");
+    $$("#pvNums .pvN").forEach(b => b.onclick = () => { if (pvFeito) return; const n = +b.dataset.n, k = pvSel.indexOf(n); k >= 0 ? pvSel.splice(k, 1) : pvSel.push(n); pvDesenha(); }); }
+  $("#pvConf").onclick = async () => { if (pvFeito) return; pvFeito = true; const R = PV[pvI], certo = pvGera(R), ok = certo.length === pvSel.length && certo.every((v, i) => v === pvSel[i]);
+    const marca = {}; pvSel.forEach(n => marca[n] = certo.includes(n) ? "ok" : "no"); certo.forEach(n => { if (!pvSel.includes(n)) marca[n] = "faltou"; }); pvDesenha(marca);
+    let t = ""; $("#pvSai").innerHTML = "<small># tela</small>"; for (const v of certo) { t += v + "\n"; $("#pvSai").innerHTML = "<small># tela</small>" + `<span class="g">${t.trim().split("\n").join("  ")}</span>`; await slp(250); }
+    if (!certo.length) $("#pvSai").innerHTML = '<small># tela</small><span class="cin">(nada — 0 voltas)</span>';
+    if (ok) pvAc++;
+    const dica = R[2] < 0 ? "Passo <b>negativo</b> conta para <b>trás</b>, e para antes de chegar no fim." : !certo.length ? "Início igual ao fim: o range está <b>vazio</b>, o for dá <b>0 voltas</b>." : `O último é <b>${certo[certo.length - 1]}</b>: o próximo seria ${certo[certo.length - 1] + R[2]}, que já <b>não é menor</b> que ${R[1]}.`;
+    $("#pvExp").className = "caixaX pvExp on " + (ok ? "ok" : "erro"); $("#pvExp").innerHTML = (ok ? "✅ Certinho! " : `❌ O certo era <b>${certo.join(", ") || "nada"}</b>. Tracejado = faltou, vermelho = sobrou. `) + dica + "<br><small>👉 Aperte <b>Próximo →</b></small>";
+    $("#pvPlac").textContent = `Acertos: ${pvAc}/${PV.length}`; if (pvI === PV.length - 1 && pvAc === PV.length) confete($("#prever")); };
+  $("#pvLimpa").onclick = () => { if (!pvFeito) { pvSel = []; pvDesenha(); } };
+  $("#pvProx").onclick = () => { pvI = (pvI + 1) % PV.length; if (pvI === 0) pvAc = 0; pvMostra(); };
+  Deck.on("prever", { entra() { pvI = 0; pvAc = 0; pvMostra(); } });
+
+  // ===== Cofrinho com while
+  let cfMeta = 100, cfMes = 30, cfS, cfM, cfL, cfFim, cfRod = false;
+  function cfCodH(at) { const L = ["saldo = 0", "meses = 0", `while saldo < ${cfMeta}:`, `    saldo = saldo + ${cfMes}`, "    meses = meses + 1", 'print("Meses:", meses)'];
+    return "<small># cofrinho.py</small>" + L.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${t}</span>`).join(""); }
+  function cfTabH() { return `<table><tr><th>volta</th><th>saldo &lt; ${cfMeta}?</th><th>saldo</th><th>meses</th></tr>` + cfL.map((r, i) => `<tr class="${i === cfL.length - 1 ? "nova" : ""}"><td>${r[0]}</td><td class="${r[1] ? "T" : "F"}">${r[2]} → ${r[1] ? "True" : "False"}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("") + "</table>"; }
+  function cfPote() { $("#cfAgua").style.height = Math.min(100, cfS / cfMeta * 100) + "%"; $("#cfTxt").textContent = "R$ " + cfS; }
+  function cfZera() { cfS = 0; cfM = 0; cfL = []; cfFim = false; $("#cfCod").innerHTML = cfCodH([0, 1]); $("#cfTab").innerHTML = cfTabH(); cfPote();
+    $("#cfExp").className = "caixaX cfExp on"; $("#cfExp").innerHTML = `Palpite: guardando <b>R$ ${cfMes}</b> por mês, em quantos meses passo de <b>R$ ${cfMeta}</b>? Saldo e meses começam em <b>0</b>.`; }
+  function cfPasso() {
+    if (cfFim) { cfZera(); return; }
+    const ok = cfS < cfMeta, antes = cfS;
+    if (ok) { cfS += cfMes; cfM++; cfL.push([cfL.length + 1, true, antes, cfS, cfM]); $("#cfCod").innerHTML = cfCodH([2, 3, 4]);
+      $("#cfExp").className = "caixaX cfExp on"; $("#cfExp").innerHTML = `Pergunta: <code>${antes} &lt; ${cfMeta}</code>? <b>True</b> → entra: saldo vira <b>${cfS}</b>, meses vira <b>${cfM}</b>. Depois <b>volta para o while</b> e pergunta de novo.`; }
+    else { cfFim = true; cfL.push(["fim", false, antes, cfS, cfM]); $("#cfCod").innerHTML = cfCodH([2, 5]);
+      $("#cfExp").className = "caixaX cfExp on ok"; $("#cfExp").innerHTML = `Pergunta: <code>${antes} &lt; ${cfMeta}</code>? <b>False</b> → <b>sai</b> do laço e mostra <b>Meses: ${cfM}</b>. O while rodou <b>${cfM}</b> vezes — ninguém escreveu esse número, foi a <b>condição</b> que decidiu!`; if (cfM) confete($("#cofre")); }
+    $("#cfTab").innerHTML = cfTabH(); cfPote(); }
+  $("#cfVai").onclick = () => { if (!cfRod) cfPasso(); };
+  $("#cfTudo").onclick = async () => { if (cfRod) return; cfRod = true; if (cfFim) cfZera(); while (!cfFim && cfL.length < 12) { cfPasso(); await slp(900); } cfRod = false; };
+  $("#cfZera").onclick = () => { if (!cfRod) cfZera(); };
+  $("#cfUsa").onclick = () => { const a = parseInt($("#cfMeta").value, 10), b = parseInt($("#cfMes").value, 10);
+    if (a > 0 && b > 0 && a / b <= 8 && a < 100000) { cfMeta = a; cfMes = b; cfZera(); } else { $("#cfExp").className = "caixaX cfExp on erro"; $("#cfExp").innerHTML = "Use números inteiros positivos, com no máximo <b>8 meses</b> (meta ÷ guardo ≤ 8) para caber na tabela."; } };
+  ["#cfMeta", "#cfMes"].forEach(s => $(s).addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#cfUsa").onclick(); }));
+  Deck.on("cofre", { entra: cfZera });
+
+  // ===== Média da turma
+  let mdN = [8, 6.5, 10, 7], mdK, mdSoma, mdCont, mdFim, mdRod = false;
+  const mdF = v => String(Math.round(v * 100) / 100);
+  function mdCodH(at) { const L = ["soma = 0          # somador", "qtd = 0           # contador", `for i in range(${mdN.length}):`, '    nota = float(input("Nota: "))', "    soma = soma + nota", "    qtd = qtd + 1", 'print("Média:", soma / qtd)'];
+    return "<small># media.py</small>" + L.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t)}</span>`).join(""); }
+  function mdMem(novo, velho = {}) { const m = { soma: mdSoma, qtd: mdCont }; if (mdK > 0 && !mdFim) m.nota = mdN[mdK - 1];
+    $("#mdMem").innerHTML = "<h4>MEMÓRIA</h4>" + Object.keys(m).map(k => `<div class="bx t-${Number.isInteger(m[k]) ? "int" : "float"}${novo.includes(k) ? " novo" : ""}"><b>${k}</b><span>${velho[k] !== undefined ? `<s>${mdF(velho[k])}</s>` : ""}${mdF(m[k])}</span><i>${Number.isInteger(m[k]) && k !== "nota" ? "int" : "float"}</i></div>`).join(""); }
+  function mdFila() { $("#mdFila").innerHTML = '<small style="font:600 14px var(--mono);color:var(--tinta2)">ENTRADAS:</small>' + mdN.map((v, i) => `<span class="mdF${i < mdK - 1 || mdFim ? " usada" : i === mdK - 1 ? " at" : ""}">${mdF(v)}</span>`).join(""); }
+  function mdZera() { mdK = 0; mdSoma = 0; mdCont = 0; mdFim = false; $("#mdCod").innerHTML = mdCodH([0, 1]); mdMem(["soma", "qtd"]); mdFila();
+    $("#mdExp").className = "caixaX mdExp on"; $("#mdExp").innerHTML = `As duas caixas <b>começam em 0</b>. Por quê? Porque ainda não somamos nada e não contamos ninguém. Se esquecer essa linha, o Python dá <b>NameError</b> na primeira volta.<br><br>Palpite: qual será a média de <b>${mdN.map(mdF).join(", ")}</b>?`; }
+  function mdPasso() {
+    if (mdFim) { mdZera(); return; }
+    if (mdK < mdN.length) { const v = mdN[mdK], vs = mdSoma, vc = mdCont; mdK++; mdSoma = mdSoma + v; mdCont++;
+      $("#mdCod").innerHTML = mdCodH([2, 3, 4, 5]); mdMem(["nota", "soma", "qtd"], { soma: vs, qtd: vc }); mdFila();
+      $("#mdExp").className = "caixaX mdExp on"; $("#mdExp").innerHTML = `<b>Volta ${mdK} de ${mdN.length}</b> (i = ${mdK - 1})<br>① lê a nota: <b>${mdF(v)}</b><br>② <b>somador</b>: <code>soma = ${mdF(vs)} + ${mdF(v)}</code> → <b>${mdF(mdSoma)}</b> (o valor antigo + o novo)<br>③ <b>contador</b>: <code>qtd = ${vc} + 1</code> → <b>${mdCont}</b> (sempre soma 1, não importa a nota)`; }
+    else { mdFim = true; const md = mdSoma / mdCont; $("#mdCod").innerHTML = mdCodH([6]); mdMem([]); mdFila();
+      $("#mdExp").className = "caixaX mdExp on ok"; $("#mdExp").innerHTML = `O range acabou: o for <b>sai</b> e roda o print, que está <b>sem recuo</b>.<br><code>${mdF(mdSoma)} / ${mdCont}</code> = <b>Média: ${mdF(md)}</b><br><br>💡 Somador soma <b>o valor</b>; contador soma <b>1</b>. Juntos dão a média. Experimente trocar as notas lá em cima!`; confete($("#media")); }
+  }
+  $("#mdVai").onclick = () => { if (!mdRod) mdPasso(); };
+  $("#mdTudo").onclick = async () => { if (mdRod) return; mdRod = true; if (mdFim) mdZera(); while (!mdFim) { mdPasso(); await slp(1500); } mdRod = false; };
+  $("#mdZera").onclick = () => { if (!mdRod) mdZera(); };
+  $("#mdUsa").onclick = () => { const v = $("#mdNotas").value.split(/[;,\s]+/).filter(Boolean).map(x => parseFloat(x)); if (v.length >= 1 && v.length <= 6 && v.every(x => !isNaN(x) && x >= 0 && x <= 10)) { mdN = v; mdZera(); } else { $("#mdExp").className = "caixaX mdExp on erro"; $("#mdExp").innerHTML = "Digite de <b>1 a 6 notas</b> entre 0 e 10, separadas por vírgula. Ex.: <code>8, 6.5, 10</code>"; } };
+  $("#mdNotas").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#mdUsa").onclick(); });
+  Deck.on("media", { entra: mdZera });
+
+  // ===== Conserte o laço infinito
+  const CI = [
+    { n: "não muda", c: ["i = 1", "while i <= 5:", "    print(i)"], alvo: 2, v: n => `i = 1 (nunca muda)`, por: "A caixa <b>i</b> começa em 1 e <b>ninguém muda ela</b> dentro do laço. A pergunta <code>1 &lt;= 5</code> é True para sempre.",
+      o: [["    i = i + 1   (nova linha no fim)", 1, "Agora a cada volta i cresce: 1, 2, 3, 4, 5, 6 → <code>6 &lt;= 5</code> False → <b>para em 5 voltas</b>."], ["while i < 5:", 0, "Trocar <= por < não adianta: i continua 1, e 1 &lt; 5 ainda é True para sempre."], ["    print(i + 1)", 0, "Isso só <b>mostra</b> i+1, não <b>guarda</b>. Sem <b>=</b>, a caixa i não muda."]] },
+    { n: "lado errado", c: ["i = 10", "while i > 0:", "    print(i)", "    i = i + 1"], alvo: 3, v: n => `i = ${10 + n}`, por: "A contagem é <b>regressiva</b>, mas <code>i = i + 1</code> <b>sobe</b>: 10, 11, 12… i fica cada vez mais longe de 0.",
+      o: [["    i = i + 2", 0, "Sobe mais rápido, mas continua subindo: nunca chega a 0."], ["    i = i - 1", 1, "Agora desce: 10, 9, … 1, 0 → <code>0 &gt; 0</code> False → <b>para em 10 voltas</b>."], ["while i > 100:", 0, "i começa em 10: <code>10 &gt; 100</code> é False logo de cara → <b>0 voltas</b>. Parou, mas não conta nada!"]] },
+    { n: "pulou o alvo", c: ["n = 1", "while n != 10:", "    print(n)", "    n = n + 2"], alvo: 1, v: n => `n = ${1 + 2 * n}`, por: "n anda de 2 em 2 a partir de 1: 1, 3, 5, 7, 9, <b>11</b>… Ele <b>pula o 10</b>! Então <code>n != 10</code> nunca fica False.",
+      o: [["while n < 10:", 1, "Com <b>&lt;</b>, não precisa acertar o 10 em cheio: 1, 3, 5, 7, 9 → 11 &lt; 10 False → <b>para em 5 voltas</b>. Mais seguro que <b>!=</b>."], ["while n != 11:", 0, "Até funcionaria aqui, mas é frágil: mudou o início ou o passo, volta o infinito. Prefira <b>&lt;</b>."], ["while n == 10:", 0, "n começa em 1: <code>1 == 10</code> é False → <b>0 voltas</b>. Não repete nada."]] }
+  ];
+  let ciK = 0, ciId = 0, ciResp = false; const ciAc = new Set();
+  $("#ciTabs").innerHTML = CI.map((C, k) => `<button class="tgX" data-k="${k}">${k + 1}. ${C.n}</button>`).join("");
+  $$("#ciTabs .tgX").forEach(b => b.onclick = () => ciMostra(+b.dataset.k));
+  const ciCodH = (L, alvo) => "<small># nunca para…</small>" + L.map((t, i) => `<span class="ln${i === alvo ? " alvo" : ""}">${escX(t)}</span>`).join("");
+  function ciMostra(k) { ciId++; ciK = k; ciResp = false; const C = CI[k]; $("#conserta").classList.remove("lib"); $(".ciCont").classList.remove("quente");
+    $$("#ciTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", ciAc.has(i)); });
+    $("#ciCod").innerHTML = ciCodH(C.c, -1); $("#ciN").textContent = "0"; $("#ciVar").textContent = "";
+    $("#ciOps").innerHTML = C.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
+    $$("#ciOps .opX").forEach(b => b.onclick = () => ciEscolhe(+b.dataset.i, b));
+    $("#ciExp").className = "caixaX ciExp on"; $("#ciExp").innerHTML = "Leia o código e aperte <b>▶ Rodar</b>. Observe a caixa da condição: ela está <b>chegando perto</b> de deixar a pergunta False?"; $("#ciPlac").textContent = `Consertados: ${ciAc.size}/3`; }
+  $("#ciRoda").onclick = async () => { const id = ++ciId, C = CI[ciK]; $(".ciCont").classList.add("quente");
+    for (let n = 1; n <= 99999 && id === ciId; n = Math.ceil(n * 1.35 + 3)) { $("#ciN").textContent = n.toLocaleString("pt-BR"); $("#ciVar").textContent = C.v(n); if (n > 3000 && !$("#conserta").classList.contains("lib")) ciTrava(); await slp(110); }
+    if (id === ciId) { $("#ciN").textContent = "∞"; } };
+  function ciTrava() { const C = CI[ciK]; $("#conserta").classList.add("lib"); $("#ciCod").innerHTML = ciCodH(C.c, C.alvo);
+    $("#ciExp").className = "caixaX ciExp on erro"; $("#ciExp").innerHTML = `🔥 Travou! No DEV CODE você apertaria <b>■ parar</b> a célula.<br><b>Por quê?</b> ${C.por}<br><small>A linha culpada ficou vermelha. Escolha o conserto ao lado.</small>`; }
+  $("#ciPara").onclick = () => { ciId++; $(".ciCont").classList.remove("quente"); if (!$("#conserta").classList.contains("lib") && +$("#ciN").textContent.replace(/\D/g, "") > 0) ciTrava(); };
+  async function ciEscolhe(i, b) { if (ciResp) return; ciId++; const C = CI[ciK], [t, ok, why] = C.o[i], L = C.c.slice();
+    if (ciK === 0 && i === 0) L.push("    i = i + 1"); else L[C.alvo] = t;
+    $("#ciCod").innerHTML = ciCodH(L, ok ? -1 : C.alvo); b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
+    const voltas = ok ? [5, 10, 5][ciK] : null; $(".ciCont").classList.remove("quente");
+    if (ok) { for (let n = 0; n <= voltas; n++) { $("#ciN").textContent = n; await slp(120); } $("#ciVar").textContent = "parou ✔"; }
+    $("#ciExp").className = "caixaX ciExp on " + (ok ? "ok" : "erro"); $("#ciExp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why + (ok ? "<br><br>💡 Todo while precisa de <b>algo que mude</b> lá dentro e que leve a condição a ficar <b>False</b>." : "");
+    if (ok) { ciResp = true; ciAc.add(ciK); $$("#ciTabs .tgX")[ciK].classList.add("feito"); $("#ciPlac").textContent = `Consertados: ${ciAc.size}/3`; if (ciAc.size === 3) confete($("#conserta")); } }
+  Deck.on("conserta", { entra() { ciMostra(0); }, sai() { ciId++; } });
 })();
 </script>
 </body>
