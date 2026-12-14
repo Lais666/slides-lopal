@@ -236,6 +236,82 @@
   #pratica .resp.on { display:block; }
   .console, .code, pre, #pep8 .linhas button, #maquina .ctl { font-variant-ligatures:none; }
   #vVai { text-transform:none; letter-spacing:.02em; }
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  .ln.alvo { background:rgba(215,20,29,.45); }
+  .cmt { color:#7f8a99; font-style:italic; }
+  /* comentários */
+  #coment .cmCod { left:96px; top:316px; width:1408px; height:150px; font-size:24px; }
+  #coment .cmOps { left:96px; top:484px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #coment .cmOps .opX { font:600 20px/1.3 var(--mono); text-align:left; white-space:normal; padding:18px 20px; }
+  #coment .cmExp { left:96px; top:600px; width:1408px; height:180px; }
+  #coment .placX { left:96px; top:800px; }
+  /* chamada */
+  #chamada .chCod { left:96px; top:316px; width:700px; height:340px; font-size:22px; }
+  #chamada .chCod .ln.ida { background:rgba(10,138,148,.5); }
+  #chamada .chRow { left:96px; top:672px; }
+  #chamada .chMesa { left:840px; top:316px; width:664px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #chamada .chFun { background:#FFF8E6; border:3px dashed #C26A00; padding:12px 16px; height:150px; box-sizing:border-box; font:600 20px/1.4 var(--mono); transition:.3s; }
+  #chamada .chFun.ligada { border-style:solid; background:#FFF0C8; }
+  #chamada .chFun small { display:block; font:700 13px/1 var(--mono); letter-spacing:.1em; color:#C26A00; margin-bottom:8px; }
+  #chamada .memX { height:150px; box-sizing:border-box; }
+  #chamada .chTela { left:840px; top:480px; width:664px; height:100px; font-size:21px; white-space:pre-wrap; border-left-color:var(--frio); }
+  #chamada .chExp { left:840px; top:596px; width:664px; height:230px; }
+  /* print ou return */
+  #pvr .prCod { left:96px; top:316px; width:700px; height:270px; font-size:22px; }
+  #pvr .prOps { left:840px; top:316px; width:664px; display:flex; flex-direction:column; gap:10px; }
+  #pvr .prOps .opX { font:600 20px/1.3 var(--mono); white-space:pre; text-align:left; }
+  #pvr .prTela { left:96px; top:604px; width:700px; height:110px; font-size:21px; white-space:pre-wrap; border-left-color:var(--frio); }
+  #pvr .prExp { left:840px; top:580px; width:664px; height:250px; }
+  #pvr .placX { left:96px; top:740px; }
+  /* monte a função */
+  #montef .tabsX { left:96px; top:316px; }
+  #montef .mfCod { left:96px; top:376px; width:820px; height:230px; font-size:24px; }
+  .lac { all:unset; cursor:pointer; padding:0 8px; margin:0 2px; border-bottom:3px solid #ffb454; color:#ffb454; background:rgba(255,180,84,.12); }
+  .lac:hover { background:rgba(255,180,84,.3); } .lac.ok { border-color:#6be39a; color:#6be39a; } .lac.no { border-color:#ff6b6b; color:#ff6b6b; }
+  #montef .mfRow { left:96px; top:624px; }
+  #montef .mfTestes { left:960px; top:376px; width:544px; display:flex; flex-direction:column; gap:8px; }
+  .mfT { background:var(--branco); border:2px solid var(--linha); padding:12px 16px; font:600 19px/1.3 var(--mono); }
+  .mfT.ok { border-color:#128A4A; background:#E3F5EA; } .mfT.no { border-color:var(--acento); background:#FDECEC; }
+  #montef .mfExp { left:96px; top:700px; width:1408px; height:130px; }
+  /* erros de função */
+  #errosf .tabsX { left:96px; top:312px; }
+  #errosf .erCod { left:96px; top:362px; width:700px; height:200px; font-size:21px; }
+  #errosf .erRow { left:96px; top:576px; }
+  #errosf .erTb { left:96px; top:642px; width:700px; height:140px; font-size:18px; white-space:pre-wrap; }
+  #errosf .erRot { left:840px; top:362px; font:700 16px/1 var(--mono); letter-spacing:.1em; color:var(--tinta2); margin:0; }
+  #errosf .erOps { left:840px; top:390px; width:664px; display:flex; flex-direction:column; gap:10px; opacity:.35; pointer-events:none; transition:.3s; }
+  #errosf.lib .erOps { opacity:1; pointer-events:auto; }
+  #errosf .erOps .opX { font:600 19px/1.3 var(--mono); white-space:pre; text-align:left; }
+  #errosf .erExp { left:840px; top:600px; width:664px; height:226px; }
+  #errosf .placX { left:96px; top:800px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 08" data-tema="papel">
@@ -321,20 +397,11 @@
   <!-- 8 COMENTÁRIOS -->
   <section class="slide" id="coment" data-nome="Comentários">
     <header class="cab"><span class="cod">// 08 · comentários</span><h2 class="tit enx">Comente o porquê, não o óbvio</h2></header>
-    <div class="grade2">
-      <div class="card canto ruim pop" style="--d:100"><h3>✗ Inútil</h3>
-<pre class="code"><span class="cm"># soma 1 em i</span>
-i += <span class="n">1</span>
-<span class="cm"># multiplica o preço por 0.9</span>
-<span class="f">preco</span> = preco * <span class="n">0.9</span></pre>
-        <p>Repete o que o código já diz. Não ajuda ninguém.</p></div>
-      <div class="card canto bom pop" style="--d:250"><h3>✓ Útil</h3>
-<pre class="code"><span class="cm"># conta quantas tentativas o jogador usou</span>
-tentativas += <span class="n">1</span>
-<span class="cm"># 10% de desconto no pagamento à vista</span>
-<span class="f">preco</span> = preco * <span class="n">0.9</span></pre>
-        <p>Explica a <b>intenção</b>: por que essa linha existe.</p></div>
-    </div>
+    <p class="guiaX en" style="--d:100">Cada linha de código tem <b>dois</b> comentários possíveis. Escolha o que <b>ajuda</b> quem vai ler daqui a 6 meses.</p>
+    <div class="escuro2 cmCod en" style="--d:150" id="cmCod"></div>
+    <div class="cmOps en" style="--d:200" id="cmOps"></div>
+    <div class="caixaX cmExp enr" style="--d:250" id="cmExp"></div>
+    <p class="placX en" style="--d:300" id="cmPlac"></p>
   </section>
 
   <!-- 9 IMPACTO 2 -->
@@ -360,9 +427,19 @@ tentativas += <span class="n">1</span>
     <div class="saida" id="mOut"></div>
   </section>
 
+  <section class="slide" id="chamada" data-nome="Por dentro da chamada">
+    <header class="cab"><span class="cod">// 11 · simulador</span><h2 class="tit enx">O que acontece numa chamada</h2></header>
+    <p class="guiaX en" style="--d:100">O Python <b>pula</b> para dentro da função, enche o parâmetro, calcula e <b>volta</b> com o resultado. Aperte <b>⏭</b> e siga a seta.</p>
+    <div class="escuro2 chCod en" style="--d:150" id="chCod"></div>
+    <div class="rowX chRow en" style="--d:200"><button class="btn" id="chVai">⏭ Próximo passo</button><button class="btn sec" id="chTudo">⏩ Tudo</button><button class="btn sec" id="chZera">↺</button></div>
+    <div class="chMesa enr" style="--d:150"><div class="chFun" id="chFun"><small>DENTRO DA FUNÇÃO</small><div id="chFunM">(desligada)</div></div><div class="memX" id="chMem"></div></div>
+    <div class="escuro2 chTela enr" style="--d:200" id="chTela"></div>
+    <div class="caixaX chExp enr" style="--d:250" id="chExp"></div>
+  </section>
+
   <!-- 11 REFATORAR -->
   <section class="slide" id="refat" data-nome="Refatorar">
-    <header class="cab"><span class="cod">// 11 · refatorar</span><h2 class="tit enx">Escreva uma vez, use 3</h2></header>
+    <header class="cab"><span class="cod">// 12 · refatorar</span><h2 class="tit enx">Escreva uma vez, use 3</h2></header>
 <pre class="code vivo en" style="--d:200" id="rCod"></pre>
     <div class="lado enr" style="--d:300" data-sem-clique>
       <div class="cont"><div><b id="rAntes">0</b>lugares para mudar o enfeite</div><div class="depois"><b id="rDepois">?</b>lugar(es) com função</div></div>
@@ -372,9 +449,29 @@ tentativas += <span class="n">1</span>
     </div>
   </section>
 
+  <section class="slide" id="pvr" data-nome="print ou return">
+    <header class="cab"><span class="cod">// 13 · simulador</span><h2 class="tit enx">print ou return?</h2></header>
+    <p class="guiaX en" style="--d:100"><b>print</b> mostra na tela. <b>return</b> devolve o valor para quem chamou. Preveja a <b>saída</b> de cada programa — cuidado com o <b>None</b>!</p>
+    <div class="escuro2 prCod en" style="--d:150" id="prCod"></div>
+    <div class="prOps en" style="--d:200" id="prOps"></div>
+    <div class="escuro2 prTela enr" style="--d:250" id="prTela"></div>
+    <div class="caixaX prExp enr" style="--d:300" id="prExp"></div>
+    <p class="placX en" style="--d:350" id="prPlac"></p>
+  </section>
+
+  <section class="slide" id="montef" data-nome="Monte a função">
+    <header class="cab"><span class="cod">// 14 · simulador</span><h2 class="tit enx">Monte a função</h2></header>
+    <p class="guiaX en" style="--d:100">Complete as lacunas para a função passar nos <b>testes</b>. Clique numa lacuna para trocar a peça. Depois aperte <b>▶ Testar</b>.</p>
+    <div class="tabsX en" style="--d:150" id="mfTabs"></div>
+    <div class="escuro2 mfCod en" style="--d:200" id="mfCod"></div>
+    <div class="rowX mfRow en" style="--d:250"><button class="btn" id="mfTesta">▶ Testar</button></div>
+    <div class="mfTestes enr" style="--d:200" id="mfTestes"></div>
+    <div class="caixaX mfExp enr" style="--d:250" id="mfExp"></div>
+  </section>
+
   <!-- 12 QUIZ 2 -->
   <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
-    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="k">def</span> <span class="f">soma</span>(a, b):
@@ -391,9 +488,22 @@ tentativas += <span class="n">1</span>
     <p class="expl">✅ soma(2, 3) devolve 5 com o <b>return</b>; 5 × 2 = 10.</p>
   </section>
 
+  <section class="slide" id="errosf" data-nome="Erros de função">
+    <header class="cab"><span class="cod">// 16 · simulador</span><h2 class="tit enx">Erros de função: provoque e conserte</h2></header>
+    <p class="guiaX en" style="--d:100">Rode a célula, leia o <b>resultado estranho</b> ou o <b>erro</b> e escolha a correção para a linha marcada.</p>
+    <div class="tabsX en" style="--d:150" id="efTabs"></div>
+    <div class="escuro2 erCod en" style="--d:200" id="efCod"></div>
+    <div class="rowX erRow en" style="--d:250"><button class="btn" id="efRoda">▶ Rodar</button></div>
+    <div class="escuro2 erTb en" style="--d:300" id="efTb"></div>
+    <p class="erRot enr" style="--d:250">TROQUE A LINHA MARCADA POR:</p>
+    <div class="erOps enr" style="--d:300" id="efOps"></div>
+    <div class="caixaX erExp enr" style="--d:350" id="efExp"></div>
+    <p class="placX en" style="--d:400" id="efPlac"></p>
+  </section>
+
   <!-- 13 IDE -->
   <section class="slide" id="ide" data-nome="A IDE ajuda">
-    <header class="cab"><span class="cod">// 13 · DEV CODE</span><h2 class="tit enx">A IDE trabalha por você</h2></header>
+    <header class="cab"><span class="cod">// 17 · DEV CODE</span><h2 class="tit enx">A IDE trabalha por você</h2></header>
     <div class="ide en" style="--d:200" data-sem-clique>
       <div class="exp" id="eExp"></div>
       <div class="ed">
@@ -408,7 +518,7 @@ tentativas += <span class="n">1</span>
 
   <!-- 14 VENV -->
   <section class="slide" id="venv" data-nome=".venv e requirements">
-    <header class="cab"><span class="cod">// 14 · dependências</span><h2 class="tit enx">A caixa de ferramentas do projeto</h2></header>
+    <header class="cab"><span class="cod">// 18 · dependências</span><h2 class="tit enx">A caixa de ferramentas do projeto</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><h3>.venv</h3><p>Uma caixa de ferramentas <b>só deste projeto</b>. O que você coloca nela não bagunça os outros projetos.</p></div>
       <div class="card canto pop" style="--d:250"><h3>requirements.txt</h3><p>A <b>lista de compras</b>: quais bibliotecas o projeto usa. Quem abrir o projeto sabe o que precisa.</p></div>
@@ -423,7 +533,7 @@ tentativas += <span class="n">1</span>
 
   <!-- 15 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 15 · mão no teclado</span><h2 class="tit enx">Sua primeira função</h2></header>
+    <header class="cab"><span class="cod">// 19 · mão no teclado</span><h2 class="tit enx">Sua primeira função</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">def celsius_para_fahrenheit(celsius):
@@ -455,7 +565,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
 
   <!-- 16 QUIZ 3 -->
   <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 16 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 20 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250"><span class="k">def</span> <span class="f">dobro</span>(n):
@@ -474,7 +584,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
 
   <!-- 17 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 17 · desafio</span><h2 class="tit enx">Desafio: boletim com funções</h2></header>
+    <header class="cab"><span class="cod">// 21 · desafio</span><h2 class="tit enx">Desafio: boletim com funções</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, abra o projeto Colab e crie uma célula de código. Na 1ª linha, um comentário: <b># Boletim com funções</b></span></li>
       <li data-s="2"><b>2</b><span>Crie <b>NOTA_MINIMA = 7</b> e a função <b>pedir_nota(numero)</b>: pede a nota (float) e devolve com <b>return</b>.</span></li>
@@ -494,7 +604,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
 
   <!-- 18 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 18 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 22 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -505,7 +615,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
 
   <!-- 19 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 19 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p>Nomes claros em <b>snake_case</b>, 4 espaços de recuo, espaço em volta dos operadores. Comente o <b>porquê</b>.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>def nome(parâmetros):</b> cria a função; <b>return</b> devolve o resultado. Repetiu? Vira função.</p></div>
@@ -804,6 +914,136 @@ for aluno in range(1, 3):
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== helpers novos
+  const slp = ms => new Promise(r => setTimeout(r, ms));
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const codL = (L, cls = {}) => L.map((t, i) => `<span class="ln ${cls[i] || ""}">${escX(t).replace(/(#.*)$/, '<span class="cmt">$1</span>')}</span>`).join("");
+
+  // ===== Comentários
+  const CM = [
+    { c: "tentativas = tentativas + 1", o: ["# soma 1 em tentativas", "# conta quantas vezes o jogador já chutou"], r: 1, e: "O código já diz “soma 1”. O comentário bom conta <b>para que</b> serve: contar os chutes do jogador." },
+    { c: "preco = preco * 0.9", o: ["# 10% de desconto no pagamento à vista", "# multiplica o preço por 0.9"], r: 0, e: "“Multiplica por 0.9” qualquer um lê no código. O <b>porquê</b> (desconto à vista) só o comentário conta." },
+    { c: "if idade >= 16:", o: ["# se idade maior ou igual a 16", "# no Brasil, o voto é permitido a partir dos 16"], r: 1, e: "Traduzir o if para português não ajuda. Explicar a <b>regra de negócio</b> (por que 16) ajuda muito." },
+    { c: "for i in range(3):", o: ["# o usuário tem só 3 chances de senha", "# repete 3 vezes"], r: 0, e: "“Repete 3 vezes” é óbvio. O comentário útil diz de onde veio o <b>3</b>: o limite de chances." },
+    { c: "total = total + 0.5", o: ["# soma 0.5 no total", "# taxa fixa da embalagem: 50 centavos"], r: 1, e: "Um número “mágico” como 0.5 sem explicação vira mistério. O comentário diz <b>o que ele representa</b>." }
+  ];
+  let cmI = 0, cmAc = 0, cmResp = false;
+  function cmMostra() { const C = CM[cmI]; cmResp = false;
+    $("#cmCod").innerHTML = `<small># trecho ${cmI + 1} de ${CM.length}</small>` + codL(["# ???", C.c]);
+    $("#cmOps").innerHTML = C.o.map((t, i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
+    $$("#cmOps .opX").forEach(b => b.onclick = () => cmEsc(+b.dataset.i, b));
+    $("#cmExp").className = "caixaX cmExp on"; $("#cmExp").innerHTML = "Pergunta-chave: esse comentário diz algo que <b>o código não diz</b> sozinho? Se só repete, é ruído."; $("#cmPlac").textContent = `Acertos: ${cmAc}/${CM.length}`; }
+  async function cmEsc(i, b) { if (cmResp) return; cmResp = true; const C = CM[cmI], ok = i === C.r; if (ok) cmAc++;
+    $$("#cmOps .opX")[C.r].classList.add("certa"); if (!ok) b.classList.add("errada");
+    $("#cmCod").innerHTML = `<small># trecho ${cmI + 1} de ${CM.length}</small>` + codL([C.o[C.r], C.c]);
+    $("#cmExp").className = "caixaX cmExp on " + (ok ? "ok" : "erro"); $("#cmExp").innerHTML = (ok ? "✅ " : "❌ ") + C.e; $("#cmPlac").textContent = `Acertos: ${cmAc}/${CM.length}`;
+    await slp(3000); if (cmI < CM.length - 1) { cmI++; cmMostra(); } else { $("#cmExp").className = "caixaX cmExp on ok"; $("#cmExp").innerHTML = `🏁 ${cmAc}/${CM.length}! Regra: o código mostra <b>o que</b> faz; o comentário conta <b>por que</b> faz. Comentário que só repete o código é ruído.`; if (cmAc === CM.length) confete($("#coment")); } }
+  Deck.on("coment", { entra() { cmI = 0; cmAc = 0; cmMostra(); } });
+
+  // ===== Por dentro da chamada
+  const CH_L = ["def area(base, altura):", "    resultado = base * altura", "    return resultado", "", "sala = area(4, 5)", "cozinha = area(3, 2)", 'print("Total:", sala + cozinha)'];
+  const CH_P = [
+    { at: [4], ida: [], fun: null, mem: {}, e: "O <b>def</b> (linhas 1–3) só <b>ensinou</b> a receita — nada rodou ainda. O programa começa de verdade na linha 5, onde a função é <b>chamada</b>." },
+    { at: [0], ida: [4], fun: { base: 4, altura: 5 }, mem: {}, e: "<b>Pulo!</b> O Python vai para o def e enche os parâmetros <b>na ordem</b>: <code>base = 4</code>, <code>altura = 5</code>. A linha 5 fica <b>esperando</b> (em azul)." },
+    { at: [1], ida: [4], fun: { base: 4, altura: 5, resultado: 20 }, mem: {}, e: "Dentro da função: <code>resultado = 4 * 5</code> → <b>20</b>. Essas caixas existem <b>só aqui dentro</b>." },
+    { at: [2], ida: [4], fun: { base: 4, altura: 5, resultado: 20 }, mem: {}, e: "<b>return resultado</b>: a função <b>devolve 20</b> e termina. As caixas de dentro são <b>apagadas</b>." },
+    { at: [4], ida: [], fun: null, mem: { sala: 20 }, novo: "sala", e: "De volta à linha 5: <code>area(4, 5)</code> é <b>trocado</b> pelo valor devolvido. Fica <code>sala = 20</code>." },
+    { at: [0], ida: [5], fun: { base: 3, altura: 2 }, mem: { sala: 20 }, e: "Segunda chamada, <b>mesma receita</b>, outros valores: <code>base = 3</code>, <code>altura = 2</code>. Por isso funções evitam repetir código!" },
+    { at: [1, 2], ida: [5], fun: { base: 3, altura: 2, resultado: 6 }, mem: { sala: 20 }, e: "<code>resultado = 3 * 2</code> → <b>6</b>, e <b>return</b> devolve 6." },
+    { at: [5], ida: [], fun: null, mem: { sala: 20, cozinha: 6 }, novo: "cozinha", e: "De volta: <code>cozinha = 6</code>. A função foi usada <b>2 vezes</b> e foi escrita <b>1 vez</b>." },
+    { at: [6], ida: [], fun: null, mem: { sala: 20, cozinha: 6 }, tela: "Total: 26", e: "🏁 <code>sala + cozinha</code> = 20 + 6 = <b>26</b>. Resumo: chamar = <b>pular para o def</b> → encher parâmetros → calcular → <b>return</b> volta com o valor." }
+  ];
+  let chP = 0, chRod = false;
+  function chDesenha() { const S = CH_P[chP - 1] || { at: [], ida: [], fun: null, mem: {} }; const cls = {}; S.ida.forEach(i => cls[i] = "ida"); S.at.forEach(i => cls[i] = "at");
+    $("#chCod").innerHTML = "<small># comodos.py</small>" + codL(CH_L, cls);
+    $("#chFun").classList.toggle("ligada", !!S.fun); $("#chFunM").innerHTML = S.fun ? Object.entries(S.fun).map(([k, v]) => `${k} = <b>${v}</b>`).join("<br>") : "(desligada)";
+    const ks = Object.keys(S.mem); $("#chMem").innerHTML = "<h4>PROGRAMA</h4>" + (ks.length ? ks.map(k => `<div class="bx t-int${k === S.novo ? " novo" : ""}"><b>${k}</b><span>${S.mem[k]}</span><i>int</i></div>`).join("") : '<small style="color:var(--tinta2);font:500 18px var(--txt)">(vazia)</small>');
+    $("#chTela").innerHTML = "<small># tela</small>" + (S.tela ? `<span class="g">${S.tela}</span>` : "");
+    $("#chExp").className = "caixaX chExp on" + (chP === CH_P.length ? " ok" : ""); $("#chExp").innerHTML = chP ? `<b>Passo ${chP}/${CH_P.length}.</b> ${S.e}` : "Palpite: quantas vezes a linha <code>resultado = base * altura</code> vai rodar? E o que aparece na tela? Aperte <b>⏭</b>."; }
+  $("#chVai").onclick = () => { if (chRod) return; chP = chP >= CH_P.length ? 0 : chP + 1; chDesenha(); };
+  $("#chTudo").onclick = async () => { if (chRod) return; chRod = true; if (chP >= CH_P.length) chP = 0; while (chP < CH_P.length) { chP++; chDesenha(); await slp(1900); } chRod = false; };
+  $("#chZera").onclick = () => { if (!chRod) { chP = 0; chDesenha(); } };
+  Deck.on("chamada", { entra() { chP = 0; chDesenha(); } });
+
+  // ===== print ou return
+  const PR = [
+    { c: ["def dobro(n):", "    return n * 2", "", "x = dobro(5)", "print(x)"], o: ["10", "None", "nada aparece"], r: 0, e: "return devolve <b>10</b>, que é guardado em x. O print(x) mostra <b>10</b>." },
+    { c: ["def dobro(n):", "    print(n * 2)", "", "x = dobro(5)", "print(x)"], o: ["10\n10", "10\nNone", "None"], r: 1, e: "Dentro, o print <b>mostra 10</b>. Mas a função <b>não tem return</b>: ela devolve <b>None</b> (“nada”). Então x = None, e o print(x) mostra <b>None</b>." },
+    { c: ["def dobro(n):", "    return n * 2", "", "dobro(5)"], o: ["10", "None", "nada aparece"], r: 2, e: "A função devolveu 10… e <b>ninguém usou</b>! Sem print e sem guardar numa variável, o valor <b>some</b>. (No DEV CODE, só a última linha da célula às vezes aparece — num programa .py, nada aparece.)" },
+    { c: ["def dobro(n):", "    return n * 2", "    print(\"pronto!\")", "", "print(dobro(5))"], o: ["10\npronto!", "pronto!\n10", "10"], r: 2, e: "O <b>return encerra</b> a função na hora. A linha do print(\"pronto!\") <b>nunca roda</b>. Só aparece <b>10</b>." },
+    { c: ["def saudacao(nome):", "    return \"Oi, \" + nome", "", "msg = saudacao(\"Bia\")", "print(msg + \"!\")"], o: ["Oi, Bia!", "Oi, nome!", "None!"], r: 0, e: "return devolve o texto <b>\"Oi, Bia\"</b>. Como ele foi <b>devolvido</b> (e não só mostrado), dá para continuar usando: msg + \"!\" → <b>Oi, Bia!</b>" }
+  ];
+  let prI = 0, prAc = 0, prResp = false;
+  function prMostra() { const P = PR[prI]; prResp = false;
+    $("#prCod").innerHTML = `<small># programa ${prI + 1} de ${PR.length}</small>` + codL(P.c); $("#prTela").innerHTML = '<small># tela</small><span class="cin">?</span>';
+    $("#prOps").innerHTML = P.o.map((t, i) => `<button class="opX" data-i="${i}">${escX(t).replace(/\n/g, " ⏎ ")}</button>`).join("");
+    $$("#prOps .opX").forEach(b => b.onclick = () => prEsc(+b.dataset.i, b));
+    $("#prExp").className = "caixaX prExp on"; $("#prExp").innerHTML = "Siga o código linha a linha: a função tem <b>return</b>? O valor devolvido é <b>usado</b> por alguém?"; $("#prPlac").textContent = `Acertos: ${prAc}/${PR.length}`; }
+  async function prEsc(i, b) { if (prResp) return; prResp = true; const P = PR[prI], ok = i === P.r; if (ok) prAc++;
+    $$("#prOps .opX")[P.r].classList.add("certa"); if (!ok) b.classList.add("errada");
+    const out = P.o[P.r] === "nada aparece" ? '<span class="cin">(tela vazia)</span>' : `<span class="g">${escX(P.o[P.r])}</span>`; $("#prTela").innerHTML = "<small># tela</small>" + out;
+    $("#prExp").className = "caixaX prExp on " + (ok ? "ok" : "erro"); $("#prExp").innerHTML = (ok ? "✅ " : "❌ ") + P.e + "<br><small>👉 próximo em instantes…</small>"; $("#prPlac").textContent = `Acertos: ${prAc}/${PR.length}`;
+    await slp(4200); if (prI < PR.length - 1) { prI++; prMostra(); } else { $("#prExp").className = "caixaX prExp on ok"; $("#prExp").innerHTML = `🏁 ${prAc}/${PR.length}! <b>print</b> = mostrar para a <b>pessoa</b>. <b>return</b> = entregar para o <b>programa</b> continuar usando. Função sem return devolve <b>None</b>.`; if (prAc === PR.length) confete($("#pvr")); } }
+  Deck.on("pvr", { entra() { prI = 0; prAc = 0; prMostra(); } });
+
+  // ===== Monte a função
+  const MFN = [
+    { n: "média", L: ["def media(@0, b):", "    @1 (a + b) @2 2"], op: [["a", "x", "nota"], ["return", "print", "def"], ["/", "*", "//"]], r: [0, 0, 0], f: (a, b) => (a + b) / 2, t: [[8, 6], [7, 8], [10, 5]], chama: "media",
+      dica: ["O corpo usa <b>a</b> e <b>b</b>: os parâmetros precisam ter <b>esses nomes</b>.", "Para <b>devolver</b> o valor a quem chamou, é <b>return</b> (print só mostraria).", "Média de 2 notas: soma e <b>divide</b> por 2. Cuidado: <b>//</b> corta os decimais!"] },
+    { n: "é par?", L: ["def eh_par(n):", "    return n @0 2 @1 0"], op: [["%", "/", "//"], ["==", "=", "!="]], r: [0, 0], f: n => n % 2 === 0, t: [[4], [7], [0]], chama: "eh_par",
+      dica: ["O <b>resto</b> da divisão por 2 diz se é par: é o operador <b>%</b>.", "Para <b>perguntar</b> se o resto é igual a 0 é <b>==</b> (um = só guardaria)."] },
+    { n: "maior de idade", L: ["def pode_votar(@0):", "    @1 idade @2 16"], op: [["idade", "anos", "16"], ["return", "if", "print"], [">=", ">", "=="]], r: [0, 0, 0], f: i => i >= 16, t: [[15], [16], [40]], chama: "pode_votar",
+      dica: ["O corpo usa <b>idade</b>: o parâmetro precisa ter esse nome.", "Queremos <b>devolver</b> True/False: <b>return</b> da comparação direto.", "Com 16 já pode: precisa ser <b>&gt;=</b>. Com &gt; o teste dos 16 anos falha."] }
+  ];
+  let mfK = 0, mfSel = [];
+  const fmtV = v => typeof v === "boolean" ? (v ? "True" : "False") : Number.isInteger(v) ? String(v) : String(v);
+  $("#mfTabs").innerHTML = MFN.map((M, k) => `<button class="tgX" data-k="${k}">${M.n}</button>`).join("");
+  $$("#mfTabs .tgX").forEach(b => b.onclick = () => mfMostra(+b.dataset.k));
+  function mfCod(marca) { const M = MFN[mfK]; return `<small># complete as lacunas</small>` + M.L.map(t => `<span class="ln">${escX(t).replace(/@(\d)/g, (_, j) => `<button class="lac${marca ? " " + (marca[j] ? "ok" : "no") : ""}" data-j="${j}">${mfSel[j] === null ? "____" : escX(M.op[j][mfSel[j]])}</button>`)}</span>`).join(""); }
+  function mfDes(marca) { $("#mfCod").innerHTML = mfCod(marca); $$("#mfCod .lac").forEach(b => b.onclick = () => { const j = +b.dataset.j; mfSel[j] = mfSel[j] === null ? 0 : (mfSel[j] + 1) % MFN[mfK].op[j].length; mfDes(); }); }
+  function mfMostra(k) { mfK = k; const M = MFN[k]; mfSel = M.op.map(() => null); $$("#mfTabs .tgX").forEach((b, i) => b.classList.toggle("on", i === k)); mfDes();
+    $("#mfTestes").innerHTML = M.t.map(a => `<div class="mfT">${M.chama}(${a.join(", ")}) → <b>?</b></div>`).join("");
+    $("#mfExp").className = "caixaX mfExp on"; $("#mfExp").innerHTML = `Cada lacuna laranja tem <b>3 opções</b>: clique para girar entre elas. Depois rode os testes — eles conferem se a função devolve o esperado.`; }
+  $("#mfTesta").onclick = () => { const M = MFN[mfK];
+    if (mfSel.includes(null)) { $("#mfExp").className = "caixaX mfExp on erro"; $("#mfExp").innerHTML = "Ainda tem lacuna vazia <b>____</b>. Clique nela para escolher."; return; }
+    const ok = mfSel.map((s, j) => s === M.r[j]), tudo = ok.every(Boolean); mfDes(ok);
+    $("#mfTestes").innerHTML = M.t.map(a => { const esp = fmtV(M.f(...a)); return `<div class="mfT ${tudo ? "ok" : "no"}">${M.chama}(${a.join(", ")}) → esperado <b>${esp}</b> ${tudo ? "✔" : "✘"}</div>`; }).join("");
+    if (tudo) { $("#mfExp").className = "caixaX mfExp on ok"; $("#mfExp").innerHTML = `✅ Passou nos ${M.t.length} testes! Uma função bem feita: <b>nome</b> que explica, <b>parâmetros</b> que entram e <b>return</b> que devolve.` + (mfK < MFN.length - 1 ? " 👉 Tente a próxima aba." : ""); confete($("#montef")); }
+    else { const j = ok.indexOf(false); $("#mfExp").className = "caixaX mfExp on erro"; $("#mfExp").innerHTML = `❌ A lacuna em <b style="color:var(--acento)">vermelho</b> está errada. ${M.dica[j]}`; } };
+  Deck.on("montef", { entra() { mfMostra(0); } });
+
+  // ===== Erros de função
+  const EF = [
+    { n: "chamou antes do def", c: ["print(dobro(5))", "", "def dobro(n):", "    return n * 2"], alvo: 0, tb: "NameError: name 'dobro' is not defined", sig: "O Python lê <b>de cima para baixo</b>. Na linha 1, a função <b>ainda não foi criada</b>: ela só nasce quando o def é lido.", troca: "mover",
+      o: [["(mover o print para depois do def)", 1, "10", "Agora o def vem primeiro: quando o print chama dobro, a receita já existe."], ["print(Dobro(5))", 0, "NameError: name 'Dobro' is not defined", "Maiúscula faz diferença: <b>Dobro</b> e <b>dobro</b> são nomes diferentes."], ["print(def dobro(5))", 0, "SyntaxError: invalid syntax", "<b>def</b> é só para <b>criar</b>. Para usar, chama pelo nome."]] },
+    { n: "faltou argumento", c: ["def area(base, altura):", "    return base * altura", "", "print(area(4))"], alvo: 3, tb: "TypeError: area() missing 1 required\npositional argument: 'altura'", sig: "<b>missing 1 required argument</b> = faltou entregar um valor. A função pede <b>2</b> (base e altura) e recebeu <b>1</b>.",
+      o: [["print(area(4, 5))", 1, "20", "Dois valores para dois parâmetros, <b>na ordem</b>: base = 4, altura = 5."], ["print(area(4 * 5))", 0, "TypeError: area() missing 1 required positional argument", "4 * 5 vira <b>um</b> valor só (20). Continua faltando um."], ["print(area[4, 5])", 0, "TypeError: 'function' object is not subscriptable", "Colchetes são de <b>lista</b>. Função se chama com <b>parênteses</b>."]] },
+    { n: "esqueceu o return", c: ["def dobro(n):", "    n * 2", "", "x = dobro(5)", "print(x + 1)"], alvo: 1, tb: "TypeError: unsupported operand type(s)\nfor +: 'NoneType' and 'int'", sig: "A conta <b>n * 2</b> é feita… e jogada fora. Sem <b>return</b>, a função devolve <b>None</b>, e None + 1 não existe.",
+      o: [["    print(n * 2)", 0, "10\nTypeError: ... 'NoneType' and 'int'", "O print <b>mostra</b> 10, mas continua sem return: x ainda é None."], ["    return n * 2", 1, "11", "Agora a função <b>devolve</b> 10: x = 10, e x + 1 = <b>11</b>."], ["    n = n * 2", 0, "TypeError: ... 'NoneType' and 'int'", "Guardou o dobro em n, mas <b>n só existe lá dentro</b>. Sem return, nada sai."]] },
+    { n: "esqueceu os ( )", c: ["def ola():", '    return "Olá!"', "", "print(ola)"], alvo: 3, tb: "<function ola at 0x7f3a2c1e5d30>", sig: "Não deu erro, mas saiu um texto estranho: é a <b>própria máquina</b>, não o resultado. Sem <b>( )</b> a função <b>não é chamada</b>.",
+      o: [["print(ola())", 1, "Olá!", "Com <b>( )</b> a função é chamada (mesmo sem parâmetros) e devolve \"Olá!\"."], ["print(ola[])", 0, "SyntaxError: invalid syntax", "Colchetes vazios não chamam nada. Função usa <b>( )</b>."], ['print("ola")', 0, "ola", "Entre aspas vira <b>texto</b> \"ola\": não chama a função."]] }
+  ];
+  const efAc = new Set(); let efK = 0, efResp = false;
+  $("#efTabs").innerHTML = EF.map((E, k) => `<button class="tgX" data-k="${k}">${E.n}</button>`).join("");
+  $$("#efTabs .tgX").forEach(b => b.onclick = () => efMostra(+b.dataset.k));
+  const efCod = (lin, alvo) => "<small># célula</small>" + lin.map((t, i) => `<span class="ln${i === alvo ? " alvo" : ""}">${escX(t) || " "}</span>`).join("");
+  function efMostra(k) { efK = k; efResp = false; const E = EF[k]; $("#errosf").classList.remove("lib");
+    $$("#efTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", efAc.has(i)); });
+    $("#efCod").innerHTML = efCod(E.c, -1); $("#efTb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
+    $("#efOps").innerHTML = E.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
+    $$("#efOps .opX").forEach(b => b.onclick = () => efEsc(+b.dataset.i, b));
+    $("#efExp").className = "caixaX erExp on"; $("#efExp").innerHTML = "Primeiro <b>provoque</b>: aperte <b>▶ Rodar</b>. Nem todo problema vira erro vermelho — às vezes sai um resultado <b>estranho</b>."; $("#efPlac").textContent = `Consertados: ${efAc.size}/4`; }
+  $("#efRoda").onclick = async () => { const E = EF[efK]; $("#efTb").innerHTML = "<small># saída</small>▶ rodando…"; await slp(600);
+    $("#efCod").innerHTML = efCod(E.c, E.alvo); $("#efTb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#errosf").classList.add("lib");
+    $("#efExp").className = "caixaX erExp on erro"; $("#efExp").innerHTML = `💥 ${E.sig}<br><small>Linha culpada em <b>vermelho</b>. Escolha o conserto ao lado.</small>`; };
+  function efEsc(i, b) { if (efResp) return; const E = EF[efK], [t, ok, out, why] = E.o[i]; let lin = E.c.slice();
+    if (E.troca === "mover" && ok) lin = ["def dobro(n):", "    return n * 2", "", "print(dobro(5))"]; else if (E.troca !== "mover" || !t.startsWith("(")) lin[E.alvo] = t;
+    $("#efCod").innerHTML = efCod(lin, ok ? -1 : E.alvo); $("#efTb").innerHTML = "<small># saída da nova versão</small>" + `<span class="${ok ? "g" : "r"}">${escX(out)}</span>`;
+    b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
+    $("#efExp").className = "caixaX erExp on " + (ok ? "ok" : "erro"); $("#efExp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why;
+    if (ok) { efResp = true; efAc.add(efK); $$("#efTabs .tgX")[efK].classList.add("feito"); $("#efPlac").textContent = `Consertados: ${efAc.size}/4`; if (efAc.size === 4) confete($("#errosf")); } }
+  Deck.on("errosf", { entra() { efMostra(0); } });
 })();
 </script>
 </body>
