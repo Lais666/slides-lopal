@@ -216,6 +216,84 @@
   #boas .card .mau { border-left-color:var(--acento); opacity:.85; text-decoration:line-through; text-decoration-color:#ff6b6b; }
   #boas .card .bom { border-left-color:var(--ok); }
   #boas .card p { font:500 21px/1.4 var(--txt); margin:6px 0 0; }
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  .ln.alvo { background:rgba(215,20,29,.45); } .ln.v { background:rgba(18,138,74,.55); } .ln.pula { opacity:.3; text-decoration:line-through; }
+  .chs { display:flex; gap:6px; } .chs button { all:unset; cursor:pointer; font:600 16px/1 var(--mono); padding:8px 10px; border:1.5px solid var(--linha); background:var(--branco); } .chs button:hover { border-color:var(--tinta); }
+  /* boas */
+  #boas .bgOps { left:96px; top:316px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .bgV { all:unset; cursor:pointer; background:#14161A; color:#E8EAE3; padding:16px 20px; font:500 19px/1.45 var(--mono); white-space:pre; border:3px solid transparent; height:190px; box-sizing:border-box; overflow:hidden; transition:.2s; position:relative; }
+  .bgV:hover { border-color:#ffb454; } .bgV small { display:block; color:#6B6F76; font-size:14px; margin-bottom:6px; }
+  .bgV.certa { border-color:#128A4A; } .bgV.errada { border-color:var(--acento); }
+  #boas .bgTela { left:96px; top:524px; width:640px; height:260px; font-size:19px; white-space:pre-wrap; border-left-color:var(--frio); }
+  #boas .bgExp { left:776px; top:524px; width:728px; height:260px; }
+  #boas .placX { left:96px; top:800px; }
+  /* detetive */
+  #detetive .tabsX { left:96px; top:316px; }
+  #detetive .dtCod { left:96px; top:376px; width:700px; height:300px; font-size:21px; }
+  #detetive .dtCod .ln { cursor:pointer; } #detetive .dtCod .ln:hover { background:rgba(255,180,84,.22); }
+  #detetive .dtCod .ln i { display:inline-block; width:34px; color:#6B6F76; font-style:normal; font-size:.8em; }
+  #detetive .dtTb { left:840px; top:376px; width:664px; height:200px; font-size:18px; white-space:pre-wrap; }
+  #detetive .dtExp { left:840px; top:592px; width:664px; height:236px; }
+  #detetive .placX { left:96px; top:700px; }
+  /* qual except */
+  #qualex .qeCod { left:96px; top:316px; width:700px; height:340px; font-size:20px; }
+  #qualex .qeEnt { left:840px; top:316px; width:664px; height:70px; background:var(--branco); border:3px solid var(--tinta); display:flex; align-items:center; padding:0 20px; box-sizing:border-box; font:600 24px/1 var(--mono); }
+  #qualex .qeOps { left:840px; top:400px; width:664px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #qualex .qeOps .opX { font:600 18px/1.25 var(--mono); }
+  #qualex .qeTela { left:96px; top:672px; width:700px; height:120px; font-size:19px; white-space:pre-wrap; border-left-color:var(--frio); }
+  #qualex .qeExp { left:840px; top:540px; width:664px; height:250px; }
+  #qualex .placX { left:96px; top:808px; }
+  /* caixa eletrônico */
+  #caixa .cxIn { left:96px; top:316px; display:flex; gap:10px; align-items:center; }
+  #caixa .cxIn .inX { width:120px; }
+  #caixa .cxCod { left:96px; top:384px; width:760px; height:440px; font-size:17px; line-height:1.3; }
+  #caixa .cxTela { left:900px; top:384px; width:604px; height:150px; background:#2a2c31; border:4px solid #14161A; border-radius:10px; padding:14px; box-sizing:border-box; display:flex; gap:12px; align-items:center; }
+  #caixa .cxVisor { flex:1; height:100%; background:#0d3b2e; color:#6be39a; font:700 26px/1.3 var(--mono); display:flex; align-items:center; justify-content:center; text-align:center; border-radius:6px; padding:0 10px; }
+  #caixa .cxVisor.erro { background:#3b0d0d; color:#ff8a8a; font-size:20px; }
+  #caixa .cxNotas { width:120px; height:100%; display:flex; flex-direction:column-reverse; gap:3px; overflow:hidden; }
+  #caixa .cxNotas span { background:#A9D3EA; border:1px solid #14161A; font:700 12px/1 var(--mono); padding:4px; text-align:center; animation:bxPop .4s; }
+  #caixa .cxCon { left:900px; top:548px; width:604px; height:96px; font-size:15px; line-height:1.25; white-space:pre-wrap; border-left-color:var(--frio); }
+  #caixa .cxExp { left:900px; top:652px; width:604px; height:176px; font-size:19px; }
+  /* blinde */
+  #blinda .blCod { left:96px; top:316px; width:700px; height:384px; font-size:18px; line-height:1.3; }
+  #blinda .blCod .ln.off { opacity:.25; text-decoration:line-through; }
+  #blinda .blTg { left:96px; top:714px; display:flex; gap:8px; width:740px; }
+  #blinda .blTg button { all:unset; cursor:pointer; font:600 14px/1 var(--mono); padding:10px 10px; border:2px solid var(--tinta); background:var(--branco); }
+  #blinda .blTg button.on { background:#128A4A; color:#fff; border-color:#128A4A; }
+  #blinda .blRow { left:96px; top:772px; }
+  #blinda .blAtq { left:840px; top:316px; width:664px; display:flex; flex-direction:column; gap:7px; }
+  .atq { background:var(--branco); border:2px solid var(--linha); padding:9px 14px; font:600 17px/1.3 var(--mono); display:flex; justify-content:space-between; gap:10px; transition:.3s; }
+  .atq.ok { border-color:#128A4A; background:#E3F5EA; } .atq.morreu { border-color:var(--acento); background:#FDECEC; animation:treme .4s; }
+  .atq b { white-space:nowrap; } @keyframes treme { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  #blinda .blExp { left:840px; top:640px; width:664px; height:190px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 09" data-tema="papel">
@@ -291,15 +369,25 @@
     <p class="dica-b en" style="--d:400">💡 Leia <b>de baixo para cima</b>: a última linha diz o que aconteceu.</p>
   </section>
 
+  <section class="slide" id="detetive" data-nome="Detetive do erro">
+    <header class="cab"><span class="cod">// 07 · simulador</span><h2 class="tit enx">Detetive do traceback</h2></header>
+    <p class="guiaX en" style="--d:100">Leia a mensagem como um detetive e <b>clique na linha do código</b> que o Python está acusando.</p>
+    <div class="tabsX en" style="--d:150" id="dtTabs"></div>
+    <div class="escuro2 dtCod en" style="--d:200" id="dtCod"></div>
+    <div class="escuro2 dtTb enr" style="--d:200" id="dtTb"></div>
+    <div class="caixaX dtExp enr" style="--d:250" id="dtExp"></div>
+    <p class="placX en" style="--d:300" id="dtPlac"></p>
+  </section>
+
   <!-- 7 ZOO -->
   <section class="slide" id="zoo" data-nome="Erros comuns">
-    <header class="cab"><span class="cod">// 07 · os mais comuns</span><h2 class="tit enx">Os 5 erros que você mais vai ver</h2></header>
+    <header class="cab"><span class="cod">// 08 · os mais comuns</span><h2 class="tit enx">Os 5 erros que você mais vai ver</h2></header>
     <div class="zoo en" style="--d:150" id="zLista" data-sem-clique></div>
   </section>
 
   <!-- 8 QUIZ 1 -->
   <section class="slide quiz quizc" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 08 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 09 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">Que erro este código dá?</p>
 <pre class="code en" style="--d:250">notas = [<span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>]
@@ -321,7 +409,7 @@
 
   <!-- 10 FLUXO 1 -->
   <section class="slide" id="fluxo1" data-nome="O caminho do try">
-    <header class="cab"><span class="cod">// 10 · try / except</span><h2 class="tit enx">Siga o caminho do programa</h2></header>
+    <header class="cab"><span class="cod">// 11 · try / except</span><h2 class="tit enx">Siga o caminho do programa</h2></header>
 <pre class="code vivo en" style="--d:150" id="f1Cod"></pre>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">O que a pessoa digita?</p>
@@ -333,7 +421,7 @@
 
   <!-- 11 FLUXO 2 -->
   <section class="slide" id="fluxo2" data-nome="except, else, finally">
-    <header class="cab"><span class="cod">// 11 · o try completo</span><h2 class="tit enx">except, else e finally</h2></header>
+    <header class="cab"><span class="cod">// 12 · o try completo</span><h2 class="tit enx">except, else e finally</h2></header>
 <pre class="code vivo en" style="--d:150" id="f2Cod"></pre>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">Escolha a entrada:</p>
@@ -343,9 +431,20 @@
     </div>
   </section>
 
+  <section class="slide" id="qualex" data-nome="Qual except pega">
+    <header class="cab"><span class="cod">// 13 · simulador</span><h2 class="tit enx">Qual except pega?</h2></header>
+    <p class="guiaX en" style="--d:100">Para cada entrada, preveja qual bloco vai rodar. Se <b>nenhum except</b> combinar com o erro, o programa <b>quebra</b> mesmo com try!</p>
+    <div class="escuro2 qeCod en" style="--d:150" id="qeCod"></div>
+    <div class="qeEnt en" style="--d:200" id="qeEnt"></div>
+    <div class="qeOps en" style="--d:250" id="qeOps"></div>
+    <div class="escuro2 qeTela enr" style="--d:250" id="qeTela"></div>
+    <div class="caixaX qeExp enr" style="--d:300" id="qeExp"></div>
+    <p class="placX en" style="--d:350" id="qePlac"></p>
+  </section>
+
   <!-- 12 QUIZ 2 -->
   <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
-    <header class="cab"><span class="cod">// 12 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 14 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
 <pre class="code en" style="--d:250" id="q2Cod"></pre>
@@ -360,7 +459,7 @@
 
   <!-- 13 VALIDAR -->
   <section class="slide" id="validar" data-nome="Pergunte de novo">
-    <header class="cab"><span class="cod">// 13 · validar a entrada</span><h2 class="tit enx">Insista até dar certo</h2></header>
+    <header class="cab"><span class="cod">// 15 · validar a entrada</span><h2 class="tit enx">Insista até dar certo</h2></header>
 <pre class="code vivo en" style="--d:150" id="vCod"></pre>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">Tente digitar texto, número quebrado… e depois um inteiro.</p>
@@ -370,9 +469,19 @@
     <p class="dica-b en" style="--d:400">O <b>break</b> só é alcançado se o <b>int()</b> deu certo. Se der erro, pula para o except e o while pergunta de novo.</p>
   </section>
 
+  <section class="slide" id="caixa" data-nome="Caixa eletrônico">
+    <header class="cab"><span class="cod">// 16 · simulador</span><h2 class="tit enx">Caixa eletrônico: try, raise e finally</h2></header>
+    <p class="guiaX en" style="--d:100">Saldo: <b>R$ 500</b>. Digite um saque — tente <b>texto</b>, <b>negativo</b>, <b>mais que o saldo</b> e um <b>valor certo</b> — e acompanhe o caminho pelo código.</p>
+    <div class="cxIn en" style="--d:150" data-sem-clique><span class="lbX">saque:</span><input class="inX" id="cxV" value="abc"><button class="btn" id="cxVai">▶ Sacar</button><span class="chs" id="cxChips"></span></div>
+    <div class="escuro2 cxCod en" style="--d:200" id="cxCod"></div>
+    <div class="cxTela enr" style="--d:200"><div class="cxVisor" id="cxVisor">R$ 500,00</div><div class="cxNotas" id="cxNotas"></div></div>
+    <div class="escuro2 cxCon enr" style="--d:250" id="cxCon"></div>
+    <div class="caixaX cxExp enr" style="--d:300" id="cxExp"></div>
+  </section>
+
   <!-- 14 RAISE -->
   <section class="slide" id="raise" data-nome="raise">
-    <header class="cab"><span class="cod">// 14 · raise</span><h2 class="tit enx">Provocar um erro de propósito</h2></header>
+    <header class="cab"><span class="cod">// 17 · raise</span><h2 class="tit enx">Provocar um erro de propósito</h2></header>
 <pre class="code vivo en" style="--d:150" id="rCod"></pre>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">Saldo: <b>R$ 100</b>. Quanto quer sacar?</p>
@@ -382,21 +491,29 @@
     </div>
   </section>
 
+  <section class="slide" id="blinda" data-nome="Blinde a função">
+    <header class="cab"><span class="cod">// 18 · simulador</span><h2 class="tit enx">Blinde a função contra ataques</h2></header>
+    <p class="guiaX en" style="--d:100">A função <b>divide uma conta</b>. Ligue os <b>except</b> necessários e aperte <b>⚔ Atacar</b>: 6 entradas malucas vão tentar derrubá-la.</p>
+    <div class="escuro2 blCod en" style="--d:150" id="blCod"></div>
+    <div class="blTg en" style="--d:200" id="blTg"></div>
+    <div class="rowX blRow en" style="--d:250"><button class="btn" id="blAtk">⚔ Atacar</button></div>
+    <div class="blAtq enr" style="--d:200" id="blAtq"></div>
+    <div class="caixaX blExp enr" style="--d:250" id="blExp"></div>
+  </section>
+
   <!-- 15 BOAS PRÁTICAS -->
   <section class="slide" id="boas" data-nome="Boas práticas">
-    <header class="cab"><span class="cod">// 15 · boas práticas</span><h2 class="tit enx">Três regras de ouro</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><h3>Diga qual erro</h3><pre class="code mau">except:</pre><pre class="code bom" data-s="1">except ValueError:</pre><p data-s="1">O <b>except</b> sozinho esconde qualquer erro, até um nome digitado errado.</p></div>
-      <div class="card canto pop" style="--d:250"><h3>try pequeno</h3><pre class="code mau">try:
-    # 20 linhas…</pre><pre class="code bom" data-s="2">try:
-    n = int(texto)</pre><p data-s="2">Coloque no try só a linha que pode falhar.</p></div>
-      <div class="card canto pop" style="--d:400"><h3>Mensagem que ajuda</h3><pre class="code mau">print("Erro!")</pre><pre class="code bom" data-s="3">print("Digite só números")</pre><p data-s="3">Diga para a pessoa <b>o que fazer</b>.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 19 · boas práticas</span><h2 class="tit enx">Três regras de ouro: qual é melhor</h2></header>
+    <p class="guiaX en" style="--d:100">Duas versões do mesmo tratamento de erro. Escolha a <b>melhor</b> e veja o que acontece com cada uma quando algo dá errado.</p>
+    <div class="bgOps en" style="--d:150" id="bgOps"></div>
+    <div class="escuro2 bgTela enr" style="--d:200" id="bgTela"></div>
+    <div class="caixaX bgExp enr" style="--d:250" id="bgExp"></div>
+    <p class="placX en" style="--d:300" id="bgPlac"></p>
   </section>
 
   <!-- 16 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 16 · mão no teclado</span><h2 class="tit enx">Blinde a média</h2></header>
+    <header class="cab"><span class="cod">// 20 · mão no teclado</span><h2 class="tit enx">Blinde a média</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false"># Média blindada
@@ -428,7 +545,7 @@ except ValueError:
 
   <!-- 17 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 17 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 21 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">Qual except pega o erro de <code>int("dez")</code>?</p>
     <div class="ops en" style="--d:300">
@@ -442,7 +559,7 @@ except ValueError:
 
   <!-- 18 DESAFIO -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 18 · desafio</span><h2 class="tit enx">Desafio: calculadora blindada</h2></header>
+    <header class="cab"><span class="cod">// 22 · desafio</span><h2 class="tit enx">Desafio: calculadora blindada</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>No DEV CODE, crie uma célula de código. Na 1ª linha, o comentário: <b># Calculadora que não quebra</b></span></li>
       <li data-s="2"><b>2</b><span>Peça dois números com <b>float(input())</b> e mostre a divisão do primeiro pelo segundo.</span></li>
@@ -462,7 +579,7 @@ except ValueError:
 
   <!-- 19 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 19 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 23 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -473,7 +590,7 @@ except ValueError:
 
   <!-- 20 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 20 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
+    <header class="cab"><span class="cod">// 24 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p>Leia o erro <b>de baixo para cima</b>: tipo, descrição e a linha onde quebrou.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>try</b> tenta; <b>except Tipo</b> é o plano B; <b>else</b> roda se deu certo; <b>finally</b> roda sempre.</p></div>
@@ -788,6 +905,142 @@ print(f"Tentativas erradas: {tentativas_erradas}")`;
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== helpers novos
+  const slp = ms => new Promise(r => setTimeout(r, ms));
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const lnX = (L, cls = {}) => L.map((t, i) => `<span class="ln ${cls[i] || ""}">${escX(t) || " "}</span>`).join("");
+
+  // ===== Três regras de ouro: qual é melhor
+  const BG = [
+    { regra: "Diga qual erro", a: ["try:", '    idade = int(input("Idade: "))', "    print(idade + 1)", "except:", '    print("Digite um número!")'],
+      b: ["try:", '    idade = int(input("Idade: "))', "    print(idad + 1)", "except ValueError:", '    print("Digite um número!")'], r: 1,
+      telaA: 'Idade: 20\nDigite um número!     ← mentira!', telaB: "Idade: 20\nNameError: name 'idad' is not defined",
+      e: "Repare: as duas têm um erro de digitação (<b>idad</b>). O <b>except:</b> sozinho <b>esconde</b> o NameError e diz “digite um número” para quem digitou certo! Com <b>except ValueError</b>, o erro de digitação aparece e você conserta." },
+    { regra: "try pequeno", a: ["try:", '    nome = input("Nome: ")', '    idade = int(input("Idade: "))', '    print("Olá,", nome)', '    print("Ano que vem:", idade + 1)', "except ValueError:", '    print("Idade inválida")'],
+      b: ['nome = input("Nome: ")', "try:", '    idade = int(input("Idade: "))', "except ValueError:", '    print("Idade inválida")'], r: 1,
+      telaA: "(20 linhas dentro do try:\nqual delas falhou? 🤷)", telaB: "Nome: Ana\nIdade: vinte\nIdade inválida   ← só o int() é vigiado",
+      e: "Só uma linha pode dar ValueError: a do <b>int()</b>. Colocar tudo no try deixa difícil saber <b>quem</b> falhou. <b>try pequeno</b> = só a linha perigosa lá dentro." },
+    { regra: "Mensagem que ajuda", a: ["try:", '    n = int(input("Quantidade: "))', "except ValueError:", '    print("Erro!")'],
+      b: ["try:", '    n = int(input("Quantidade: "))', "except ValueError:", '    print("Use só números inteiros, ex.: 3")'], r: 1,
+      telaA: "Quantidade: 2.5\nErro!        ← e agora? 😕", telaB: "Quantidade: 2.5\nUse só números inteiros, ex.: 3",
+      e: "“Erro!” não ajuda ninguém. A mensagem boa diz <b>o que fazer</b> — com um exemplo, melhor ainda." }
+  ];
+  let bgI = 0, bgAc = 0, bgResp = false;
+  function bgMostra() { const B = BG[bgI]; bgResp = false;
+    $("#bgOps").innerHTML = [B.a, B.b].map((L, i) => `<button class="bgV" data-i="${i}"><small>Versão ${"AB"[i]} · regra ${bgI + 1}/3: ${B.regra}</small>${escX(L.join("\n"))}</button>`).join("");
+    $$("#bgOps .bgV").forEach(b => b.onclick = () => bgEsc(+b.dataset.i, b));
+    $("#bgTela").innerHTML = '<small># tela</small><span class="cin">escolha uma versão</span>';
+    $("#bgExp").className = "caixaX bgExp on"; $("#bgExp").innerHTML = `Regra ${bgI + 1}: <b>${B.regra}</b>. Qual versão segue essa regra? Leia com calma: as duas “funcionam”, mas uma ajuda muito mais.`; $("#bgPlac").textContent = `Acertos: ${bgAc}/3`; }
+  async function bgEsc(i, b) { if (bgResp) return; bgResp = true; const B = BG[bgI], ok = i === B.r; if (ok) bgAc++;
+    $$("#bgOps .bgV")[B.r].classList.add("certa"); if (!ok) b.classList.add("errada");
+    $("#bgTela").innerHTML = `<small># versão A</small><span class="r">${escX(B.telaA)}</span>\n<small># versão B</small><span class="g">${escX(B.telaB)}</span>`;
+    $("#bgExp").className = "caixaX bgExp on " + (ok ? "ok" : "erro"); $("#bgExp").innerHTML = (ok ? "✅ " : "❌ ") + B.e; $("#bgPlac").textContent = `Acertos: ${bgAc}/3`;
+    await slp(5500); if (bgI < 2) { bgI++; bgMostra(); } else { $("#bgExp").className = "caixaX bgExp on ok"; $("#bgExp").innerHTML = `🏁 ${bgAc}/3! As 3 regras: <b>diga qual erro</b> · <b>try pequeno</b> · <b>mensagem que ajuda</b>.`; if (bgAc === 3) confete($("#boas")); } }
+  Deck.on("boas", { entra() { bgI = 0; bgAc = 0; bgMostra(); } });
+
+  // ===== Detetive do traceback
+  const DT = [
+    { n: "caso 1", c: ['preco = input("Preço: ")', "qtd = 3", "total = preco * qtd", 'print("Total:", total + 10)'], r: 3,
+      tb: 'Preço: 5\nTraceback (most recent call last):\n  File "loja.py", line 4, in <module>\n    print("Total:", total + 10)\nTypeError: can only concatenate str (not "int") to str',
+      e: "Linha <b>4</b>. Mas a <b>causa</b> está na linha 1: o input devolve <b>texto</b>, então \"5\" * 3 vira \"555\" e \"555\" + 10 dá erro. Conserto: <code>float(input(...))</code>. O traceback mostra <b>onde quebrou</b>; às vezes a causa está antes!" },
+    { n: "caso 2", c: ["notas = [7, 8, 9]", "soma = 0", "for i in range(4):", "    soma = soma + notas[i]", "print(soma / 3)"], r: 3,
+      tb: 'Traceback (most recent call last):\n  File "media.py", line 4, in <module>\n    soma = soma + notas[i]\nIndexError: list index out of range',
+      e: "Linha <b>4</b>, <b>IndexError</b>: a lista tem 3 itens (0, 1, 2), mas o range(4) pede o [3]. Conserto: <code>range(len(notas))</code>." },
+    { n: "caso 3", c: ["def media(a, b):", "    return (a + b) / 2", "", "x = media(8)", "print(x)"], r: 3,
+      tb: "Traceback (most recent call last):\n  File \"prova.py\", line 4, in <module>\n    x = media(8)\nTypeError: media() missing 1 required\npositional argument: 'b'",
+      e: "Linha <b>4</b>, na <b>chamada</b>: a função pede 2 valores (a e b) e recebeu 1. A última linha diz até o nome do que faltou: <b>'b'</b>." },
+    { n: "caso 4", c: ["total = 100", "pessoas = int(input(\"Pessoas: \"))", "parte = total / pessoas", 'print("Cada um paga", parte)'], r: 2,
+      tb: 'Pessoas: 0\nTraceback (most recent call last):\n  File "conta.py", line 3, in <module>\n    parte = total / pessoas\nZeroDivisionError: division by zero',
+      e: "Linha <b>3</b>, <b>ZeroDivisionError</b>: alguém digitou 0 pessoas. O código está certo; a <b>entrada</b> é que foi ruim. É aqui que entra o <b>try/except</b>!" }
+  ];
+  let dtK = 0, dtResp = false; const dtAc = new Set();
+  $("#dtTabs").innerHTML = DT.map((D, k) => `<button class="tgX" data-k="${k}">${D.n}</button>`).join("");
+  $$("#dtTabs .tgX").forEach(b => b.onclick = () => dtMostra(+b.dataset.k));
+  function dtCodH(cls = {}) { return "<small># clique na linha acusada</small>" + DT[dtK].c.map((t, i) => `<span class="ln ${cls[i] || ""}" data-i="${i}"><i>${i + 1}</i>${escX(t) || " "}</span>`).join(""); }
+  function dtMostra(k) { dtK = k; dtResp = false; const D = DT[k]; $$("#dtTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", dtAc.has(i)); });
+    $("#dtCod").innerHTML = dtCodH(); dtLig();
+    $("#dtTb").innerHTML = "<small># a mensagem</small>" + escX(D.tb).replace(/(line \d+)/, '<b style="color:#ffb454">$1</b>').replace(/(\w+Error)(:.*)$/s, '<span class="r"><b>$1</b>$2</span>');
+    $("#dtExp").className = "caixaX dtExp on"; $("#dtExp").innerHTML = "Leia <b>de baixo para cima</b>: a última linha diz o <b>tipo</b> do erro; a linha com <b>line N</b> diz <b>onde</b>. Agora clique nessa linha do código."; $("#dtPlac").textContent = `Casos resolvidos: ${dtAc.size}/4`; }
+  function dtLig() { $$("#dtCod .ln").forEach(l => l.onclick = () => dtEsc(+l.dataset.i)); }
+  function dtEsc(i) { if (dtResp) return; const D = DT[dtK], ok = i === D.r; const cls = {}; cls[i] = ok ? "v" : "alvo";
+    $("#dtCod").innerHTML = dtCodH(cls); dtLig();
+    if (ok) { dtResp = true; dtAc.add(dtK); $$("#dtTabs .tgX")[dtK].classList.add("feito"); $("#dtExp").className = "caixaX dtExp on ok"; $("#dtExp").innerHTML = "🔎 <b>Achou!</b> " + D.e; $("#dtPlac").textContent = `Casos resolvidos: ${dtAc.size}/4`; if (dtAc.size === 4) confete($("#detetive")); }
+    else { $("#dtExp").className = "caixaX dtExp on erro"; $("#dtExp").innerHTML = `❌ Essa é a linha <b>${i + 1}</b>. Procure na mensagem o trecho <b style="color:#C26A00">line ?</b> — ele diz o número certo.`; } }
+  Deck.on("detetive", { entra() { dtMostra(0); } });
+
+  // ===== Qual except pega?
+  const QE_L = ["try:", '    a = int(input("A: "))', '    b = int(input("B: "))', "    print(a / b)", "except ValueError:", '    print("Só números!")', "except ZeroDivisionError:", '    print("Não divide por zero!")', 'print("Fim")'];
+  const QE = [
+    { a: "10", b: "2", r: 0, tela: "5.0\nFim", run: [1, 2, 3, 8], e: "Nada deu errado: o try roda inteiro, <b>nenhum except</b> roda, e o programa segue para o print(\"Fim\")." },
+    { a: "dez", b: "2", r: 1, tela: "Só números!\nFim", run: [1, 4, 5, 8], e: "<code>int(\"dez\")</code> dá <b>ValueError</b> já na linha 2. O resto do try é <b>pulado</b> (nem pergunta o B!) e o Python procura um except com esse nome." },
+    { a: "10", b: "0", r: 2, tela: "Não divide por zero!\nFim", run: [1, 2, 3, 6, 7, 8], e: "A e B viram int sem problema. O erro só acontece na divisão: <b>ZeroDivisionError</b>. O primeiro except (ValueError) <b>não combina</b>, então o Python desce para o próximo." },
+    { a: "7", b: "2.5", r: 1, tela: "Só números!\nFim", run: [1, 2, 4, 5, 8], e: "Pegadinha! <code>int(\"2.5\")</code> também dá <b>ValueError</b>: int() não aceita texto com ponto. O A passou, o B quebrou." },
+    { a: "8", b: "", r: 1, tela: "Só números!\nFim", run: [1, 2, 4, 5, 8], e: "Apertou Enter sem digitar: <code>int(\"\")</code> → <b>ValueError</b>. Texto vazio não é número." }
+  ];
+  const QE_O = ["nenhum except (tudo certo)", "except ValueError", "except ZeroDivisionError", "nenhum: o programa quebra"];
+  let qeI = 0, qeAc = 0, qeResp = false;
+  function qeMostra() { const Q = QE[qeI]; qeResp = false; $("#qeCod").innerHTML = "<small># divisao.py</small>" + lnX(QE_L);
+    $("#qeEnt").innerHTML = `${qeI + 1}/${QE.length} · A = <b style="color:#C26A00;margin:0 8px">${Q.a === "" ? "(vazio)" : '"' + Q.a + '"'}</b> B = <b style="color:#C26A00;margin-left:8px">${Q.b === "" ? "(vazio)" : '"' + Q.b + '"'}</b>`;
+    $("#qeOps").innerHTML = QE_O.map((t, i) => `<button class="opX" data-i="${i}">${t}</button>`).join(""); $$("#qeOps .opX").forEach(b => b.onclick = () => qeEsc(+b.dataset.i, b));
+    $("#qeTela").innerHTML = '<small># tela</small><span class="cin">?</span>'; $("#qeExp").className = "caixaX qeExp on"; $("#qeExp").innerHTML = "Lembre: o input devolve <b>texto</b>, e o <b>int()</b> tenta converter. Onde pode falhar? Na conversão ou na divisão?"; $("#qePlac").textContent = `Acertos: ${qeAc}/${QE.length}`; }
+  async function qeEsc(i, b) { if (qeResp) return; qeResp = true; const Q = QE[qeI], ok = i === Q.r; if (ok) qeAc++;
+    $$("#qeOps .opX")[Q.r].classList.add("certa"); if (!ok) b.classList.add("errada");
+    const cls = {}; QE_L.forEach((_, k) => { if (k && !Q.run.includes(k)) cls[k] = "pula"; }); Q.run.forEach(k => cls[k] = "v");
+    $("#qeCod").innerHTML = "<small># divisao.py</small>" + lnX(QE_L, cls);
+    const pre = (Q.a === "dez" ? "" : "") ; $("#qeTela").innerHTML = `<small># tela</small><span class="g">${escX(Q.tela)}</span>`;
+    $("#qeExp").className = "caixaX qeExp on " + (ok ? "ok" : "erro"); $("#qeExp").innerHTML = (ok ? "✅ " : "❌ ") + Q.e + "<br><small>Verde = rodou · riscado = pulado.</small>"; $("#qePlac").textContent = `Acertos: ${qeAc}/${QE.length}`;
+    await slp(5000); if (qeI < QE.length - 1) { qeI++; qeMostra(); } else { $("#qeExp").className = "caixaX qeExp on ok"; $("#qeExp").innerHTML = `🏁 ${qeAc}/${QE.length}! Quando dá erro, o resto do try é <b>pulado</b> e o Python procura o <b>primeiro except com o nome do erro</b>. Se nenhum combinar, o programa quebra.`; if (qeAc === QE.length) confete($("#qualex")); } }
+  Deck.on("qualex", { entra() { qeI = 0; qeAc = 0; qeMostra(); } });
+
+  // ===== Caixa eletrônico
+  const CX_L = ["saldo = 500", "try:", '    valor = float(input("Saque: "))', "    if valor <= 0:", '        raise ValueError("valor precisa ser positivo")', "    if valor > saldo:", '        raise ValueError("saldo insuficiente")', "    saldo = saldo - valor", '    print("Retire seu dinheiro!")', "except ValueError as erro:", '    print("Não deu:", erro)', "finally:", '    print("Saldo:", saldo)'];
+  let cxId = 0;
+  $("#cxChips").innerHTML = ["abc", "-50", "800", "120"].map(v => `<button>${v}</button>`).join("");
+  $$("#cxChips button").forEach(b => b.onclick = () => { $("#cxV").value = b.textContent; cxRoda(); });
+  $("#cxV").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") cxRoda(); });
+  $("#cxVai").onclick = () => cxRoda();
+  const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
+  function cxCod(cls) { $("#cxCod").innerHTML = "<small># caixa.py — saldo começa em 500</small>" + lnX(CX_L, cls); }
+  async function cxRoda() { const id = ++cxId, txt = $("#cxV").value.trim(), cls = {}, E = $("#cxExp"); let saldo = 500, tela = "Saque: " + txt + "\n", msgE = "";
+    const passa = async (k, c = "v", ms = 700) => { if (id !== cxId) throw 0; cls[k] = c; cxCod(cls); await slp(ms); };
+    $("#cxNotas").innerHTML = ""; $("#cxVisor").className = "cxVisor"; $("#cxVisor").textContent = "processando…"; $("#cxCon").innerHTML = "<small># tela</small>"; E.className = "caixaX cxExp on"; E.innerHTML = "Acompanhe as linhas acendendo…";
+    try {
+      await passa(0); await passa(1); await passa(2);
+      const v = Number(txt.replace(",", "."));
+      if (txt === "" || isNaN(v)) { msgE = `could not convert string to float: '${txt}'`; for (let k = 3; k <= 8; k++) cls[k] = "pula"; E.innerHTML = `<code>float("${escX(txt)}")</code> falhou: <b>ValueError</b> criado <b>pelo próprio Python</b>. O resto do try é pulado.`; }
+      else { await passa(3); if (v <= 0) { await passa(4, "alvo", 900); msgE = "valor precisa ser positivo"; for (let k = 5; k <= 8; k++) cls[k] = "pula"; E.innerHTML = `${v} &lt;= 0 é True → o <b>raise</b> cria um ValueError <b>de propósito</b>, com uma mensagem nossa. Para o Python, saque negativo não é erro… mas para o banco é!`; }
+        else { cls[4] = "pula"; await passa(5); if (v > saldo) { await passa(6, "alvo", 900); msgE = "saldo insuficiente"; cls[7] = cls[8] = "pula"; E.innerHTML = `${v} &gt; 500 é True → <b>raise ValueError("saldo insuficiente")</b>. O saldo <b>não foi mexido</b>: a linha do desconto foi pulada.`; }
+          else { cls[6] = "pula"; await passa(7); saldo -= v; await passa(8); tela += "Retire seu dinheiro!\n"; cls[9] = cls[10] = "pula";
+            let r = v; for (const n of [100, 50, 20, 10, 5, 2]) while (r >= n && $("#cxNotas").children.length < 12) { r -= n; $("#cxNotas").insertAdjacentHTML("beforeend", `<span>R$ ${n}</span>`); await slp(120); }
+            E.innerHTML = `Passou nas duas verificações: o saldo cai para <b>${brl(saldo)}</b>. Nenhum erro → os <b>except</b> são pulados.`; } } }
+      if (msgE) { await passa(9); await passa(10); tela += "Não deu: " + msgE + "\n"; $("#cxVisor").className = "cxVisor erro"; $("#cxVisor").textContent = "⚠ " + msgE; E.innerHTML += `<br>O <b>except ValueError as erro</b> pega e guarda a mensagem em <b>erro</b> para mostrar.`; }
+      else $("#cxVisor").textContent = brl(saldo);
+      await passa(11); await passa(12); tela += "Saldo: " + saldo; E.className = "caixaX cxExp on " + (msgE ? "erro" : "ok"); E.innerHTML += "<br>🔁 O <b>finally</b> roda <b>sempre</b>, com ou sem erro: o recibo do saldo sempre sai.";
+      $("#cxCon").innerHTML = "<small># tela</small>" + `<span class="g">${escX(tela)}</span>`;
+    } catch (e) { if (e !== 0) throw e; } }
+  Deck.on("caixa", { entra() { cxId++; cxCod({}); $("#cxVisor").className = "cxVisor"; $("#cxVisor").textContent = "R$ 500,00"; $("#cxNotas").innerHTML = ""; $("#cxCon").innerHTML = "<small># tela</small>"; $("#cxExp").className = "caixaX cxExp on"; $("#cxExp").innerHTML = "Comece com <b>abc</b> e aperte <b>▶ Sacar</b>. Depois teste os outros botões."; } });
+
+  // ===== Blinde a função
+  const BL_EX = [["ValueError", "texto que não vira número"], ["ZeroDivisionError", "divisão por zero"], ["NameError", "nome que não existe"]];
+  const BL_ATQ = [["100", "4"], ["cem", "4"], ["100", "0"], ["100", "quatro"], ["", "2"], ["90", "3"]];
+  let blOn = [false, false, false];
+  function blCod() { const L = ["def dividir(conta, pessoas):", "    try:", "        parte = float(conta) / int(pessoas)", '        return parte']; const cls = {};
+    BL_EX.forEach(([n], i) => { L.push(`    except ${n}:`, `        return "${["Use só números", "Ninguém para dividir!", "?"][i]}"`); if (!blOn[i]) cls[L.length - 2] = cls[L.length - 1] = "off"; });
+    $("#blCod").innerHTML = "<small># racha.py — except apagados estão desligados</small>" + lnX(L, cls); }
+  function blTg() { $("#blTg").innerHTML = BL_EX.map(([n], i) => `<button class="${blOn[i] ? "on" : ""}" data-i="${i}">${blOn[i] ? "✔" : "+"} except ${n}</button>`).join("");
+    $$("#blTg button").forEach(b => b.onclick = () => { blOn[+b.dataset.i] = !blOn[+b.dataset.i]; blTg(); blCod(); }); }
+  function blRes(c, p) { const nc = Number(c), np = Number(p); if (c === "" || isNaN(nc) || p === "" || !/^-?\d+$/.test(p)) return [0, "ValueError"]; if (np === 0) return [1, "ZeroDivisionError"]; return [-1, String(Math.round(nc / np * 100) / 100)]; }
+  function blAtqH() { $("#blAtq").innerHTML = BL_ATQ.map(([c, p]) => `<div class="atq">dividir("${c}", "${p}")<b>…</b></div>`).join(""); }
+  $("#blAtk").onclick = async () => { blAtqH(); const D = $$("#blAtq .atq"); let mortos = 0, desn = false;
+    for (let i = 0; i < BL_ATQ.length; i++) { const [c, p] = BL_ATQ[i], [k, r] = blRes(c, p); await slp(450);
+      if (k < 0) { D[i].className = "atq ok"; D[i].querySelector("b").textContent = "✔ " + r; }
+      else if (blOn[k]) { D[i].className = "atq ok"; D[i].querySelector("b").textContent = "🛡 " + ["Use só números", "Ninguém para dividir!"][k]; }
+      else { mortos++; D[i].className = "atq morreu"; D[i].querySelector("b").textContent = "💥 " + r; } }
+    if (blOn[2]) desn = true; const E = $("#blExp");
+    if (!mortos) { E.className = "caixaX blExp on ok"; E.innerHTML = "🏆 <b>Nenhum ataque derrubou!</b> " + (desn ? "Mas o <b>except NameError</b> era <b>desnecessário</b>: nenhuma entrada causa esse erro. Ele só esconderia um nome digitado errado no código — desligue!" : "E você ligou só o necessário: <b>ValueError</b> (texto) e <b>ZeroDivisionError</b> (0 pessoas). Perfeito!"); if (!desn) confete($("#blinda")); }
+    else { E.className = "caixaX blExp on erro"; E.innerHTML = `💥 <b>${mortos} ataque${mortos > 1 ? "s derrubaram" : " derrubou"}</b> o programa. Olhe o nome do erro em vermelho: qual except falta ligar?` + (blOn[2] ? "<br><small>O NameError não ajuda aqui: nenhuma entrada causa esse erro.</small>" : ""); } };
+  Deck.on("blinda", { entra() { blOn = [false, false, false]; blTg(); blCod(); blAtqH(); $("#blExp").className = "caixaX blExp on"; $("#blExp").innerHTML = "Pense: que entradas uma pessoa poderia digitar para quebrar a conta? Ligue os except e ataque. (Dica: sem nenhum ligado, ataque uma vez para ver o estrago.)"; } });
 })();
 </script>
 </body>
