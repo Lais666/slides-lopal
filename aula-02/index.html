@@ -80,6 +80,68 @@
   .def .foto { left:880px; top:290px; width:624px; height:540px; }
 
   /* PRINCÍPIOS */
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:20px 26px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:8px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:16px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateX(5px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .opX:disabled { opacity:.45; pointer-events:none; }
+  .btnX { position:absolute; }
+  .rowX { display:flex; gap:12px; }
+  .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  /* laboratório sintaxe × semântica */
+  #principios .labCod { left:96px; top:356px; width:760px; height:150px; font-size:28px; }
+  #principios .labOps { left:96px; top:524px; width:760px; display:flex; flex-direction:column; gap:10px; }
+  #principios .labCon { left:900px; top:356px; width:604px; height:200px; font-size:20px; white-space:pre-wrap; border-left-color:var(--frio); }
+  #principios .labExp { left:900px; top:574px; width:604px; height:230px; }
+  #principios .placX { left:96px; top:740px; }
+  /* elevador de níveis */
+  #niveis .nvs { left:96px; top:316px; width:400px; display:flex; flex-direction:column; gap:10px; }
+  .nv { all:unset; cursor:pointer; background:var(--branco); border:3px solid var(--linha); padding:12px 18px; transition:.3s var(--ease); }
+  .nv b { display:block; font:700 13px/1 var(--mono); letter-spacing:.2em; color:var(--acento); }
+  .nv span { font:400 32px/1.1 var(--tit); text-transform:uppercase; }
+  .nv:hover { border-color:var(--tinta); } .nv.on { border-color:var(--tinta); background:#FFF3C4; transform:translateX(10px); }
+  #niveis .nvCod { left:560px; top:316px; width:944px; height:200px; font-size:26px; }
+  #niveis .medidor { left:560px; top:520px; width:944px; display:grid; grid-template-columns:auto 1fr auto; gap:10px 16px; align-items:center; font:600 18px/1 var(--txt); }
+  #niveis .medidor .bar { height:16px; background:#e2e2da; } #niveis .medidor .bar i { display:block; height:100%; transition:width .6s var(--ease); }
+  #niveis .nvExp { left:560px; top:610px; width:944px; height:150px; }
+  #niveis .rowX { left:96px; top:780px; }
+  /* corrida */
+  #compara .crCod { left:96px; top:316px; width:470px; height:250px; font-size:20px; }
+  .pista { width:884px; height:190px; background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; }
+  .pista h4 { margin:0; font:400 32px/1 var(--tit); text-transform:uppercase; } .pista h4 em { font:500 17px/1 var(--txt); color:var(--tinta2); font-style:normal; text-transform:none; margin-left:10px; }
+  .pista .bar { height:14px; background:#e2e2da; margin:12px 0 8px; } .pista .bar i { display:block; height:100%; width:0; background:var(--ambar); }
+  .pista .fase { font:600 17px/1.3 var(--mono); color:var(--tinta2); min-height:22px; }
+  .pista .saida { font:500 17px/1.3 var(--mono); color:var(--ok); white-space:nowrap; overflow:hidden; height:24px; margin-top:6px; }
+  .pista .tempo { float:right; font:700 26px/1 var(--mono); color:var(--tinta); }
+  #compara #pC { left:620px; top:316px; } #compara #pI { left:620px; top:520px; } #compara #pI .bar i { background:var(--frio); }
+  #compara .rowX { left:96px; top:590px; flex-direction:column; width:470px; }
+  #compara .crExp { left:96px; top:728px; width:1408px; height:118px; }
+  /* python por dentro */
+  #cpython .et { transition:.35s var(--ease); opacity:.45; } #cpython .et.on { opacity:1; background:#FFF3C4; transform:translateY(-8px); } #cpython .et.feito { opacity:1; }
+  #cpython .cpArt { left:96px; top:560px; width:820px; height:196px; font-size:22px; }
+  #cpython .cpExp { left:950px; top:560px; width:554px; height:196px; }
+  #cpython .rowX { left:96px; top:772px; }
+  /* socorro DEV CODE */
+  #erros .cel { left:96px; top:316px; width:820px; height:170px; font-size:26px; }
+  #erros .rowX { left:96px; top:490px; }
+  #erros .pergX { left:96px; top:566px; width:820px; height:270px; }
+  #erros .pergX .opX { display:block; margin-top:8px; font-size:19px; padding:10px 16px; }
+  #erros .toast { left:440px; top:332px; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:12px 18px; opacity:0; transition:.3s; }
+  #erros .toast.on { opacity:1; }
+  #erros .erExp { left:960px; top:316px; width:544px; height:520px; font-size:19px; }
+  #erros .erExp hr { border:0; border-top:2px dashed var(--linha); margin:10px 0; }
   #principios .grade2 { left:96px; top:290px; width:1408px; }
   #principios .card { background:var(--branco); }
   #principios .card h3 { font:400 54px/1 var(--tit); text-transform:uppercase; margin:0; }
@@ -349,26 +411,34 @@
 
   <!-- 6 PRINCÍPIOS -->
   <section class="slide" id="principios" data-nome="Sintaxe e semântica">
-    <header class="cab"><span class="cod">// 06 · princípios</span><h2 class="tit enx">Sintaxe × semântica</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>Sintaxe</h3><p>A <b>gramática</b>: como escrever. Errou a forma, o programa nem roda.</p>
-<pre class="code"><span class="f">print</span>(<span class="s">"Olá"</span>   <span class="c"># falta o )</span>
-<span class="c">SyntaxError: '(' was never closed</span></pre></div>
-      <div class="card canto pop" style="--d:250"><h3>Semântica</h3><p>O <b>significado</b>: o que faz. Roda, mas faz a coisa errada.</p>
-<pre class="code">media = <span class="n">8</span> + <span class="n">6</span> / <span class="n">2</span>  <span class="c"># dá 11!</span>
-<span class="c"># certo: (8 + 6) / 2 = 7</span></pre></div>
+    <header class="cab"><span class="cod">// 06 · princípios</span><h2 class="tit enx">Laboratório: sintaxe × semântica</h2></header>
+    <p class="guiaX en" style="--d:100"><b>Sintaxe</b> = a forma (gramática). <b>Semântica</b> = o significado (o que faz). Classifique cada código e veja o que o Python responde.</p>
+    <div class="tabsX en" style="--d:150" id="labTabs"></div>
+    <div class="escuro2 labCod en" style="--d:200" id="labCod"></div>
+    <div class="labOps en" style="--d:250" id="labOps">
+      <button class="opX" data-v="sin">🧱 Erro de <b>sintaxe</b> — a forma está errada, nem roda</button>
+      <button class="opX" data-v="sem">🧠 Erro de <b>semântica</b> — roda, mas faz a coisa errada</button>
+      <button class="opX" data-v="ok">✅ Está <b>certo</b> — roda e faz o que deveria</button>
     </div>
+    <div class="escuro2 labCon enr" style="--d:300" id="labCon"></div>
+    <div class="caixaX labExp enr" style="--d:350" id="labExp"></div>
+    <p class="placX en" style="--d:400" id="labPlac"></p>
   </section>
 
   <!-- 7 NÍVEIS -->
   <section class="slide" id="niveis" data-nome="Níveis de linguagem">
-    <header class="cab"><span class="cod">// 07 · características</span><h2 class="tit enx">Baixo nível → alto nível</h2></header>
-    <div class="rot" style="left:96px;top:290px;color:var(--frio)">▲ MAIS PERTO DO HUMANO</div>
-    <div class="rot" style="left:96px;top:830px;color:var(--acento)">▼ MAIS PERTO DA MÁQUINA</div>
-    <div class="degrau" data-s="1" style="left:96px;top:600px"><b>NÍVEL 0</b><h3>Máquina</h3><code>10110000 01100001</code></div>
-    <div class="degrau" data-s="2" style="left:460px;top:510px"><b>NÍVEL 1</b><h3>Assembly</h3><code>mov al, 61h</code></div>
-    <div class="degrau" data-s="3" style="left:824px;top:420px"><b>NÍVEL 2</b><h3>C</h3><code>printf("Olá");</code></div>
-    <div class="degrau" data-s="4" style="left:1174px;top:330px;border-color:var(--frio)"><b style="color:var(--frio)">NÍVEL 3</b><h3>Python</h3><code>print("Olá")</code></div>
+    <header class="cab"><span class="cod">// 07 · características</span><h2 class="tit enx">O elevador das linguagens</h2></header>
+    <p class="guiaX en" style="--d:100">A mesma tarefa — <b>somar 2 + 3 e guardar o total</b> — em 4 níveis. Clique num andar ou aperte <b>⬇ Traduzir</b> para descer até a máquina.</p>
+    <div class="nvs en" style="--d:150" id="nvs">
+      <button class="nv" data-n="3"><b>NÍVEL 3 · ALTO</b><span>Python</span></button>
+      <button class="nv" data-n="2"><b>NÍVEL 2</b><span>C</span></button>
+      <button class="nv" data-n="1"><b>NÍVEL 1</b><span>Assembly</span></button>
+      <button class="nv" data-n="0"><b>NÍVEL 0 · BAIXO</b><span>Máquina</span></button>
+    </div>
+    <div class="escuro2 nvCod enr" style="--d:200" id="nvCod"></div>
+    <div class="medidor enr" style="--d:250"><span>👀 Fácil de ler</span><div class="bar"><i id="nvH" style="background:var(--frio)"></i></div><b id="nvHt"></b><span>⚙️ Perto do processador</span><div class="bar"><i id="nvM" style="background:var(--acento)"></i></div><b id="nvMt"></b></div>
+    <div class="caixaX nvExp enr" style="--d:300" id="nvExp"></div>
+    <div class="rowX en" style="--d:350"><button class="btn" id="nvDesce">⬇ Traduzir até a máquina</button></div>
   </section>
 
   <!-- 8 HISTÓRIA -->
@@ -405,11 +475,17 @@
 
   <!-- 11 COMPARA -->
   <section class="slide" id="compara" data-nome="Compilador x interpretador">
-    <header class="cab"><span class="cod">// 11 · tipos</span><h2 class="tit enx">Compilada × interpretada</h2></header>
-    <div class="grade2">
-      <div class="card canto pop" style="--d:100"><img src="img/compilador.jpg" alt="" onerror="this.remove()"><h3>Compilada · tradutora de livro</h3><p>Traduz o programa <b>inteiro antes</b>, gera um executável (.exe). Rápido de rodar. Ex.: C, C++, Go, Rust.</p></div>
-      <div class="card canto pop" style="--d:250"><img src="img/interpretador.jpg" alt="" onerror="this.remove()"><h3>Interpretada · intérprete ao vivo</h3><p>Traduz e executa <b>linha por linha</b>, na hora. Fácil de testar. Ex.: Python, JavaScript, PHP.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 11 · tipos</span><h2 class="tit enx">Corrida: compilada × interpretada</h2></header>
+    <p class="guiaX en" style="--d:100">Os dois tradutores vão rodar o <b>mesmo programa</b>. Quem mostra o resultado primeiro? Aperte <b>1ª execução</b> e depois <b>2ª execução</b>.</p>
+    <div class="escuro2 crCod en" style="--d:200"><small># programa.py — 5 linhas</small>print("Bem-vindo!")
+nome = "Ana"
+print("Oi,", nome)
+total = 2 + 3
+print("Total:", total)</div>
+    <div class="pista enr" style="--d:250" id="pC"><span class="tempo">0,0 s</span><h4>Compilador<em>📚 tradutora de livro: traduz tudo antes</em></h4><div class="bar"><i></i></div><div class="fase"></div><div class="saida"></div></div>
+    <div class="pista enr" style="--d:300" id="pI"><span class="tempo">0,0 s</span><h4>Interpretador<em>🎤 intérprete ao vivo: linha por linha</em></h4><div class="bar"><i></i></div><div class="fase"></div><div class="saida"></div></div>
+    <div class="rowX en" style="--d:350"><button class="btn" id="cr1">▶ 1ª execução</button><button class="btn sec" id="cr2">▶ 2ª execução (de novo)</button></div>
+    <div class="caixaX crExp en" style="--d:400" id="crExp"></div>
   </section>
 
   <!-- 12 SIMULADOR -->
@@ -424,15 +500,18 @@
 
   <!-- 13 CPYTHON -->
   <section class="slide" id="cpython" data-nome="Python por dentro">
-    <header class="cab"><span class="cod">// 13 · por dentro</span><h2 class="tit enx">E o Python, como faz?</h2></header>
-    <div class="etapas">
-      <div class="et pop" style="--d:100"><b>Seu código</b><span>o que você escreve</span><code>ola.py</code></div>
-      <div class="sx en" style="--d:250">→</div>
-      <div class="et pop" style="--d:400"><b>Bytecode</b><span>compila para um código intermediário</span><code>ola.pyc</code></div>
-      <div class="sx en" style="--d:550">→</div>
-      <div class="et pop" style="--d:700"><b>Máquina virtual</b><span>a PVM interpreta e executa</span><code>python.exe</code></div>
+    <header class="cab"><span class="cod">// 13 · por dentro</span><h2 class="tit enx">E o Python, como faz? Siga o código</h2></header>
+    <p class="guiaX en" style="--d:100">Aperte <b>⏭ Próxima etapa</b> e acompanhe o <code>print("Olá")</code> por dentro do Python, uma etapa de cada vez.</p>
+    <div class="etapas en" style="--d:150">
+      <div class="et" data-e="0"><b>Seu código</b><span>o que você escreve</span><code>ola.py</code></div>
+      <div class="sx">→</div>
+      <div class="et" data-e="1"><b>Bytecode</b><span>compila para um código intermediário</span><code>ola.pyc</code></div>
+      <div class="sx">→</div>
+      <div class="et" data-e="2"><b>Máquina virtual</b><span>a PVM interpreta e executa</span><code>python.exe</code></div>
     </div>
-    <p class="nota" data-s="1">Por isso dizemos que Python é <b>interpretado</b>: você roda o arquivo direto, sem gerar um .exe. Por dentro, ele compila para bytecode automaticamente.</p>
+    <div class="escuro2 cpArt en" style="--d:250" id="cpArt"></div>
+    <div class="caixaX cpExp enr" style="--d:300" id="cpExp"></div>
+    <div class="rowX en" style="--d:350"><button class="btn" id="cpVai">⏭ Próxima etapa</button><button class="btn sec" id="cpZera">↺ Recomeçar</button></div>
   </section>
 
   <!-- 14 CLASSIFICA (QUIZ 2) -->
@@ -562,12 +641,13 @@ print("Bem-vindo à aula 02!")</textarea></div>
 
   <!-- 22 ERROS -->
   <section class="slide" id="erros" data-nome="Deu ruim?">
-    <header class="cab"><span class="cod">// 22 · socorro</span><h2 class="tit enx">Deu ruim? Calma.</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><pre class="code">Colar está bloqueado</pre><h3>Tentou colar</h3><p>No DEV CODE se digita. É assim que o código entra na sua cabeça.</p></div>
-      <div class="card canto pop" style="--d:250"><pre class="code">Resposta errada · aguarde 10 s</pre><h3>Errou a pergunta</h3><p>Leia a linha destacada, espere o tempo e responda a nova pergunta.</p></div>
-      <div class="card canto pop" style="--d:400"><pre class="code">Responda para executar</pre><h3>Pediu de novo?</h3><p>Você mudou o código. A aprovação vale só para aquela versão.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 22 · socorro</span><h2 class="tit enx">Deu ruim? Simule e aprenda</h2></header>
+    <p class="guiaX en" style="--d:100">Esta é uma célula do DEV CODE. Teste os botões e veja <b>o que acontece</b> e <b>o que fazer</b> em cada situação.</p>
+    <div class="escuro2 cel en" style="--d:150" id="erCel"></div>
+    <div class="toast" id="erToast">📋 Colar está bloqueado</div>
+    <div class="rowX en" style="--d:200"><button class="btn sec" id="erCola">📋 Tentar colar (Ctrl+V)</button><button class="btn" id="erRoda">▶ Rodar</button><button class="btn sec" id="erMuda">✏️ Mudar o código</button></div>
+    <div class="caixaX pergX en" style="--d:250" id="erPerg"></div>
+    <div class="caixaX erExp enr" style="--d:300" id="erExp"></div>
   </section>
 
   <!-- 23 QUIZ 3 -->
@@ -702,6 +782,131 @@ print("Bem-vindo à aula 02!")</textarea></div>
   }
   $$("#linguas .aba").forEach(a => a.addEventListener("click", () => mostraLing(a.dataset.l)));
   Deck.on("linguas", { entra() { mostraLing("bin"); } });
+
+
+  // ===== Laboratório sintaxe × semântica
+  const LAB = [
+    { c: 'print("Olá"', r: "sin", out: '<span class="r">  File "celula", line 1\n    print("Olá"\n         ^\nSyntaxError: \'(\' was never closed</span>', e: "Faltou <b>fechar o parêntese</b>. A forma está errada, então o Python <b>nem começa</b> a rodar." },
+    { c: 'media = 8 + 6 / 2\nprint(media)', r: "sem", out: '<span class="g">11.0</span>', e: "Rodou sem erro… mas a média de 8 e 6 é <b>7</b>! A divisão acontece antes da soma. Certo: <code>(8 + 6) / 2</code>. A forma estava certa; o <b>significado</b>, errado." },
+    { c: 'print("Bom dia!")', r: "ok", out: '<span class="g">Bom dia!</span>', e: "Tudo certo: parênteses e aspas fechados, e faz exatamente o que queríamos." },
+    { c: 'print "Oi"', r: "sin", out: '<span class="r">SyntaxError: Missing parentheses\nin call to \'print\'</span>', e: "No Python 3, o <code>print</code> <b>precisa de parênteses</b>. É regra de escrita: sintaxe." },
+    { c: 'area = 5 + 3\nprint("Área 5x3:", area)', r: "sem", out: '<span class="g">Área 5x3: 8</span>', e: "Rodou, mas a área de um retângulo 5 × 3 é <b>15</b>. Usou <code>+</code> no lugar de <code>*</code>. O computador não sabe o que você <b>quis</b> dizer." },
+    { c: 'print("Tchau\')', r: "sin", out: '<span class="r">SyntaxError: unterminated\nstring literal</span>', e: "Abriu o texto com <b>aspas duplas</b> e fechou com <b>simples</b>. Para o Python o texto nunca terminou." },
+    { c: 'idade = 2026 - 2008\nprint("Idade:", idade)', r: "ok", out: '<span class="g">Idade: 18</span>', e: "Certo! A conta faz sentido e a escrita segue as regras." }
+  ];
+  const labAc = new Set(); let labK = 0, labResp = false;
+  $("#labTabs").innerHTML = LAB.map((_, k) => `<button class="tgX" data-k="${k}">${k + 1}</button>`).join("");
+  $$("#labTabs .tgX").forEach(b => b.onclick = () => labMostra(+b.dataset.k));
+  function labMostra(k) {
+    labK = k; labResp = false; $$("#labTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", labAc.has(i)); });
+    $("#labCod").innerHTML = `<small># código ${k + 1} de ${LAB.length}</small>` + LAB[k].c.replace(/</g, "&lt;");
+    $$("#labOps .opX").forEach(b => b.classList.remove("certa", "errada"));
+    $("#labCon").innerHTML = '<small># saída do Python</small><span style="color:#6B6F76">(classifique para rodar)</span>';
+    $("#labExp").className = "caixaX labExp on"; $("#labExp").innerHTML = "🤔 Leia com calma. Pergunte: <b>está escrito do jeito certo?</b> E se rodar, <b>faz o que deveria?</b>";
+    $("#labPlac").textContent = `Acertos: ${labAc.size}/${LAB.length}`;
+  }
+  $$("#labOps .opX").forEach(b => b.onclick = async () => {
+    if (labResp) return; labResp = true; const L = LAB[labK], ok = b.dataset.v === L.r;
+    $("#labCon").innerHTML = '<small># saída do Python</small>▶ rodando…'; await sleep(700);
+    $("#labCon").innerHTML = '<small># saída do Python</small>' + L.out;
+    $(`#labOps .opX[data-v="${L.r}"]`).classList.add("certa"); if (!ok) b.classList.add("errada");
+    const nome = { sin: "erro de sintaxe", sem: "erro de semântica", ok: "código certo" }[L.r];
+    $("#labExp").className = "caixaX labExp on " + (ok ? "ok" : "erro");
+    $("#labExp").innerHTML = (ok ? "✅ <b>Isso!</b> " : `❌ Era <b>${nome}</b>. `) + L.e + (labK < LAB.length - 1 ? "<br><small>Clique no próximo número lá em cima.</small>" : "");
+    if (ok) { labAc.add(labK); $$("#labTabs .tgX")[labK].classList.add("feito"); }
+    $("#labPlac").textContent = `Acertos: ${labAc.size}/${LAB.length}`; if (labAc.size === LAB.length) confete($("#principios"));
+  });
+  Deck.on("principios", { entra() { labMostra(0); } });
+
+  // ===== Elevador de níveis
+  const NV = {
+    3: ["total = 2 + 3", 95, 10, "<b>Python</b> parece inglês: <b>uma linha</b> faz a conta. Fácil para nós… mas o processador <b>não entende</b> isso direto. Alguém precisa traduzir."],
+    2: ["int total = 2 + 3;", 70, 40, "<b>C</b>: ainda dá para ler, mas pede mais detalhes — o tipo (<code>int</code>) e o <code>;</code> no fim. Usado em sistemas como Linux e Windows."],
+    1: ["mov eax, 2      ; coloca 2\nadd eax, 3      ; soma 3\nmov [total], eax ; guarda", 30, 80, "<b>Assembly</b>: cada linha é <b>uma ordem simples</b> ao processador: coloque, some, guarde. <b>Três linhas</b> para uma conta!"],
+    0: ["10111000 00000010 00000000\n10000011 11000000 00000011\n10100011 00010000 00100000", 3, 100, "<b>Código de máquina</b>: só <b>0 e 1</b>. É a <b>única</b> coisa que o processador entende de verdade. Os primeiros programadores escreviam assim!"]
+  };
+  let nvRod = false;
+  function nvMostra(n) {
+    const [c, h, m, e] = NV[n]; $$("#nvs .nv").forEach(b => b.classList.toggle("on", +b.dataset.n === n));
+    $("#nvCod").innerHTML = `<small># nível ${n} — somar 2 + 3 e guardar</small>` + c.replace(/;([^\n]*)/g, '<span style="color:#6B6F76">;$1</span>');
+    $("#nvH").style.width = h + "%"; $("#nvHt").textContent = h + "%"; $("#nvM").style.width = m + "%"; $("#nvMt").textContent = m + "%";
+    $("#nvExp").className = "caixaX nvExp on"; $("#nvExp").innerHTML = e;
+  }
+  $$("#nvs .nv").forEach(b => b.onclick = () => { if (!nvRod) nvMostra(+b.dataset.n); });
+  $("#nvDesce").onclick = async () => {
+    if (nvRod) return; nvRod = true;
+    for (const n of [3, 2, 1, 0]) { nvMostra(n); if (n) $("#nvExp").innerHTML += "<br><small>⬇ traduzindo para o nível de baixo…</small>"; await sleep(2300); }
+    $("#nvExp").className = "caixaX nvExp on ok"; $("#nvExp").innerHTML = "✅ Chegou na máquina! Quanto <b>mais alto</b> o nível, mais fácil para humanos. Quanto <b>mais baixo</b>, mais perto do processador. Quem faz essa descida é o <b>tradutor</b>: compilador ou interpretador.";
+    nvRod = false;
+  };
+  Deck.on("niveis", { entra() { nvMostra(3); } });
+
+  // ===== Corrida compilada × interpretada
+  const SAI = ["Bem-vindo!", "", "Oi, Ana", "", "Total: 5"];
+  let crRod = false, crFoi = false;
+  const fmtS = t => (t / 1000).toFixed(1).replace(".", ",") + " s";
+  function pista(id) { const P = $("#" + id); return { bar: $(".bar i", P), fase: $(".fase", P), sai: $(".saida", P), tempo: $(".tempo", P), zera() { this.bar.style.width = "0"; this.fase.textContent = ""; this.sai.textContent = ""; this.tempo.textContent = "0,0 s"; } }; }
+  const PC = pista("pC"), PI = pista("pI");
+  function relogio(P, t0) { return setInterval(() => P.tempo.textContent = fmtS(performance.now() - t0), 50); }
+  async function corre(P, plano) { const t0 = performance.now(), r = relogio(P, t0); let prim = null;
+    for (const [fase, ms, pct, linha] of plano) { P.fase.textContent = fase; P.bar.style.transition = `width ${ms}ms linear`; P.bar.style.width = pct + "%"; await sleep(ms); if (linha) { P.sai.textContent += (P.sai.textContent ? " · " : "") + linha; if (prim === null) prim = performance.now() - t0; } }
+    clearInterval(r); const tot = performance.now() - t0; P.tempo.textContent = fmtS(tot); return { prim, tot }; }
+  async function corrida(seg) {
+    if (crRod) return; crRod = true; PC.zera(); PI.zera(); $("#crExp").className = "caixaX crExp on"; $("#crExp").innerHTML = "🏁 Valendo! Observe <b>quando aparece a primeira saída</b> em cada pista.";
+    const planoC = (seg ? [["✔ já existe programa.exe — nada para traduzir", 200, 10]] : [["📚 traduzindo o programa INTEIRO…", 2600, 70], ["💾 gerou programa.exe", 300, 75]]).concat(SAI.map((s2, i) => [`⚡ executando linha ${i + 1}`, 120, (seg ? 10 : 75) + (i + 1) * (seg ? 18 : 5), s2]));
+    const planoI = SAI.map((s2, i) => [`🎤 traduz e executa a linha ${i + 1}`, 700, (i + 1) * 20, s2]);
+    const [c, it] = await Promise.all([corre(PC, planoC), corre(PI, planoI)]);
+    PC.fase.textContent = "✔ terminou"; PI.fase.textContent = "✔ terminou";
+    $("#crExp").className = "caixaX crExp on ok";
+    $("#crExp").innerHTML = !seg
+      ? `1ª execução: o <b>interpretador</b> mostrou a primeira saída em <b>${fmtS(it.prim)}</b>; o compilador só em <b>${fmtS(c.prim)}</b>, porque primeiro traduziu <b>tudo</b>. Por isso interpretado é ótimo para <b>testar rápido</b>. Agora aperte <b>2ª execução</b>! 👉`
+      : `2ª execução: o compilador <b>já tinha o .exe</b> e terminou em <b>${fmtS(c.tot)}</b>! O interpretador traduziu tudo <b>de novo</b> (${fmtS(it.tot)}). Resumo: <b>compilado</b> = espera no começo, depois voa. <b>Interpretado</b> = começa na hora, mas traduz sempre.`;
+    crRod = false; crFoi = true;
+  }
+  $("#cr1").onclick = () => corrida(false);
+  $("#cr2").onclick = () => { if (!crFoi) { $("#crExp").className = "caixaX crExp on erro"; $("#crExp").innerHTML = "Primeiro rode a <b>1ª execução</b>: na 2ª vez o compilador aproveita o .exe que criou."; return; } corrida(true); };
+  Deck.on("compara", { entra() { PC.zera(); PI.zera(); crFoi = false; $("#crExp").className = "caixaX crExp on"; $("#crExp").innerHTML = "Palpite: quem você acha que mostra <b>“Bem-vindo!”</b> primeiro? Pense e aperte <b>▶ 1ª execução</b>."; } });
+
+  // ===== Python por dentro
+  const CP = [
+    ['<small># ola.py — você escreveu</small>print("Olá")', "📝 <b>Etapa 1 — seu código.</b> Você escreve <code>ola.py</code> em Python, que é <b>alto nível</b>: fácil de ler, mas o processador ainda não entende."],
+    ['<small># bytecode — instruções intermediárias</small><span class="y">LOAD_NAME     print\nLOAD_CONST    \'Olá\'\nCALL          1</span>', "⚙️ <b>Etapa 2 — bytecode.</b> O Python <b>compila sozinho</b> o seu código para instruções menores. Você não precisa fazer nada: acontece quando você aperta ▶."],
+    ['<small># a PVM executa cada instrução</small><span class="y">LOAD_NAME print   ✔\nLOAD_CONST \'Olá\'   ✔\nCALL 1            ✔</span>\n<span class="g">Olá</span>', "🖥️ <b>Etapa 3 — máquina virtual (PVM).</b> Ela <b>interpreta</b> o bytecode instrução por instrução, e o <b>Olá</b> aparece na tela."],
+    ['<small># resumo</small>ola.py  →  bytecode  →  PVM  →  <span class="g">Olá</span>', "✅ Por isso dizemos que Python é <b>interpretado</b>: você roda direto, sem gerar um .exe. Por dentro ele faz uma compilação rápida para bytecode — <b>o melhor dos dois mundos</b>."]
+  ];
+  let cpI = -1;
+  function cpShow() {
+    $$("#cpython .et").forEach(e => { const k = +e.dataset.e; e.classList.toggle("on", k === cpI); e.classList.toggle("feito", k < cpI || cpI === 3); });
+    if (cpI < 0) { $("#cpArt").innerHTML = '<small># esperando…</small>aperte ⏭ Próxima etapa'; $("#cpExp").className = "caixaX cpExp on"; $("#cpExp").innerHTML = "Vamos seguir o código <code>print(\"Olá\")</code> desde que você digita até aparecer na tela."; return; }
+    $("#cpArt").innerHTML = CP[cpI][0]; $("#cpExp").className = "caixaX cpExp on" + (cpI === 3 ? " ok" : ""); $("#cpExp").innerHTML = CP[cpI][1];
+  }
+  $("#cpVai").onclick = () => { if (cpI < 3) { cpI++; cpShow(); } };
+  $("#cpZera").onclick = () => { cpI = -1; cpShow(); };
+  Deck.on("cpython", { entra() { cpI = -1; cpShow(); } });
+
+  // ===== Socorro DEV CODE
+  const ER = [{ c: 'print("Olá, DEV CODE!")', p: "O que esta célula vai mostrar?", o: ["Olá, DEV CODE!", "print(\"Olá, DEV CODE!\")", "Nada, dá erro"], c2: 0 }, { c: 'print(2 + 3)', p: "E agora, o que aparece?", o: ["2 + 3", "5", "23"], c2: 1 }];
+  let erV = 0, erAprov = false, erTic = null;
+  const erLog = (t, cls = "") => { const x = $("#erExp"); x.className = "caixaX erExp on " + cls; x.innerHTML = t; };
+  function erCel(saida = "") { $("#erCel").innerHTML = `<small># célula 1 · versão ${erV + 1}</small>${ER[erV].c.replace(/</g, "&lt;")}` + (saida ? `\n<span class="g">${saida}</span>` : ""); }
+  function erZera() { erV = 0; erAprov = false; clearInterval(erTic); erCel(); $("#erPerg").className = "caixaX pergX on"; $("#erPerg").innerHTML = "<small>A pergunta do ▶ aparece aqui.</small>"; erLog("👆 Experimente: <b>tente colar</b>, <b>rode</b> a célula e depois <b>mude o código</b>.<hr><small>Lembre: no DEV CODE é <b>você</b> que digita e entende o próprio código.</small>"); }
+  $("#erCola").onclick = () => { const t = $("#erToast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800);
+    erLog("📋 <b>“Colar está bloqueado”</b><hr><b>Por quê?</b> Digitando, o código passa pela sua cabeça — é assim que se aprende.<hr><b>O que fazer:</b> digite o código. Errou uma letra? Ótimo: é treino.", "erro"); };
+  $("#erRoda").onclick = () => {
+    if (erTic) return;
+    if (erAprov) { erCel(ER[erV].o[ER[erV].c2]); erLog("▶ Esta versão já foi aprovada: rodou direto, sem pergunta. ✅", "ok"); return; }
+    const Q = ER[erV]; $("#erPerg").className = "caixaX pergX on"; $("#erPerg").innerHTML = `<b>🔒 Responda para executar:</b> ${Q.p}` + Q.o.map((t, i) => `<button class="opX" data-i="${i}">${t.replace(/</g, "&lt;")}</button>`).join("");
+    erLog("❓ <b>“Responda para executar”</b><hr>Antes de rodar, o DEV CODE pergunta sobre o seu código. Só roda se você <b>entender</b> o que escreveu.");
+    $$("#erPerg .opX").forEach(b => b.onclick = () => {
+      if (+b.dataset.i === Q.c2) { b.classList.add("certa"); erAprov = true; erCel(Q.o[Q.c2]); erLog("✅ <b>Acertou!</b> A célula rodou e mostrou a saída.<hr>Rode de novo: agora não pergunta, porque <b>esta versão</b> já foi aprovada.", "ok"); confete($("#erros")); return; }
+      b.classList.add("errada"); let n = 10; $$("#erPerg .opX").forEach(x => x.disabled = true);
+      erLog(`⏳ <b>“Resposta errada · aguarde ${n} s”</b><hr><b>O que fazer:</b> releia a linha com calma. Depois do tempo, aperte ▶ e responda de novo.`, "erro");
+      erTic = setInterval(() => { n--; $("#erExp b").textContent = `“Resposta errada · aguarde ${n} s”`; if (n <= 0) { clearInterval(erTic); erTic = null; $("#erPerg").innerHTML = "<small>Pode tentar de novo: aperte ▶ Rodar.</small>"; $("#erExp b").textContent = "“Pronto, pode tentar de novo”"; } }, 1000);
+    });
+  };
+  $("#erMuda").onclick = () => { if (erTic) return; erV = 1 - erV; erAprov = false; erCel(); $("#erPerg").innerHTML = "<small>A pergunta do ▶ aparece aqui.</small>";
+    erLog("✏️ Você <b>mudou o código</b>.<hr>A aprovação valia só para a versão anterior. Ao apertar ▶, o DEV CODE <b>pergunta de novo</b> — sobre o código novo."); };
+  Deck.on("erros", { entra: erZera, sai() { clearInterval(erTic); erTic = null; } });
 
   // Simulador compilar x interpretar
   const lns = $$("#simula .lnx"), oC = $("#telaC .out"), oI = $("#telaI .out");
