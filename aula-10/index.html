@@ -249,6 +249,91 @@
   #pratica .resp { column-count:2; column-gap:40px; font-size:16px; line-height:1.35; }
   #pratica .sim .console { display:block; }
   code, pre, .console { font-variant-ligatures:none; }
+  /* ===== interativos novos ===== */
+  .guiaX { left:96px; top:250px; width:1408px; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+  .guiaX b { color:var(--acento); }
+  .tabsX { left:96px; top:300px; display:flex; gap:8px; }
+  .tgX { all:unset; cursor:pointer; padding:8px 14px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); background:var(--branco); }
+  .tgX.on { background:var(--tinta); color:var(--papel); } .tgX.feito::after { content:" ✓"; color:var(--ok); }
+  .escuro2 { background:#0E1113; color:#E8EAE3; font:500 22px/1.5 var(--mono); padding:18px 24px; border-left:6px solid var(--acento); white-space:pre; overflow:hidden; font-variant-ligatures:none; }
+  .escuro2 small { display:block; font-size:14px; color:#6B6F76; margin-bottom:6px; white-space:normal; }
+  .escuro2 .r { color:#ff6b6b; } .escuro2 .g { color:#6be39a; } .escuro2 .y { color:#ffb454; } .escuro2 .cin { color:#6B6F76; }
+  .escuro2 .ln { display:block; padding:0 6px; margin:0 -6px; } .escuro2 .ln.at { background:rgba(194,106,0,.75); }
+  .caixaX { background:var(--branco); border:2px solid var(--tinta); padding:14px 20px; font:500 20px/1.42 var(--txt); color:var(--tinta); overflow:hidden; }
+  .caixaX.erro { border-color:var(--acento); background:#FDECEC; } .caixaX.ok { border-color:var(--ok); background:#E3F5EA; }
+  .caixaX small { font-size:17px; color:var(--tinta2); } .caixaX code { font:600 .95em var(--mono); background:#f1f1ea; padding:0 4px; }
+  .opX { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--linha); padding:12px 18px; font:600 20px/1.25 var(--txt); box-shadow:var(--sombra); transition:.25s var(--ease); }
+  .opX:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .opX.certa { border-color:var(--ok); background:#E3F5EA; } .opX.errada { border-color:var(--acento); background:#FDECEC; }
+  .rowX { display:flex; gap:12px; } .rowX .btn { padding:14px 18px; font-size:16px; }
+  .placX { font:700 18px/1 var(--mono); color:var(--tinta2); }
+  .inX { all:unset; background:var(--branco); border:2px solid var(--tinta); padding:10px 14px; font:600 22px/1 var(--mono); width:220px; }
+  .lbX { font:700 14px/1 var(--mono); letter-spacing:.12em; color:var(--tinta2); text-transform:uppercase; }
+  .memX { background:var(--branco); border:2px solid var(--tinta); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-content:flex-start; overflow:hidden; }
+  .memX h4 { width:100%; margin:0; font:700 14px/1 var(--mono); letter-spacing:.2em; color:var(--tinta2); }
+  .bx { border:2px solid var(--tinta); min-width:130px; }
+  .bx b { display:block; background:var(--tinta); color:var(--papel); font:700 15px/1 var(--mono); padding:6px 10px; }
+  .bx span { display:block; padding:6px 10px; font:600 22px/1.2 var(--mono); } .bx s { color:var(--acento); font-size:16px; margin-right:6px; }
+  .bx i { font:700 12px/1 var(--mono); font-style:normal; padding:2px 6px; margin:0 10px 8px; display:inline-block; color:#fff; }
+  .bx.novo { animation:bxPop .6s cubic-bezier(.34,1.56,.64,1); background:#FFF3C4; }
+  @keyframes bxPop { from { transform:scale(.6); opacity:0; } }
+  .bx.t-int i { background:#0A8A94; } .bx.t-str i { background:#D7141D; } .bx.t-float i { background:#C26A00; } .bx.t-bool i { background:#6A4BC4; }
+  .ln.alvo { background:rgba(215,20,29,.45); } .ln.v { background:rgba(18,138,74,.55); } .ln.pula { opacity:.3; }
+  /* menu / fluxo */
+  #fluxo .mnFl { left:96px; top:316px; width:420px; display:flex; flex-direction:column; gap:8px; }
+  .fn { background:var(--branco); border:2px solid var(--tinta); padding:9px 14px; font:600 18px/1.2 var(--txt); position:relative; transition:.25s; }
+  .fn.dec { border-style:dashed; } .fn.term { border-radius:30px; text-align:center; }
+  .fn.at { background:#FFF3C4; border-color:#C26A00; transform:translateX(10px); }
+  .fn.at::before { content:"●"; position:absolute; left:-26px; top:6px; color:#D7141D; font-size:22px; }
+  .fn small { display:block; font:500 14px/1.3 var(--mono); color:var(--tinta2); }
+  #fluxo .mnCod { left:560px; top:316px; width:500px; height:440px; font-size:16px; line-height:1.3; }
+  #fluxo .mnBts { left:96px; top:770px; display:flex; gap:8px; }
+  #fluxo .mnBts button { all:unset; cursor:pointer; font:700 18px/1 var(--mono); padding:12px 16px; background:var(--tinta); color:var(--papel); }
+  #fluxo .mnBts button:hover { background:#C26A00; }
+  #fluxo .mnTela { left:1100px; top:316px; width:404px; height:250px; font-size:16px; white-space:pre-wrap; border-left-color:var(--frio); overflow:hidden; }
+  #fluxo .mnExp { left:1100px; top:582px; width:404px; height:250px; font-size:18px; }
+  /* rubrica */
+  #rubrica .rbG { left:96px; top:316px; width:1408px; display:grid; grid-template-columns:200px 1fr 1fr 1fr; gap:6px; }
+  .rbH { font:700 17px/1 var(--mono); padding:12px; background:var(--tinta); color:var(--papel); text-align:center; }
+  .rbC { font:700 19px/1.2 var(--txt); padding:12px; background:var(--papel2); display:flex; align-items:center; }
+  .rbB { all:unset; cursor:pointer; font:500 17px/1.3 var(--txt); padding:12px 14px; background:var(--branco); border:2px solid var(--linha); transition:.2s; }
+  .rbB:hover { border-color:var(--tinta); } .rbB.on { background:#E3F5EA; border-color:#128A4A; font-weight:700; }
+  #rubrica .rbExp { left:96px; top:640px; width:1408px; height:190px; }
+  /* apresentar */
+  #apresentar .apEt { left:96px; top:316px; width:1408px; display:flex; gap:10px; }
+  .apE { flex:1; background:var(--branco); border:2px solid var(--linha); padding:10px 14px; font:700 18px/1.2 var(--txt); }
+  .apE.at { border-color:var(--tinta); background:#FFF3C4; } .apE.feito { border-color:#128A4A; background:#E3F5EA; }
+  .apE small { display:block; font:500 14px/1.3 var(--txt); color:var(--tinta2); }
+  #apresentar .apOps { left:96px; top:410px; width:700px; display:flex; flex-direction:column; gap:12px; }
+  #apresentar .apOps .opX { font:500 20px/1.4 var(--txt); text-align:left; white-space:normal; padding:16px 18px; }
+  #apresentar .apExp { left:96px; top:640px; width:700px; height:190px; }
+  #apresentar .apRot { left:840px; top:410px; width:664px; height:420px; background:#FFFDF5; border:2px solid var(--tinta); padding:18px 22px; box-sizing:border-box; font:500 19px/1.45 var(--txt); overflow:hidden; }
+  #apresentar .apRot h4 { margin:0 0 10px; font:700 15px/1 var(--mono); letter-spacing:.15em; color:var(--tinta2); }
+  #apresentar .apRot p { margin:0 0 10px; } #apresentar .apRot b { color:#C26A00; }
+  /* carrinho */
+  #carrinho .ctCard { left:96px; top:316px; width:700px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ctI { all:unset; cursor:pointer; background:var(--branco); border:2px solid var(--tinta); padding:12px 14px; font:600 19px/1.2 var(--txt); display:flex; justify-content:space-between; transition:.15s; }
+  .ctI:hover { background:#FFF3C4; transform:translateY(-2px); } .ctI small { font:700 16px/1.2 var(--mono); color:var(--tinta2); }
+  #carrinho .ctRow { left:96px; top:448px; }
+  #carrinho .ctCod { left:96px; top:520px; width:700px; height:180px; font-size:18px; white-space:pre-wrap; }
+  #carrinho .memX { left:840px; top:316px; width:664px; height:170px; }
+  #carrinho .bx span { font-size:18px; }
+  #carrinho .ctBar { left:840px; top:500px; width:664px; height:40px; background:var(--branco); border:2px solid var(--tinta); }
+  #carrinho .ctBar div { height:100%; width:0; background:#F7E39A; transition:width .5s var(--ease); }
+  #carrinho .ctBar div.passou { background:#6be39a; }
+  #carrinho .ctBar span { position:absolute; right:10px; top:10px; font:700 15px/1 var(--mono); }
+  #carrinho .ctExp { left:840px; top:556px; width:664px; height:270px; }
+  /* bugs silenciosos */
+  #bugs .tabsX { left:96px; top:316px; }
+  #bugs .bgCod { left:96px; top:376px; width:760px; height:300px; font-size:20px; }
+  #bugs .bgCod .ln { cursor:pointer; } #bugs .bgCod .ln:hover { background:rgba(255,180,84,.22); }
+  #bugs .bgCod .ln i { display:inline-block; width:32px; color:#6B6F76; font-style:normal; font-size:.8em; }
+  #bugs .bgCmp { left:900px; top:376px; width:604px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cmpB { background:var(--branco); border:3px solid var(--tinta); padding:12px 14px; font:600 20px/1.3 var(--mono); white-space:pre-wrap; min-height:96px; }
+  .cmpB small { display:block; font:700 13px/1 var(--mono); letter-spacing:.1em; color:var(--tinta2); margin-bottom:8px; }
+  .cmpB.ok { border-color:#128A4A; } .cmpB.no { border-color:var(--acento); color:var(--acento); }
+  #bugs .bgExp2 { left:900px; top:520px; width:604px; height:310px; }
+  #bugs .placX { left:96px; top:700px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 10" data-tema="papel">
@@ -324,26 +409,13 @@
 
   <!-- 7 FLUXOGRAMA -->
   <section class="slide" id="fluxo" data-nome="Fluxograma do menu">
-    <header class="cab"><span class="cod">// 07 · fluxograma</span><h2 class="tit enx">O desenho do menu</h2></header>
-    <div class="fl">
-      <div class="nb term" data-s="1" style="left:96px;top:300px">Início</div>
-      <div class="nb proc" data-s="2" style="left:330px;top:300px">Mostra o menu</div>
-      <div class="nb es" data-s="3" style="left:620px;top:300px">Lê a opção</div>
-      <div class="nb dec" data-s="4" style="left:920px;top:270px"><span>Qual opção?</span></div>
-      <div class="nb proc pq" data-s="5" style="left:1240px;top:250px">1 · 2 · 3 · 4<br><small>faz a ação</small></div>
-      <div class="nb term" data-s="6" style="left:900px;top:600px">0 → Fim</div>
-      <svg class="setas" viewBox="0 0 1600 900" data-s="1">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111214"/></marker></defs>
-        <g stroke="#111214" stroke-width="4" fill="none" marker-end="url(#ar)">
-          <path d="M276 340 H326"/><path d="M566 340 H616"/><path d="M856 340 H886"/><path d="M1094 340 H1236"/>
-          <path d="M990 444 V594"/><path class="volta" d="M1360 432 V520 H448 V386"/>
-        </g>
-        <text x="1130" y="325" font-family="JetBrains Mono, monospace" font-size="20" fill="#111214">1–4</text>
-        <text x="1004" y="560" font-family="JetBrains Mono, monospace" font-size="20" fill="#111214">0</text>
-        <text x="560" y="552" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#D7141D">while True: volta para o menu</text>
-      </svg>
-    </div>
-    <p class="dica-b" data-s="6" style="left:96px;top:720px;width:1408px">O caminho que <b>volta</b> é o <b>while True</b>. A saída pelo <b>0</b> é o <b>break</b>.</p>
+    <header class="cab"><span class="cod">// 07 · fluxograma</span><h2 class="tit enx">O menu rodando: siga o fluxograma</h2></header>
+    <p class="guiaX en" style="--d:100">Você é o usuário. Escolha uma opção e veja a <b>bolinha</b> andar pelo fluxograma e pelo código. Tente também uma opção <b>inválida</b> e uma <b>letra</b>.</p>
+    <div class="mnFl en" style="--d:150" id="mnFl"></div>
+    <div class="escuro2 mnCod en" style="--d:200" id="mnCod"></div>
+    <div class="mnBts en" style="--d:250" data-sem-clique id="mnBts"></div>
+    <div class="escuro2 mnTela enr" style="--d:250" id="mnTela"></div>
+    <div class="caixaX mnExp enr" style="--d:300" id="mnExp"></div>
   </section>
 
   <!-- 8 QUIZ 1 -->
@@ -372,9 +444,20 @@
     </div>
   </section>
 
+  <section class="slide" id="carrinho" data-nome="Carrinho por dentro">
+    <header class="cab"><span class="cod">// 10 · simulador</span><h2 class="tit enx">O carrinho por dentro</h2></header>
+    <p class="guiaX en" style="--d:100">Monte um pedido e veja a <b>lista pedido</b>, o <b>total</b> e o <b>desconto</b> mudarem na memória. Cada botão mostra a linha de código que ele roda.</p>
+    <div class="ctCard en" style="--d:150" id="ctCard"></div>
+    <div class="rowX ctRow en" style="--d:200"><button class="btn sec" id="ctPop">↩ remover último (pop)</button><button class="btn" id="ctFecha">🧾 Fechar conta</button><button class="btn sec" id="ctZera">↺</button></div>
+    <div class="escuro2 ctCod en" style="--d:250" id="ctCod"></div>
+    <div class="memX enr" style="--d:200" id="ctMem"></div>
+    <div class="ctBar enr" style="--d:250"><div id="ctFill"></div><span id="ctMeta">meta R$ 30</span></div>
+    <div class="caixaX ctExp enr" style="--d:300" id="ctExp"></div>
+  </section>
+
   <!-- 10 QUIZ 2 -->
   <section class="slide quiz quizc" id="quiz2" data-nome="Quiz 2">
-    <header class="cab"><span class="cod">// 10 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 11 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">O pedido é <code>[1, 2]</code>. O que <code>calcular_total</code> devolve?</p>
 <pre class="code en" style="--d:250" id="q2Cod"></pre>
@@ -389,23 +472,33 @@
 
   <!-- 11 DEPURAR -->
   <section class="slide" id="depurar" data-nome="Caçar erros">
-    <header class="cab"><span class="cod">// 11 · depurar</span><h2 class="tit enx">Seja um detetive de erros</h2></header>
+    <header class="cab"><span class="cod">// 12 · depurar</span><h2 class="tit enx">Seja um detetive de erros</h2></header>
     <div class="tabs en" style="--d:100" id="bTabs" data-sem-clique></div>
 <pre class="code vivo en" style="--d:150" id="bCod"></pre>
     <pre class="console en" style="--d:200" id="bOut"></pre>
     <div class="bfix en" style="--d:250" data-sem-clique><p class="perg" id="bPerg"></p><div id="bOps"></div><p class="msg" id="bMsg"></p></div>
   </section>
 
+  <section class="slide" id="bugs" data-nome="Bugs silenciosos">
+    <header class="cab"><span class="cod">// 13 · simulador</span><h2 class="tit enx">Bugs sem mensagem de erro</h2></header>
+    <p class="guiaX en" style="--d:100">Estes programas <b>rodam sem erro</b>… mas dão o <b>resultado errado</b>. Compare o esperado com o obtido e <b>clique na linha culpada</b>.</p>
+    <div class="tabsX en" style="--d:150" id="bgTabs"></div>
+    <div class="escuro2 bgCod en" style="--d:200" id="bgCod"></div>
+    <div class="bgCmp en" style="--d:250" id="bgCmp"></div>
+    <div class="caixaX bgExp2 enr" style="--d:300" id="bgExp2"></div>
+    <p class="placX en" style="--d:350" id="bgPlac"></p>
+  </section>
+
   <!-- 12 TESTES -->
   <section class="slide" id="testes" data-nome="Testes">
-    <header class="cab"><span class="cod">// 12 · testar</span><h2 class="tit enx">Teste como um usuário bagunceiro</h2></header>
+    <header class="cab"><span class="cod">// 14 · testar</span><h2 class="tit enx">Teste como um usuário bagunceiro</h2></header>
     <div class="casos en" style="--d:150" id="cLista" data-sem-clique></div>
     <div class="leg en" style="--d:300"><p>Um programa só está pronto quando aguenta <b>tudo</b> o que a pessoa pode digitar.</p><p class="plac" id="cPlac">0/6</p></div>
   </section>
 
   <!-- 13 QUIZ 3 -->
   <section class="slide quiz quizc" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 13 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O pedido deu <b>exatamente R$ 30</b>. Qual é o total?</p>
 <pre class="code en" style="--d:250"><span class="f">DESCONTO_MINIMO</span> = <span class="n">30</span>
@@ -423,26 +516,22 @@
 
   <!-- 14 REQUISITOS -->
   <section class="slide" id="requisitos" data-nome="Requisitos">
-    <header class="cab"><span class="cod">// 14 · checklist</span><h2 class="tit enx">Seu projeto precisa ter</h2></header>
+    <header class="cab"><span class="cod">// 16 · checklist</span><h2 class="tit enx">Seu projeto precisa ter</h2></header>
     <div class="reqs en" style="--d:150" id="rLista" data-sem-clique></div>
     <p class="plac-g en" style="--d:300" id="rPlac">0/8</p>
   </section>
 
   <!-- 15 RUBRICA -->
   <section class="slide" id="rubrica" data-nome="Avaliação">
-    <header class="cab"><span class="cod">// 15 · avaliação</span><h2 class="tit enx">Como o projeto será avaliado</h2></header>
-    <table class="rub en" style="--d:150">
-      <tr><th>Critério</th><th>🌱 Começando</th><th>🌿 Quase lá</th><th>🌳 Pronto</th></tr>
-      <tr><td><b>Funciona</b></td><td>O menu abre, mas falta opção</td><td>Todas as opções, com algum erro</td><td>Tudo funciona, com e sem desconto</td></tr>
-      <tr><td><b>Organização</b></td><td>Tudo solto, nomes como x</td><td>Algumas funções e nomes claros</td><td>Funções, constantes e PEP 8</td></tr>
-      <tr><td><b>Blindagem</b></td><td>Quebra com letra</td><td>Protege o menu</td><td>Protege menu e item; avisa o que fazer</td></tr>
-      <tr><td><b>Apresentação</b></td><td>Só mostra rodando</td><td>Explica o que faz</td><td>Explica, mostra um erro que resolveu</td></tr>
-    </table>
+    <header class="cab"><span class="cod">// 17 · avaliação</span><h2 class="tit enx">Como o projeto será avaliado</h2></header>
+    <p class="guiaX en" style="--d:100">Avalie um projeto: clique no nível de cada critério. A rubrica mostra <b>onde você está</b> e <b>o próximo passo</b> para subir.</p>
+    <div class="rbG en" style="--d:150" id="rbG"></div>
+    <div class="caixaX rbExp enr" style="--d:250" id="rbExp"></div>
   </section>
 
   <!-- 16 CÉLULA DEV CODE -->
   <section class="slide" id="terminal" data-nome="Comece agora">
-    <header class="cab"><span class="cod">// 16 · mão no teclado</span><h2 class="tit enx">Comece pela etapa 1</h2></header>
+    <header class="cab"><span class="cod">// 18 · mão no teclado</span><h2 class="tit enx">Comece pela etapa 1</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false"></textarea></div>
@@ -468,7 +557,7 @@
 
   <!-- 17 DESAFIO -->
   <section class="slide" id="pratica" data-nome="O projeto">
-    <header class="cab"><span class="cod">// 17 · projeto</span><h2 class="tit enx">Projeto: Cantina da escola</h2></header>
+    <header class="cab"><span class="cod">// 19 · projeto</span><h2 class="tit enx">Projeto: Cantina da escola</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>Célula com <b># Cantina da escola</b>, as listas <b>NOMES</b> e <b>PRECOS</b> e a função <b>mostrar_cardapio()</b>.</span></li>
       <li data-s="2"><b>2</b><span>Menu com <b>while True</b>: opção 1 mostra o cardápio, 0 sai com <b>break</b>, outra → "Opção inválida."</span></li>
@@ -488,18 +577,17 @@
 
   <!-- 18 APRESENTAÇÃO -->
   <section class="slide" id="apresentar" data-nome="Apresentar">
-    <header class="cab"><span class="cod">// 18 · apresentar</span><h2 class="tit enx">Mostre para a turma</h2></header>
-    <div class="grade4">
-      <div class="card canto" data-s="1"><b>1</b><h3>O que faz</h3><p>Em uma frase: qual problema o seu programa resolve?</p></div>
-      <div class="card canto" data-s="2"><b>2</b><h3>Demonstre</h3><p>Rode ao vivo: faça um pedido e feche a conta.</p></div>
-      <div class="card canto" data-s="3"><b>3</b><h3>Mostre o código</h3><p>A função de que você mais se orgulha.</p></div>
-      <div class="card canto" data-s="4"><b>4</b><h3>Conte um erro</h3><p>Um erro que apareceu e como você resolveu.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 20 · apresentar</span><h2 class="tit enx">Mostre para a turma</h2></header>
+    <p class="guiaX en" style="--d:100">Ensaie! Para cada parte da apresentação, escolha a <b>fala mais forte</b>. No fim você terá um <b>roteiro</b> pronto.</p>
+    <div class="apEt en" style="--d:150" id="apEt"></div>
+    <div class="apOps en" style="--d:200" id="apOps"></div>
+    <div class="caixaX apExp enr" style="--d:250" id="apExp"></div>
+    <div class="apRot enr" style="--d:300" id="apRot"></div>
   </section>
 
   <!-- 19 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 19 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 21 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -510,7 +598,7 @@
 
   <!-- 20 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo do curso">
-    <header class="cab"><span class="cod">// 20 · o curso</span><h2 class="tit enx">O que você leva do curso</h2></header>
+    <header class="cab"><span class="cod">// 22 · o curso</span><h2 class="tit enx">O que você leva do curso</h2></header>
     <div class="grade3">
       <div class="card canto pop" style="--d:100"><b>01</b><p><b>Pensar antes</b>: entender o problema, separar entrada, processamento e saída, desenhar o fluxo.</p></div>
       <div class="card canto pop" style="--d:250"><b>02</b><p><b>As peças</b>: variáveis, if, laços, listas e funções resolvem quase tudo.</p></div>
@@ -800,6 +888,110 @@ else:
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+
+  // ===== helpers novos
+  const slp = ms => new Promise(r => setTimeout(r, ms));
+  const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const lnX = (L, cls = {}) => L.map((t, i) => `<span class="ln ${cls[i] || ""}">${escX(t) || " "}</span>`).join("");
+  const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
+  const CNOMES = ["Pão de queijo", "Suco", "Coxinha", "Bolo"], CPRECOS = [4.5, 6.0, 7.0, 5.5];
+
+  // ===== Menu rodando
+  const MN_FL = [["term", "Início"], ["proc", "Mostra o menu", "while True:"], ["es", "Lê a opção", "int(input(...))"], ["dec", "Qual opção?", "if / elif / else"], ["proc", "Faz a ação", "cardápio · pedir · total"], ["term", "Fim", "break"]];
+  const MN_L = ["pedido = []", "while True:", '    print("1-Cardápio 2-Pedir 3-Total 0-Sair")', "    try:", '        op = int(input("Opção: "))', "    except ValueError:", '        print("Digite um número!")', "        continue", "    if op == 1:", "        mostrar_cardapio()", "    elif op == 2:", "        pedido.append(int(input(\"Item: \")))", "    elif op == 3:", '        print("Total:", calcular_total(pedido))', "    elif op == 0:", "        break", "    else:", '        print("Opção inválida.")', 'print("Volte sempre!")'];
+  let mnId = 0, mnTela = "", mnPed = [], mnFim = false;
+  function mnFl(at) { $("#mnFl").innerHTML = MN_FL.map(([c, t, s], i) => `<div class="fn ${c}${i === at ? " at" : ""}">${t}${s ? `<small>${escX(s)}</small>` : ""}</div>`).join(""); }
+  function mnCod(cls = {}) { $("#mnCod").innerHTML = "<small># cantina.py (trecho do menu)</small>" + lnX(MN_L, cls); }
+  function mnT(t) { mnTela += t + "\n"; const L = mnTela.trim().split("\n").slice(-10); $("#mnTela").innerHTML = `<small># tela</small><span class="g">${escX(L.join("\n"))}</span>`; }
+  function mnBts() { $("#mnBts").innerHTML = (mnFim ? ["↺ recomeçar"] : ["1", "2", "3", "7", "x", "0"]).map(v => `<button data-v="${v}">${v}</button>`).join("");
+    $$("#mnBts button").forEach(b => b.onclick = () => mnVai(b.dataset.v)); }
+  async function mnVai(v) { if (v.startsWith("↺")) return mnZera(); const id = ++mnId, E = $("#mnExp"), go = async (fl, lines, ms = 650) => { if (id !== mnId) throw 0; mnFl(fl); const c = {}; lines.forEach(k => c[k] = "v"); mnCod(c); await slp(ms); };
+    try {
+      await go(1, [1, 2]); mnT("1-Cardápio 2-Pedir 3-Total 0-Sair"); await go(2, [3, 4]); mnT("Opção: " + v);
+      if (v === "x") { await go(2, [5, 6, 7], 900); mnT("Digite um número!"); E.className = "caixaX mnExp on erro"; E.innerHTML = `<code>int("x")</code> dá <b>ValueError</b> → o except avisa e o <b>continue</b> volta direto para o começo do while, sem passar pelos if. O programa <b>não quebra</b>!`; }
+      else { const op = +v; await go(3, [8]);
+        if (op === 1) { await go(4, [8, 9]); mnT(CNOMES.map((n, i) => `${i + 1}. ${n} - ${brl(CPRECOS[i])}`).join("\n")); E.className = "caixaX mnExp on"; E.innerHTML = "<code>op == 1</code> → True: chama <b>mostrar_cardapio()</b>. Depois o while <b>volta</b> para o menu."; }
+        else if (op === 2) { await go(4, [10, 11]); const it = mnPed.length % 4 + 1; mnPed.push(it); mnT("Item: " + it); E.className = "caixaX mnExp on"; E.innerHTML = `Testou op == 1 (False), depois <b>op == 2</b> (True): <code>pedido.append(${it})</code>. O pedido agora é <b>[${mnPed.join(", ")}]</b>.`; }
+        else if (op === 3) { await go(4, [12, 13]); const t = mnPed.reduce((a, k) => a + CPRECOS[k - 1], 0); mnT("Total: " + t); E.className = "caixaX mnExp on"; E.innerHTML = `<b>op == 3</b>: calcular_total(pedido) soma os preços de [${mnPed.join(", ")}] → <b>${t}</b>.`; }
+        else if (op === 0) { await go(5, [14, 15, 18], 900); mnT("Volte sempre!"); mnFim = true; mnBts(); E.className = "caixaX mnExp on ok"; E.innerHTML = "<b>op == 0</b> → <b>break</b>: sai do while True. Só então a última linha (fora do laço) roda. Esse é o <b>único jeito</b> de sair!"; return; }
+        else { await go(3, [8, 10, 12, 14, 16, 17], 900); mnT("Opção inválida."); E.className = "caixaX mnExp on erro"; E.innerHTML = `${op} é número, então o int() funciona. Mas nenhum if/elif combina → cai no <b>else</b>: “Opção inválida.” e volta ao menu.`; } }
+      await go(1, [1], 300);
+    } catch (e) { if (e !== 0) throw e; } }
+  function mnZera() { mnId++; mnTela = ""; mnPed = []; mnFim = false; mnFl(0); mnCod(); mnBts(); $("#mnTela").innerHTML = "<small># tela</small>"; $("#mnExp").className = "caixaX mnExp on"; $("#mnExp").innerHTML = "Comece com <b>1</b> (cardápio). Depois peça com <b>2</b>, veja o total com <b>3</b>, teste <b>7</b> e <b>x</b>, e saia com <b>0</b>."; }
+  Deck.on("fluxo", { entra: mnZera });
+
+  // ===== Rubrica
+  const RB = [["Funciona", ["O menu abre, mas falta opção", "Todas as opções, com algum erro", "Tudo funciona, com e sem desconto"], ["Implemente as opções que faltam, uma etapa de cada vez.", "Teste cada opção com o checklist do usuário bagunceiro.", ""]],
+    ["Organização", ["Tudo solto, nomes como x", "Algumas funções e nomes claros", "Funções, constantes e PEP 8"], ["Troque x, y por nomes que contam a história e crie mostrar_cardapio().", "Transforme o que repete em função e use CONSTANTES em maiúsculas.", ""]],
+    ["Blindagem", ["Quebra com letra", "Protege o menu", "Protege menu e item; avisa o que fazer"], ["Coloque o int(input()) do menu dentro de try/except ValueError.", "Blinde também a leitura do item e diga à pessoa o que digitar.", ""]],
+    ["Apresentação", ["Só mostra rodando", "Explica o que faz", "Explica, mostra um erro que resolveu"], ["Prepare uma frase: qual problema o programa resolve?", "Conte um erro que apareceu e como você resolveu.", ""]]];
+  let rbN = [-1, -1, -1, -1];
+  function rbD() { $("#rbG").innerHTML = '<div class="rbH">Critério</div><div class="rbH">🌱 Começando</div><div class="rbH">🌿 Quase lá</div><div class="rbH">🌳 Pronto</div>' + RB.map(([c, L], i) => `<div class="rbC">${c}</div>` + L.map((t, j) => `<button class="rbB${rbN[i] === j ? " on" : ""}" data-i="${i}" data-j="${j}">${t}</button>`).join("")).join("");
+    $$("#rbG .rbB").forEach(b => b.onclick = () => { rbN[+b.dataset.i] = +b.dataset.j; rbD(); rbE(); }); }
+  function rbE() { const E = $("#rbExp"), feitos = rbN.filter(v => v >= 0).length;
+    if (feitos < 4) { E.className = "caixaX rbExp on"; E.innerHTML = `Marcados: ${feitos}/4. Seja honesto: a rubrica serve para mostrar o <b>próximo passo</b>, não para dar nota.`; return; }
+    const pts = rbN.reduce((a, v) => a + v + 1, 0), dicas = RB.map(([c, , D], i) => rbN[i] < 2 ? `<li><b>${c}:</b> ${D[rbN[i]]}</li>` : "").join("");
+    E.className = "caixaX rbExp on " + (pts === 12 ? "ok" : ""); E.innerHTML = `Pontos: <b>${pts}/12</b> ${"🌱".repeat(rbN.filter(v => v === 0).length)}${"🌿".repeat(rbN.filter(v => v === 1).length)}${"🌳".repeat(rbN.filter(v => v === 2).length)}` + (dicas ? `<ul style="margin:8px 0 0;padding-left:20px">${dicas}</ul>` : "<br>🏆 Tudo pronto! Hora de apresentar.");
+    if (pts === 12) confete($("#rubrica")); }
+  Deck.on("rubrica", { entra() { rbN = [-1, -1, -1, -1]; rbD(); rbE(); } });
+
+  // ===== Apresentar
+  const AP = [["O que faz", "uma frase", ["“Meu programa é a Cantina: a pessoa monta o pedido pelo menu e ele calcula o total, com desconto acima de R$ 30.”", "“Então… eu fiz um código aí com umas listas e uns if.”"], 0, "Diga <b>o problema que resolve</b>, para quem não viu o código. Listas e if são o “como”, não o “o quê”."],
+    ["Demonstre", "ao vivo", ["“Vou rodar todas as opções bem rápido, sem falar nada.”", "“Vou pedir uma coxinha e um suco… e agora fechar a conta: R$ 13. Agora vou digitar uma letra: olha, ele avisa e não quebra!”"], 1, "Narre o que está fazendo e mostre um <b>caso de erro</b> sendo tratado: é a prova de que você testou."],
+    ["Mostre o código", "uma função", ["“Esta é a calcular_total: ela recebe o pedido, soma o preço de cada item com um for e devolve o total com return.”", "“Aqui tem o código inteiro, são 80 linhas, dá para ver tudo.”"], 0, "Escolha <b>uma</b> função e explique entrada → processamento → saída. Código inteiro na tela ninguém lê."],
+    ["Conte um erro", "e como resolveu", ["“Não deu nenhum erro, foi tranquilo.”", "“Meu total dava errado porque eu usava o número do item direto como índice. Lembrei que a lista começa em 0 e usei item - 1.”"], 1, "Todo programador erra. Mostrar <b>como você encontrou e consertou</b> é o que mostra que você aprendeu."]];
+  let apI = 0, apEsc = [], apResp = false;
+  function apMostra() { apResp = false; $("#apEt").innerHTML = AP.map(([t, s], i) => `<div class="apE${i === apI ? " at" : i < apI ? " feito" : ""}">${i + 1}. ${t}<small>${s}</small></div>`).join("");
+    if (apI >= AP.length) { $("#apOps").innerHTML = ""; $("#apExp").className = "caixaX apExp on ok"; $("#apExp").innerHTML = "🎤 Roteiro pronto! Troque os exemplos pelo <b>seu</b> projeto e ensaie em voz alta uma vez antes."; confete($("#apresentar")); return; }
+    const A = AP[apI]; $("#apOps").innerHTML = A[2].map((t, i) => `<button class="opX" data-i="${i}">${t}</button>`).join(""); $$("#apOps .opX").forEach(b => b.onclick = () => apE(+b.dataset.i, b));
+    $("#apExp").className = "caixaX apExp on"; $("#apExp").innerHTML = `Parte ${apI + 1}: <b>${A[0]}</b>. Qual fala deixa a turma entender e confiar no seu trabalho?`; }
+  function apRot() { $("#apRot").innerHTML = "<h4>SEU ROTEIRO</h4>" + (apEsc.length ? apEsc.map((t, i) => `<p><b>${i + 1}. ${AP[i][0]}:</b> ${t}</p>`).join("") : '<p style="color:var(--tinta2)">As falas escolhidas aparecem aqui.</p>'); }
+  async function apE(i, b) { if (apResp) return; apResp = true; const A = AP[apI], ok = i === A[3];
+    $$("#apOps .opX")[A[3]].classList.add("certa"); if (!ok) b.classList.add("errada");
+    $("#apExp").className = "caixaX apExp on " + (ok ? "ok" : "erro"); $("#apExp").innerHTML = (ok ? "✅ " : "❌ ") + A[4];
+    apEsc.push(A[2][A[3]]); apRot(); await slp(3800); apI++; apMostra(); }
+  Deck.on("apresentar", { entra() { apI = 0; apEsc = []; apRot(); apMostra(); } });
+
+  // ===== Carrinho por dentro
+  let ctPed = [], ctFechado = false;
+  $("#ctCard").innerHTML = CNOMES.map((n, i) => `<button class="ctI" data-i="${i}">${i + 1}. ${n}<small>${brl(CPRECOS[i])}</small></button>`).join("");
+  $$("#ctCard .ctI").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (ctFechado) ctZera(); ctPed.push(i + 1); ctMem("pedido");
+    ctCod([`item = ${i + 1}   # digitado pela pessoa`, "pedido.append(item)"], [1]); const t = ctTot();
+    $("#ctExp").className = "caixaX ctExp on"; $("#ctExp").innerHTML = `Digitou <b>${i + 1}</b> → <code>pedido.append(${i + 1})</code>. Guardamos o <b>número do item</b>, não o nome. O preço vem depois de <code>PRECOS[${i + 1} - 1]</code> = PRECOS[${i}] = <b>${CPRECOS[i]}</b> (lembra que a lista começa em 0?).<br>Total até agora: <b>${brl(t)}</b>` + (t > 30 ? " — já passou dos R$ 30! 🎁" : ` — faltam ${brl(Math.max(0, 30 - t))} para o desconto.`); });
+  const ctTot = () => ctPed.reduce((a, k) => a + CPRECOS[k - 1], 0);
+  function ctMem(novo) { const t = ctTot(); $("#ctFill").style.width = Math.min(100, t / 30 * 100) + "%"; $("#ctFill").classList.toggle("passou", t > 30);
+    $("#ctMem").innerHTML = "<h4>MEMÓRIA</h4>" + `<div class="bx t-str${novo === "pedido" ? " novo" : ""}"><b>pedido</b><span>[${ctPed.join(", ")}]</span><i>list</i></div><div class="bx t-int"><b>len(pedido)</b><span>${ctPed.length}</span><i>int</i></div><div class="bx t-float${novo === "total" ? " novo" : ""}"><b>total</b><span>${t.toFixed(1)}</span><i>float</i></div>`; }
+  function ctCod(L, at = []) { const c = {}; at.forEach(k => c[k] = "v"); $("#ctCod").innerHTML = "<small># a linha que esse botão rodou</small>" + lnX(L, c); }
+  $("#ctPop").onclick = () => { const E = $("#ctExp");
+    if (!ctPed.length) { ctCod(["pedido.pop()"], [0]); E.className = "caixaX ctExp on erro"; E.innerHTML = "<code>pop()</code> em lista vazia dá <b>IndexError: pop from empty list</b>! No projeto, confira antes: <code>if len(pedido) > 0:</code>"; return; }
+    const k = ctPed.pop(); ctMem("pedido"); ctCod(["if len(pedido) > 0:", "    removido = pedido.pop()"], [0, 1]); E.className = "caixaX ctExp on"; E.innerHTML = `<b>pop()</b> tira o <b>último</b> item: saiu o ${k} (${CNOMES[k - 1]}). Pedido agora: [${ctPed.join(", ")}].`; };
+  $("#ctFecha").onclick = () => { const t = ctTot(), E = $("#ctExp"), tem = t > 30, final = tem ? t * 0.9 : t; ctFechado = true;
+    ctCod(["DESCONTO_MINIMO = 30", "total = calcular_total(pedido)", "if total > DESCONTO_MINIMO:", "    total = total * 0.9", 'print("A pagar:", total)'], tem ? [1, 2, 3, 4] : [1, 2, 4]);
+    E.className = "caixaX ctExp on ok"; E.innerHTML = `<code>calcular_total</code> percorre [${ctPed.join(", ")}] com um for e soma: <b>${brl(t)}</b>.<br><code>${t.toFixed(1)} > 30</code>? <b>${tem ? "True" : "False"}</b> → ` + (tem ? `<code>total * 0.9</code> (10% off) = <b>${brl(final)}</b> 🎁` : "sem desconto.") + `<br>A pagar: <b>${brl(final)}</b>. Clique num item para começar outro pedido.`; if (tem) confete($("#carrinho")); };
+  function ctZera() { ctPed = []; ctFechado = false; ctMem(); ctCod(["pedido = []   # começa vazio"], [0]); $("#ctExp").className = "caixaX ctExp on"; $("#ctExp").innerHTML = "Clique nos itens do cardápio para pedir. Desafio: chegue <b>acima de R$ 30</b> para ganhar 10% de desconto. Tente também o ↩ com o pedido vazio!"; }
+  $("#ctZera").onclick = ctZera;
+  Deck.on("carrinho", { entra: ctZera });
+
+  // ===== Bugs silenciosos
+  const BS = [
+    { n: "total errado", c: ["pedido = [2, 3]", "total = 0", "for item in pedido:", "    total = PRECOS[item - 1]", 'print("Total:", total)'], r: 3, esp: "Total: 13.0", obt: "Total: 7.0", e: "Linha 4 usa <b>=</b>: a cada volta o total é <b>substituído</b> pelo preço do item, e sobra só o último (7.0). O certo é <b>acumular</b>: <code>total = total + PRECOS[item - 1]</code>." },
+    { n: "item trocado", c: ["NOMES = [\"Pão de queijo\", \"Suco\", \"Coxinha\", \"Bolo\"]", 'item = int(input("Item: "))   # digitou 1', "print(\"Você pediu:\", NOMES[item])"], r: 2, esp: "Você pediu: Pão de queijo", obt: "Você pediu: Suco", e: "O cardápio mostra 1, 2, 3, 4 para a pessoa, mas a lista começa em <b>0</b>. Na linha 3 falta o <b>- 1</b>: <code>NOMES[item - 1]</code>." },
+    { n: "desconto nunca vem", c: ["DESCONTO_MINIMO = 30", "total = 32.0", "if total < DESCONTO_MINIMO:", "    total = total * 0.9", 'print("A pagar:", total)'], r: 2, esp: "A pagar: 28.8", obt: "A pagar: 32.0", e: "O sinal está <b>invertido</b> na linha 3: com <b>&lt;</b>, só quem gasta <b>pouco</b> ganharia desconto! O certo é <code>if total > DESCONTO_MINIMO:</code>." },
+    { n: "média esquisita", c: ["notas = [8, 6, 10]", "soma = 0", "for n in notas:", "    soma = soma + n", "print(\"Média:\", soma / 2)"], r: 4, esp: "Média: 8.0", obt: "Média: 12.0", e: "Linha 5 divide por <b>2</b> fixo, mas são <b>3</b> notas. Use <code>soma / len(notas)</code>: funciona para qualquer quantidade." }
+  ];
+  let bsK = 0, bsResp = false; const bsAc = new Set();
+  $("#bgTabs").innerHTML = BS.map((B, k) => `<button class="tgX" data-k="${k}">${B.n}</button>`).join("");
+  $$("#bgTabs .tgX").forEach(b => b.onclick = () => bsMostra(+b.dataset.k));
+  function bsCodH(cls = {}) { return "<small># roda sem erro… mas está errado</small>" + BS[bsK].c.map((t, i) => `<span class="ln ${cls[i] || ""}" data-i="${i}"><i>${i + 1}</i>${escX(t)}</span>`).join(""); }
+  function bsLig() { $$("#bgCod .ln").forEach(l => l.onclick = () => bsEsc(+l.dataset.i)); }
+  function bsMostra(k) { bsK = k; bsResp = false; const B = BS[k]; $$("#bgTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", bsAc.has(i)); });
+    $("#bgCod").innerHTML = bsCodH(); bsLig();
+    $("#bgCmp").innerHTML = `<div class="cmpB ok"><small>ESPERADO</small>${escX(B.esp)}</div><div class="cmpB no"><small>OBTIDO</small>${escX(B.obt)}</div>`;
+    $("#bgExp2").className = "caixaX bgExp2 on"; $("#bgExp2").innerHTML = "Sem traceback, quem te ajuda é o <b>teste de mesa</b>: siga as linhas com os valores e veja onde o caminho se desvia do esperado."; $("#bgPlac").textContent = `Bugs achados: ${bsAc.size}/4`; }
+  function bsEsc(i) { if (bsResp) return; const B = BS[bsK], ok = i === B.r, c = {}; c[i] = ok ? "v" : "alvo"; $("#bgCod").innerHTML = bsCodH(c); bsLig();
+    if (ok) { bsResp = true; bsAc.add(bsK); $$("#bgTabs .tgX")[bsK].classList.add("feito"); $("#bgExp2").className = "caixaX bgExp2 on ok"; $("#bgExp2").innerHTML = "🐞 <b>Pegou!</b> " + B.e; $("#bgPlac").textContent = `Bugs achados: ${bsAc.size}/4`; if (bsAc.size === 4) confete($("#bugs")); }
+    else { $("#bgExp2").className = "caixaX bgExp2 on erro"; $("#bgExp2").innerHTML = `❌ A linha ${i + 1} está certa. Faça o teste de mesa: em que linha o valor começa a ficar diferente do esperado?`; } }
+  Deck.on("bugs", { entra() { bsMostra(0); } });
 })();
 </script>
 </body>
