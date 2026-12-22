@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 07 — Listas e matrizes</title>
-<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/deck.css?v=3">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
   .code { font-variant-ligatures:none; }
@@ -302,6 +302,92 @@
   #naval .nvLog { left:640px; top:396px; width:864px; height:170px; font-size:20px; white-space:pre-wrap; }
   #naval .nvExp { left:640px; top:582px; width:864px; height:240px; }
   #naval .placX { left:96px; top:760px; }
+  /* ===== versão viva ===== */
+  .slide pre.code { margin:0; } .acs { display:flex; gap:12px; flex-wrap:wrap; } .acs .btn { padding:14px 18px; font-size:17px; }
+  .painelV { background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } .painelV > * { position:absolute; }
+  .fs, .ruim .fh, .triste .fh { display:none; } .ruim .fs, .triste .fs { display:inline; }
+  .br { transition:transform .35s var(--ease); } .b1 { transform:rotate(16deg); } .b2 { transform:rotate(-16deg); } .ruim .b2, .triste .b2 { transform:rotate(-120deg); }
+  .festa .b1 { transform:rotate(140deg); } .festa .b2 { transform:rotate(-140deg); }
+  .anda .p1 { animation:pas .22s ease-in-out infinite alternate; } .anda .p2 { animation:pas .22s ease-in-out infinite alternate-reverse; } @keyframes pas { from { transform:rotate(-30deg); } to { transform:rotate(30deg); } }
+  .fala2 .b2 { animation:gesto .5s ease-in-out infinite alternate; } @keyframes gesto { from { transform:rotate(-40deg); } to { transform:rotate(-100deg); } }
+  .ruim { animation:treme .3s linear 3; }
+  #capa .term { top:745px; width:640px; min-height:70px; line-height:1.6; white-space:pre; }
+  .impacto .rodape { width:860px; }
+
+  #roteiro .trilha { left:980px; top:270px; width:524px; height:560px; } #roteiro .trilha .est { fill:var(--branco); stroke:var(--tinta); stroke-width:4; transition:.4s; } #roteiro .trilha .est.on { fill:var(--acento); stroke:var(--acento); } #roteiro .trilha text { text-anchor:middle; dominant-baseline:central; font:400 30px var(--tit); } #roteiro .trilha text.on { fill:#fff; } #roteiro .trilha .anda { transition:transform .9s var(--mola); }
+  #recap .fr { left:96px; top:270px; width:1408px; display:flex; flex-direction:column; gap:20px; } #recap .fr p { margin:0; padding:26px 30px; font:600 29px/1.5 var(--txt); background:var(--branco); border:2px solid var(--linha); transition:.4s; } #recap .fr p.ok { border-color:var(--ok); background:#E3F5EA; }
+  #recap .lac { display:inline-block; min-width:190px; text-align:center; border-bottom:4px dashed var(--acento); color:var(--acento); line-height:1.2; } #recap .lac.vez { background:#FFE9A8; } #recap .lac.cheia { border-bottom-style:solid; animation:pop .5s var(--mola); }
+  #recap .bco { left:96px; top:655px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; } #recap .bco .btn { font-size:20px; padding:16px 22px; text-transform:none; letter-spacing:0; } #recap .bco .btn.foi { opacity:.15; pointer-events:none; } #recap .bco .btn.treme { animation:treme .35s linear 2; }
+  #recap .expl { left:96px; top:784px; width:1408px; height:58px; padding:12px 20px; }
+  #fim .tchau { left:1140px; top:230px; width:320px; height:440px; } #fim .tchau .b2 { transform:none; animation:tchau .45s ease-in-out infinite alternate; } @keyframes tchau { from { transform:rotate(-92deg); } to { transform:rotate(-128deg); } }
+  #capa h1 span { line-height:1.18; } #fim h1 span { line-height:1.2; } .impacto h1 > span { line-height:1.16; } .impacto h1 { font-size:120px; }
+  .guiaX { margin:0; top:257px; } .tabsX { top:308px; }
+  .voa3 { position:absolute; z-index:15; pointer-events:none; margin:0; transition:transform .65s cubic-bezier(.45,0,.25,1); }
+  #roteiro .lista li { font-size:28px; }
+
+  #stage, #stage * { font-variant-ligatures:none !important; }
+  .rb { width:120px; height:180px; } .anda5 { transition:transform .8s linear; } .viva { left:930px; top:210px; width:574px; height:450px; } .viva svg, .cena5 svg { left:0; top:0; width:100%; height:100%; }
+  .vivo .ln { min-height:1.2em; } .vivo .ln.on { animation:acende .3s; } @keyframes acende { from { background:#ffb454; } }
+  #capa .carro { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } #capa .carro svg { width:1040px; height:585px; } #capa .term { top:762px; min-height:100px; }
+
+  .rb svg { left:0; top:0; } .quiz .pergunta, .quiz .expl { margin:0; } .quizc .pergunta { top:262px; } .quizc .expl { top:640px; width:660px; }
+  #recap .fr { gap:14px; } #recap .fr p { padding:18px 28px; font-size:27px; } #recap .lac { min-width:140px; }
+  #capa .term { top:745px; min-height:110px; font-size:20px; } #capa .esteira { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } .cena6 svg { left:0; top:0; width:100%; height:100%; } .cena6 text { font-family:var(--mono); font-weight:700; }
+
+
+  /* ===== aula 07 ===== */
+  @keyframes acende { from { background:rgba(255,180,84,.45); } }
+  #capa .sub { width:450px; font-size:26px; } #capa .term { top:745px; width:470px; }
+  #capa .trem { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } .cena7 svg { position:absolute; left:0; top:0; width:100%; height:100%; } .cena7 text { font-family:var(--mono); font-weight:700; }
+  .roda { transform-box:fill-box; transform-origin:center; animation:girar .7s linear infinite paused; } .mov .roda { animation-play-state:running; } @keyframes girar { to { transform:rotate(-360deg); } }
+  .fum circle { opacity:0; } .mov .fum circle { animation:fumaca 1.4s ease-out infinite; } .mov .fum circle:nth-child(2) { animation-delay:.45s; } .mov .fum circle:nth-child(3) { animation-delay:.9s; } @keyframes fumaca { from { opacity:.9; transform:none; } to { opacity:0; transform:translate(46px,-70px) scale(2.2); } }
+  .trilhos { stroke:#6B5B4B; }
+  .vagV .corpo { transition:fill .3s; } .vagV.on .placa { fill:#FFE08A; }
+  #impacto1 h1 { font-size:112px; width:820px; } #impacto2 h1 { font-size:96px; width:830px; } #i2S { inset:0; } #i2S .apaga { opacity:.22; } #i2S .vagV { transition:opacity .3s; }
+  #impacto2 .leg { left:0; right:0; bottom:0; height:62px; margin:0; display:flex; align-items:center; justify-content:center; background:#111214; color:#E8EAE3; font:600 23px/1 var(--mono); white-space:pre; }
+
+  /* vagões em HTML */
+  .vag .b { position:relative; border-radius:4px 4px 10px 10px; } .vag .b::before, .alV::before { content:""; position:absolute; left:14%; right:14%; bottom:-17px; height:20px; background:radial-gradient(circle at 10px 10px, #CFD6D8 3px, #34373D 4px 9px, transparent 10px) left/20px 20px no-repeat, radial-gradient(circle at 10px 10px, #CFD6D8 3px, #34373D 4px 9px, transparent 10px) right/20px 20px no-repeat; }
+  .vag > div:not(:first-child) .b::after, .alV::after { content:""; position:absolute; left:-17px; width:14px; height:5px; bottom:12px; background:var(--tinta); }
+  .vag .neg { margin-top:24px; } .vag > div.novo .b { animation:engata .7s var(--ease); } @keyframes engata { from { transform:translateX(420px); } }
+  .vag > div.troca .b { animation:cai7 .45s cubic-bezier(.3,0,.5,1.3); background:#FFF3C4; } @keyframes cai7 { from { transform:translateY(-70px); opacity:0; } }
+  .alLoco { flex:0 0 150px; height:104px; margin-top:-2px; overflow:visible; } .alV.conta { background:#FFE9A8; transform:translateY(-8px); }
+
+  /* gancho */
+  #gancho .acoes { top:312px; } #gancho .lado-a, #gancho .lado-b { top:388px; } #gancho .code { height:226px; font-size:18px; line-height:1.38; padding:12px 18px; box-sizing:border-box; } #gancho .placar { top:792px; margin:0; } #gancho .perg { margin:0; }
+  #gancho .solta, #gancho .junta { position:relative; margin-top:14px; height:104px; } #gancho .junta { border:4px solid var(--tinta); border-radius:6px; background:var(--branco); box-sizing:border-box; display:flex; flex-wrap:wrap; align-content:flex-start; padding:4px; }
+  #gancho .solta i { position:absolute; width:42px; height:36px; background:#E09A45; border:2px solid var(--tinta); font:700 11px/32px var(--mono); text-align:center; font-style:normal; box-sizing:border-box; } #gancho .solta i.nv { animation:tomba .5s cubic-bezier(.5,0,.8,1) both; } @keyframes tomba { from { transform:translateY(-240px) rotate(40deg); opacity:0; } }
+  #gancho .junta i { width:44px; height:44px; box-sizing:border-box; border:1px solid var(--tinta); display:grid; place-items:center; font:700 17px/1 var(--mono); font-style:normal; background:#E5F4F5; } #gancho .junta i.nv { animation:popin .35s var(--mola); }
+
+  /* índices */
+  #idx .code { margin:0; } #idx .cena7 { left:96px; top:360px; width:1408px; height:290px; } #idx .nota { margin:0; }
+  #mexer .nota { margin:0; } #mexer .vag { row-gap:26px; } #mexer .console { top:585px; height:215px; }
+  /* percorrer */
+  #perc .nota, #perc .saida { margin:0; } #perc .code { margin:0; } #perc .caixas { top:460px; } #perc .voa3, #maior .voa3 { font:700 34px/1 var(--mono); padding:12px 18px; border:3px solid var(--tinta); background:#F7E39A; }
+  .caixa.muda .vl { animation:popin .35s var(--mola); }
+  /* coroa */
+  .maB.campeao span::after { content:none; } #maior .coroa { width:46px; height:34px; transition:left .8s cubic-bezier(.45,0,.25,1), top .8s cubic-bezier(.3,-.6,.5,1); z-index:3; } .maB.olha div { animation:sobe7 .4s var(--mola); transform-origin:bottom; } @keyframes sobe7 { from { transform:scaleY(.85); } }
+  #maior .maBar { height:240px; }
+  #maior .memX { top:586px; height:104px; box-sizing:border-box; padding:10px 14px; gap:8px; } #maior .maExp { top:706px; height:124px; }
+  /* catraca */
+  #filtro .fiCena { left:840px; top:308px; width:664px; height:200px; } #filtro .fiFila { display:none; } #filtro .fiCat { top:518px; height:78px; padding:7px 12px; font-size:19px; line-height:1.45; border-width:2px; } #filtro .fiLista { top:604px; height:74px; padding:8px 16px; box-sizing:border-box; } #filtro .fiPes text { font-size:15px; text-anchor:middle; }
+  #fiBar { transform-box:view-box; transform-origin:330px 122px; transition:transform .4s; } #fiPor { transform-box:fill-box; transform-origin:left; transition:transform .3s; } #fiPor.abre { transform:scaleX(.25); }
+  /* cinema */
+  #matriz .tela { animation:filme 6s linear infinite; background:linear-gradient(90deg,#1565C0,#6B3FA0,#C26A00,#0A8A94,#1565C0) 0/300% 100%; box-shadow:0 14px 40px rgba(21,101,192,.35); } @keyframes filme { to { background-position:300% 0; } }
+  #matriz .sala button { border:none; background:none; position:relative; } #matriz .sala button svg { width:140px; height:86px; overflow:visible; } #matriz .sala button.x { background:none; } #matriz .sala .cabeca { animation:senta .45s cubic-bezier(.4,0,.5,1.3); } @keyframes senta { from { transform:translateY(-46px); opacity:0; } }
+  #matriz .sala .h { transition:.25s; } #matriz .sala .h.on { background:var(--frio); color:#fff; } #matriz .sala button.lin svg .enc { fill:#FFE08A; } #matriz .nota, #matriz .leg { margin:0; }
+  #matriz .sala text { font:700 17px var(--mono); }
+  /* naval */
+  .nvQ svg { width:78px; height:60px; } .nvQ { background:linear-gradient(180deg,#CDE9F5,#A9D3EA); } .nvQ.lin { background:#FFE9A8; } .nvH.on { background:var(--frio); color:#fff; } .nvQ .onda { animation:onda7 1.6s ease-in-out infinite alternate; } @keyframes onda7 { from { transform:translateX(-5px); } to { transform:translateX(5px); } }
+  .nvQ .navio { animation:afunda 1.2s ease-in forwards; transform-origin:39px 40px; } @keyframes afunda { 40% { transform:none; } to { transform:translateY(8px) rotate(14deg); } } .nvQ.fogo { animation:treme .4s; }
+  #naval .voa3 { width:22px; height:22px; border-radius:50%; background:#111214; } #naval .placX { margin:0; }
+  /* for dentro de for */
+  #forfor .fRob { left:900px; top:280px; width:44px; height:66px; transition:transform .45s cubic-bezier(.4,-.3,.5,1.2); z-index:3; } #forfor .badge { margin:0; } #forfor .code { margin:0; }
+  #erros7 .e7Rb { left:712px; top:672px; width:70px; height:102px; z-index:2; } #erros7 .placX, #erros7 .erRot { margin:0; } #terminal .modal { top:500px; } #pratica .tab button { transition:.2s; }
+
+  #gancho .solta i { font-size:10px; } #idx .cena7 { top:368px; height:284px; } .vag > div.on .b, .alV.conta, .alV:hover { transform:none; }
+  #alvo .alCod { font-size:23px; line-height:1.4; padding-top:14px; } #maior .memX { top:582px; height:142px; } #maior .maExp { top:734px; height:102px; }
+  #filtro .fiCod { font-size:20px; } #matriz .sala .h { min-height:34px; } #naval .nvLog { line-height:1.36; padding-top:12px; } #erros7 .erCod { font-size:20px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 07" data-tema="papel">
@@ -309,12 +395,12 @@
 
   <!-- 1 CAPA -->
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="trem cena7"><svg viewBox="0 0 1040 585" id="capaS"></svg></div>
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// AULA 07 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>VÁRIOS VALORES,</span><span class="en destaque" style="--d:380">UMA VARIÁVEL</span></h1>
     <p class="sub en" style="--d:600">Listas (vetores) e matrizes: guardar, acessar, percorrer.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; notas = [7, 9, 5, 10, 8]</div>
+    <div class="term en term-cursor" style="--d:800"></div>
   </section>
 
   <!-- 2 GANCHO -->
@@ -322,15 +408,16 @@
     <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">A turma tem 30 alunos…</h2></header>
     <p class="perg en" style="--d:150">Vamos guardar a nota de cada um. Adicione alunos e veja os dois jeitos crescerem:</p>
     <div class="acoes en" style="--d:250" data-sem-clique><button class="btn" id="gUm">+ 1 aluno</button><button class="btn" id="gDez">+ 10 alunos</button><button class="btn sec" id="gMed">Calcular a média</button><button class="btn sec" id="gZera">↺</button></div>
-    <div class="lado-a enx" style="--d:300"><span class="rot">SEM LISTA</span><pre class="code" id="gA"></pre></div>
-    <div class="lado-b enr" style="--d:300"><span class="rot">COM LISTA</span><pre class="code" id="gB"></pre></div>
+    <div class="lado-a enx" style="--d:300"><span class="rot">SEM LISTA</span><pre class="code" id="gA"></pre><div class="solta" id="gSol"></div></div>
+    <div class="lado-b enr" style="--d:300"><span class="rot">COM LISTA</span><pre class="code" id="gB"></pre><div class="junta" id="gJun"></div></div>
     <div class="placar" id="gPlac"></div>
   </section>
 
   <!-- 3 IMPACTO 1 -->
   <section class="slide impacto" id="impacto1" data-nome="Lista">
     <h1 class="mega"><span class="en">Uma lista é</span><span class="en" style="--d:200">um trem de</span><span class="en destaque" style="--d:400">vagões.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">Cada vagão guarda um valor e tem um número: o <b>índice</b>. E a contagem começa no <b>0</b>.</p>
+    <div class="painelV viva cena7 enr" style="--d:500" id="i1C"></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Cada vagão guarda um valor e tem um número: o <b>índice</b>. E a contagem começa no <b>0</b>.</p>
   </section>
 
   <!-- 4 ROTEIRO -->
@@ -344,14 +431,14 @@
       <li data-s="5">for dentro de for</li>
       <li data-s="6">Desafio: jogo da velha ❌⭕</li>
     </ul>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/lista.svg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 07</span></figure>
+    <svg class="trilha en" style="--d:200" viewBox="0 0 524 560" id="trilha"></svg>
   </section>
 
   <!-- 5 ÍNDICES -->
   <section class="slide" id="idx" data-nome="Índices">
     <header class="cab"><span class="cod">// 05 · índices</span><h2 class="tit enx">Cada item tem um endereço</h2></header>
-<pre class="code en" style="--d:200"><span class="f">frutas</span> = [<span class="s">"maçã"</span>, <span class="s">"banana"</span>, <span class="s">"uva"</span>, <span class="s">"manga"</span>, <span class="s">"kiwi"</span>]</pre>
-    <div class="vag en" style="--d:300" id="iVag"></div>
+<pre class="code en" style="--d:200" data-escreve><span class="f">frutas</span> = [<span class="s">"maçã"</span>, <span class="s">"banana"</span>, <span class="s">"uva"</span>, <span class="s">"manga"</span>, <span class="s">"kiwi"</span>]</pre>
+    <div class="painelV cena7 en" style="--d:300" id="iVag"></div>
     <div class="ctl en" style="--d:400" data-sem-clique><b>print(frutas[</b><input class="cx-in" id="iN" value="0"><b>])</b><button class="btn" id="iVai">▶</button></div>
     <div class="console enr" style="--d:400" id="iOut"></div>
     <p class="nota en" style="--d:500">O primeiro é o <b>[0]</b> e o último é o <b>[-1]</b>. Teste o 2, o -1 e depois o 5: o que acontece?</p>
@@ -372,7 +459,7 @@
     <header class="cab"><span class="cod">// 07 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
-<pre class="code en" style="--d:250"><span class="f">cores</span> = [<span class="s">"azul"</span>, <span class="s">"verde"</span>, <span class="s">"rosa"</span>]
+<pre class="code en" style="--d:250" data-escreve><span class="f">cores</span> = [<span class="s">"azul"</span>, <span class="s">"verde"</span>, <span class="s">"rosa"</span>]
 <span class="f">print</span>(cores[<span class="n">1</span>])</pre>
     <div class="ops en" style="--d:300">
       <button class="op"><span class="l">A</span><code>azul</code></button>
@@ -392,7 +479,7 @@
       <div>print(len(compras))<button class="btn" id="xBLen">▶</button></div>
       <div>print(compras)<button class="btn" id="xBPr">▶</button></div>
     </div>
-    <p class="nota en" style="--d:400"><b>append</b> coloca no fim. <b>lista[i] = valor</b> troca o item da posição i. <b>len()</b> diz quantos itens tem.</p>
+    <p class="nota en" style="--d:400"><b>append</b> coloca no fim. <b>lista[0] = valor</b> troca o item do índice 0. <b>len()</b> diz quantos itens tem.</p>
     <div class="vag enr" style="--d:300" id="xVag"></div>
     <div class="console enr" style="--d:350" id="xOut"></div>
   </section>
@@ -403,13 +490,13 @@
 <pre class="code vivo en" style="--d:200" id="pCod"></pre>
     <div class="vag enr" style="--d:300" id="pVag"></div>
     <div class="caixas enr" style="--d:350">
-      <div class="caixa"><div class="et">n</div><div class="vl" id="pN">?</div></div>
+      <div class="caixa"><div class="et">nota</div><div class="vl" id="pN">?</div></div>
       <div class="caixa"><div class="et">soma</div><div class="vl" id="pS">?</div></div>
       <div class="caixa"><div class="et">maior</div><div class="vl" id="pM">?</div></div>
     </div>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="pVai">▶ Rodar devagar</button></div>
     <div class="saida" id="pOut"></div>
-    <p class="nota en" style="--d:500">A cada volta, <b>n</b> recebe o próximo item da lista. Sem índice, sem range: o for anda sozinho.</p>
+    <p class="nota en" style="--d:500">A cada volta, <b>nota</b> recebe o próximo item da lista. Sem índice, sem range: o for anda sozinho.</p>
   </section>
 
   <section class="slide" id="maior" data-nome="Caça ao maior">
@@ -427,7 +514,7 @@
     <p class="guiaX en" style="--d:100">Cada aluno passa pela <b>catraca</b>: se a nota for <b>&gt;= 7</b>, o nome entra na lista <b>aprovados</b> com <b>append</b>. Aperte <b>⏭</b>.</p>
     <div class="escuro2 fiCod en" style="--d:150" id="fiCod"></div>
     <div class="rowX fiRow en" style="--d:200"><button class="btn" id="fiVai">⏭ Próximo aluno</button><button class="btn sec" id="fiTudo">⏩ Tudo</button><button class="btn sec" id="fiZera">↺</button></div>
-    <div class="fiFila enr" style="--d:150" id="fiFila"></div>
+    <div class="painelV cena7 fiCena enr" style="--d:150" id="fiCena"></div>
     <div class="fiCat enr" style="--d:200" id="fiCat"></div>
     <div class="fiLista enr" style="--d:250" id="fiLista"></div>
     <div class="caixaX fiExp enr" style="--d:300" id="fiExp"></div>
@@ -435,10 +522,9 @@
 
   <!-- 9 IMPACTO 2 -->
   <section class="slide impacto liso" id="impacto2" data-nome="E uma tabela?">
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/grade.svg" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E se eu precisar</span><span class="en" style="--d:200">de linhas e</span><span class="en destaque" style="--d:400">colunas?</span></h1>
-    <p class="rodape" data-s="1" style="width:760px">Uma <b>matriz</b> é uma lista onde cada item é outra lista.</p>
+    <h1 class="mega"><span class="en">E se eu precisar</span><span class="en" style="--d:200">de linhas e</span><span class="en destaque" style="--d:400">colunas?</span></h1>
+    <div class="painelV viva cena7 enr" style="--d:500"><div id="i2S"></div><p class="leg" id="i2L"></p></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Uma <b>matriz</b> é uma lista onde cada item é outra lista.</p>
   </section>
 
   <!-- 10 MATRIZ -->
@@ -469,7 +555,7 @@
   <section class="slide" id="forfor" data-nome="for dentro de for">
     <header class="cab"><span class="cod">// 15 · for aninhado</span><h2 class="tit enx">for dentro de for</h2></header>
 <pre class="code vivo en" style="--d:200" id="fCod"></pre>
-    <div class="g3 enr" style="--d:300" id="fG"></div>
+    <div class="g3 enr" style="--d:300" id="fG"></div><div class="fRob" id="fRob" data-robo></div>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="fVai">▶ Rodar devagar</button></div>
     <div class="console en" style="--d:400" id="fOut"></div>
     <div class="badge" id="fBadge"></div>
@@ -480,16 +566,16 @@
     <header class="cab"><span class="cod">// 16 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
-<pre class="code en" style="--d:250"><span class="f">m</span> = [[<span class="n">1</span>, <span class="n">2</span>],
-     [<span class="n">3</span>, <span class="n">4</span>]]
-<span class="f">print</span>(m[<span class="n">1</span>][<span class="n">0</span>])</pre>
+<pre class="code en" style="--d:250" data-escreve><span class="f">tabela</span> = [[<span class="n">1</span>, <span class="n">2</span>],
+          [<span class="n">3</span>, <span class="n">4</span>]]
+<span class="f">print</span>(tabela[<span class="n">1</span>][<span class="n">0</span>])</pre>
     <div class="ops en" style="--d:300">
       <button class="op"><span class="l">A</span><code>2</code></button>
       <button class="op" data-certa><span class="l">B</span><code>3</code></button>
       <button class="op"><span class="l">C</span><code>1</code></button>
       <button class="op"><span class="l">D</span><code>IndexError</code></button>
     </div>
-    <p class="expl">✅ <b>m[1]</b> é a segunda linha: [3, 4]. O item <b>[0]</b> dela é o 3.</p>
+    <p class="expl">✅ <b>tabela[1]</b> é a segunda linha: [3, 4]. O item <b>[0]</b> dela é o 3.</p>
   </section>
 
   <!-- 13 ERROS -->
@@ -501,6 +587,7 @@
     <div class="rowX erRow en" style="--d:250"><button class="btn" id="e7Roda">▶ Rodar</button></div>
     <div class="escuro2 erTb en" style="--d:300" id="e7Tb"></div>
     <p class="erRot enr" style="--d:250">TROQUE A LINHA MARCADA POR:</p>
+    <div class="rb e7Rb" id="e7Rb" data-robo></div>
     <div class="erOps enr" style="--d:300" id="e7Ops"></div>
     <div class="caixaX erExp enr" style="--d:350" id="e7Exp"></div>
     <p class="placX en" style="--d:400" id="e7Plac"></p>
@@ -542,9 +629,9 @@ print(f"Total: {len(compras)} itens")</textarea></div>
     <header class="cab"><span class="cod">// 19 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
-<pre class="code en" style="--d:250"><span class="f">nums</span> = [<span class="n">4</span>, <span class="n">7</span>, <span class="n">1</span>]
-nums.append(<span class="n">3</span>)
-<span class="f">print</span>(<span class="f">len</span>(nums), nums[-<span class="n">1</span>])</pre>
+<pre class="code en" style="--d:250" data-escreve><span class="f">numeros</span> = [<span class="n">4</span>, <span class="n">7</span>, <span class="n">1</span>]
+numeros.append(<span class="n">3</span>)
+<span class="f">print</span>(<span class="f">len</span>(numeros), numeros[-<span class="n">1</span>])</pre>
     <div class="ops en" style="--d:300">
       <button class="op"><span class="l">A</span><code>3 1</code></button>
       <button class="op"><span class="l">B</span><code>4 1</code></button>
@@ -587,22 +674,19 @@ nums.append(<span class="n">3</span>)
 
   <!-- 18 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 22 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p><b>lista = [a, b, c]</b>. Índice começa no 0; [-1] é o último. len() conta os itens.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p><b>append</b> coloca no fim, <b>lista[i] = x</b> troca. <b>for item in lista:</b> passa por todos.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p>Matriz é lista de listas: <b>m[linha][coluna]</b>. Para percorrer: for dentro de for.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 22 · resumo</span><h2 class="tit enx">Complete o resumo</h2></header>
+    <div class="fr en" style="--d:150" id="recapF"></div><div class="bco en" style="--d:300" id="recapB"></div><div class="caixaX expl en" style="--d:400" id="recapE"></div>
   </section>
 
   <!-- 19 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
-    <p class="prox en" style="--d:500">Próxima aula → Código limpo e arquivos: deixar o programa fácil de ler e salvar dados num .txt.</p>
+    <div class="tchau flutua" data-robo></div>
+    <p class="prox en" style="--d:500">Próxima aula → Código limpo e funções: deixar o programa fácil de ler e reaproveitar.</p>
   </section>
 
 </div>
-<script src="deck/deck.js?v=2"></script>
+<script src="deck/deck.js?v=3"></script>
 <script src="py.js"></script>
 <script>
 (() => {
@@ -628,6 +712,35 @@ nums.append(<span class="n">3</span>)
     try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
   }
 
+  const esp = ms => new Promise(r => setTimeout(r, ms)), corrida2 = {};
+  const comeca = id => { const t = corrida2[id] = (corrida2[id] || 0) + 1; return () => corrida2[id] === t && !document.getElementById(id).hidden; };
+  const caixa = (sel, html, c = "") => { const e = $(sel); e.classList.remove("erro", "ok"); if (c) e.classList.add(c); e.innerHTML = html; };
+  const cara = (el, c = "") => { ["anda", "triste", "ruim", "festa", "fala2"].forEach(k => el.classList.remove(k)); if (c) { void el.offsetWidth; el.classList.add(c); } };
+  const digi = async (el, t, v, ms = 45) => { for (let i = 0; i <= t.length && v(); i++) { el.textContent = t.slice(0, i); await esp(ms); } };
+  $$("pre[data-escreve]").forEach(p => { p.title = "Clique para escrever de novo"; p.setAttribute("data-sem-clique", ""); p.addEventListener("click", () => Deck.escreve(p, undefined, 100)); });
+  addEventListener("deck:entra", e => $$("pre[data-escreve]", e.detail.slide).forEach(p => p.textContent && Deck.escreve(p)));
+  // Traço padrão das ilustrações e o robô da capa (origem = chão, entre os pés)
+  const TR = 'stroke="#111214" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const braco = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -62px"><path d="M${x} -62V-40" stroke="#111214" stroke-width="15"/><path d="M${x} -62V-40" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="-33" r="8" fill="#0A8A94"/></g>`;
+  const perna = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -32px"><path d="M${x} -32V-10" stroke="#111214" stroke-width="15"/><path d="M${x} -31V-10" stroke="#fff" stroke-width="9"/><path d="M${x - 8} -1V-6Q${x - 7} -13 ${x} -13Q${x + 13} -12 ${x + 14} -1z" fill="#0A8A94"/></g>`;
+  const ROBO = `<g ${TR} fill="none">${braco("b1", -23)}${perna("p1", -9)}${perna("p2", 9)}<path d="M-9 -74H9V-66H-9z" fill="#111214"/><path d="M-20 -68H20Q24 -68 23 -62L19 -34Q18 -28 12 -28H-12Q-18 -28 -19 -34L-23 -62Q-24 -68 -20 -68z" fill="#fff"/><path d="M-17 -36L-18 -30H18L17 -36z" fill="#111214"/><circle cx="8" cy="-52" r="6.5" fill="#0A8A94"/>
+    <g class="cab3"><path d="M0 -120V-130" stroke-width="4"/><circle cy="-134" r="5.5" fill="#C26A00"/><rect x="-43" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="30" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="-36" y="-121" width="72" height="50" rx="24" fill="#fff"/><rect x="-26" y="-111" width="54" height="31" rx="14" fill="#111214"/><path d="M-27 -113Q-22 -117 -14 -117" stroke="#CFD6D8" stroke-width="4"/>
+    <g class="fh" stroke="#fff"><path d="M-14 -97Q-9 -105 -4 -97M8 -97Q13 -105 18 -97"/><path d="M-3 -90Q2 -84 7 -90"/></g><g class="fs" stroke="#fff"><path d="M-15 -96L-6 -101M19 -96L10 -101"/><path d="M-4 -86Q2 -92 8 -86"/></g></g>${braco("b2", 23)}</g>`;
+  const roboSvg = `<svg viewBox="-50 -146 100 150" style="width:100%;height:100%;overflow:visible">${ROBO}</svg>`;
+  $$("[data-robo]").forEach(e => (e.innerHTML = roboSvg));
+
+  // Pessoas no mesmo traço do robô (origem = chão, entre os pés)
+  const pessoa = (pele, cab, cam, cal, est = 0) => {
+    const br = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -66px"><path d="M${x} -66V-38" stroke="#111214" stroke-width="15"/><path d="M${x} -66V-38" stroke="${pele}" stroke-width="9"/><path d="M${x} -66V-55" stroke="#111214" stroke-width="18"/><path d="M${x} -66V-56" stroke="${cam}" stroke-width="12"/></g>`;
+    const pn = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -34px"><path d="M${x} -34V-9" stroke="#111214" stroke-width="17"/><path d="M${x} -34V-9" stroke="${cal}" stroke-width="11"/><path d="M${x - 8} -1V-7Q${x - 7} -12 ${x} -12Q${x + 13} -11 ${x + 14} -1z" fill="#fff"/></g>`;
+    const tras = est === 1 ? `<path d="M-29 -112Q-34 -146 0 -146Q34 -146 29 -112L31 -82Q24 -76 16 -80H-16Q-24 -76 -31 -82z" fill="${cab}"/>` : "";
+    const frente = est === 1 ? `<path d="M-26 -108Q-28 -140 0 -140Q28 -140 26 -110Q14 -114 8 -126Q-4 -112 -26 -108z" fill="${cab}"/>` : est === 2 ? `<path d="M-27 -110Q-38 -116 -32 -127Q-34 -140 -20 -141Q-12 -152 0 -146Q12 -152 20 -141Q34 -140 32 -127Q38 -116 27 -110Q24 -122 12 -123Q0 -118 -12 -123Q-24 -122 -27 -110z" fill="${cab}"/>` : `<path d="M-27 -108Q-32 -143 2 -143Q30 -142 27 -112Q22 -124 10 -125Q-14 -122 -20 -124Q-24 -118 -27 -108z" fill="${cab}"/>`;
+    return `<g ${TR} fill="none">${tras}${br("b1", -20)}${pn("p1", -8)}${pn("p2", 8)}<path d="M-6 -86H6V-72H-6z" fill="${pele}"/><path d="M-14 -76H14Q22 -75 22 -66L18 -32H-18L-22 -66Q-22 -75 -14 -76z" fill="${cam}"/><g class="cab3"><circle cy="-110" r="27" fill="${pele}"/>${frente}<path d="M0 -108V-105M13 -108V-105" stroke-width="5"/><path class="fh" d="M-1 -96Q6 -90 13 -96"/><path class="fs" d="M-1 -92Q6 -99 13 -92"/></g>${br("b2", 20)}</g>`;
+  };
+  const GENTE = [["Ana", "#F0C09A", "#3A2418", "#D7141D", "#3B4A6B", 1], ["Kaio", "#9C6238", "#17120F", "#0A8A94", "#444", 2], ["Bia", "#F6D3B4", "#B5532A", "#C26A00", "#3B4A6B", 1], ["Theo", "#E3AE84", "#4A2C18", "#6B3FA0", "#444", 0], ["Luna", "#7B4A2B", "#17120F", "#2E7D32", "#3B4A6B", 1], ["Davi", "#F0C09A", "#17120F", "#1565C0", "#444", 0]];
+  const gente = i => pessoa(...GENTE[i % 6].slice(1));
+
+
   // Quizzes simples
   $$(".quiz:not(#relampago)").forEach(q => {
     $$(".op", q).forEach(o => o.addEventListener("click", () => {
@@ -644,37 +757,29 @@ nums.append(<span class="n">3</span>)
   // GANCHO: variáveis soltas x lista
   let gN = [];
   function gPinta(media) {
-    const n = gN.length;
-    const mostra = media ? 3 : 6, oculto = Math.max(0, n - mostra);
+    const n = gN.length; gCaixas();
+    const mostra = media ? 2 : 6, oculto = Math.max(0, n - mostra);
     $("#gA").innerHTML = n ? (oculto ? `<span class="cm"># … mais ${oculto} variáveis acima</span>\n` : "") + gN.map((v, k) => `<span class="f">nota${k + 1}</span> = <span class="n">${v}</span>`).slice(-mostra).join("\n") : '<span class="cm"># nenhuma nota ainda</span>';
     $("#gB").innerHTML = `<span class="f">notas</span> = [${gN.map(v => `<span class="n">${v}</span>`).join(", ")}]`;
     if (media && n) {
       $("#gA").innerHTML += `\n<span class="f">media</span> = (${gN.map((_, k) => "nota" + (k + 1)).join(" + ")}) / ${n}`;
       $("#gB").innerHTML += `\n<span class="f">media</span> = <span class="f">sum</span>(notas) / <span class="f">len</span>(notas)`;
     }
-    $("#gPlac").innerHTML = `Sem lista: <b style="color:var(--acento)">${n} variáveis</b> · Com lista: <b style="color:var(--ok)">1 variável</b> com ${n} valores` + (media && n ? ` · média = ${(gN.reduce((a, b) => a + b, 0) / n).toFixed(1)}` : "");
+    $("#gPlac").innerHTML = `Sem lista: <b style="color:var(--acento)">${n} variáve${n === 1 ? "l" : "is"}</b> · Com lista: <b style="color:var(--ok)">1 variável</b> com ${n} valor${n === 1 ? "" : "es"}` + (media && n ? ` · média = ${(gN.reduce((a, b) => a + b, 0) / n).toFixed(1)}` : "");
   }
+  let gJa = 0;
+  function gCaixas() { const n = Math.min(30, gN.length); $("#gSol").innerHTML = gN.slice(0, n).map((q, k) => `<i class="${k >= gJa ? "nv" : ""}" style="left:${(k % 15) * 44 + (k * 7 % 5)}px;top:${(k < 15 ? 56 : 14) + (k * 5 % 9)}px;transform:rotate(${(k * 37 % 29) - 14}deg);animation-delay:${Math.max(0, k - gJa) * 45}ms">nota${k + 1}</i>`).join(""); $("#gJun").innerHTML = gN.slice(0, n).map((q, k) => `<i class="${k >= gJa ? "nv" : ""}" style="animation-delay:${Math.max(0, k - gJa) * 45}ms">${q}</i>`).join(""); gJa = n; }
   const nota = () => 5 + Math.floor(Math.random() * 6);
   $("#gUm").onclick = () => { gN.push(nota()); gPinta(); };
   $("#gDez").onclick = () => { for (let k = 0; k < 10; k++) gN.push(nota()); gPinta(); };
   $("#gMed").onclick = () => { gPinta(true); if (gN.length >= 10) confete($("#gancho")); };
-  $("#gZera").onclick = () => { gN = []; gPinta(); };
-  Deck.on("gancho", { entra() { gN = []; gPinta(); } });
+  $("#gZera").onclick = () => { gN = []; gJa = 0; gPinta(); };
+  Deck.on("gancho", { entra() { gN = []; gJa = 0; gPinta(); } });
   gPinta();
 
   // ÍNDICES
   const FR = ["maçã", "banana", "uva", "manga", "kiwi"];
-  async function iVai() {
-    const s = $("#iN").value.trim(), out = $("#iOut");
-    const r = await saidaDe(`frutas = ["maçã", "banana", "uva", "manga", "kiwi"]\nprint(frutas[${s || "?"}])`);
-    let k = parseInt(s, 10); if (k < 0) k += FR.length;
-    vagoes($("#iVag"), FR, { neg: true, on: r.erro ? -1 : k });
-    out.innerHTML = r.erro ? `<span class="r">${esc(r.erro.message)}</span>` : esc(r.txt);
-    if (r.erro) $$("#iVag > div").forEach(d => d.classList.add("erro"));
-  }
-  $("#iVai").onclick = iVai; parar($("#iN")); $("#iN").addEventListener("keydown", e => e.key === "Enter" && iVai());
-  Deck.on("idx", { entra() { $("#iN").value = 0; vagoes($("#iVag"), FR, { neg: true }); $("#iOut").innerHTML = '<span class="c">escolha um índice e aperte ▶</span>'; } });
-  vagoes($("#iVag"), FR, { neg: true });
+  parar($("#iN")); $("#iN").addEventListener("keydown", e => e.key === "Enter" && $("#iVai").onclick());
 
   // MEXER: o programa vai crescendo e roda de verdade
   let xHist = [];
@@ -683,45 +788,45 @@ nums.append(<span class="n">3</span>)
     const cod = [X0, ...xHist, linha].join("\n"), out = $("#xOut");
     let buf = "", vars;
     try { vars = await roda(cod, { print: (t, e = "\n") => buf += t + e }); }
-    catch (e) { out.insertAdjacentHTML("beforeend", `<div>&gt;&gt;&gt; ${esc(linha)}</div><div class="r">${esc(e.message)}</div>`); while (out.children.length > 8) out.firstChild.remove(); return; }
+    catch (e) { $("#xVag").animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], { duration: 160, iterations: 3 }); out.insertAdjacentHTML("beforeend", `<div>&gt;&gt;&gt; ${esc(linha)}</div><div class="r">${esc(e.message)}</div>`); while (out.children.length > 8) out.firstChild.remove(); return; }
     const antes = xHist.filter(l => !l.startsWith("print")).length; if (!linha.startsWith("print")) xHist.push(linha);
     const ult = buf.trim().split("\n").filter(Boolean);
     const nova = linha.startsWith("print") ? ult[ult.length - 1] : "";
     out.insertAdjacentHTML("beforeend", `<div>&gt;&gt;&gt; ${esc(linha)}</div>${nova ? `<div>${esc(nova)}</div>` : ""}`); while (out.children.length > 8) out.firstChild.remove();
-    const it = itensDe(vars.compras); let k = -1;
-    if (linha.includes(".append")) k = it.length - 1; const m = linha.match(/^compras\[(-?\d+)\]/); if (m) k = (+m[1] + it.length) % it.length;
-    vagoes($("#xVag"), it, { novo: k });
+    xAnima(linha, itensDe(vars.compras));
   }
   ["#xAp", "#xI", "#xV"].forEach(s => parar($(s)));
   $("#xBAp").onclick = () => xRoda(`compras.append("${$("#xAp").value}")`);
   $("#xBTr").onclick = () => xRoda(`compras[${$("#xI").value.trim()}] = "${$("#xV").value}"`);
   $("#xBLen").onclick = () => xRoda("print(len(compras))");
   $("#xBPr").onclick = () => xRoda("print(compras)");
-  function xReset() { xHist = []; vagoes($("#xVag"), ["arroz", "feijão"]); $("#xOut").innerHTML = `<div>&gt;&gt;&gt; ${esc(X0)}</div>`; }
+  function xReset() { comeca("mexer"); xHist = []; vagoes($("#xVag"), ["arroz", "feijão"]); $("#xOut").innerHTML = `<div>&gt;&gt;&gt; ${esc(X0)}</div>`; }
   Deck.on("mexer", { entra: xReset }); xReset();
 
   // PERCORRER
-  const PC = "notas = [7, 9, 5, 10, 8]\nsoma = 0\nmaior = notas[0]\nfor n in notas:\n    soma += n\n    if n > maior:\n        maior = n\nprint(soma, maior, soma / len(notas))";
+  const PC = "notas = [7, 9, 5, 10, 8]\nsoma = 0\nmaior = notas[0]\nfor nota in notas:\n    soma += nota\n    if nota > maior:\n        maior = nota\nprint(soma, maior, soma / len(notas))";
   const PN = [7, 9, 5, 10, 8]; let pId = 0;
   function pReset() { pId++; pintaCod($("#pCod"), PC); vagoes($("#pVag"), PN); ["#pN", "#pS", "#pM"].forEach(s => $(s).textContent = "?"); $("#pOut").textContent = ""; }
   $("#pVai").onclick = async () => {
     pReset(); const id = pId, fotos = [];
-    let buf = ""; const vars = await roda(PC, { print: (t, e = "\n") => buf += t + e, volta: (s, v) => fotos.push({ n: v.n.v, soma: v.soma.v, maior: v.maior.v }) });
-    const passo = async (ln, f) => { if (id !== pId) throw 0; pintaCod($("#pCod"), PC, ln); await sleep(700); };
+    let buf = ""; const vars = await roda(PC, { print: (t, e = "\n") => buf += t + e, volta: (s, v) => fotos.push({ n: v.nota.v, soma: v.soma.v, maior: v.maior.v }) });
+    const passo = async (ln, f) => { if (id !== pId || $("#perc").hidden) throw 0; pintaCod($("#pCod"), PC, ln); await sleep(700); };
     try {
       await passo(1); $("#pS").textContent = 0; await passo(2); $("#pM").textContent = 7;
       for (let k = 0; k < fotos.length; k++) {
         const prox = fotos[k + 1] || { soma: vars.soma.v, maior: vars.maior.v };
-        vagoes($("#pVag"), PN, { on: k }); $("#pN").textContent = fotos[k].n; await passo(3);
+        vagoes($("#pVag"), PN, { on: k }); pintaCod($("#pCod"), PC, 3); await voa($("#perc"), fotos[k].n, $$("#pVag .b")[k], $("#pN")); $("#pN").textContent = fotos[k].n; await passo(3); pintaCod($("#pCod"), PC, 4); await voa($("#perc"), "+" + fotos[k].n, $("#pN"), $("#pS"));
         $("#pS").textContent = prox.soma; await passo(4);
-        await passo(5); if (prox.maior !== fotos[k].maior) { $("#pM").textContent = prox.maior; await passo(6); }
+        await passo(5); if (prox.maior !== fotos[k].maior) { pintaCod($("#pCod"), PC, 6); await voa($("#perc"), prox.maior, $("#pN"), $("#pM")); $("#pM").textContent = prox.maior; await passo(6); }
       }
       await passo(7); $("#pOut").innerHTML = `Saída: <span style="color:var(--acento)">${esc(buf.trim())}</span>`; confete($("#perc"));
     } catch (e) { }
   };
-  Deck.on("perc", { entra: pReset }); pReset();
+  Deck.on("perc", { entra() { pReset(); Deck.escreve($("#pCod"), 18, 300); } }); pReset();
 
-  // MATRIZ: cinema
+  // MATRIZ: cinema (a plateia vista por trás)
+  let cAnt = "";
+  const cadeira = (cheia, k) => `<svg viewBox="0 0 140 86">${cheia ? `<g class="${cAnt.includes("," + k + ",") ? "" : "cabeca"}"><path d="M34 62Q36 42 70 42Q104 42 106 62z" fill="${GENTE[k % 6][3]}" ${TR}/><circle cx="70" cy="26" r="21" fill="${GENTE[k % 6][2]}" ${TR}/></g>` : ""}<path class="enc" d="M28 82V46Q28 36 40 36H100Q112 36 112 46V82z" fill="${cheia ? "#D7141D" : "#CDE9EC"}" ${TR}/><path d="M16 82V60Q16 54 22 54H28V82zM124 82V60Q124 54 118 54H112V82z" fill="#34373D" ${TR}/><text x="70" y="66" text-anchor="middle" fill="${cheia ? "#fff" : "#111214"}">${cheia ? "X" : "livre"}</text></svg>`;
   let cHist = [];
   const C0 = 'sala = [["_", "_", "_", "_"], ["_", "_", "_", "_"], ["_", "_", "_", "_"]]';
   async function cRoda(linha) {
@@ -729,33 +834,34 @@ nums.append(<span class="n">3</span>)
     let buf = ""; const vars = await roda([C0, ...lin, "for fila in sala:\n    print(fila)"].join("\n"), { print: (t, e = "\n") => buf += t + e });
     cHist = lin;
     const S = vars.sala.v.map(f => f.v.map(x => x.v));
-    $("#cSala").innerHTML = '<span></span>' + [0, 1, 2, 3].map(c => `<span class="h">[${c}]</span>`).join("") + S.map((f, l) => `<span class="h">[${l}]</span>` + f.map((x, c) => `<button data-l="${l}" data-c="${c}" class="${x === "X" ? "x" : ""}">${x === "X" ? "X" : "livre"}</button>`).join("")).join("");
-    $$("#cSala button").forEach(b => b.onclick = () => { const l = b.dataset.l, c = b.dataset.c; const v = b.classList.contains("x") ? "_" : "X"; cRoda(`sala[${l}][${c}] = "${v}"`); });
+    $("#cSala").innerHTML = '<span></span>' + [0, 1, 2, 3].map(c => `<span class="h">[${c}]</span>`).join("") + S.map((f, l) => `<span class="h">[${l}]</span>` + f.map((x, c) => `<button data-l="${l}" data-c="${c}" class="${x === "X" ? "x" : ""}">${cadeira(x === "X", l * 4 + c)}</button>`).join("")).join("");
+    $$("#cSala button").forEach(b => b.onclick = async () => { const l = b.dataset.l, c = b.dataset.c; const v = b.classList.contains("x") ? "_" : "X"; const ok = comeca("matriz"), H = $$("#cSala .h"); $("#cCod").innerHTML = hl(`sala[${l}][${c}] = "${v}"`); H.forEach(q => q.classList.remove("on")); $$("#cSala button").forEach(q => q.classList.toggle("lin", q.dataset.l === l)); H[4 + +l].classList.add("on"); await esp(600); if (!ok()) return; $$("#cSala button").forEach(q => q.classList.toggle("lin", q === b)); H[c].classList.add("on"); await esp(500); if (!ok()) return; await cRoda(`sala[${l}][${c}] = "${v}"`); $$("#cSala .h")[4 + +l].classList.add("on"); $$("#cSala .h")[c].classList.add("on"); });
+    cAnt = "," + S.flat().map((x, k) => x === "X" ? k : "").join(",") + ",";
     $("#cCod").innerHTML = linha ? hl(linha) : '<span class="cm"># clique numa cadeira</span>';
     $("#cOut").innerHTML = `<span class="c">for fila in sala: print(fila)</span>\n` + esc(buf);
   }
-  Deck.on("matriz", { entra() { cHist = []; cRoda(); } }); cRoda();
+  Deck.on("matriz", { entra() { comeca("matriz"); cHist = []; cRoda(); } }); cRoda();
 
   // FOR ANINHADO
-  const FC = 'm = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor linha in m:\n    for x in linha:\n        print(x, end=" ")\n    print()';
+  const FC = 'matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor linha in matriz:\n    for numero in linha:\n        print(numero, end=" ")\n    print()';
   let fId = 0;
-  function fReset() { fId++; pintaCod($("#fCod"), FC); $("#fG").innerHTML = Array.from({ length: 9 }, (_, k) => `<span>${k + 1}</span>`).join(""); $("#fOut").textContent = ""; $("#fBadge").innerHTML = ""; }
+  function fReset() { fId++; $("#fRob").style.opacity = 0; cara($("#fRob")); pintaCod($("#fCod"), FC); $("#fG").innerHTML = Array.from({ length: 9 }, (_, k) => `<span>${k + 1}</span>`).join(""); $("#fOut").textContent = ""; $("#fBadge").innerHTML = ""; }
   $("#fVai").onclick = async () => {
     fReset(); const id = fId, cel = $$("#fG span"), out = $("#fOut");
     const r = await saidaDe(FC), linhas = r.txt.split("\n");
     for (let l = 0; l < 3; l++) {
-      if (id !== fId) return; cel.forEach((c, k) => c.classList.toggle("lin", Math.floor(k / 3) === l)); pintaCod($("#fCod"), FC, 1);
+      if (id !== fId || $("#forfor").hidden) return; cel.forEach((c, k) => c.classList.toggle("lin", Math.floor(k / 3) === l)); pintaCod($("#fCod"), FC, 1);
       $("#fBadge").innerHTML = `linha = <span style="color:var(--frio)">[${[1, 2, 3].map(x => x + l * 3).join(", ")}]</span>`; await sleep(800);
       for (let c = 0; c < 3; c++) {
-        if (id !== fId) return; const k = l * 3 + c; cel.forEach(x => x.classList.remove("on")); cel[k].classList.add("on", "feito"); pintaCod($("#fCod"), FC, 3);
-        $("#fBadge").innerHTML = `linha = <span style="color:var(--frio)">[${[1, 2, 3].map(x => x + l * 3).join(", ")}]</span><br>x = <span style="color:var(--acento)">${k + 1}</span>  → m[${l}][${c}]`;
-        out.textContent += (k + 1) + " "; await sleep(650);
+        if (id !== fId || $("#forfor").hidden) return; const k = l * 3 + c; cel.forEach(x => x.classList.remove("on")); cel[k].classList.add("on", "feito"); fRobo(k); pintaCod($("#fCod"), FC, 3);
+        $("#fBadge").innerHTML = `linha = <span style="color:var(--frio)">[${[1, 2, 3].map(x => x + l * 3).join(", ")}]</span><br>numero = <span style="color:var(--acento)">${k + 1}</span>  → matriz[${l}][${c}]`;
+        out.textContent += (k + 1) + " "; await sleep(850);
       }
       pintaCod($("#fCod"), FC, 4); out.textContent += "\n"; await sleep(500);
     }
-    cel.forEach(x => x.classList.remove("on", "lin")); pintaCod($("#fCod"), FC); if (id === fId) confete($("#forfor"));
+    cel.forEach(x => x.classList.remove("on", "lin")); pintaCod($("#fCod"), FC); if (id === fId) { cara($("#fRob"), "festa"); confete($("#forfor")); }
   };
-  Deck.on("forfor", { entra: fReset }); fReset();
+  Deck.on("forfor", { entra() { fReset(); Deck.escreve($("#fCod"), 20, 300); } }); fReset();
   // CÉLULA COM PERGUNTA (simulação do DEV CODE)
   const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
   let aprovado = null, espera = 0;
@@ -861,7 +967,7 @@ for jogada in range(9):
   $("#dVai").onclick = jogo;
   pintaCod($("#fResp"), JOGO);
   $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
-  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); setTimeout(() => document.activeElement && document.activeElement.blur(), 80); } });
 
   // Quiz relâmpago
   const QS = [
@@ -869,7 +975,7 @@ for jogada in range(9):
     ["Em uma lista, lista[-1] é…", ["Um erro", "O primeiro item", "O último item", "O item -1 da tabuada"], 2, "Índices negativos contam de trás para frente."],
     ["Para colocar um item no fim da lista, use…", ["append", "len", "print", "range"], 0, "lista.append(item)"],
     ["Quanto vale len([3, 5, 8])?", ["2", "3", "8", "16"], 1, "São 3 itens."],
-    ["Em m[2][0], o 2 é…", ["a coluna", "a linha", "o valor", "o tamanho"], 1, "Primeiro a linha (a lista de dentro), depois a coluna."]
+    ["Em tabela[2][0], o 2 é…", ["a coluna", "a linha", "o valor", "o tamanho"], 1, "Primeiro a linha (a lista de dentro), depois a coluna."]
   ];
   let qi = 0, pts = 0; const R = $("#relampago");
   function rl() {
@@ -895,8 +1001,8 @@ for jogada in range(9):
   const E7 = [
     { n: "IndexError", c: ['nomes = ["Ana", "Bia", "Caio"]', "print(nomes[3])"], alvo: 1, tb: "IndexError: list index out of range", sig: "<b>out of range</b> = “fora do alcance”. A lista tem 3 itens: os endereços são <b>0, 1 e 2</b>. O [3] <b>não existe</b>.",
       o: [["print(nomes[2])", 1, "Caio", "O último item fica em <b>len - 1</b> = 3 - 1 = <b>2</b>."], ["print(nomes[-1])", 1, "Caio", "<b>[-1]</b> sempre pega o <b>último</b>, não importa o tamanho. Também vale!"], ["print(nomes(3))", 0, "TypeError: 'list' object is not callable", "Parênteses são para <b>chamar funções</b>. Lista usa <b>colchetes [ ]</b>."]] },
-    { n: "índice str", c: ['nomes = ["Ana", "Bia", "Caio"]', 'i = input("Posição: ")', "print(nomes[i])"], alvo: 1, tb: "Posição: 1\nTypeError: list indices must be integers\nor slices, not str", sig: "O <b>input</b> sempre devolve <b>texto</b> (str). Mesmo digitando 1, chega <b>\"1\"</b> — e índice precisa ser <b>int</b>.",
-      o: [['i = int(input("Posição: "))', 1, "Posição: 1\nBia", "<b>int()</b> converte o texto \"1\" no número 1. Agora nomes[1] funciona."], ['i = str(input("Posição: "))', 0, "TypeError: list indices must be integers", "<b>str</b> é justamente o problema: continua texto."], ['i = input(int("Posição: "))', 0, "ValueError: invalid literal for int()", "O int() ficou <b>dentro</b> do input, tentando converter a frase “Posição: ”."]] },
+    { n: "índice str", c: ['nomes = ["Ana", "Bia", "Caio"]', 'posicao = input("Posição: ")', "print(nomes[posicao])"], alvo: 1, tb: "Posição: 1\nTypeError: list indices must be integers\nor slices, not str", sig: "O <b>input</b> sempre devolve <b>texto</b> (str). Mesmo digitando 1, chega <b>\"1\"</b> — e índice precisa ser <b>int</b>.",
+      o: [['posicao = int(input("Posição: "))', 1, "Posição: 1\nBia", "<b>int()</b> converte o texto \"1\" no número 1. Agora nomes[1] funciona."], ['posicao = str(input("Posição: "))', 0, "TypeError: list indices must be integers", "<b>str</b> é justamente o problema: continua texto."], ['posicao = input(int("Posição: "))', 0, "ValueError: invalid literal for int()", "O int() ficou <b>dentro</b> do input, tentando converter a frase “Posição: ”."]] },
     { n: "add", c: ["notas = [7, 8]", "notas.add(9)", "print(notas)"], alvo: 1, tb: "AttributeError: 'list' object has no attribute 'add'", sig: "<b>no attribute 'add'</b> = a lista <b>não conhece</b> nenhum comando chamado add. O nome certo é outro.",
       o: [["notas.push(9)", 0, "AttributeError: 'list' object has no attribute 'push'", "<b>push</b> é de outra linguagem. Em Python também não existe."], ["notas.append(9)", 1, "[7, 8, 9]", "<b>append</b> = “anexar”: coloca o 9 <b>no fim</b> da lista."], ["notas[2] = 9", 0, "IndexError: list assignment index out of range", "Só dá para <b>trocar</b> um endereço que <b>já existe</b>. O [2] ainda não existe."]] },
     { n: "lista vazia", c: ["notas = []", "media = sum(notas) / len(notas)", "print(media)"], alvo: 1, tb: "ZeroDivisionError: division by zero", sig: "Lista vazia: <b>sum = 0</b> e <b>len = 0</b>. A conta vira <b>0 / 0</b> — e ninguém divide por zero.",
@@ -908,16 +1014,16 @@ for jogada in range(9):
   const e7Cod = (lin, alvo) => "<small># célula</small>" + lin.map((t, i) => `<span class="ln${i === alvo ? " alvo" : ""}">${escX(t)}</span>`).join("");
   function e7Mostra(k) { e7K = k; e7Resp = false; const E = E7[k]; $("#erros7").classList.remove("lib");
     $$("#e7Tabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", e7Ac.has(i)); });
-    $("#e7Cod").innerHTML = e7Cod(E.c, -1); $("#e7Tb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
+    $("#e7Cod").innerHTML = e7Cod(E.c, -1); cara($("#e7Rb")); Deck.escreve($("#e7Cod"), 20, 200); $("#e7Tb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
     $("#e7Ops").innerHTML = E.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
     $$("#e7Ops .opX").forEach(b => b.onclick = () => e7Escolhe(+b.dataset.i, b));
     $("#e7Exp").className = "caixaX erExp on"; $("#e7Exp").innerHTML = "Primeiro <b>provoque</b> o erro: aperte <b>▶ Rodar</b> e leia a última linha da mensagem — é ela que diz o <b>tipo</b> do erro."; $("#e7Plac").textContent = `Consertados: ${e7Ac.size}/4`; }
-  $("#e7Roda").onclick = async () => { const E = E7[e7K]; $("#e7Tb").innerHTML = "<small># saída</small>▶ rodando…"; await slp(600);
-    $("#e7Cod").innerHTML = e7Cod(E.c, E.alvo); $("#e7Tb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#erros7").classList.add("lib");
+  $("#e7Roda").onclick = async () => { const E = E7[e7K], k0 = e7K; $("#e7Tb").innerHTML = "<small># saída</small>▶ rodando…"; await slp(600); if (k0 !== e7K || e7Resp) return;
+    $("#e7Cod").innerHTML = e7Cod(E.c, E.alvo); $("#e7Tb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#erros7").classList.add("lib"); cara($("#e7Rb"), "ruim");
     $("#e7Exp").className = "caixaX erExp on erro"; $("#e7Exp").innerHTML = `💥 ${E.sig}<br><small>A linha culpada ficou <b>vermelha</b>. Escolha ao lado como ela deveria ser.</small>`; };
   function e7Escolhe(i, b) { if (e7Resp) return; const E = E7[e7K], [t, ok, out, why] = E.o[i], lin = E.c.slice(); lin[E.alvo] = t;
     $("#e7Cod").innerHTML = e7Cod(lin, ok ? -1 : E.alvo); $("#e7Tb").innerHTML = "<small># saída da nova versão</small>" + `<span class="${ok ? "g" : "r"}">${escX(out)}</span>`;
-    b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
+    cara($("#e7Rb"), ok ? "festa" : "ruim"); b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
     $("#e7Exp").className = "caixaX erExp on " + (ok ? "ok" : "erro"); $("#e7Exp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why;
     if (ok) { e7Resp = true; e7Ac.add(e7K); $$("#e7Tabs .tgX")[e7K].classList.add("feito"); $("#e7Plac").textContent = `Consertados: ${e7Ac.size}/4`; if (e7Ac.size === 4) confete($("#erros7")); } }
   Deck.on("erros7", { entra() { e7Mostra(0); } });
@@ -928,7 +1034,7 @@ for jogada in range(9):
   let alI = 0, alAc = 0, alResp = false;
   function alMostra() { alResp = false; const k = AL[alI];
     $("#alCod").innerHTML = `<small># desafio ${alI + 1} de ${AL.length}</small><span class="ln">nomes = ${escX(JSON.stringify(AL_L).replace(/,/g, ", "))}</span><span class="ln">print(nomes[${k}])</span>`;
-    $("#alTrem").innerHTML = AL_L.map((n, i) => `<button class="alV" data-i="${i}">${n}<small><b>[${i}]</b> · <i>[${i - AL_L.length}]</i></small></button>`).join("");
+    $("#alTrem").innerHTML = `<svg class="alLoco" viewBox="-84 -126 176 128">${LOCO}</svg>` + AL_L.map((n, i) => `<button class="alV" data-i="${i}">${n}<small><b>[${i}]</b> · <i>[${i - AL_L.length}]</i></small></button>`).join("");
     $$("#alTrem .alV").forEach(b => b.onclick = () => alResp1(+b.dataset.i, b)); $("#alErro").classList.remove("certa", "errada");
     $("#alExp").className = "caixaX alExp on"; $("#alExp").innerHTML = `Em cada vagão: <b style="color:var(--frio)">azul</b> = índice positivo (conta do começo, a partir de 0) · <b style="color:#C26A00">laranja</b> = negativo (conta do fim, a partir de -1). Onde está <b>[${k}]</b>?`;
     $("#alPlac").textContent = `Acertos: ${alAc}/${AL.length}`; }
@@ -940,17 +1046,18 @@ for jogada in range(9):
       : k >= 0 ? `<b>[${k}]</b>: conta do começo, e o primeiro é o 0 → ${Array.from({ length: k + 1 }, (_, j) => j).join(", ")} → <b>"${AL_L[ok_i]}"</b>.`
       : `<b>[${k}]</b>: negativo conta <b>do fim</b>. [-1] é o último, [-2] o penúltimo… Por dentro o Python faz <code>${n} + (${k}) = ${ok_i}</code> → <b>"${AL_L[ok_i]}"</b>.`;
     $("#alExp").className = "caixaX alExp on " + (ok ? "ok" : "erro"); $("#alExp").innerHTML = (ok ? "✅ " : "❌ ") + why + "<br><small>👉 Aperte <b>Próximo →</b></small>";
-    $("#alPlac").textContent = `Acertos: ${alAc}/${AL.length}`; if (alI === AL.length - 1 && alAc === AL.length) confete($("#alvo")); }
+    $("#alPlac").textContent = `Acertos: ${alAc}/${AL.length}`; if (alI === AL.length - 1 && alAc === AL.length) confete($("#alvo")); alConta(k, ok_i); }
+  $("#alProx").addEventListener("click", () => comeca("alvo"));
   $("#alErro").onclick = () => alResp1(-1, null);
   $("#alProx").onclick = () => { alI = (alI + 1) % AL.length; if (!alI) alAc = 0; alMostra(); };
   Deck.on("alvo", { entra() { alI = 0; alAc = 0; alMostra(); } });
 
   // ===== Caça ao maior
   let maN = [6, 9, 4, 10, 7], maP, maMaior, maI, maRod = false, maFim;
-  const maL = ["notas = " + "N", "maior = notas[0]", "for n in notas:", "    if n > maior:", "        maior = n", 'print("Maior:", maior)'];
-  function maCodH(at) { return "<small># maior.py</small>" + maL.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t.replace("N", "[" + maN.join(", ") + "]"))}</span>`).join(""); }
-  function maBar(olha) { $("#maBar").innerHTML = maN.map((v, i) => `<div class="maB${i === olha ? " olha" : ""}${maMaior !== null && i === maI ? " campeao" : ""}"><span>${v}</span><div style="height:${v * 15}px"></div><i>[${i}]</i></div>`).join(""); }
-  function maMem(novo, velho) { const m = maMaior === null ? {} : maP > 1 && maP <= maN.length + 1 && !maFim ? { n: maN[maP - 2], maior: maMaior } : { maior: maMaior };
+  const maL = ["notas = " + "N", "maior = notas[0]", "for nota in notas:", "    if nota > maior:", "        maior = nota", 'print("Maior:", maior)'];
+  function maCodH(at) { return "<small># célula</small>" + maL.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t.replace("N", "[" + maN.join(", ") + "]"))}</span>`).join(""); }
+  function maBar(olha) { $("#maBar").innerHTML = maN.map((v, i) => `<div class="maB${i === olha ? " olha" : ""}${maMaior !== null && i === maI ? " campeao" : ""}"><span>${v}</span><div style="height:${v * 15}px"></div><i>[${i}]</i></div>`).join(""); maCoroa(); }
+  function maMem(novo, velho) { const m = maMaior === null ? {} : maP > 1 && maP <= maN.length + 1 && !maFim ? { nota: maN[maP - 2], maior: maMaior } : { maior: maMaior };
     $("#maMem").innerHTML = "<h4>MEMÓRIA</h4>" + (Object.keys(m).length ? Object.keys(m).map(k => `<div class="bx t-int${k === novo ? " novo" : ""}"><b>${k}</b><span>${k === "maior" && velho !== undefined ? `<s>${velho}</s>` : ""}${m[k]}</span><i>int</i></div>`).join("") : '<small style="color:var(--tinta2);font:500 18px var(--txt)">(vazia)</small>'); }
   function maZera() { maP = 0; maMaior = null; maI = -1; maFim = false; $("#maCod").innerHTML = maCodH([0]); maBar(-1); maMem();
     $("#maExp").className = "caixaX maExp on"; $("#maExp").innerHTML = `Palpite: qual é a maior de <b>${maN.join(", ")}</b>? Fácil de olho… mas o computador <b>não vê a lista inteira de uma vez</b>: ele olha <b>um por um</b> e lembra do campeão. Aperte <b>⏭</b>.`; }
@@ -961,27 +1068,27 @@ for jogada in range(9):
     const k = maP - 1;
     if (k < maN.length) { const n = maN[k], ganha = n > maMaior, velho = maMaior; maP++;
       if (ganha) { maMaior = n; maI = k; }
-      $("#maCod").innerHTML = maCodH(ganha ? [2, 3, 4] : [2, 3]); maBar(k); maMem(ganha ? "maior" : "n", ganha ? velho : undefined);
-      $("#maExp").className = "caixaX maExp on"; $("#maExp").innerHTML = `Volta ${k + 1}: <b>n = ${n}</b> (item [${k}]). Pergunta: <code>${n} &gt; ${velho}</code>? ` + (ganha ? `<b style="color:#128A4A">True</b> → <b>${n}</b> vira o novo campeão 👑. O ${velho} é esquecido.` : `<b style="color:var(--acento)">False</b> → o if é pulado: <b>${velho}</b> continua campeão.` + (n === velho ? " (Empate não troca: é &gt;, não &gt;=.)" : ""));
+      $("#maCod").innerHTML = maCodH(ganha ? [2, 3, 4] : [2, 3]); maBar(k); maMem(ganha ? "maior" : "nota", ganha ? velho : undefined);
+      $("#maExp").className = "caixaX maExp on"; $("#maExp").innerHTML = `Volta ${k + 1}: <b>nota = ${n}</b> (item [${k}]). Pergunta: <code>${n} &gt; ${velho}</code>? ` + (ganha ? `<b style="color:#128A4A">True</b> → <b>${n}</b> vira o novo campeão e leva a coroa. O ${velho} é esquecido.` : `<b style="color:var(--acento)">False</b> → o if é pulado: <b>${velho}</b> continua campeão.` + (n === velho ? " (Empate não troca: é &gt;, não &gt;=.)" : ""));
       return; }
     maFim = true; $("#maCod").innerHTML = maCodH([5]); maBar(-1); maMem();
     $("#maExp").className = "caixaX maExp on ok"; $("#maExp").innerHTML = `A lista acabou: o for sai e mostra <b>Maior: ${maMaior}</b>. A ideia serve para qualquer tamanho de lista — 5 ou 5 mil notas. Troque <b>&gt;</b> por <b>&lt;</b> e vira <b>caça ao menor</b>!`; confete($("#maior"));
   }
   $("#maVai").onclick = () => { if (!maRod) maPasso(); };
-  $("#maTudo").onclick = async () => { if (maRod) return; maRod = true; if (maFim) maZera(); while (!maFim) { maPasso(); await slp(1500); } maRod = false; };
+  $("#maTudo").onclick = async () => { if (maRod) return; maRod = true; if (maFim) maZera(); while (!maFim && !$("#maior").hidden) { maPasso(); await slp(2400); } maRod = false; };
   $("#maSort").onclick = () => { if (maRod) return; maN = Array.from({ length: 5 }, () => 2 + Math.floor(Math.random() * 9)); maZera(); };
   $("#maZera").onclick = () => { if (!maRod) maZera(); };
-  Deck.on("maior", { entra: maZera });
+  Deck.on("maior", { entra() { maZera(); Deck.escreve($("#maCod"), 14, 400); } });
 
   // ===== Filtro de aprovados
   const FI = [["Ana", 8], ["Bia", 5.5], ["Caio", 7], ["Davi", 6.9], ["Eva", 10]];
   let fiK, fiAp, fiFim, fiRod = false;
   const fiL = ['alunos = ["Ana", "Bia", "Caio", "Davi", "Eva"]', "notas  = [8, 5.5, 7, 6.9, 10]", "aprovados = []", "for i in range(len(alunos)):", "    if notas[i] >= 7:", "        aprovados.append(alunos[i])", "print(aprovados)"];
-  function fiCodH(at) { return "<small># filtro.py</small>" + fiL.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t)}</span>`).join(""); }
-  function fiFila() { $("#fiFila").innerHTML = FI.map(([n, v], i) => `<span class="fiA${i < fiK ? " foi" : ""}">${n}<small>${String(v).replace(".", ",")}</small></span>`).join(""); }
+  function fiCodH(at) { return "<small># célula</small>" + fiL.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t)}</span>`).join(""); }
+  function fiFila() { }
   function fiLista(novo) { $("#fiLista").innerHTML = "<small>aprovados</small>[" + fiAp.map((n, i) => `<span class="${novo && i === fiAp.length - 1 ? "novo" : ""}">"${n}"</span>`).join(", ") + "]" + `  <small style="display:inline">len = ${fiAp.length}</small>`; }
-  function fiZera() { fiK = 0; fiAp = []; fiFim = false; $("#fiCod").innerHTML = fiCodH([0, 1, 2]); fiFila(); fiLista(); $("#fiCat").innerHTML = "🚧 catraca: nota &gt;= 7?";
-    $("#fiExp").className = "caixaX fiExp on"; $("#fiExp").innerHTML = "Duas listas <b>lado a lado</b>: o aluno no índice [i] tem a nota no mesmo índice [i]. A lista <b>aprovados começa vazia</b> <code>[]</code> e vai crescendo. Palpite: quem passa? (Atenção na Davi e no Caio!)"; }
+  function fiZera() { fiK = 0; fiAp = []; fiFim = false; $("#fiCod").innerHTML = fiCodH([0, 1, 2]); fiMonta(); fiLista(); $("#fiCat").innerHTML = "catraca: nota &gt;= 7?";
+    $("#fiExp").className = "caixaX fiExp on"; $("#fiExp").innerHTML = "Duas listas <b>lado a lado</b>: o aluno no índice [i] tem a nota no mesmo índice [i]. A lista <b>aprovados começa vazia</b> <code>[]</code> e vai crescendo. Palpite: quem passa? (Atenção no Davi e no Caio!)"; }
   function fiPasso() {
     if (fiFim) { fiZera(); return; }
     if (fiK < FI.length) { const [n, v] = FI[fiK], ok = v >= 7, i = fiK; fiK++; if (ok) fiAp.push(n);
@@ -998,12 +1105,13 @@ for jogada in range(9):
   Deck.on("filtro", { entra: fiZera });
 
   // ===== Batalha naval
+  const NAVIO = `<svg viewBox="0 0 78 60"><g class="navio" ${TR}><path d="M10 36H68L60 50H18z" fill="#8D9399"/><path d="M26 36V24H50V36z" fill="#CFD6D8"/><path d="M34 24V12H42V24z" fill="#D7141D"/><path d="M50 14Q58 2 62 16Q68 22 58 28Q48 26 50 14z" fill="#FF9F1C"/></g><path class="onda" d="M4 52q8 -7 16 0t16 0t16 0t16 0" fill="none" stroke="#1565C0" stroke-width="4"/></svg>`, AGUA = `<svg viewBox="0 0 78 60"><g ${TR} stroke="#1565C0"><path d="M39 34Q30 20 39 8Q48 20 39 34z" fill="#fff"/><path d="M26 36Q14 30 14 18Q26 20 28 34zM52 36Q64 30 64 18Q52 20 50 34z" fill="#fff"/></g><path class="onda" d="M4 46q8 -7 16 0t16 0t16 0t16 0" fill="none" stroke="#1565C0" stroke-width="4"/></svg>`;
   let nvM, nvTiros, nvAc;
   function nvNovo() { nvM = Array.from({ length: 4 }, () => Array(5).fill(0)); let k = 0; while (k < 3) { const l = Math.floor(Math.random() * 4), c = Math.floor(Math.random() * 5); if (!nvM[l][c]) { nvM[l][c] = 1; k++; } }
     nvTiros = new Set(); nvAc = 0; nvDesenha(); $("#nvLog").innerHTML = "<small># console</small><span class=\"cin\">mapa é uma lista de 4 listas (4 linhas × 5 colunas)</span>";
     $("#nvExp").className = "caixaX nvExp on"; $("#nvExp").innerHTML = "O <b>mapa</b> é uma <b>lista de listas</b>: <code>mapa[linha]</code> pega uma linha inteira (uma lista) e <code>[coluna]</code> pega um item dela. Barco = <b>1</b>, água = <b>0</b>. Você também pode clicar direto na grade."; nvPlac(); }
   function nvPlac() { $("#nvPlac").textContent = `Tiros: ${nvTiros.size} · Barcos: ${nvAc}/3`; }
-  function nvDesenha(mira) { $("#nvGrade").innerHTML = '<span></span>' + [0, 1, 2, 3, 4].map(c => `<span class="nvH">[${c}]</span>`).join("") + nvM.map((L, l) => `<span class="nvH">[${l}]</span>` + L.map((v, c) => { const t = nvTiros.has(l + "," + c); return `<button class="nvQ${t ? (v ? " fogo" : " agua") : ""}${mira === l + "," + c ? " mira" : ""}" data-l="${l}" data-c="${c}">${t ? (v ? "🚢" : "🌊") : ""}</button>`; }).join("")).join("");
+  function nvDesenha(mira) { $("#nvGrade").innerHTML = '<span></span>' + [0, 1, 2, 3, 4].map(c => `<span class="nvH">[${c}]</span>`).join("") + nvM.map((L, l) => `<span class="nvH">[${l}]</span>` + L.map((v, c) => { const t = nvTiros.has(l + "," + c); return `<button class="nvQ${t ? (v ? " fogo" : " agua") : ""}${mira === l + "," + c ? " mira" : ""}" data-l="${l}" data-c="${c}">${t ? (v ? NAVIO : AGUA) : ""}</button>`; }).join("")).join("");
     $$("#nvGrade .nvQ").forEach(b => b.onclick = () => { $("#nvL").value = b.dataset.l; $("#nvCol").value = b.dataset.c; $("#nvFogo").onclick(); }); }
   $("#nvFogo").onclick = () => { const l = parseInt($("#nvL").value, 10), c = parseInt($("#nvCol").value, 10), E = $("#nvExp");
     if (isNaN(l) || isNaN(c)) { E.className = "caixaX nvExp on erro"; E.innerHTML = "Digite números inteiros."; return; }
@@ -1017,6 +1125,146 @@ for jogada in range(9):
   $("#nvNovo").onclick = nvNovo;
   ["#nvL", "#nvCol"].forEach(s => $(s).addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#nvFogo").onclick(); }));
   Deck.on("naval", { entra: nvNovo });
+  /* ===== versão viva ===== */
+  const seno = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+  const quadros = (ms, v, f) => new Promise(ok => { const t0 = performance.now(); (function q(t) { const p = Math.min(1, Math.max(0, (t - t0) / ms)); if (!v()) return ok(); f(p); p < 1 ? requestAnimationFrame(q) : ok(); })(t0); });
+  const voa = async (slide, html, de, para, cls = "") => {
+    const R0 = slide.getBoundingClientRect(), k = R0.width / 1600, a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), e = document.createElement("div");
+    e.className = "pc voa3 " + cls; e.innerHTML = html; slide.append(e); const w = e.offsetWidth / 2, h = e.offsetHeight / 2, X = r => (r.left + r.width / 2 - R0.left) / k - w, Y = r => (r.top + r.height / 2 - R0.top) / k - h;
+    e.style.left = "0"; e.style.top = "0"; e.style.transform = `translate(${X(a)}px,${Y(a)}px)`; void e.offsetWidth; e.style.transform = `translate(${X(b)}px,${Y(b)}px) scale(.8)`; await esp(680); e.remove();
+  };
+
+  const acende = (pre, k) => $$(".ln", pre).forEach((l, i) => l.classList.toggle("on", i === k));
+
+  $$(".console").forEach(c => new MutationObserver(() => (c.scrollTop = c.scrollHeight)).observe(c, { childList: true, subtree: true, characterData: true }));
+
+
+  // trem: origem de cada peça = trilho, no centro
+  const COR7 = ["#0A8A94", "#C26A00", "#6B3FA0", "#128A4A", "#1565C0"];
+  const rodaS = (x, r) => `<g transform="translate(${x} ${-r})"><g class="roda"><circle r="${r}" fill="#34373D" ${TR}/><circle r="${r * .38}" fill="#CFD6D8"/><path d="M0 ${-r + 3}V${r - 3}" stroke="#CFD6D8" stroke-width="2.5"/></g></g>`;
+  const LOCO = `<g><g class="fum" transform="translate(-36 -112)" fill="#fff" stroke="#8D9399" stroke-width="2"><circle r="9"/><circle r="9"/><circle r="9"/></g><path d="M74 -24H92" stroke="#111214" stroke-width="6"/><g ${TR}><path d="M-60 -34L-84 -8H-60z" fill="#8D9399"/><path d="M-44 -74V-102H-50V-110H-22V-102H-28V-74z" fill="#34373D"/><rect x="-62" y="-76" width="82" height="46" rx="12" fill="#D7141D"/><path d="M-36 -76V-30M-10 -76V-30" stroke="#FFC933"/><path d="M12 -112H72V-22H12z" fill="#D7141D"/><path d="M4 -122H80V-110H4z" fill="#34373D"/><rect x="26" y="-98" width="32" height="30" rx="3" fill="#CDE9EC"/><rect x="-64" y="-32" width="138" height="12" fill="#34373D"/><circle cx="-62" cy="-56" r="6" fill="#FFC933"/></g>${rodaS(-38, 13)}${rodaS(-6, 13)}${rodaS(42, 18)}</g>`;
+  const vagao = (txt, i, w = 104, h = 58, dentro = "") => { const m = w / 2; return `<g class="vagV"><path d="M${m} -24H${m + 18}" stroke="#111214" stroke-width="6"/>${dentro}<g ${TR}><path class="corpo" d="M${-m} ${-18 - h}H${m}L${m - 7} -16H${-m + 7}z" fill="${COR7[i % 5]}"/>${txt === "" ? "" : `<rect class="placa" x="${-m + 16}" y="${-10 - h}" width="${w - 32}" height="${h - 14}" rx="5" fill="#fff"/>`}</g>${txt === "" ? "" : `<text y="${-10 - h / 2 + 2}" text-anchor="middle" fill="#111214" style="font-size:${w > 90 ? 26 : 22}px">${txt}</text>`}${rodaS(-m + 24, 11)}${rodaS(m - 24, 11)}</g>`; };
+  const trilhoS = (y, w) => `<path class="trilhos" d="M0 ${y + 9}H${w}" stroke-width="10" stroke-dasharray="14 18"/><path d="M0 ${y + 2}H${w}" stroke="#8D9399" stroke-width="5"/>`;
+  const move = (el, x, y) => el.setAttribute("transform", `translate(${x} ${y})`);
+
+  // Capa: cada valor digitado engata um vagão
+  Deck.on("capa", { async entra() {
+    const v = comeca("capa"), t = $("#capa .term"), S = $("#capaS"), N = [7, 9, 5, 10, 8], Y = 470, X = k => 330 + 128 * k;
+    while (v()) {
+      S.innerHTML = `<rect y="${Y}" width="1040" height="120" fill="#DDE3D6"/>${trilhoS(Y, 1040)}<g id="cTr"><g class="lo" transform="translate(1200 ${Y})">${LOCO}</g></g>`; t.textContent = ""; const T = $("#cTr"), lo = $(".lo", T); T.classList.add("mov");
+      const txt = async (a, b) => { for (const c of b) { if (!v()) return; t.textContent += c; await esp(55); } };
+      await Promise.all([txt("", "> notas = ["), quadros(1700, v, p => move(lo, 1200 - 1012 * (1 - (1 - p) ** 2), Y))]); T.classList.remove("mov");
+      for (let k = 0; k < 5; k++) { if (!v()) return; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = vagao(N[k], k); g.classList.add("mov"); move(g, 1200, Y); T.append(g);
+        await txt("", (k ? ", " : "") + N[k]); await quadros(850, v, p => move(g, 1200 - (1200 - X(k)) * seno(p), Y)); g.classList.remove("mov"); await quadros(140, v, p => move(T, -6 * Math.sin(p * Math.PI), 0)); }
+      await txt("", "]"); await esp(500); await txt("", "\n> print(len(notas))"); await esp(350); if (!v()) return; t.textContent += "\n5"; await esp(2200); if (!v()) return;
+      T.classList.add("mov"); await quadros(2600, v, p => move(T, -1150 * p * p, 0)); }
+  } });
+
+  // Lista = trem
+  Deck.on("impacto1", { async entra() {
+    const v = comeca("impacto1"), H = $("#i1C"), Y = 240, N = [7, 9, 5, 10];
+    while (v()) {
+      H.innerHTML = `<svg viewBox="0 0 574 450"><rect width="574" height="450" fill="#CDE9EC"/><circle cx="500" cy="60" r="30" fill="#FFC933"/><path d="M0 240V170Q110 100 230 170T450 160T574 180V240z" fill="#9FD3B0"/><rect y="240" width="574" height="70" fill="#CDBFA8"/>${trilhoS(Y, 574)}<rect y="306" width="574" height="144" fill="#E9E5DA"/><path d="M0 306H574" stroke="#FFC933" stroke-width="8"/><g class="tr">${`<g transform="translate(82 ${Y}) scale(.88)">${LOCO}</g>`}${N.map((n, k) => `<g class="vg" transform="translate(${214 + 104 * k} ${Y})">${vagao(n, k, 86, 54)}</g>`).join("")}</g>${N.map((_, k) => `<text class="ix" x="${214 + 104 * k}" y="288" text-anchor="middle" fill="#0B6B73" opacity="0" style="font-size:28px">[${k}]</text>`).join("")}<g class="ro" transform="translate(-60 440)"><g class="ri" transform="scale(.8)">${ROBO}</g></g></svg>`;
+      const T = $(".tr", H), ro = $(".ro", H), ri = $(".ri", H); T.classList.add("mov"); await quadros(2000, v, p => move(T, 640 * (1 - p) ** 2, 0)); if (!v()) return; T.classList.remove("mov"); let px = -60;
+      for (let k = 0; k < 4; k++) { cara(ri, "anda"); const de = px, ate = 214 + 104 * k; await quadros(k ? 700 : 1500, v, p => move(ro, de + (ate - de) * p, 440)); if (!v()) return; px = ate; cara(ri, "fala2"); $$(".vagV", H)[k].classList.add("on"); $$(".ix", H)[k].setAttribute("opacity", 1); await esp(800); if (!v()) return; }
+      cara(ri, "festa"); await esp(3200); if (!v()) return; cara(ri); T.classList.add("mov"); await quadros(1800, v, p => move(T, -640 * p * p, 0)); }
+  } });
+
+  // Matriz = trens empilhados
+  Deck.on("impacto2", { async entra() {
+    const v = comeca("impacto2"), M = [[4, 8, 1, 6], [3, 5, 9, 2], [7, 0, 8, 5]], S = $("#i2S"), L = $("#i2L"), YY = [150, 255, 360];
+    while (v()) {
+      S.innerHTML = `<svg viewBox="0 0 574 450"><rect width="574" height="450" fill="#EDEBE1"/>${YY.map(y => trilhoS(y, 574)).join("")}${[0, 1, 2, 3].map(c => `<text class="co" x="${196 + 100 * c}" y="50" text-anchor="middle" fill="#C26A00" opacity="0" style="font-size:25px">[${c}]</text>`).join("")}${M.map((R, l) => `<g class="lin7" transform="translate(620 0)"><g transform="translate(92 ${YY[l]}) scale(.5)">${LOCO}</g>${R.map((n, c) => `<g transform="translate(${196 + 100 * c} ${YY[l]})">${vagao(n, l, 82, 44)}</g>`).join("")}</g><text class="li" x="5" y="${YY[l] - 18}" fill="#0B6B73" opacity="0" style="font-size:20px">[${l}]</text>`).join("")}</svg>`; L.textContent = "tabela = []";
+      for (let l = 0; l < 3; l++) { const g = $$(".lin7", S)[l]; g.classList.add("mov"); await quadros(1100, v, p => move(g, 620 * (1 - p) ** 2, 0)); if (!v()) return; g.classList.remove("mov"); L.textContent = `linha ${l} = [${M[l].join(", ")}]`; $$(".li", S)[l].setAttribute("opacity", 1); await esp(500); }
+      if (!v()) return; $$(".co", S).forEach(e => e.setAttribute("opacity", 1)); await esp(900); const V = $$(".vagV", S), so = f => V.forEach((e, k) => e.classList.toggle("apaga", !f(k / 4 | 0, k % 4)));
+      for (const [l, c] of [[1, 2], [2, 0]]) { if (!v()) return; so(a => a === l); L.textContent = `tabela[${l}]  →  [${M[l].join(", ")}]`; await esp(1700); if (!v()) return; so((a, q) => a === l && q === c); V[l * 4 + c].classList.add("on"); L.textContent = `tabela[${l}][${c}]  →  ${M[l][c]}`; await esp(2200); V[l * 4 + c].classList.remove("on"); }
+      so(() => true); await esp(600); }
+  } });
+
+  // Índices: o robô vai até o vagão pedido
+  const FRU = { "maçã": `<g ${TR}><path d="M0 -40Q-28 -52 -28 -24Q-26 2 -8 2Q0 -2 8 2Q26 2 28 -24Q28 -52 0 -40z" fill="#D7141D"/><path d="M0 -40Q0 -52 6 -58" fill="none" stroke-width="4"/><path d="M5 -50Q16 -62 26 -52Q16 -44 5 -50z" fill="#2E9E4F"/></g>`,
+    "banana": `<g ${TR}><path d="M-34 -36Q-28 0 6 -2Q32 -6 36 -36L29 -40Q22 -22 2 -20Q-18 -20 -26 -40z" fill="#FFD23F"/><path d="M29 -40L31 -48L38 -45L36 -36z" fill="#6B4A1F"/></g>`,
+    "uva": `<g ${TR} stroke-width="2.5"><path d="M0 -44V-56" stroke-width="4"/>${[[-20, -40], [0, -42], [20, -40], [-11, -25], [10, -25], [0, -9]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="11" fill="#7B3FA0"/>`).join("")}<path d="M1 -54Q14 -66 24 -56Q14 -48 1 -54z" fill="#2E9E4F"/></g>`,
+    "manga": `<g ${TR}><path d="M-6 -48Q30 -48 30 -20Q26 4 0 2Q-30 0 -30 -22Q-28 -42 -6 -48z" fill="#F08A24"/><path d="M8 -45Q29 -42 28 -20Q18 -20 8 -45z" fill="#D7453A" stroke="none"/><path d="M-6 -48V-56" stroke-width="4"/><path d="M-6 -53Q6 -66 18 -57Q8 -48 -6 -53z" fill="#2E9E4F"/></g>`,
+    "kiwi": `<g ${TR}><circle cy="-24" r="26" fill="#8A6234"/><circle cy="-24" r="20" fill="#8CC63F" stroke="none"/><circle cy="-24" r="7" fill="#F3F0D0" stroke="none"/>${Array.from({ length: 8 }, (_, k) => `<circle cx="${12 * Math.cos(k * Math.PI / 4)}" cy="${-24 + 12 * Math.sin(k * Math.PI / 4)}" r="2" fill="#111214" stroke="none"/>`).join("")}</g>` };
+  const iX = k => 340 + 172 * k; let iPx = 60;
+  $("#iVag").innerHTML = `<svg viewBox="0 0 1408 290" preserveAspectRatio="xMidYMid slice"><rect width="1408" height="290" fill="#E4F2F3"/><rect y="176" width="1408" height="24" fill="#CDBFA8"/>${trilhoS(178, 1408)}<rect y="196" width="1408" height="100" fill="#E9E5DA"/><path d="M0 197H1408" stroke="#FFC933" stroke-width="5"/><g transform="translate(150 178)">${LOCO}</g>${FR.map((f, k) => `<g class="iv" transform="translate(${iX(k)} 178)">${vagao("", k, 146, 46, `<g class="fr7" transform="translate(0 -50)">${FRU[f]}</g>`)}<text y="-32" text-anchor="middle" fill="#fff" style="font-size:21px">${f}</text></g><text x="${iX(k) - 34}" y="40" text-anchor="middle" fill="#0B6B73" style="font-size:26px">[${k}]</text><text x="${iX(k) + 36}" y="40" text-anchor="middle" fill="#A85A00" style="font-size:22px">[${k - 5}]</text>`).join("")}<text id="iFora" x="1280" y="110" text-anchor="middle" fill="#D7141D" opacity="0" style="font-size:24px">não existe!</text><g id="iRo" transform="translate(60 284)"><g id="iRi" transform="scale(.58)">${ROBO}</g></g></svg>`;
+  const iPula = async (g, v) => { if (g) await quadros(700, v, p => g.setAttribute("transform", `translate(0 ${-50 - 34 * Math.abs(Math.sin(p * Math.PI * 2)) * (1 - p)})`)); };
+  $("#iVai").onclick = async () => {
+    const v = comeca("idx"), s = $("#iN").value.trim(), out = $("#iOut"), ro = $("#iRo"), ri = $("#iRi"), r = await saidaDe(`frutas = ["maçã", "banana", "uva", "manga", "kiwi"]\nprint(frutas[${s || "?"}])`); if (!v()) return;
+    const num = /^-?\d+$/.test(s) ? parseInt(s, 10) : null; let k = num !== null && num < 0 ? num + 5 : num; $("#iFora").setAttribute("opacity", 0); out.innerHTML = '<span class="c">procurando…</span>';
+    const anda = async x => { const de = iPx; cara(ri, "anda"); await quadros(Math.max(250, Math.abs(x - de) * 1.5), v, p => { iPx = de + (x - de) * p; move(ro, iPx, 284); }); };
+    if (num !== null) { if (num < 0) { await anda(iX(4) + 60); } else if (iPx > iX(0)) await anda(iX(0) - 60); if (!v()) return; await anda(r.erro ? (num < 0 ? 60 : 1280) : iX(k)); if (!v()) return; }
+    if (r.erro) { cara(ri, "ruim"); if (num !== null) { $("#iFora").setAttribute("x", num < 0 ? 92 : 1280); $("#iFora").setAttribute("y", num < 0 ? 36 : 110); $("#iFora").setAttribute("opacity", 1); } out.innerHTML = `<span class="r">${esc(r.erro.message)}</span>`; return; }
+    cara(ri, "festa"); out.textContent = r.txt; await iPula($$("#iVag .fr7")[k], v);
+  };
+  Deck.on("idx", { entra() { comeca("idx"); iPx = 60; move($("#iRo"), 60, 284); cara($("#iRi")); $("#iFora").setAttribute("opacity", 0); $("#iN").value = 0; $("#iOut").innerHTML = '<span class="c">escolha um índice e aperte ▶</span>'; } });
+
+  // Acerte o índice: conta vagão por vagão
+  async function alConta(k, alvo) { const v = comeca("alvo"), V = $$("#alTrem .alV"), ordem = alvo < 0 ? (k < 0 ? [4, 3, 2, 1, 0] : [0, 1, 2, 3, 4]) : k < 0 ? Array.from({ length: -k }, (_, j) => 4 - j) : Array.from({ length: k + 1 }, (_, j) => j); for (const q of ordem) { V[q].classList.add("conta"); await esp(380); V[q].classList.remove("conta"); if (!v()) return; } }
+
+  // append, troca e len com vagões
+  async function xAnima(linha, it) { const v = comeca("mexer"), H = $("#xVag"), m = linha.match(/^compras\[(-?\d+)\]/);
+    if (m) { const k = (+m[1] + it.length) % it.length, b = $$(".b", H)[k]; if (b) { await b.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-70px) rotate(12deg)", opacity: 0 }], { duration: 380, fill: "forwards" }).finished; } if (!v()) return; vagoes(H, it); H.children[k].classList.add("troca"); return; }
+    vagoes(H, it, { novo: linha.includes(".append") ? it.length - 1 : -1 });
+    if (linha.includes("len(")) for (let k = 0; k < it.length; k++) { H.children[k].classList.add("on"); await esp(320); H.children[k]?.classList.remove("on"); if (!v()) return; } }
+
+  // Coroa do maior
+  $("#maior").insertAdjacentHTML("beforeend", `<svg class="coroa" id="maCo" viewBox="0 0 46 34"><path d="M4 30L2 8L14 18L23 3L32 18L44 8L42 30z" fill="#FFC933" ${TR}/></svg>`);
+  function maCoroa() { const c = $("#maCo"); if (maMaior === null) { c.style.opacity = 0; c.style.left = "1149px"; c.style.top = "270px"; return; } c.style.opacity = 1; const w = (664 - 48) / 5; c.style.left = 840 + (w + 12) * maI + w / 2 - 23 + "px"; c.style.top = 556 - maN[maI] * 15 - 28 - 38 + "px"; }
+
+  // Catraca dos aprovados
+  const fiNX = i => 34 + 48 * i; let fiPos = [];
+  function fiMonta() { $("#fiCena").innerHTML = `<svg viewBox="0 0 664 200" preserveAspectRatio="xMidYMid slice"><rect width="664" height="200" fill="#F1E7D2"/><rect x="342" width="322" height="200" fill="#DDF1E2"/><rect y="172" width="664" height="28" fill="#CDBFA8"/><path d="M0 172H664" ${TR}/><text x="503" y="26" text-anchor="middle" fill="#0B6B3A" style="font-size:18px">APROVADOS</text><g ${TR}><rect x="252" y="46" width="56" height="126" fill="#34373D"/><rect id="fiPor" x="252" y="46" width="56" height="126" fill="#C26A00"/></g><text x="280" y="36" text-anchor="middle" style="font-size:12px">RECUPERAÇÃO</text>${FI.map(([n, q], i) => `<g class="fiPes"><g class="gi" transform="scale(.58)">${gente([0, 2, 1, 5, 4][i])}</g><text y="-109">${n}</text><text y="-93" fill="#111214">${String(q).replace(".", ",")}</text></g>`).join("")}<g ${TR}><rect x="322" y="104" width="16" height="68" fill="#8D9399"/><g id="fiBar"><path d="M330 122H372" stroke="#D7141D" stroke-width="8"/></g><circle id="fiLed" cx="330" cy="96" r="8" fill="#FFC933"/></g></svg>`;
+    fiPos = FI.map((_, i) => fiNX(4 - i)); $$("#fiCena .fiPes").forEach((g, i) => move(g, fiPos[i], 180)); }
+  const fiVaiA = async (i, x, v, ms = 600) => { const g = $$("#fiCena .fiPes")[i], gi = $(".gi", g), de = fiPos[i]; cara(gi, "anda"); await quadros(ms, v, p => move(g, de + (x - de) * p, 180)); fiPos[i] = x; cara(gi); };
+  async function fiAnda(v) {
+    if (fiFim) { fiZera(); return; } if (fiK >= FI.length) { fiPasso(); return; }
+    const i = fiK, g = $$("#fiCena .fiPes")[i], gi = $(".gi", g), ok = FI[i][1] >= 7; await fiVaiA(i, 280, v); if (!v()) return; await esp(250); if (!v()) return; fiPasso(); const led = $("#fiLed"); led.setAttribute("fill", ok ? "#2ECC71" : "#D7141D"); await esp(500); if (!v()) return;
+    if (ok) { $("#fiBar").style.transform = "rotate(-85deg)"; await esp(350); await fiVaiA(i, 408 + 58 * (fiAp.length - 1), v, 800); if (!v()) return; cara(gi, "festa"); $("#fiBar").style.transform = ""; }
+    else { cara(gi, "triste"); await esp(700); $("#fiPor").classList.add("abre"); await esp(300); if (!v()) return; await quadros(600, v, p => { g.setAttribute("opacity", 1 - p); }); $("#fiPor").classList.remove("abre"); }
+    if (!v()) return; led.setAttribute("fill", "#FFC933"); await Promise.all(FI.map((_, q) => q > i ? fiVaiA(q, fiNX(4 - q + i + 1), v, 350) : 0));
+  }
+  const fiSolo = f => async () => { if (fiRod) return; fiRod = true; const v = comeca("filtro"); await f(v); if (v()) fiRod = false; };
+  $("#fiVai").onclick = fiSolo(fiAnda); $("#fiTudo").onclick = fiSolo(async v => { if (fiFim) fiZera(); while (!fiFim && v()) { await fiAnda(v); await esp(500); } });
+  Deck.on("filtro", { entra() { comeca("filtro"); fiRod = false; fiZera(); Deck.escreve($("#fiCod"), 10, 400); } });
+
+  // Batalha naval: mira a linha, depois a coluna, depois o tiro
+  const nvTiro = $("#nvFogo").onclick; let nvOcup = false;
+  $("#nvFogo").onclick = async () => {
+    if (nvOcup) return; const l = parseInt($("#nvL").value, 10), c = parseInt($("#nvCol").value, 10); if (!(l >= 0 && l < 4 && c >= 0 && c < 5) || nvTiros.has(l + "," + c)) return nvTiro();
+    nvOcup = true; const v = comeca("naval"), Q = $$("#nvGrade .nvQ"), H = $$("#nvGrade .nvH"); H[5 + l].classList.add("on"); Q.forEach(b => b.classList.toggle("lin", +b.dataset.l === l)); await esp(550);
+    if (v()) { H[c].classList.add("on"); Q.forEach(b => b.classList.toggle("lin", +b.dataset.l === l && +b.dataset.c === c)); await esp(450); } if (v()) await voa($("#naval"), "", $("#nvFogo"), Q[l * 5 + c]); nvOcup = false; if (v()) nvTiro();
+  };
+  Deck.on("naval", { entra() { comeca("naval"); nvOcup = false; nvNovo(); } });
+  function fRobo(k) { const r = $("#fRob"); r.style.opacity = k < 0 ? 0 : 1; if (k >= 0) r.style.transform = `translate(${(k % 3) * 142 + 84}px,${(k / 3 | 0) * 122 + 40}px)`; }
+
+  // Roteiro
+  const EST = [[90, 60], [400, 130], [130, 220], [410, 310], [130, 400], [400, 490]];
+  $("#trilha").innerHTML = `<path d="M${EST.map(p => p.join(" ")).join("L")}" fill="none" stroke="#111214" stroke-width="5" stroke-dasharray="12 10"/>` + EST.map(([x, y], i) => `<circle class="est" cx="${x}" cy="${y}" r="36"/><text class="nn" x="${x}" y="${y}">${i + 1}</text>`).join("") + `<g class="anda"><g transform="translate(20 58) scale(.72)">${ROBO}</g></g>`;
+  addEventListener("deck:passo", ({ detail: { slide, passo } }) => {
+    if (slide.id === "roteiro") { const [x, y] = EST[Math.max(0, passo - 1)]; $("#trilha .anda").style.transform = passo ? `translate(${x + 66}px,${y - 26}px)` : "translate(30px,20px)"; ["est", "nn"].forEach(c => $$("#trilha ." + c).forEach((e, i) => e.classList.toggle("on", i < passo))); }
+  });
+
+
+
+
+
+  // Resumo com lacunas
+  const LAC = ["0", "len", "append", "for", "linha", "coluna"];
+  const FRA = [["O primeiro item fica no índice ", 0, ". Para contar os itens, uso ", 1, "( )."], ["Para colocar um item no fim, uso ", 2, ". Para passar por todos, uso ", 3, "."], ["Em tabela[2][0], o 2 é a ", 4, " e o 0 é a ", 5, "."]]; let lv = 0;
+  function recap() {
+    lv = 0; $("#recapF").innerHTML = FRA.map(f => `<p>${f.map(x => typeof x === "number" ? `<span class="lac" data-l="${x}">&nbsp;</span>` : x).join("")}</p>`).join("");
+    $("#recapB").innerHTML = ["append", "1", "coluna", "len", "0", "input", "for", "linha"].map(w => `<button class="btn sec">${w}</button>`).join("");
+    const vez = () => $$("#recapF .lac").forEach(l => l.classList.toggle("vez", +l.dataset.l === lv)); vez(); caixa("#recapE", "Clique na palavra que completa a lacuna <b>amarela</b>.");
+    $$("#recapB .btn").forEach(b => (b.onclick = () => {
+      if (lv >= LAC.length) return; const w = b.textContent;
+      if (w !== LAC[lv]) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); caixa("#recapE", `❌ “${w}” não completa essa frase. Leia de novo em voz alta.`, "erro"); return; }
+      const l = $(`#recapF [data-l="${lv}"]`); l.textContent = w; l.classList.add("cheia"); b.classList.add("foi"); lv++; vez(); $$("#recapF p").forEach(p => p.classList.toggle("ok", !$$(".lac:not(.cheia)", p).length));
+      caixa("#recapE", lv === LAC.length ? "🎉 Resumo completo! Agora explique uma das frases para o colega do lado." : "✅ Isso! Próxima lacuna.", "ok"); if (lv === LAC.length) confete($("#recap"));
+    }));
+  }
+  Deck.on("recap", { entra: recap }); Deck.on("fim", { entra(s) { setTimeout(() => s.hidden || confete(s), 700); } });
 })();
 </script>
 </body>
