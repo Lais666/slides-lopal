@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 08 — Código limpo, funções e a IDE</title>
-<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/deck.css?v=3">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
   .code { font-variant-ligatures:none; }
@@ -317,6 +317,74 @@
   #frete .ftHist { left:900px; top:500px; width:604px; height:90px; background:#14161A; color:#E8EAE3; padding:10px 16px; box-sizing:border-box; font:500 19px/1.4 var(--mono); overflow:hidden; }
   #frete .ftHist small { color:#6B6F76; display:block; font-size:13px; }
   #frete .ftExp { left:900px; top:604px; width:604px; height:226px; }
+  /* ===== versão viva ===== */
+  .slide pre.code { margin:0; } .acs { display:flex; gap:12px; flex-wrap:wrap; } .acs .btn { padding:14px 18px; font-size:17px; }
+  .painelV { background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } .painelV > * { position:absolute; }
+  .fs, .ruim .fh, .triste .fh { display:none; } .ruim .fs, .triste .fs { display:inline; }
+  .br { transition:transform .35s var(--ease); } .b1 { transform:rotate(16deg); } .b2 { transform:rotate(-16deg); } .ruim .b2, .triste .b2 { transform:rotate(-120deg); }
+  .festa .b1 { transform:rotate(140deg); } .festa .b2 { transform:rotate(-140deg); }
+  .anda .p1 { animation:pas .22s ease-in-out infinite alternate; } .anda .p2 { animation:pas .22s ease-in-out infinite alternate-reverse; } @keyframes pas { from { transform:rotate(-30deg); } to { transform:rotate(30deg); } }
+  .fala2 .b2 { animation:gesto .5s ease-in-out infinite alternate; } @keyframes gesto { from { transform:rotate(-40deg); } to { transform:rotate(-100deg); } }
+  .ruim { animation:treme .3s linear 3; }
+  #capa .term { top:745px; width:640px; min-height:70px; line-height:1.6; white-space:pre; }
+  .impacto .rodape { width:860px; }
+
+  #roteiro .trilha { left:980px; top:270px; width:524px; height:560px; } #roteiro .trilha .est { fill:var(--branco); stroke:var(--tinta); stroke-width:4; transition:.4s; } #roteiro .trilha .est.on { fill:var(--acento); stroke:var(--acento); } #roteiro .trilha text { text-anchor:middle; dominant-baseline:central; font:400 30px var(--tit); } #roteiro .trilha text.on { fill:#fff; } #roteiro .trilha .anda { transition:transform .9s var(--mola); }
+  #recap .fr { left:96px; top:270px; width:1408px; display:flex; flex-direction:column; gap:20px; } #recap .fr p { margin:0; padding:26px 30px; font:600 29px/1.5 var(--txt); background:var(--branco); border:2px solid var(--linha); transition:.4s; } #recap .fr p.ok { border-color:var(--ok); background:#E3F5EA; }
+  #recap .lac { display:inline-block; min-width:190px; text-align:center; border-bottom:4px dashed var(--acento); color:var(--acento); line-height:1.2; } #recap .lac.vez { background:#FFE9A8; } #recap .lac.cheia { border-bottom-style:solid; animation:pop .5s var(--mola); }
+  #recap .bco { left:96px; top:655px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; } #recap .bco .btn { font-size:20px; padding:16px 22px; text-transform:none; letter-spacing:0; } #recap .bco .btn.foi { opacity:.15; pointer-events:none; } #recap .bco .btn.treme { animation:treme .35s linear 2; }
+  #recap .expl { left:96px; top:784px; width:1408px; height:58px; padding:12px 20px; }
+  #fim .tchau { left:1140px; top:230px; width:320px; height:440px; } #fim .tchau .b2 { transform:none; animation:tchau .45s ease-in-out infinite alternate; } @keyframes tchau { from { transform:rotate(-92deg); } to { transform:rotate(-128deg); } }
+  #capa h1 span { line-height:1.18; } #fim h1 span { line-height:1.2; } .impacto h1 > span { line-height:1.16; } .impacto h1 { font-size:120px; }
+  .guiaX { margin:0; top:257px; } .tabsX { top:308px; }
+  .voa3 { position:absolute; z-index:15; pointer-events:none; margin:0; transition:transform .65s cubic-bezier(.45,0,.25,1); }
+  #roteiro .lista li { font-size:28px; }
+
+  #stage, #stage * { font-variant-ligatures:none !important; }
+  .rb { width:120px; height:180px; } .anda5 { transition:transform .8s linear; } .viva { left:930px; top:210px; width:574px; height:450px; } .viva svg, .cena5 svg { left:0; top:0; width:100%; height:100%; }
+  .vivo .ln { min-height:1.2em; } .vivo .ln.on { animation:acende .3s; } @keyframes acende { from { background:#ffb454; } }
+  #capa .carro { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } #capa .carro svg { width:1040px; height:585px; } #capa .term { top:762px; min-height:100px; }
+
+  .rb svg { left:0; top:0; } .quiz .pergunta, .quiz .expl { margin:0; } .quizc .pergunta { top:262px; } .quizc .expl { top:640px; width:660px; }
+  #recap .fr { gap:14px; } #recap .fr p { padding:18px 28px; font-size:27px; } #recap .lac { min-width:140px; }
+  #capa .term { top:745px; min-height:110px; font-size:20px; } #capa .esteira { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } .cena6 svg { left:0; top:0; width:100%; height:100%; } .cena6 text { font-family:var(--mono); font-weight:700; }
+
+
+  /* ===== aula 08 ===== */
+  @keyframes acende { from { background:rgba(255,180,84,.45); } }
+  .vivo .ln { min-height:1.2em; } .cena8 svg { position:absolute; left:0; top:0; width:100%; height:100%; } .cena8 text { font-family:var(--mono); font-weight:700; } .cheio { inset:0; }
+  .roda { transform-box:fill-box; transform-origin:center; animation:girar 1.6s linear infinite paused; } .roda.inv { animation-direction:reverse; } .mov .roda { animation-play-state:running; } @keyframes girar { to { transform:rotate(360deg); } }
+  .fum circle { opacity:0; } .mov .fum circle { animation:fumaca 1.3s ease-out infinite; } .mov .fum circle:nth-child(2) { animation-delay:.4s; } .mov .fum circle:nth-child(3) { animation-delay:.8s; } @keyframes fumaca { from { opacity:.9; transform:none; } to { opacity:0; transform:translate(20px,-60px) scale(2.2); } }
+  .corr { stroke-dasharray:22 14; } .mov .corr { animation:corr8 .5s linear infinite; } @keyframes corr8 { to { stroke-dashoffset:-36; } }
+  #capa .fab { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } #capa .term { top:728px; width:640px; font-size:19px; } #capa .sub { font-size:26px; width:440px; }
+  #impacto1 h1 { font-size:96px; width:820px; } #impacto2 h1 { font-size:104px; width:820px; }
+  .impacto .leg { left:0; right:0; bottom:0; height:62px; margin:0; display:flex; align-items:center; justify-content:center; background:#111214; color:#E8EAE3; font:600 22px/1 var(--mono); white-space:pre; } .leg b { color:#ffb454; }
+  .prox8 { visibility:hidden; position:absolute; padding:14px 20px; font-size:17px; }
+  .guia { width:42px; height:62px; left:0; top:0; z-index:4; transition:transform .55s cubic-bezier(.45,0,.25,1); pointer-events:none; }
+  .voa3 { font:700 24px/1 var(--mono); padding:12px 16px; border:3px solid var(--tinta); background:#F7E39A; white-space:pre; }
+  /* gancho */
+  #gancho .code { height:350px; min-height:0; box-sizing:border-box; } #gancho .perg, #gancho .msg { margin:0; } #gancho #gNovo { visibility:hidden; z-index:2; } #gancho .vass { left:0; top:432px; width:170px; height:200px; z-index:3; opacity:0; } #gancho .vass svg { width:100%; height:100%; overflow:visible; } #gancho .varre .vb { transform-origin:36px -46px; animation:varre .35s ease-in-out infinite alternate; } @keyframes varre { from { transform:rotate(-12deg); } to { transform:rotate(16deg); } }
+  /* nomes */
+  #nomes .code { margin:0; } #nomes .nota, #nomes .placar, #pep8 .nota, #pep8 .placar { margin:0; } #nomes .lado div { font-size:20px; padding:11px 16px; } #nomes .cena8 { left:1020px; top:580px; width:484px; height:240px; } #nomes .cont8 { animation:sobe8 .5s var(--mola); } @keyframes sobe8 { from { transform:translateY(40px); } }
+  #pep8 .p8Rb { left:1350px; top:510px; width:120px; height:180px; } #pep8 .linhas button .cur8 { background:#ffb454; }
+  #coment .cmExp { width:1230px; height:176px; } #coment .cmRb { left:1370px; top:600px; width:118px; height:176px; } #coment .placX, #pvr .placX { margin:0; } #cmProx { left:330px; top:788px; }
+  /* máquina */
+  #maquina .code { margin:0; } #maquina .nota, #maquina .saida { margin:0; } #maquina .maq { left:820px; top:270px; width:684px; height:440px; }
+  /* chamada */
+  #chamada .chFun.ligada { box-shadow:0 0 0 6px rgba(194,106,0,.2); }
+  /* refatorar */
+  #refat .code { margin:0; } #refat .ln.dup { background:rgba(215,20,29,.55); } #refat .ln.sobe { transform:translateX(60px); opacity:0; transition:.4s; }
+  /* print ou return */
+  #pvr .prCod { height:264px; line-height:1.42; } #pvr .prCena { left:96px; top:592px; width:700px; height:192px; } #pvr .prTela { left:554px; top:626px; width:216px; height:104px; padding:8px 12px; border:none; font-size:20px; line-height:1.3; z-index:2; } #pvr .placX { top:806px; } #prProx { left:330px; top:796px; } #pvr .prV.chega rect { animation:pisca8 .5s; } @keyframes pisca8 { from { fill:#FFC933; } }
+  #montef .mfRb { left:846px; top:596px; width:64px; height:94px; } .mfT { animation:popin .35s var(--mola) backwards; }
+  #errosf .e8Rb { left:712px; top:672px; width:70px; height:102px; z-index:2; } #errosf .placX { margin:0; }
+  /* IDE */
+  #ide .nota { margin:0; } #ide .sq { animation:sq8 1s 1.2s 3; } @keyframes sq8 { 50% { background:#FDD; } }
+  /* frete */
+  #frete .ftBal { left:900px; top:316px; width:196px; height:170px; } #frete .ftAval { left:1108px; width:396px; box-sizing:border-box; font-size:23px; } #frete .pct { transition:transform .5s var(--mola); }
+  #terminal .modal { top:500px; } #recap .lac { background:none; }  #recap .lac.vez { background:#FFE9A8; }
+
+  #gancho .code { height:380px; } #errosf .erCod { font-size:20px; line-height:1.42; padding-top:14px; } #frete .ftCod .ln.f { color:#fff; } #terminal .modal { left:240px; } #montef .mfRb { top:606px; height:92px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 08" data-tema="papel">
@@ -324,18 +392,18 @@
 
   <!-- 1 CAPA -->
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="fab cena8"><svg viewBox="0 0 1040 585" id="capaS"></svg></div>
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// AULA 08 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>CÓDIGO QUE</span><span class="en destaque" style="--d:380">GENTE ENTENDE</span></h1>
-    <p class="sub en" style="--d:600">Código limpo, funções, a IDE e as dependências do projeto.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; def calcular_media(notas):</div>
+    <p class="sub en" style="--d:600">Código limpo, funções e a IDE trabalhando por você.</p>
+    <div class="term en term-cursor" style="--d:800"></div>
   </section>
 
   <!-- 2 GANCHO -->
   <section class="slide" id="gancho" data-nome="Decifre o código">
     <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Decifre este código</h2></header>
-<pre class="code vivo en" style="--d:200" id="gCod"></pre>
+<pre class="code vivo en" style="--d:200" id="gCod"></pre><pre class="code vivo limpo" id="gNovo"></pre><div class="vass" id="gVas"></div>
     <p class="perg en" style="--d:300">O que este programa faz?</p>
     <div class="ops en" style="--d:400" data-sem-clique>
       <button class="op" data-k="0"><span class="l">A</span>Soma dois números</button>
@@ -350,7 +418,8 @@
   <!-- 3 IMPACTO 1 -->
   <section class="slide impacto" id="impacto1" data-nome="Código é lido">
     <h1 class="mega"><span class="en">Código é lido</span><span class="en" style="--d:200">muito mais vezes</span><span class="en destaque" style="--d:400">do que é escrito.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">Quem vai ler? Seu colega, o professor… e <b>você daqui a um mês</b>.</p>
+    <div class="painelV viva cena8 enr" style="--d:500"><div class="cheio" id="i1C"></div><p class="leg" id="i1L"></p></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Quem vai ler? Seu colega, o professor… e <b>você daqui a um mês</b>.</p>
   </section>
 
   <!-- 4 ROTEIRO -->
@@ -361,10 +430,10 @@
       <li data-s="2">PEP 8: o jeito Python de escrever</li>
       <li data-s="3">Funções: def e return</li>
       <li data-s="4">A IDE trabalhando por você</li>
-      <li data-s="5">funções com decisão: a calculadora de frete</li>
-      <li data-s="6">Desafio: diário de notas 📒</li>
+      <li data-s="5">Função com decisão: a calculadora de frete</li>
+      <li data-s="6">Desafio: boletim com funções 📒</li>
     </ul>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/vassoura.svg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 08</span></figure>
+    <svg class="trilha en" style="--d:200" viewBox="0 0 524 560" id="trilha"></svg>
   </section>
 
   <!-- 5 NOMES -->
@@ -372,6 +441,7 @@
     <header class="cab"><span class="cod">// 05 · nomes</span><h2 class="tit enx">Dê nomes que contam a história</h2></header>
 <pre class="code en" style="--d:200" id="nCod" data-sem-clique></pre>
     <div class="lado enr" style="--d:300" id="nLado"></div>
+    <div class="painelV cena8 enr" style="--d:400" id="nCena"></div>
     <p class="nota en" style="--d:400">Clique nos nomes amarelos até achar o melhor. Regra do Python: <b>letras minúsculas</b>, palavras separadas por <b>_</b> (snake_case).</p>
     <div class="placar" id="nPlac"></div>
   </section>
@@ -381,7 +451,7 @@
     <header class="cab"><span class="cod">// 06 · PEP 8</span><h2 class="tit enx">Conserte o estilo</h2></header>
     <div class="linhas en" style="--d:200" id="pLin" data-sem-clique></div>
     <div class="regra enr" style="--d:300" id="pRegra"><b>PEP 8</b>O guia de estilo oficial do Python. Clique em cada linha vermelha para consertar.</div>
-    <div class="placar" id="pPlac"></div>
+    <div class="placar" id="pPlac"></div><div class="rb p8Rb" id="p8Rb" data-robo></div>
     <p class="nota en" style="--d:400">O programa funciona igual antes e depois. A diferença é que agora <b>qualquer pessoa</b> consegue ler.</p>
   </section>
 
@@ -406,15 +476,15 @@
     <div class="escuro2 cmCod en" style="--d:150" id="cmCod"></div>
     <div class="cmOps en" style="--d:200" id="cmOps"></div>
     <div class="caixaX cmExp enr" style="--d:250" id="cmExp"></div>
+    <div class="rb cmRb" id="cmRb" data-robo></div><button class="btn prox8" id="cmProx" data-sem-clique>Próximo →</button>
     <p class="placX en" style="--d:300" id="cmPlac"></p>
   </section>
 
   <!-- 9 IMPACTO 2 -->
   <section class="slide impacto liso" id="impacto2" data-nome="Repetiu código?">
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/maquina.svg" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">Copiou e colou</span><span class="en" style="--d:200">o mesmo trecho</span><span class="en destaque" style="--d:400">3 vezes?</span></h1>
-    <p class="rodape" data-s="1" style="width:760px">Crie uma <b>função</b>: escreva uma vez, use quantas vezes quiser.</p>
+    <h1 class="mega"><span class="en">Copiou e colou</span><span class="en" style="--d:200">o mesmo trecho</span><span class="en destaque" style="--d:400">3 vezes?</span></h1>
+    <div class="painelV viva cena8 enr" style="--d:500"><div class="cheio" id="i2C"></div><p class="leg" id="i2L"></p></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Crie uma <b>função</b>: escreva uma vez, use quantas vezes quiser.</p>
   </section>
 
   <!-- 10 MÁQUINA -->
@@ -424,18 +494,14 @@
 <pre class="code vivo en" style="--d:200" id="mCod"></pre>
     <div class="ctl en" style="--d:300" data-sem-clique><span id="mNome">dobro</span>(<input class="cx-in" id="mIn" value="5">)<button class="btn" id="mVai">▶ Chamar</button></div>
     <p class="nota en" style="--d:400"><b>def</b> cria a máquina. Os <b>parâmetros</b> são o que entra. O <b>return</b> devolve o resultado para quem chamou.</p>
-    <div class="maq enr" style="--d:300">
-      <div class="ent" id="mEnt">5</div><span class="rot2" style="left:0">ENTRA</span>
-      <div class="caixa-m" id="mCaixa"><div>DOBRO<small>numero * 2</small></div></div>
-      <div class="sai" id="mSai"></div><span class="rot2" style="left:500px">RETURN</span>
-    </div>
+    <div class="painelV maq cena8 enr" style="--d:300" id="mCena"></div>
     <div class="saida" id="mOut"></div>
   </section>
 
   <section class="slide" id="chamada" data-nome="Por dentro da chamada">
     <header class="cab"><span class="cod">// 11 · simulador</span><h2 class="tit enx">O que acontece numa chamada</h2></header>
-    <p class="guiaX en" style="--d:100">O Python <b>pula</b> para dentro da função, enche o parâmetro, calcula e <b>volta</b> com o resultado. Aperte <b>⏭</b> e siga a seta.</p>
-    <div class="escuro2 chCod en" style="--d:150" id="chCod"></div>
+    <p class="guiaX en" style="--d:100">O Python <b>pula</b> para dentro da função, enche o parâmetro, calcula e <b>volta</b> com o resultado. Aperte <b>⏭</b> e siga o robô.</p>
+    <div class="escuro2 chCod en" style="--d:150" id="chCod"></div><div class="guia" id="chRb" data-robo></div>
     <div class="rowX chRow en" style="--d:200"><button class="btn" id="chVai">⏭ Próximo passo</button><button class="btn sec" id="chTudo">⏩ Tudo</button><button class="btn sec" id="chZera">↺</button></div>
     <div class="chMesa enr" style="--d:150"><div class="chFun" id="chFun"><small>DENTRO DA FUNÇÃO</small><div id="chFunM">(desligada)</div></div><div class="memX" id="chMem"></div></div>
     <div class="escuro2 chTela enr" style="--d:200" id="chTela"></div>
@@ -459,7 +525,7 @@
     <p class="guiaX en" style="--d:100"><b>print</b> mostra na tela. <b>return</b> devolve o valor para quem chamou. Preveja a <b>saída</b> de cada programa — cuidado com o <b>None</b>!</p>
     <div class="escuro2 prCod en" style="--d:150" id="prCod"></div>
     <div class="prOps en" style="--d:200" id="prOps"></div>
-    <div class="escuro2 prTela enr" style="--d:250" id="prTela"></div>
+    <div class="painelV prCena cena8 en" style="--d:250" id="prCena"></div><div class="escuro2 prTela en" style="--d:250" id="prTela"></div><button class="btn prox8" id="prProx" data-sem-clique>Próximo →</button>
     <div class="caixaX prExp enr" style="--d:300" id="prExp"></div>
     <p class="placX en" style="--d:350" id="prPlac"></p>
   </section>
@@ -470,6 +536,7 @@
     <div class="tabsX en" style="--d:150" id="mfTabs"></div>
     <div class="escuro2 mfCod en" style="--d:200" id="mfCod"></div>
     <div class="rowX mfRow en" style="--d:250"><button class="btn" id="mfTesta">▶ Testar</button></div>
+    <div class="rb mfRb" id="mfRb" data-robo></div>
     <div class="mfTestes enr" style="--d:200" id="mfTestes"></div>
     <div class="caixaX mfExp enr" style="--d:250" id="mfExp"></div>
   </section>
@@ -479,8 +546,8 @@
     <header class="cab"><span class="cod">// 15 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
-<pre class="code en" style="--d:250"><span class="k">def</span> <span class="f">soma</span>(a, b):
-    <span class="k">return</span> a + b
+<pre class="code en" style="--d:250" data-escreve><span class="k">def</span> <span class="f">soma</span>(primeiro, segundo):
+    <span class="k">return</span> primeiro + segundo
 
 <span class="f">resultado</span> = soma(<span class="n">2</span>, <span class="n">3</span>)
 <span class="f">print</span>(resultado * <span class="n">2</span>)</pre>
@@ -501,6 +568,7 @@
     <div class="rowX erRow en" style="--d:250"><button class="btn" id="efRoda">▶ Rodar</button></div>
     <div class="escuro2 erTb en" style="--d:300" id="efTb"></div>
     <p class="erRot enr" style="--d:250">TROQUE A LINHA MARCADA POR:</p>
+    <div class="rb e8Rb" id="e8Rb" data-robo></div>
     <div class="erOps enr" style="--d:300" id="efOps"></div>
     <div class="caixaX erExp enr" style="--d:350" id="efExp"></div>
     <p class="placX en" style="--d:400" id="efPlac"></p>
@@ -528,6 +596,7 @@
     <div class="ftIn en" style="--d:150" data-sem-clique><span class="lbX">frete(</span><input class="inX" id="ftP" value="3"><span class="lbX">kg )</span><span class="chs" id="ftChips"></span></div>
     <div class="escuro2 ftCod en" style="--d:200" id="ftCod"></div>
     <div class="rowX ftRow en" style="--d:250"><button class="btn" id="ftVai">⏭ Próximo passo</button><button class="btn sec" id="ftTudo">⏩ Tudo</button><button class="btn sec" id="ftZera">↺</button></div>
+    <div class="guia" id="ftRb" data-robo></div><div class="painelV ftBal cena8 enr" style="--d:200" id="ftBal"></div>
     <div class="ftAval enr" style="--d:200" id="ftAval"></div>
     <div class="ftHist enr" style="--d:250" id="ftHist"></div>
     <div class="caixaX ftExp enr" style="--d:300" id="ftExp"></div>
@@ -570,18 +639,18 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
     <header class="cab"><span class="cod">// 20 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
-<pre class="code en" style="--d:250"><span class="k">def</span> <span class="f">dobro</span>(n):
-    <span class="f">print</span>(n * <span class="n">2</span>)
+<pre class="code en" style="--d:250" data-escreve><span class="k">def</span> <span class="f">dobro</span>(numero):
+    <span class="f">print</span>(numero * <span class="n">2</span>)
 
-<span class="f">x</span> = dobro(<span class="n">4</span>)
-<span class="f">print</span>(x)</pre>
+<span class="f">resultado</span> = dobro(<span class="n">4</span>)
+<span class="f">print</span>(resultado)</pre>
     <div class="ops en" style="--d:300">
       <button class="op"><span class="l">A</span><code>8 e 8</code></button>
       <button class="op" data-certa><span class="l">B</span><code>8 e None</code></button>
       <button class="op"><span class="l">C</span><code>Só 8</code></button>
       <button class="op"><span class="l">D</span><code>Erro</code></button>
     </div>
-    <p class="expl">✅ A função <b>mostra</b> 8 com o print, mas não tem <b>return</b>: devolve None, e x vale None.</p>
+    <p class="expl">✅ A função <b>mostra</b> 8 com o print, mas não tem <b>return</b>: devolve None, e <b>resultado</b> vale None.</p>
   </section>
 
   <!-- 17 DESAFIO -->
@@ -617,22 +686,19 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
 
   <!-- 19 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p>Nomes claros em <b>snake_case</b>, 4 espaços de recuo, espaço em volta dos operadores. Comente o <b>porquê</b>.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p><b>def nome(parâmetros):</b> cria a função; <b>return</b> devolve o resultado. Repetiu? Vira função.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p>A IDE avisa os erros antes de rodar. Função pode ter <b>vários return</b>: o primeiro que rodar encerra.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 23 · resumo</span><h2 class="tit enx">Complete o resumo</h2></header>
+    <div class="fr en" style="--d:150" id="recapF"></div><div class="bco en" style="--d:300" id="recapB"></div><div class="caixaX expl en" style="--d:400" id="recapE"></div>
   </section>
 
   <!-- 20 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
-    <p class="prox en" style="--d:500">Próxima aula → tratamento de erros: o programa que não quebra quando o usuário digita besteira.</p>
+    <div class="tchau flutua" data-robo></div>
+    <p class="prox en" style="--d:500">Próxima aula → Tratamento de erros: o programa que não quebra quando o usuário digita besteira.</p>
   </section>
 
 </div>
-<script src="deck/deck.js?v=2"></script>
+<script src="deck/deck.js?v=3"></script>
 <script src="py.js"></script>
 <script>
 (() => {
@@ -658,6 +724,35 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
     try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
   }
 
+  const esp = ms => new Promise(r => setTimeout(r, ms)), corrida2 = {};
+  const comeca = id => { const t = corrida2[id] = (corrida2[id] || 0) + 1; return () => corrida2[id] === t && !document.getElementById(id).hidden; };
+  const caixa = (sel, html, c = "") => { const e = $(sel); e.classList.remove("erro", "ok"); if (c) e.classList.add(c); e.innerHTML = html; };
+  const cara = (el, c = "") => { ["anda", "triste", "ruim", "festa", "fala2"].forEach(k => el.classList.remove(k)); if (c) { void el.offsetWidth; el.classList.add(c); } };
+  const digi = async (el, t, v, ms = 45) => { for (let i = 0; i <= t.length && v(); i++) { el.textContent = t.slice(0, i); await esp(ms); } };
+  $$("pre[data-escreve]").forEach(p => { p.title = "Clique para escrever de novo"; p.setAttribute("data-sem-clique", ""); p.addEventListener("click", () => Deck.escreve(p, undefined, 100)); });
+  addEventListener("deck:entra", e => $$("pre[data-escreve]", e.detail.slide).forEach(p => p.textContent && Deck.escreve(p)));
+  // Traço padrão das ilustrações e o robô da capa (origem = chão, entre os pés)
+  const TR = 'stroke="#111214" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const braco = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -62px"><path d="M${x} -62V-40" stroke="#111214" stroke-width="15"/><path d="M${x} -62V-40" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="-33" r="8" fill="#0A8A94"/></g>`;
+  const perna = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -32px"><path d="M${x} -32V-10" stroke="#111214" stroke-width="15"/><path d="M${x} -31V-10" stroke="#fff" stroke-width="9"/><path d="M${x - 8} -1V-6Q${x - 7} -13 ${x} -13Q${x + 13} -12 ${x + 14} -1z" fill="#0A8A94"/></g>`;
+  const ROBO = `<g ${TR} fill="none">${braco("b1", -23)}${perna("p1", -9)}${perna("p2", 9)}<path d="M-9 -74H9V-66H-9z" fill="#111214"/><path d="M-20 -68H20Q24 -68 23 -62L19 -34Q18 -28 12 -28H-12Q-18 -28 -19 -34L-23 -62Q-24 -68 -20 -68z" fill="#fff"/><path d="M-17 -36L-18 -30H18L17 -36z" fill="#111214"/><circle cx="8" cy="-52" r="6.5" fill="#0A8A94"/>
+    <g class="cab3"><path d="M0 -120V-130" stroke-width="4"/><circle cy="-134" r="5.5" fill="#C26A00"/><rect x="-43" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="30" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="-36" y="-121" width="72" height="50" rx="24" fill="#fff"/><rect x="-26" y="-111" width="54" height="31" rx="14" fill="#111214"/><path d="M-27 -113Q-22 -117 -14 -117" stroke="#CFD6D8" stroke-width="4"/>
+    <g class="fh" stroke="#fff"><path d="M-14 -97Q-9 -105 -4 -97M8 -97Q13 -105 18 -97"/><path d="M-3 -90Q2 -84 7 -90"/></g><g class="fs" stroke="#fff"><path d="M-15 -96L-6 -101M19 -96L10 -101"/><path d="M-4 -86Q2 -92 8 -86"/></g></g>${braco("b2", 23)}</g>`;
+  const roboSvg = `<svg viewBox="-50 -146 100 150" style="width:100%;height:100%;overflow:visible">${ROBO}</svg>`;
+  $$("[data-robo]").forEach(e => (e.innerHTML = roboSvg));
+
+  // Pessoas no mesmo traço do robô (origem = chão, entre os pés)
+  const pessoa = (pele, cab, cam, cal, est = 0) => {
+    const br = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -66px"><path d="M${x} -66V-38" stroke="#111214" stroke-width="15"/><path d="M${x} -66V-38" stroke="${pele}" stroke-width="9"/><path d="M${x} -66V-55" stroke="#111214" stroke-width="18"/><path d="M${x} -66V-56" stroke="${cam}" stroke-width="12"/></g>`;
+    const pn = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -34px"><path d="M${x} -34V-9" stroke="#111214" stroke-width="17"/><path d="M${x} -34V-9" stroke="${cal}" stroke-width="11"/><path d="M${x - 8} -1V-7Q${x - 7} -12 ${x} -12Q${x + 13} -11 ${x + 14} -1z" fill="#fff"/></g>`;
+    const tras = est === 1 ? `<path d="M-29 -112Q-34 -146 0 -146Q34 -146 29 -112L31 -82Q24 -76 16 -80H-16Q-24 -76 -31 -82z" fill="${cab}"/>` : "";
+    const frente = est === 1 ? `<path d="M-26 -108Q-28 -140 0 -140Q28 -140 26 -110Q14 -114 8 -126Q-4 -112 -26 -108z" fill="${cab}"/>` : est === 2 ? `<path d="M-27 -110Q-38 -116 -32 -127Q-34 -140 -20 -141Q-12 -152 0 -146Q12 -152 20 -141Q34 -140 32 -127Q38 -116 27 -110Q24 -122 12 -123Q0 -118 -12 -123Q-24 -122 -27 -110z" fill="${cab}"/>` : `<path d="M-27 -108Q-32 -143 2 -143Q30 -142 27 -112Q22 -124 10 -125Q-14 -122 -20 -124Q-24 -118 -27 -108z" fill="${cab}"/>`;
+    return `<g ${TR} fill="none">${tras}${br("b1", -20)}${pn("p1", -8)}${pn("p2", 8)}<path d="M-6 -86H6V-72H-6z" fill="${pele}"/><path d="M-14 -76H14Q22 -75 22 -66L18 -32H-18L-22 -66Q-22 -75 -14 -76z" fill="${cam}"/><g class="cab3"><circle cy="-110" r="27" fill="${pele}"/>${frente}<path d="M0 -108V-105M13 -108V-105" stroke-width="5"/><path class="fh" d="M-1 -96Q6 -90 13 -96"/><path class="fs" d="M-1 -92Q6 -99 13 -92"/></g>${br("b2", 20)}</g>`;
+  };
+  const GENTE = [["Ana", "#F0C09A", "#3A2418", "#D7141D", "#3B4A6B", 1], ["Kaio", "#9C6238", "#17120F", "#0A8A94", "#444", 2], ["Bia", "#F6D3B4", "#B5532A", "#C26A00", "#3B4A6B", 1], ["Theo", "#E3AE84", "#4A2C18", "#6B3FA0", "#444", 0], ["Luna", "#7B4A2B", "#17120F", "#2E7D32", "#3B4A6B", 1], ["Davi", "#F0C09A", "#17120F", "#1565C0", "#444", 0]];
+  const gente = i => pessoa(...GENTE[i % 6].slice(1));
+
+
   // Quizzes simples
   $$(".quiz:not(#relampago)").forEach(q => {
     $$(".op", q).forEach(o => o.addEventListener("click", () => {
@@ -678,12 +773,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
     $$("#gancho .op")[1].classList.add("certa"); if (!ok) b.classList.add("errada"); else confete($("#gancho"));
     $("#gMsg").innerHTML = ok ? "Acertou! Mas precisou pensar, né? 🤔 Agora aperte <b>Limpar</b>." : "Difícil de ler, né? Aperte <b>Limpar</b> e veja de novo.";
   });
-  $("#gLimpa").onclick = async () => {
-    const pre = $("#gCod"); pre.animate([{ opacity: 1 }, { opacity: 0, filter: "blur(6px)" }], { duration: 350 }); await sleep(330);
-    pintaCod(pre, LIMPO); pre.classList.add("limpo"); pre.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
-    $("#gMsg").innerHTML = "Mesmo programa. Agora <b>os nomes contam a história</b>: dá para ler sem adivinhar.";
-  };
-  Deck.on("gancho", { entra: gReset }); gReset();
+  Deck.on("gancho", { entra() { comeca("gancho"); $("#gNovo").style.visibility = "hidden"; $("#gVas").style.opacity = 0; gReset(); Deck.escreve($("#gCod"), 24, 400); } }); gReset();
 
   // NOMES
   const NM = [
@@ -691,16 +781,16 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
     { ops: ["y", "q", "Qtd", "quantidade"], ok: "quantidade", dica: { y: "y não diz nada.", q: "Abreviação de uma letra.", Qtd: "Abreviado e com maiúscula.", quantidade: "Claro e em minúsculas. ✓" } },
     { ops: ["z", "t", "TOTAL", "total"], ok: "total", dica: { z: "z não diz nada.", t: "Uma letra só.", TOTAL: "MAIÚSCULAS é para constante (valor que não muda).", total: "Perfeito. ✓" } }
   ];
-  let nEsc = [0, 0, 0];
+  let nEsc = [0, 0, 0], nVelho = [];
   function nPinta() {
     const n = nEsc.map((k, i) => NM[i].ops[k]), cl = i => n[i] === NM[i].ok ? "nm ok" : "nm";
     const c = (i) => `<span class="${cl(i)}" data-i="${i}">${n[i]}</span>`;
     $("#nCod").innerHTML = `${c(0)} = <span class="f">float</span>(<span class="f">input</span>(<span class="s">"Preço: "</span>))\n${c(1)} = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Quantidade: "</span>))\n${c(2)} = ${c(0)} * ${c(1)}\n<span class="f">print</span>(<span class="s">f"Total: {</span>${c(2)}<span class="s">}"</span>)`;
     $$("#nCod .nm").forEach(s => s.onclick = () => { const i = +s.dataset.i; nEsc[i] = (nEsc[i] + 1) % 4; nPinta(); if (nEsc.every((k, j) => NM[j].ops[k] === NM[j].ok)) confete($("#nomes")); });
     $("#nLado").innerHTML = n.map((v, i) => `<div class="${v === NM[i].ok ? "ok" : ""}"><b>${v}</b>: ${NM[i].dica[v]}</div>`).join("");
-    const ok = n.filter((v, i) => v === NM[i].ok).length; $("#nPlac").innerHTML = `Nomes claros: <span style="color:${ok === 3 ? "var(--ok)" : "var(--acento)"}">${ok}/3</span>`;
+    nCena(n); const ok = n.filter((v, i) => v === NM[i].ok).length; $("#nPlac").innerHTML = `Nomes claros: <span style="color:${ok === 3 ? "var(--ok)" : "var(--acento)"}">${ok}/3</span>`;
   }
-  Deck.on("nomes", { entra() { nEsc = [0, 0, 0]; nPinta(); } }); nPinta();
+  Deck.on("nomes", { entra() { nEsc = [0, 0, 0]; nPinta(); } });
 
   // PEP 8
   const PL = [
@@ -713,7 +803,7 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
   let pOk = [];
   function pPinta() {
     $("#pLin").innerHTML = PL.map((l, k) => `<button class="${pOk[k] ? "ok" : ""}" data-k="${k}">${esc(pOk[k] ? l[1] : l[0])}<i>${pOk[k] ? "✓ " + l[2] : "conserte"}</i></button>`).join("");
-    $$("#pLin button").forEach(b => b.onclick = () => { const k = +b.dataset.k; pOk[k] = true; pPinta(); $("#pRegra").innerHTML = `<b>REGRA: ${PL[k][2].toUpperCase()}</b>${PL[k][3]}`; if (pOk.filter(Boolean).length === PL.length) confete($("#pep8")); });
+    $$("#pLin button").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (pOk[k]) return; pOk[k] = true; pPinta(); p8Troca(k); $("#pRegra").innerHTML = `<b>REGRA: ${PL[k][2].toUpperCase()}</b>${PL[k][3]}`; if (pOk.filter(Boolean).length === PL.length) confete($("#pep8")); });
     const n = pOk.filter(Boolean).length; $("#pPlac").innerHTML = `${n}/${PL.length}<small>linhas no padrão PEP 8</small>`;
   }
   Deck.on("pep8", { entra() { pOk = []; pPinta(); $("#pRegra").innerHTML = "<b>PEP 8</b>O guia de estilo oficial do Python. Clique em cada linha vermelha para consertar."; } }); pPinta();
@@ -724,39 +814,23 @@ print(f"{temperatura} °C = {convertida} °F")</textarea></div>
   const mCodigo = () => `def ${MF[mF][0]}(numero):\n    return ${MF[mF][1]}`;
   function mPinta() {
     pintaCod($("#mCod"), mCodigo()); $("#mNome").textContent = MF[mF][0];
-    $("#mCaixa").innerHTML = `<div>${MF[mF][2]}<small>${MF[mF][1]}</small></div>`; $("#mSai").classList.remove("on"); $("#mOut").textContent = ""; $("#mEnt").textContent = $("#mIn").value;
+    comeca("maquina"); mMonta(); $("#mOut").textContent = "";
     $$("#maquina .chips .tg").forEach(b => b.classList.toggle("on", +b.dataset.f === mF));
   }
   $$("#maquina .chips .tg").forEach(b => b.onclick = () => { mF = +b.dataset.f; mPinta(); });
-  parar($("#mIn")); $("#mIn").addEventListener("input", () => $("#mEnt").textContent = $("#mIn").value);
-  $("#mVai").onclick = async () => {
-    const id = ++mId, v = $("#mIn").value.trim(), ent = $("#mEnt"), sai = $("#mSai");
-    const cod = `${mCodigo()}\nresultado = ${MF[mF][0]}(${v})\nprint(resultado)`;
-    sai.classList.remove("on"); ent.style.transform = ""; ent.style.opacity = 1; ent.textContent = v;
-    const r = await saidaDe(cod);
-    ent.style.transform = "translateX(230px) scale(.5)"; ent.style.opacity = 0; await sleep(600); if (id !== mId) return;
-    $("#mCaixa").classList.add("gira"); await sleep(900); $("#mCaixa").classList.remove("gira"); if (id !== mId) return;
-    ent.style.transition = "none"; ent.style.transform = ""; ent.style.opacity = 1; ent.offsetWidth; ent.style.transition = "";
-    if (r.erro) { $("#mOut").innerHTML = `<span style="color:var(--acento)">${esc(r.erro.message)}</span>`; return; }
-    sai.textContent = r.txt.trim(); sai.classList.add("on");
-    $("#mOut").innerHTML = `resultado = ${MF[mF][0]}(${esc(v)}) → <span style="color:var(--acento)">${esc(r.txt.trim())}</span>`;
-  };
-  Deck.on("maquina", { entra() { mId++; mF = 0; $("#mIn").value = 5; mPinta(); } }); mPinta();
-
+  parar($("#mIn"));
   // REFATORAR
   const RA = 'print("=" * 20)\nprint("CARDÁPIO")\nprint("=" * 20)\nprint("Pizza ... R$ 40")\nprint("=" * 20)\nprint("BEBIDAS")\nprint("=" * 20)\nprint("Suco ... R$ 8")\nprint("=" * 20)\nprint("SOBREMESAS")\nprint("=" * 20)\nprint("Pudim ... R$ 12")';
   const RD = 'def titulo(texto):\n    print("=" * 20)\n    print(texto)\n    print("=" * 20)\n\ntitulo("CARDÁPIO")\nprint("Pizza ... R$ 40")\ntitulo("BEBIDAS")\nprint("Suco ... R$ 8")\ntitulo("SOBREMESAS")\nprint("Pudim ... R$ 12")';
   let rRef = false;
   const nLin = s => s.split('print("=" * 20)').length - 1;
   function rPinta() { pintaCod($("#rCod"), rRef ? RD : RA); $("#rAntes").textContent = nLin(RA); $("#rDepois").textContent = rRef ? nLin(RD) : "?"; $("#rVai").textContent = rRef ? "↺ Desfazer" : "🔧 Refatorar"; }
-  $("#rVai").onclick = async () => { const pre = $("#rCod"); pre.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); await sleep(280); rRef = !rRef; rPinta(); pre.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); if (rRef) confete($("#refat")); };
-  $("#rRoda").onclick = async () => { const r = await saidaDe(rRef ? RD : RA); $("#rOut").textContent = r.erro ? r.erro.message : r.txt; };
-  Deck.on("refat", { entra() { rRef = false; rPinta(); $("#rOut").textContent = ""; } }); rPinta();
+  Deck.on("refat", { entra() { comeca("refat"); rRef = false; rPinta(); $("#rOut").textContent = ""; } }); rPinta();
 
   // IDE
   const ARQ = {
     "aula.py": 'NOTA_MINIMA = 7\nnome = input("Nome: ")\nnota = float(input("Nota: "))\nif nota >= NOTA_MINIMA:\n    print(f"{nme} passou!")\nelse:\n    print(f"{nome} vai para a recuperação.")',
-    "funcoes.py": 'def media(a, b):\n    return (a + b) / 2\n\ndef situacao(m):\n    if m >= 7:\n        return "aprovado"\n    return "recuperação"'
+    "funcoes.py": 'def media(nota1, nota2):\n    return (nota1 + nota2) / 2\n\ndef situacao(media_final):\n    if media_final >= 7:\n        return "aprovado"\n    return "recuperação"'
   };
   let eArq = "aula.py", eFix = false;
   function ePinta() {
@@ -881,7 +955,7 @@ for aluno in range(1, 3):
   $("#dVai").onclick = jogo;
   pintaCod($("#fResp"), JOGO);
   $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
-  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); setTimeout(() => document.activeElement && document.activeElement.blur(), 80); } });
 
   // Quiz relâmpago
   const QS = [
@@ -889,7 +963,7 @@ for aluno in range(1, 3):
     ["Quantos espaços tem o recuo padrão do Python?", ["2", "4", "8", "Tanto faz"], 1, "4 espaços (o Tab do DEV CODE já faz isso)."],
     ["O que o return faz?", ["Mostra na tela", "Devolve um valor para quem chamou", "Repete a função", "Apaga a função"], 1, "Quem mostra na tela é o print."],
     ["Uma função sem return devolve…", ["0", "None", "Um erro", "O último print"], 1, "Sem return, a função devolve None."],
-    ["O que uma função SEM return devolve?", ["0", "None", "Um erro", "O último print"], 1, "Sem return, a função devolve None: “nada”."]
+    ["Os parâmetros de uma função são…", ["O que entra nela", "O que sai dela", "O nome dela", "Um tipo de erro"], 0, "Entram pelos parênteses. Quem sai é o return."]
   ];
   let qi = 0, pts = 0; const R = $("#relampago");
   function rl() {
@@ -910,7 +984,7 @@ for aluno in range(1, 3):
   // ===== helpers novos
   const slp = ms => new Promise(r => setTimeout(r, ms));
   const escX = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const codL = (L, cls = {}) => L.map((t, i) => `<span class="ln ${cls[i] || ""}">${escX(t).replace(/(#.*)$/, '<span class="cmt">$1</span>')}</span>`).join("");
+  const codL = (L, cls = {}) => L.map((t, i) => `<span class="ln ${cls[i] || ""}">${escX(t).replace(/(#.*)$/, '<span class="cmt">$1</span>') || " "}</span>`).join("");
 
   // ===== Comentários
   const CM = [
@@ -928,10 +1002,10 @@ for aluno in range(1, 3):
     $("#cmExp").className = "caixaX cmExp on"; $("#cmExp").innerHTML = "Pergunta-chave: esse comentário diz algo que <b>o código não diz</b> sozinho? Se só repete, é ruído."; $("#cmPlac").textContent = `Acertos: ${cmAc}/${CM.length}`; }
   async function cmEsc(i, b) { if (cmResp) return; cmResp = true; const C = CM[cmI], ok = i === C.r; if (ok) cmAc++;
     $$("#cmOps .opX")[C.r].classList.add("certa"); if (!ok) b.classList.add("errada");
-    $("#cmCod").innerHTML = `<small># trecho ${cmI + 1} de ${CM.length}</small>` + codL([C.o[C.r], C.c]);
+    $("#cmCod").innerHTML = `<small># trecho ${cmI + 1} de ${CM.length}</small>` + codL([C.o[C.r], C.c]); Deck.escreve($("#cmCod .ln"), 20, 0); cara($("#cmRb"), ok ? "festa" : "ruim");
     $("#cmExp").className = "caixaX cmExp on " + (ok ? "ok" : "erro"); $("#cmExp").innerHTML = (ok ? "✅ " : "❌ ") + C.e; $("#cmPlac").textContent = `Acertos: ${cmAc}/${CM.length}`;
-    await slp(3000); if (cmI < CM.length - 1) { cmI++; cmMostra(); } else { $("#cmExp").className = "caixaX cmExp on ok"; $("#cmExp").innerHTML = `🏁 ${cmAc}/${CM.length}! Regra: o código mostra <b>o que</b> faz; o comentário conta <b>por que</b> faz. Comentário que só repete o código é ruído.`; if (cmAc === CM.length) confete($("#coment")); } }
-  Deck.on("coment", { entra() { cmI = 0; cmAc = 0; cmMostra(); } });
+    await clica("cmProx"); cara($("#cmRb")); if (cmI < CM.length - 1) { cmI++; cmMostra(); } else { $("#cmExp").className = "caixaX cmExp on ok"; $("#cmExp").innerHTML = `🏁 ${cmAc}/${CM.length}! Regra: o código mostra <b>o que</b> faz; o comentário conta <b>por que</b> faz. Comentário que só repete o código é ruído.`; if (cmAc === CM.length) confete($("#coment")); } }
+  Deck.on("coment", { entra() { $("#cmProx").style.visibility = "hidden"; cara($("#cmRb")); cmI = 0; cmAc = 0; cmMostra(); } });
 
   // ===== Por dentro da chamada
   const CH_L = ["def area(base, altura):", "    resultado = base * altura", "    return resultado", "", "sala = area(4, 5)", "cozinha = area(3, 2)", 'print("Total:", sala + cozinha)'];
@@ -948,42 +1022,42 @@ for aluno in range(1, 3):
   ];
   let chP = 0, chRod = false;
   function chDesenha() { const S = CH_P[chP - 1] || { at: [], ida: [], fun: null, mem: {} }; const cls = {}; S.ida.forEach(i => cls[i] = "ida"); S.at.forEach(i => cls[i] = "at");
-    $("#chCod").innerHTML = "<small># comodos.py</small>" + codL(CH_L, cls);
+    $("#chCod").innerHTML = "<small># célula</small>" + codL(CH_L, cls);
     $("#chFun").classList.toggle("ligada", !!S.fun); $("#chFunM").innerHTML = S.fun ? Object.entries(S.fun).map(([k, v]) => `${k} = <b>${v}</b>`).join("<br>") : "(desligada)";
     const ks = Object.keys(S.mem); $("#chMem").innerHTML = "<h4>PROGRAMA</h4>" + (ks.length ? ks.map(k => `<div class="bx t-int${k === S.novo ? " novo" : ""}"><b>${k}</b><span>${S.mem[k]}</span><i>int</i></div>`).join("") : '<small style="color:var(--tinta2);font:500 18px var(--txt)">(vazia)</small>');
     $("#chTela").innerHTML = "<small># tela</small>" + (S.tela ? `<span class="g">${S.tela}</span>` : "");
     $("#chExp").className = "caixaX chExp on" + (chP === CH_P.length ? " ok" : ""); $("#chExp").innerHTML = chP ? `<b>Passo ${chP}/${CH_P.length}.</b> ${S.e}` : "Palpite: quantas vezes a linha <code>resultado = base * altura</code> vai rodar? E o que aparece na tela? Aperte <b>⏭</b>."; }
-  $("#chVai").onclick = () => { if (chRod) return; chP = chP >= CH_P.length ? 0 : chP + 1; chDesenha(); };
-  $("#chTudo").onclick = async () => { if (chRod) return; chRod = true; if (chP >= CH_P.length) chP = 0; while (chP < CH_P.length) { chP++; chDesenha(); await slp(1900); } chRod = false; };
-  $("#chZera").onclick = () => { if (!chRod) { chP = 0; chDesenha(); } };
-  Deck.on("chamada", { entra() { chP = 0; chDesenha(); } });
+  $("#chVai").onclick = () => { if (chRod) return; chP = chP >= CH_P.length ? 0 : chP + 1; chDesenha(); chAnima(); };
+  $("#chTudo").onclick = async () => { if (chRod) return; chRod = true; if (chP >= CH_P.length) chP = 0; while (chP < CH_P.length && !$("#chamada").hidden) { chP++; chDesenha(); chAnima(); await slp(2800); } chRod = false; };
+  $("#chZera").onclick = () => { if (!chRod) { chP = 0; chDesenha(); chAnima(); } };
+  Deck.on("chamada", { entra() { chP = 0; chDesenha(); chAnima(); Deck.escreve($("#chCod"), 12, 400); } });
 
   // ===== print ou return
   const PR = [
-    { c: ["def dobro(n):", "    return n * 2", "", "x = dobro(5)", "print(x)"], o: ["10", "None", "nada aparece"], r: 0, e: "return devolve <b>10</b>, que é guardado em x. O print(x) mostra <b>10</b>." },
-    { c: ["def dobro(n):", "    print(n * 2)", "", "x = dobro(5)", "print(x)"], o: ["10\n10", "10\nNone", "None"], r: 1, e: "Dentro, o print <b>mostra 10</b>. Mas a função <b>não tem return</b>: ela devolve <b>None</b> (“nada”). Então x = None, e o print(x) mostra <b>None</b>." },
-    { c: ["def dobro(n):", "    return n * 2", "", "dobro(5)"], o: ["10", "None", "nada aparece"], r: 2, e: "A função devolveu 10… e <b>ninguém usou</b>! Sem print e sem guardar numa variável, o valor <b>some</b>. (No DEV CODE, só a última linha da célula às vezes aparece — num programa .py, nada aparece.)" },
-    { c: ["def dobro(n):", "    return n * 2", "    print(\"pronto!\")", "", "print(dobro(5))"], o: ["10\npronto!", "pronto!\n10", "10"], r: 2, e: "O <b>return encerra</b> a função na hora. A linha do print(\"pronto!\") <b>nunca roda</b>. Só aparece <b>10</b>." },
-    { c: ["def saudacao(nome):", "    return \"Oi, \" + nome", "", "msg = saudacao(\"Bia\")", "print(msg + \"!\")"], o: ["Oi, Bia!", "Oi, nome!", "None!"], r: 0, e: "return devolve o texto <b>\"Oi, Bia\"</b>. Como ele foi <b>devolvido</b> (e não só mostrado), dá para continuar usando: msg + \"!\" → <b>Oi, Bia!</b>" }
+    { c: ["def dobro(numero):", "    return numero * 2", "", "resultado = dobro(5)", "print(resultado)"], o: ["10", "None", "nada aparece"], r: 0, e: "return devolve <b>10</b>, que é guardado em <b>resultado</b>. O print(resultado) mostra <b>10</b>." },
+    { c: ["def dobro(numero):", "    print(numero * 2)", "", "resultado = dobro(5)", "print(resultado)"], o: ["10\n10", "10\nNone", "None"], r: 1, e: "Dentro, o print <b>mostra 10</b>. Mas a função <b>não tem return</b>: ela devolve <b>None</b> (“nada”). Então resultado = None, e o print(resultado) mostra <b>None</b>." },
+    { c: ["def dobro(numero):", "    return numero * 2", "", "dobro(5)"], o: ["10", "None", "nada aparece"], r: 2, e: "A função devolveu 10… e <b>ninguém usou</b>! Sem print e sem guardar numa variável, o valor <b>some</b>. (No DEV CODE, só a última linha da célula às vezes aparece — num programa .py, nada aparece.)" },
+    { c: ["def dobro(numero):", "    return numero * 2", "    print(\"pronto!\")", "", "print(dobro(5))"], o: ["10\npronto!", "pronto!\n10", "10"], r: 2, e: "O <b>return encerra</b> a função na hora. A linha do print(\"pronto!\") <b>nunca roda</b>. Só aparece <b>10</b>." },
+    { c: ["def saudacao(nome):", "    return \"Oi, \" + nome", "", "mensagem = saudacao(\"Bia\")", "print(mensagem + \"!\")"], o: ["Oi, Bia!", "Oi, nome!", "None!"], r: 0, e: "return devolve o texto <b>\"Oi, Bia\"</b>. Como ele foi <b>devolvido</b> (e não só mostrado), dá para continuar usando: mensagem + \"!\" → <b>Oi, Bia!</b>" }
   ];
   let prI = 0, prAc = 0, prResp = false;
-  function prMostra() { const P = PR[prI]; prResp = false;
-    $("#prCod").innerHTML = `<small># programa ${prI + 1} de ${PR.length}</small>` + codL(P.c); $("#prTela").innerHTML = '<small># tela</small><span class="cin">?</span>';
+  function prMostra() { const P = PR[prI]; comeca("pvr"); $("#prVT") && ($("#prVT").textContent = ""); prResp = false;
+    $("#prCod").innerHTML = `<small># programa ${prI + 1} de ${PR.length}</small>` + codL(P.c); Deck.escreve($("#prCod"), 16, 200); $("#prTela").innerHTML = '<small># tela</small><span class="cin">?</span>';
     $("#prOps").innerHTML = P.o.map((t, i) => `<button class="opX" data-i="${i}">${escX(t).replace(/\n/g, " ⏎ ")}</button>`).join("");
     $$("#prOps .opX").forEach(b => b.onclick = () => prEsc(+b.dataset.i, b));
     $("#prExp").className = "caixaX prExp on"; $("#prExp").innerHTML = "Siga o código linha a linha: a função tem <b>return</b>? O valor devolvido é <b>usado</b> por alguém?"; $("#prPlac").textContent = `Acertos: ${prAc}/${PR.length}`; }
   async function prEsc(i, b) { if (prResp) return; prResp = true; const P = PR[prI], ok = i === P.r; if (ok) prAc++;
     $$("#prOps .opX")[P.r].classList.add("certa"); if (!ok) b.classList.add("errada");
-    const out = P.o[P.r] === "nada aparece" ? '<span class="cin">(tela vazia)</span>' : `<span class="g">${escX(P.o[P.r])}</span>`; $("#prTela").innerHTML = "<small># tela</small>" + out;
-    $("#prExp").className = "caixaX prExp on " + (ok ? "ok" : "erro"); $("#prExp").innerHTML = (ok ? "✅ " : "❌ ") + P.e + "<br><small>👉 próximo em instantes…</small>"; $("#prPlac").textContent = `Acertos: ${prAc}/${PR.length}`;
-    await slp(4200); if (prI < PR.length - 1) { prI++; prMostra(); } else { $("#prExp").className = "caixaX prExp on ok"; $("#prExp").innerHTML = `🏁 ${prAc}/${PR.length}! <b>print</b> = mostrar para a <b>pessoa</b>. <b>return</b> = entregar para o <b>programa</b> continuar usando. Função sem return devolve <b>None</b>.`; if (prAc === PR.length) confete($("#pvr")); } }
-  Deck.on("pvr", { entra() { prI = 0; prAc = 0; prMostra(); } });
+    prAnima(prI);
+    $("#prExp").className = "caixaX prExp on " + (ok ? "ok" : "erro"); $("#prExp").innerHTML = (ok ? "✅ " : "❌ ") + P.e; $("#prPlac").textContent = `Acertos: ${prAc}/${PR.length}`;
+    await clica("prProx"); if (prI < PR.length - 1) { prI++; prMostra(); } else { $("#prExp").className = "caixaX prExp on ok"; $("#prExp").innerHTML = `🏁 ${prAc}/${PR.length}! <b>print</b> = mostrar para a <b>pessoa</b>. <b>return</b> = entregar para o <b>programa</b> continuar usando. Função sem return devolve <b>None</b>.`; if (prAc === PR.length) confete($("#pvr")); } }
+  Deck.on("pvr", { entra() { $("#prProx").style.visibility = "hidden"; prI = 0; prAc = 0; prMostra(); } });
 
   // ===== Monte a função
   const MFN = [
-    { n: "média", L: ["def media(@0, b):", "    @1 (a + b) @2 2"], op: [["a", "x", "nota"], ["return", "print", "def"], ["/", "*", "//"]], r: [0, 0, 0], f: (a, b) => (a + b) / 2, t: [[8, 6], [7, 8], [10, 5]], chama: "media",
-      dica: ["O corpo usa <b>a</b> e <b>b</b>: os parâmetros precisam ter <b>esses nomes</b>.", "Para <b>devolver</b> o valor a quem chamou, é <b>return</b> (print só mostraria).", "Média de 2 notas: soma e <b>divide</b> por 2. Cuidado: <b>//</b> corta os decimais!"] },
-    { n: "é par?", L: ["def eh_par(n):", "    return n @0 2 @1 0"], op: [["%", "/", "//"], ["==", "=", "!="]], r: [0, 0], f: n => n % 2 === 0, t: [[4], [7], [0]], chama: "eh_par",
+    { n: "média", L: ["def media(@0, nota2):", "    @1 (nota1 + nota2) @2 2"], op: [["nota1", "valor", "nota"], ["return", "print", "def"], ["/", "*", "//"]], r: [0, 0, 0], f: (a, b) => (a + b) / 2, t: [[8, 6], [7, 8], [10, 5]], chama: "media",
+      dica: ["O corpo usa <b>nota1</b> e <b>nota2</b>: os parâmetros precisam ter <b>esses nomes</b>.", "Para <b>devolver</b> o valor a quem chamou, é <b>return</b> (print só mostraria).", "Média de 2 notas: soma e <b>divide</b> por 2. Cuidado: <b>//</b> corta os decimais!"] },
+    { n: "é par?", L: ["def eh_par(numero):", "    return numero @0 2 @1 0"], op: [["%", "/", "//"], ["==", "=", "!="]], r: [0, 0], f: n => n % 2 === 0, t: [[4], [7], [0]], chama: "eh_par",
       dica: ["O <b>resto</b> da divisão por 2 diz se é par: é o operador <b>%</b>.", "Para <b>perguntar</b> se o resto é igual a 0 é <b>==</b> (um = só guardaria)."] },
     { n: "maior de idade", L: ["def pode_votar(@0):", "    @1 idade @2 16"], op: [["idade", "anos", "16"], ["return", "if", "print"], [">=", ">", "=="]], r: [0, 0, 0], f: i => i >= 16, t: [[15], [16], [40]], chama: "pode_votar",
       dica: ["O corpo usa <b>idade</b>: o parâmetro precisa ter esse nome.", "Queremos <b>devolver</b> True/False: <b>return</b> da comparação direto.", "Com 16 já pode: precisa ser <b>&gt;=</b>. Com &gt; o teste dos 16 anos falha."] }
@@ -994,25 +1068,25 @@ for aluno in range(1, 3):
   $$("#mfTabs .tgX").forEach(b => b.onclick = () => mfMostra(+b.dataset.k));
   function mfCod(marca) { const M = MFN[mfK]; return `<small># complete as lacunas</small>` + M.L.map(t => `<span class="ln">${escX(t).replace(/@(\d)/g, (_, j) => `<button class="lac${marca ? " " + (marca[j] ? "ok" : "no") : ""}" data-j="${j}">${mfSel[j] === null ? "____" : escX(M.op[j][mfSel[j]])}</button>`)}</span>`).join(""); }
   function mfDes(marca) { $("#mfCod").innerHTML = mfCod(marca); $$("#mfCod .lac").forEach(b => b.onclick = () => { const j = +b.dataset.j; mfSel[j] = mfSel[j] === null ? 0 : (mfSel[j] + 1) % MFN[mfK].op[j].length; mfDes(); }); }
-  function mfMostra(k) { mfK = k; const M = MFN[k]; mfSel = M.op.map(() => null); $$("#mfTabs .tgX").forEach((b, i) => b.classList.toggle("on", i === k)); mfDes();
+  function mfMostra(k) { mfK = k; const M = MFN[k]; mfSel = M.op.map(() => null); cara($("#mfRb")); $$("#mfTabs .tgX").forEach((b, i) => b.classList.toggle("on", i === k)); mfDes();
     $("#mfTestes").innerHTML = M.t.map(a => `<div class="mfT">${M.chama}(${a.join(", ")}) → <b>?</b></div>`).join("");
     $("#mfExp").className = "caixaX mfExp on"; $("#mfExp").innerHTML = `Cada lacuna laranja tem <b>3 opções</b>: clique para girar entre elas. Depois rode os testes — eles conferem se a função devolve o esperado.`; }
   $("#mfTesta").onclick = () => { const M = MFN[mfK];
     if (mfSel.includes(null)) { $("#mfExp").className = "caixaX mfExp on erro"; $("#mfExp").innerHTML = "Ainda tem lacuna vazia <b>____</b>. Clique nela para escolher."; return; }
-    const ok = mfSel.map((s, j) => s === M.r[j]), tudo = ok.every(Boolean); mfDes(ok);
-    $("#mfTestes").innerHTML = M.t.map(a => { const esp = fmtV(M.f(...a)); return `<div class="mfT ${tudo ? "ok" : "no"}">${M.chama}(${a.join(", ")}) → esperado <b>${esp}</b> ${tudo ? "✔" : "✘"}</div>`; }).join("");
+    const ok = mfSel.map((s, j) => s === M.r[j]), tudo = ok.every(Boolean); mfDes(ok); cara($("#mfRb"), tudo ? "festa" : "ruim");
+    $("#mfTestes").innerHTML = M.t.map((a, q) => { const esp = fmtV(M.f(...a)); return `<div class="mfT ${tudo ? "ok" : "no"}" style="animation-delay:${q * 380}ms">${M.chama}(${a.join(", ")}) → esperado <b>${esp}</b> ${tudo ? "✔" : "✘"}</div>`; }).join("");
     if (tudo) { $("#mfExp").className = "caixaX mfExp on ok"; $("#mfExp").innerHTML = `✅ Passou nos ${M.t.length} testes! Uma função bem feita: <b>nome</b> que explica, <b>parâmetros</b> que entram e <b>return</b> que devolve.` + (mfK < MFN.length - 1 ? " 👉 Tente a próxima aba." : ""); confete($("#montef")); }
     else { const j = ok.indexOf(false); $("#mfExp").className = "caixaX mfExp on erro"; $("#mfExp").innerHTML = `❌ A lacuna em <b style="color:var(--acento)">vermelho</b> está errada. ${M.dica[j]}`; } };
   Deck.on("montef", { entra() { mfMostra(0); } });
 
   // ===== Erros de função
   const EF = [
-    { n: "chamou antes do def", c: ["print(dobro(5))", "", "def dobro(n):", "    return n * 2"], alvo: 0, tb: "NameError: name 'dobro' is not defined", sig: "O Python lê <b>de cima para baixo</b>. Na linha 1, a função <b>ainda não foi criada</b>: ela só nasce quando o def é lido.", troca: "mover",
+    { n: "chamou antes do def", c: ["print(dobro(5))", "", "def dobro(numero):", "    return numero * 2"], alvo: 0, tb: "NameError: name 'dobro' is not defined", sig: "O Python lê <b>de cima para baixo</b>. Na linha 1, a função <b>ainda não foi criada</b>: ela só nasce quando o def é lido.", troca: "mover",
       o: [["(mover o print para depois do def)", 1, "10", "Agora o def vem primeiro: quando o print chama dobro, a receita já existe."], ["print(Dobro(5))", 0, "NameError: name 'Dobro' is not defined", "Maiúscula faz diferença: <b>Dobro</b> e <b>dobro</b> são nomes diferentes."], ["print(def dobro(5))", 0, "SyntaxError: invalid syntax", "<b>def</b> é só para <b>criar</b>. Para usar, chama pelo nome."]] },
     { n: "faltou argumento", c: ["def area(base, altura):", "    return base * altura", "", "print(area(4))"], alvo: 3, tb: "TypeError: area() missing 1 required\npositional argument: 'altura'", sig: "<b>missing 1 required argument</b> = faltou entregar um valor. A função pede <b>2</b> (base e altura) e recebeu <b>1</b>.",
       o: [["print(area(4, 5))", 1, "20", "Dois valores para dois parâmetros, <b>na ordem</b>: base = 4, altura = 5."], ["print(area(4 * 5))", 0, "TypeError: area() missing 1 required positional argument", "4 * 5 vira <b>um</b> valor só (20). Continua faltando um."], ["print(area[4, 5])", 0, "TypeError: 'function' object is not subscriptable", "Colchetes são de <b>lista</b>. Função se chama com <b>parênteses</b>."]] },
-    { n: "esqueceu o return", c: ["def dobro(n):", "    n * 2", "", "x = dobro(5)", "print(x + 1)"], alvo: 1, tb: "TypeError: unsupported operand type(s)\nfor +: 'NoneType' and 'int'", sig: "A conta <b>n * 2</b> é feita… e jogada fora. Sem <b>return</b>, a função devolve <b>None</b>, e None + 1 não existe.",
-      o: [["    print(n * 2)", 0, "10\nTypeError: ... 'NoneType' and 'int'", "O print <b>mostra</b> 10, mas continua sem return: x ainda é None."], ["    return n * 2", 1, "11", "Agora a função <b>devolve</b> 10: x = 10, e x + 1 = <b>11</b>."], ["    n = n * 2", 0, "TypeError: ... 'NoneType' and 'int'", "Guardou o dobro em n, mas <b>n só existe lá dentro</b>. Sem return, nada sai."]] },
+    { n: "esqueceu o return", c: ["def dobro(numero):", "    numero * 2", "", "resultado = dobro(5)", "print(resultado + 1)"], alvo: 1, tb: "TypeError: unsupported operand type(s)\nfor +: 'NoneType' and 'int'", sig: "A conta <b>numero * 2</b> é feita… e jogada fora. Sem <b>return</b>, a função devolve <b>None</b>, e None + 1 não existe.",
+      o: [["    print(numero * 2)", 0, "10\nTypeError: ... 'NoneType' and 'int'", "O print <b>mostra</b> 10, mas continua sem return: resultado ainda é None."], ["    return numero * 2", 1, "11", "Agora a função <b>devolve</b> 10: resultado = 10, e resultado + 1 = <b>11</b>."], ["    numero = numero * 2", 0, "TypeError: ... 'NoneType' and 'int'", "Guardou o dobro em numero, mas <b>numero só existe lá dentro</b>. Sem return, nada sai."]] },
     { n: "esqueceu os ( )", c: ["def ola():", '    return "Olá!"', "", "print(ola)"], alvo: 3, tb: "<function ola at 0x7f3a2c1e5d30>", sig: "Não deu erro, mas saiu um texto estranho: é a <b>própria máquina</b>, não o resultado. Sem <b>( )</b> a função <b>não é chamada</b>.",
       o: [["print(ola())", 1, "Olá!", "Com <b>( )</b> a função é chamada (mesmo sem parâmetros) e devolve \"Olá!\"."], ["print(ola[])", 0, "SyntaxError: invalid syntax", "Colchetes vazios não chamam nada. Função usa <b>( )</b>."], ['print("ola")', 0, "ola", "Entre aspas vira <b>texto</b> \"ola\": não chama a função."]] }
   ];
@@ -1022,17 +1096,17 @@ for aluno in range(1, 3):
   const efCod = (lin, alvo) => "<small># célula</small>" + lin.map((t, i) => `<span class="ln${i === alvo ? " alvo" : ""}">${escX(t) || " "}</span>`).join("");
   function efMostra(k) { efK = k; efResp = false; const E = EF[k]; $("#errosf").classList.remove("lib");
     $$("#efTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", efAc.has(i)); });
-    $("#efCod").innerHTML = efCod(E.c, -1); $("#efTb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
+    $("#efCod").innerHTML = efCod(E.c, -1); cara($("#e8Rb")); Deck.escreve($("#efCod"), 18, 200); $("#efTb").innerHTML = '<small># saída</small><span class="cin">aperte ▶ Rodar</span>';
     $("#efOps").innerHTML = E.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
     $$("#efOps .opX").forEach(b => b.onclick = () => efEsc(+b.dataset.i, b));
     $("#efExp").className = "caixaX erExp on"; $("#efExp").innerHTML = "Primeiro <b>provoque</b>: aperte <b>▶ Rodar</b>. Nem todo problema vira erro vermelho — às vezes sai um resultado <b>estranho</b>."; $("#efPlac").textContent = `Consertados: ${efAc.size}/4`; }
-  $("#efRoda").onclick = async () => { const E = EF[efK]; $("#efTb").innerHTML = "<small># saída</small>▶ rodando…"; await slp(600);
-    $("#efCod").innerHTML = efCod(E.c, E.alvo); $("#efTb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#errosf").classList.add("lib");
+  $("#efRoda").onclick = async () => { const E = EF[efK], k0 = efK; $("#efTb").innerHTML = "<small># saída</small>▶ rodando…"; await slp(600); if (k0 !== efK || efResp) return;
+    $("#efCod").innerHTML = efCod(E.c, E.alvo); $("#efTb").innerHTML = "<small># saída</small>" + `<span class="r">${escX(E.tb)}</span>`; $("#errosf").classList.add("lib"); cara($("#e8Rb"), "ruim");
     $("#efExp").className = "caixaX erExp on erro"; $("#efExp").innerHTML = `💥 ${E.sig}<br><small>Linha culpada em <b>vermelho</b>. Escolha o conserto ao lado.</small>`; };
   function efEsc(i, b) { if (efResp) return; const E = EF[efK], [t, ok, out, why] = E.o[i]; let lin = E.c.slice();
-    if (E.troca === "mover" && ok) lin = ["def dobro(n):", "    return n * 2", "", "print(dobro(5))"]; else if (E.troca !== "mover" || !t.startsWith("(")) lin[E.alvo] = t;
+    if (E.troca === "mover" && ok) lin = ["def dobro(numero):", "    return numero * 2", "", "print(dobro(5))"]; else if (E.troca !== "mover" || !t.startsWith("(")) lin[E.alvo] = t;
     $("#efCod").innerHTML = efCod(lin, ok ? -1 : E.alvo); $("#efTb").innerHTML = "<small># saída da nova versão</small>" + `<span class="${ok ? "g" : "r"}">${escX(out)}</span>`;
-    b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
+    cara($("#e8Rb"), ok ? "festa" : "ruim"); b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
     $("#efExp").className = "caixaX erExp on " + (ok ? "ok" : "erro"); $("#efExp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why;
     if (ok) { efResp = true; efAc.add(efK); $$("#efTabs .tgX")[efK].classList.add("feito"); $("#efPlac").textContent = `Consertados: ${efAc.size}/4`; if (efAc.size === 4) confete($("#errosf")); } }
   Deck.on("errosf", { entra() { efMostra(0); } });
@@ -1051,9 +1125,9 @@ for aluno in range(1, 3):
       if (p <= 5) P.push({ t: "q", i: 3, ok: true, q: `${ftN(p)} <= 5` }, { t: "ret", i: 4, v: 20 });
       else P.push({ t: "q", i: 3, ok: false, q: `${ftN(p)} <= 5` }, { t: "else" }, { t: "extra", v: (p - 5) * 3 }, { t: "ret", i: 7, v: 20 + (p - 5) * 3 }); }
     P.push({ t: "volta" }, { t: "print" }); return P; }
-  function ftCodH() { return "<small># frete.py</small>" + FT_L.map((t, i) => `<span class="ln ${ftEst[i] || ""}">${escX(t.replace("P", ftN(ftP))) || " "}</span>`).join(""); }
-  function ftZera() { ftP = parseFloat(String($("#ftP").value).replace(",", ".")); if (isNaN(ftP) || ftP < 0) ftP = 0; ftPl = ftMonta(); ftK = 0; ftEst = {};
-    $("#ftCod").innerHTML = ftCodH(); $("#ftAval").innerHTML = "<small>AGORA</small>—"; ftHistD();
+  function ftCodH() { return "<small># célula</small>" + FT_L.map((t, i) => `<span class="ln ${ftEst[i] || ""}">${escX(t.replace("P", ftN(ftP))) || " "}</span>`).join(""); }
+  function ftZera() { ftP = parseFloat(String($("#ftP").value).replace(",", ".")); if (isNaN(ftP) || ftP < 0) ftP = 0; ftPl = ftMonta(); ftK = 0; ftEst = {}; ftBal();
+    $("#ftCod").innerHTML = ftCodH(); ftGuia(); $("#ftAval").innerHTML = "<small>AGORA</small>—"; ftHistD();
     $("#ftExp").className = "caixaX ftExp on"; $("#ftExp").innerHTML = `Regra da transportadora: até <b>1 kg</b> = R$ 10 · até <b>5 kg</b> = R$ 20 · acima disso, R$ 20 + <b>R$ 3 por kg extra</b>.<br>Palpite: quanto custa <b>${ftN(ftP)} kg</b>?`; }
   function ftHistD() { $("#ftHist").innerHTML = "<small>histórico de chamadas</small>" + (ftHist.length ? ftHist.slice(-3).join("   ") : '<span style="color:#6B6F76">—</span>'); }
   function ftPasso() {
@@ -1065,20 +1139,151 @@ for aluno in range(1, 3):
       A.innerHTML = `<small>PERGUNTA</small>${S.q}<br><span class="${S.ok ? "T" : "F"}">${S.ok ? "True" : "False"}</span>`;
       E.innerHTML = S.ok ? "✅ <b>True</b>: entra no bloco logo abaixo." : "❌ <b>False</b>: pula o bloco e desce para a próxima pergunta."; }
     else if (S.t === "else") { ftEst[5] = "v"; A.innerHTML = "<small>ELSE</small>nenhuma deu True"; E.innerHTML = "Mais de 5 kg: o <b>else</b> pega tudo o que sobrou."; }
-    else if (S.t === "extra") { ftEst[6] = "at"; A.innerHTML = `<small>CALCULA</small>extra = (${ftN(ftP)} - 5) * 3<br>= <b>${ftN(S.v)}</b>`; E.innerHTML = `Os kg que passaram de 5: <b>${ftN(ftP - 5)}</b>. Cada um custa R$ 3 → extra = <b>${ftN(S.v)}</b>. A caixa <b>extra</b> só existe aqui dentro.`; }
+    else if (S.t === "extra") { ftEst[6] = "at"; A.innerHTML = `<small>CALCULA</small>extra = (${ftN(ftP)} - 5) * 3<br><span>= <b>${ftN(S.v)}</b></span>`; E.innerHTML = `Os kg que passaram de 5: <b>${ftN(ftP - 5)}</b>. Cada um custa R$ 3 → extra = <b>${ftN(S.v)}</b>. A caixa <b>extra</b> só existe aqui dentro.`; }
     else if (S.t === "ret") { ftEst[S.i] = "at"; for (let i = S.i + 1; i <= 7; i++) if (!ftEst[i]) ftEst[i] = "pula";
-      A.innerHTML = `<small>RETURN</small>devolve <b>${ftN(S.v)}</b>`; E.innerHTML = `<b>return ${ftN(S.v)}</b>: a função <b>termina na hora</b>. Tudo que está abaixo dela no def é <b>ignorado</b> (riscado) — mesmo que ainda tenha código!`; }
+      A.innerHTML = `<small>RETURN</small><span>devolve <b>${ftN(S.v)}</b></span>`; E.innerHTML = `<b>return ${ftN(S.v)}</b>: a função <b>termina na hora</b>. Tudo que está abaixo dela no def é <b>ignorado</b> (riscado) — mesmo que ainda tenha código!`; }
     else if (S.t === "volta") { Object.keys(ftEst).forEach(k => { if (ftEst[k] === "ida") delete ftEst[k]; }); ftEst[9] = "at"; const v = ftPl.find(x => x.t === "ret").v;
       A.innerHTML = `<small>DE VOLTA</small>valor = ${ftN(v)}`; E.innerHTML = `De volta à chamada: <code>frete(${ftN(ftP)})</code> é <b>trocado</b> por ${ftN(v)}. Agora <b>valor = ${ftN(v)}</b>.`; }
     else if (S.t === "print") { ftEst[10] = "at"; const v = ftPl.find(x => x.t === "ret").v; A.innerHTML = `<small>TELA</small>Frete: R$ ${ftN(v)}`;
       ftHist.push(`frete(${ftN(ftP)})→${ftN(v)}`); ftHistD();
       E.className = "caixaX ftExp on ok"; E.innerHTML = `🏁 <b>Frete: R$ ${ftN(v)}</b>. Teste os limites: <b>1</b> e <b>5</b> (o &lt;= inclui o próprio número!) e algo acima de 5. Uma função, <b>3 caminhos</b>, e só <b>um return</b> roda por chamada.`; }
-    $("#ftCod").innerHTML = ftCodH();
+    $("#ftCod").innerHTML = ftCodH(); ftGuia(S);
   }
   $("#ftVai").onclick = () => { if (!ftRod) ftPasso(); };
-  $("#ftTudo").onclick = async () => { if (ftRod) return; ftRod = true; if (ftK >= ftPl.length) ftZera(); while (ftK < ftPl.length) { ftPasso(); await slp(1400); } ftRod = false; };
+  $("#ftTudo").onclick = async () => { if (ftRod) return; ftRod = true; if (ftK >= ftPl.length) ftZera(); while (ftK < ftPl.length && !$("#frete").hidden) { ftPasso(); await slp(2300); } ftRod = false; };
   $("#ftZera").onclick = () => { if (!ftRod) ftZera(); };
-  Deck.on("frete", { entra() { ftHist = []; ftZera(); } });
+  Deck.on("frete", { entra() { ftHist = []; ftZera(); Deck.escreve($("#ftCod"), 8, 400); } });
+  /* ===== versão viva ===== */
+  const seno = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+  const quadros = (ms, v, f) => new Promise(ok => { const t0 = performance.now(); (function q(t) { const p = Math.min(1, Math.max(0, (t - t0) / ms)); if (!v()) return ok(); f(p); p < 1 ? requestAnimationFrame(q) : ok(); })(t0); });
+  const voa = async (slide, html, de, para, cls = "") => {
+    const R0 = slide.getBoundingClientRect(), k = R0.width / 1600, a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), e = document.createElement("div");
+    e.className = "pc voa3 " + cls; e.innerHTML = html; slide.append(e); const w = e.offsetWidth / 2, h = e.offsetHeight / 2, X = r => (r.left + r.width / 2 - R0.left) / k - w, Y = r => (r.top + r.height / 2 - R0.top) / k - h;
+    e.style.left = "0"; e.style.top = "0"; e.style.transform = `translate(${X(a)}px,${Y(a)}px)`; void e.offsetWidth; e.style.transform = `translate(${X(b)}px,${Y(b)}px) scale(.8)`; await esp(680); e.remove();
+  };
+
+  const acende = (pre, k) => $$(".ln", pre).forEach((l, i) => l.classList.toggle("on", i === k));
+
+  $$(".console").forEach(c => new MutationObserver(() => (c.scrollTop = c.scrollHeight)).observe(c, { childList: true, subtree: true, characterData: true }));
+
+
+  const move = (el, x, y) => el.setAttribute("transform", `translate(${x} ${y})`), ANT = "http://www.w3.org/2000/svg";
+  const cria = (pai, html, x, y) => { const g = document.createElementNS(ANT, "g"); g.innerHTML = html; move(g, x, y); pai.append(g); return g; };
+  const engre = (x, y, r, d, cor, inv = "") => `<g transform="translate(${x} ${y})"><g class="roda ${inv}">${Array.from({ length: d }, (_, k) => `<rect x="-5" y="${-r - 7}" width="10" height="12" rx="2" fill="${cor}" stroke="#111214" stroke-width="2.5" transform="rotate(${360 / d * k})"/>`).join("")}<circle r="${r}" fill="${cor}" stroke="#111214" stroke-width="3"/><circle r="${r * .35}" fill="#fff" stroke="#111214" stroke-width="3"/></g></g>`;
+  // máquina-função: a origem é o meio, na altura da esteira
+  const maq = (nome, form, cor = "#0A8A94") => `<g><g class="fum" transform="translate(84 -196)" fill="#fff" stroke="#8D9399" stroke-width="2"><circle r="9"/><circle r="9"/><circle r="9"/></g><g ${TR}><path d="M68 -140V-188H100V-140z" fill="#8D9399"/><path d="M-122 78V104H-86V78zM86 78V104H122V78z" fill="#34373D"/><rect x="-140" y="-142" width="280" height="222" rx="14" fill="${cor}"/><rect x="-122" y="-126" width="244" height="44" rx="5" fill="#fff"/><rect x="-104" y="-70" width="208" height="98" rx="16" fill="#CDE9EC"/><rect x="-122" y="38" width="244" height="32" rx="4" fill="#111214"/><path d="M-148 -62H-136V4H-148zM136 -62H148V4H136z" fill="#111214"/></g><text y="-96" text-anchor="middle" fill="#111214" style="font-size:${Math.min(26, 380 / nome.length)}px">${nome}</text><text y="60" text-anchor="middle" fill="#ffb454" style="font-size:${Math.min(18, 390 / form.length)}px">${form}</text>${engre(-34, -22, 25, 10, "#FFC933")}${engre(26, -20, 23, 9, "#D7643A", "inv")}</g>`;
+  const bloco = (t, cor = "#F7E39A") => `<g ${TR}><rect x="-38" y="-54" width="76" height="52" rx="6" fill="${cor}"/></g><text y="-20" text-anchor="middle" fill="#111214" style="font-size:${Math.min(26, 110 / String(t).length)}px">${t}</text>`;
+  const esteira = (x1, x2, y) => `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="22" rx="11" fill="#111214"/><path class="corr" d="M${x1 + 10} ${y + 11}H${x2 - 10}" stroke="#F0F0EC" stroke-width="4"/>`;
+  const clica = id => new Promise(ok => { const b = $("#" + id); b.style.visibility = "visible"; b.onclick = () => { b.style.visibility = "hidden"; ok(); }; });
+  const guiaEm = (rb, pre, k) => { const l = $$(".ln", pre)[k]; rb.style.opacity = l ? 1 : 0; if (l) rb.style.transform = `translate(${pre.offsetLeft + pre.offsetWidth - 62}px,${Math.max(pre.offsetTop + 4, pre.offsetTop + l.offsetTop + l.offsetHeight / 2 - 34)}px)`; };
+
+  // Capa: as notas entram na função e sai a média
+  Deck.on("capa", { async entra() {
+    const v = comeca("capa"), t = $("#capa .term"), S = $("#capaS"), COD = ["> def calcular_media(notas):", ">     return sum(notas) / len(notas)", "> calcular_media([7, 9, 5])"].join("\n");
+    S.innerHTML = `<rect y="500" width="1040" height="90" fill="#DDE3D6"/><path d="M250 420V500M400 420V500M940 420V500" stroke="#34373D" stroke-width="16"/>${esteira(150, 540, 400)}${esteira(800, 1060, 400)}<g id="cBl"></g><g transform="translate(670 400)">${maq("calcular_media", "sum / len")}</g>`;
+    const B = $("#cBl"); t.textContent = ""; await digi(t, COD, v, 38);
+    while (v()) { t.textContent = COD; B.innerHTML = ""; S.classList.add("mov"); const N = [7, 9, 5].map((n, k) => cria(B, bloco(n), 120 - 110 * k, 400)); await quadros(3600, v, p => N.forEach((g, k) => move(g, Math.min(640, 120 - 110 * k + 820 * p), 400))); if (!v()) return; B.innerHTML = ""; await esp(900); if (!v()) return;
+      const r = cria(B, bloco("7.0", "#9FE3B4"), 760, 400); t.textContent = COD + "\n7.0"; await quadros(1100, v, p => move(r, 760 + 140 * seno(p), 400)); if (!v()) return; S.classList.remove("mov"); await esp(1900); if (!v()) return; S.classList.add("mov"); await quadros(900, v, p => move(r, 900 + 220 * p, 400)); }
+  } });
+
+  // Decifre: o robô varre a bagunça
+  $("#gVas").innerHTML = `<svg viewBox="-60 -150 160 160"><g class="vb"><path d="M62 -112L30 -8" stroke="#111214" stroke-width="10" stroke-linecap="round"/><path d="M62 -112L30 -8" stroke="#C28A4A" stroke-width="5" stroke-linecap="round"/><path d="M18 -20L46 -12L50 8L2 0z" fill="#FFC933" ${TR}/><path d="M16 -8L12 0M28 -8L26 3M38 -6L38 5" stroke="#111214" stroke-width="2"/></g><g id="gRi">${ROBO}</g></svg>`;
+  $("#gLimpa").onclick = async () => {
+    const v = comeca("gancho"), pre = $("#gCod"), nv = $("#gNovo"), R = $("#gVas"); if (pre.classList.contains("limpo")) return; pintaCod(nv, LIMPO); nv.style.visibility = "visible"; nv.style.clipPath = "inset(0 100% 0 0)"; R.style.opacity = 1; R.classList.add("varre"); cara($("#gRi"), "anda");
+    await quadros(2800, v, p => { R.style.left = 30 + 700 * p + "px"; nv.style.clipPath = `inset(0 ${100 - 100 * p}% 0 0)`; }); nv.style.visibility = "hidden"; R.classList.remove("varre"); if (!v()) return;
+    pintaCod(pre, LIMPO); pre.classList.add("limpo"); cara($("#gRi"), "festa"); $("#gMsg").innerHTML = "Mesmo programa. Agora <b>os nomes contam a história</b>: dá para ler sem adivinhar."; await esp(1500); if (v()) R.style.opacity = 0;
+  };
+
+  // Escrito uma vez, lido muitas
+  Deck.on("impacto1", { async entra() {
+    const v = comeca("impacto1"), H = $("#i1C"), L = $("#i1L"), larg = [150, 110, 170, 90, 140, 120];
+    while (v()) {
+      H.innerHTML = `<svg viewBox="0 0 574 450"><rect width="574" height="450" fill="#EFE3CC"/><rect y="352" width="574" height="98" fill="#CDBFA8"/><g ${TR}><path d="M150 236H190V262H150z" fill="#8D9399"/><rect x="50" y="50" width="240" height="188" rx="10" fill="#34373D"/><rect x="62" y="62" width="216" height="164" fill="#0E1113"/><path d="M20 262H320V280H20z" fill="#A8703A"/><path d="M40 280H58V366H40zM282 280H300V366H282z" fill="#8A5A2C"/></g>${larg.map((w, k) => `<rect class="cl8" x="${78 + (k % 3 ? 22 : 0)}" y="${78 + k * 24}" width="0" height="10" rx="3" fill="${["#ff7aa2", "#7cc4ff", "#8fe388", "#ffb454"][k % 4]}"/>`).join("")}<g class="gn"></g></svg>`; L.innerHTML = "escrito: <b>0</b>   lido: <b>0</b>";
+      const G = $(".gn", H), entra = i => { const g = cria(G, `<g class="gi" transform="scale(1.12)">${gente(i)}</g>`, 640, 378); return [g, $(".gi", g)]; };
+      const vai = async (g, gi, a, b, ms) => { cara(gi, "anda"); await quadros(ms, v, p => move(g, a + (b - a) * p, 378)); cara(gi); };
+      const [g0, i0] = entra(3); await vai(g0, i0, 640, 380, 1100); if (!v()) return; cara(i0, "fala2"); for (const [k, w] of larg.entries()) { await quadros(260, v, p => $$(".cl8", H)[k].setAttribute("width", w * p)); if (!v()) return; } L.innerHTML = "escrito: <b>1 vez</b>   lido: <b>0</b>"; await vai(g0, i0, 380, 660, 900); g0.remove();
+      for (const [n, i] of [0, 1, 2, 4, 5].entries()) { if (!v()) return; const [g, gi] = entra(i); await vai(g, gi, 640, 390, 650); if (!v()) return; cara(gi, "festa"); L.innerHTML = `escrito: <b>1 vez</b>   lido: <b>${n + 1} vez${n ? "es" : ""}</b>`; await esp(550); await vai(g, gi, 390, 660, 600); g.remove(); }
+      if (!v()) return; const [g, gi] = entra(3); await vai(g, gi, 640, 390, 900); if (!v()) return; cara(gi, "triste"); L.innerHTML = "um mês depois: <b>“fui eu que escrevi isso?”</b>"; await esp(3200); }
+  } });
+
+  // Copiar e colar x função
+  Deck.on("impacto2", { async entra() {
+    const v = comeca("impacto2"), H = $("#i2C"), L = $("#i2L"), T = ["CARDÁPIO", "BEBIDAS", "SOBREMESAS"];
+    const cart = (t, i) => `<g ${TR}><rect width="226" height="98" rx="8" fill="#0E1113"/></g>${['print("=" * 20)', `print("${t}")`, 'print("=" * 20)'].map((s, k) => `<text x="14" y="${29 + k * 27}" fill="${k === 1 ? "#8fe388" : "#ff8a8a"}" style="font-size:17px">${s}</text>`).join("")}`;
+    while (v()) {
+      H.innerHTML = `<svg viewBox="0 0 574 450"><rect width="574" height="450" fill="#E4F2F3"/><g class="cp"></g><g class="mq" opacity="0" transform="translate(436 215) scale(.8)">${maq("titulo", "def titulo(texto):")}</g></svg>`; const C = $(".cp", H), M = $(".mq", H), cs = []; L.innerHTML = "escrevi uma vez…";
+      for (let k = 0; k < 3; k++) { const g = cria(C, cart(T[k], k), 24, 20 + 118 * Math.max(0, k - 1)); cs.push(g); if (k) await quadros(650, v, p => move(g, 24, 20 + 118 * (k - 1 + seno(p)))); else await esp(900); if (!v()) return; L.innerHTML = k ? `Ctrl+C, Ctrl+V: <b>${k + 1} cópias</b>` : "escrevi uma vez…"; await esp(700); }
+      if (!v()) return; L.innerHTML = "mudar o enfeite? <b>6 linhas</b> 😩"; await esp(2200); if (!v()) return; await quadros(500, v, p => M.setAttribute("opacity", p)); H.classList.add("mov");
+      await Promise.all(cs.map(async (g, k) => { await esp(k * 350); await quadros(650, v, p => { g.setAttribute("transform", `translate(${24 + 330 * seno(p)} ${20 + 118 * k + (195 - 20 - 118 * k) * seno(p)}) scale(${1 - .85 * p})`); g.setAttribute("opacity", p > .9 ? 0 : 1); }); })); if (!v()) return; C.innerHTML = ""; L.innerHTML = "uma função: <b>1 lugar só</b> para mudar";
+      for (let k = 0; k < 3; k++) { if (!v()) return; cria(C, `<g ${TR}><rect width="252" height="54" rx="8" fill="#0E1113"/></g><text x="14" y="34" fill="#7cc4ff" style="font-size:17px">titulo(<tspan fill="#8fe388">"${T[k]}"</tspan>)</text>`, 20, 80 + 78 * k); await esp(700); }
+      await esp(2800); H.classList.remove("mov"); }
+  } });
+
+  // Nomes: a etiqueta da caixa
+  function nCena(n) { const CO = [`<g ${TR}><circle cx="-20" cy="-6" r="17" fill="#FFC933"/><circle cx="18" cy="-10" r="17" fill="#FFC933"/></g><text x="-20" y="0" text-anchor="middle" style="font-size:15px">R$</text><text x="18" y="-4" text-anchor="middle" style="font-size:15px">R$</text>`, `<g ${TR}>${[-32, 0, 32].map(x => `<path d="M${x} -18Q${x - 17} -24 ${x - 16} -6Q${x - 14} 10 ${x} 8Q${x + 14} 10 ${x + 16} -6Q${x + 17} -24 ${x} -18z" fill="#D7141D"/><path d="M${x} -18V-26"/>`).join("")}</g>`, `<g ${TR}><path d="M-30 14V-44L-20 -36L-10 -44L0 -36L10 -44L20 -36L30 -44V14z" fill="#fff"/></g><text y="-14" text-anchor="middle" style="font-size:14px">TOTAL</text>`];
+    $("#nCena").innerHTML = `<svg viewBox="0 0 484 240" preserveAspectRatio="xMidYMid slice"><rect width="484" height="240" fill="#F1E7D2"/><rect y="206" width="484" height="34" fill="#A8703A"/><path d="M0 206H484" ${TR}/>${n.map((nome, i) => { const ok = nome === NM[i].ok; return `<g transform="translate(${86 + 156 * i} 0)">${ok ? `<g transform="translate(0 100)"><g class="${nVelho[i] === nome ? "" : "cont8"}">${CO[i]}</g></g>` : `<text y="72" text-anchor="middle" fill="#D7141D" style="font-size:52px">?</text>`}<g ${TR}><path d="M-66 104H66V206H-66z" fill="#D9A15E"/><path d="M-66 128H66M-66 184H66" stroke-width="2"/>${ok ? "" : '<path d="M-72 90H72V106H-72z" fill="#B97F3E"/>'}<rect x="-58" y="138" width="116" height="38" rx="4" fill="${ok ? "#E3F5EA" : "#fff"}"/></g><text y="${163}" text-anchor="middle" style="font-size:${Math.min(20, 178 / nome.length)}px">${nome}</text></g>`; }).join("")}</svg>`; nVelho = n; }
+
+  // PEP 8: a linha é reescrita letra por letra
+  async function p8Troca(k) { const v = comeca("pep8"), b = $$("#pLin button")[k], no = b.firstChild, txt = PL[k][1]; cara($("#p8Rb"), "festa"); for (let i = 0; i <= txt.length; i++) { no.data = txt.slice(0, i) + (i < txt.length ? "▌" : ""); await esp(28); if (!b.isConnected) return; if (!v()) { no.data = txt; return; } } }
+
+  // Máquina: entra, processa e devolve
+  function mMonta() { const F = MF[mF]; $("#mCena").innerHTML = `<svg viewBox="0 0 684 440" preserveAspectRatio="xMidYMid slice"><rect width="684" height="440" fill="#F1E7D2"/><rect y="372" width="684" height="68" fill="#CDBFA8"/><path d="M34 290V372M172 290V372M512 290V372M650 290V372" stroke="#34373D" stroke-width="14"/>${esteira(16, 214, 268)}${esteira(470, 668, 268)}<g id="mBl"></g><g transform="translate(342 268)">${maq(F[0], F[1])}</g><text x="100" y="336" text-anchor="middle" style="font-size:19px">parâmetro</text><text x="584" y="336" text-anchor="middle" style="font-size:19px">return</text><text id="mQual" x="100" y="190" text-anchor="middle" fill="#A85A00" style="font-size:18px"></text></svg>`; mBloco(); }
+  function mBloco() { const B = $("#mBl"); if (B) { B.innerHTML = ""; cria(B, bloco(esc($("#mIn").value.trim() || "?")), 84, 268); } }
+  $("#mIn").addEventListener("input", mBloco); $("#mIn").addEventListener("keydown", e => e.key === "Enter" && $("#mVai").onclick());
+  $("#mVai").onclick = async () => {
+    const v = comeca("maquina"), val = $("#mIn").value.trim(), F = MF[mF]; mMonta(); $("#mOut").textContent = ""; const r = await saidaDe(`${mCodigo()}\nresultado = ${F[0]}(${val})\nprint(resultado)`), P = $("#mCod"), S = $("#mCena"), B = $("#mBl"); if (!v()) return;
+    if (r.erro) { $("#mOut").innerHTML = `<span style="color:var(--acento)">${esc(r.erro.message)}</span>`; S.animate([{ transform: "translateX(-7px)" }, { transform: "translateX(7px)" }, { transform: "none" }], { duration: 150, iterations: 3 }); return; }
+    acende(P, 0); $("#mQual").textContent = `numero = ${val}`; S.classList.add("mov"); const g = B.firstChild; await quadros(1500, v, p => move(g, 84 + 200 * seno(p), 268)); if (!v()) return; B.innerHTML = ""; acende(P, 1); await esp(1300); if (!v()) return;
+    const s = cria(B, bloco(esc(r.txt.trim()), "#9FE3B4"), 420, 268); await quadros(1000, v, p => move(s, 420 + 170 * seno(p), 268)); S.classList.remove("mov"); if (!v()) return; acende(P, -1); $("#mOut").innerHTML = `resultado = ${F[0]}(${esc(val)}) → <span style="color:var(--acento)">${esc(r.txt.trim())}</span>`;
+  };
+  Deck.on("maquina", { entra() { comeca("maquina"); mF = 0; $("#mIn").value = 5; mPinta(); Deck.escreve($("#mCod"), 32, 400); } });
+
+  // Chamada: o robô é a linha que está rodando
+  async function chAnima() { const S = CH_P[chP - 1], pre = $("#chCod"); guiaEm($("#chRb"), pre, S ? S.at[S.at.length - 1] : -1); if (!S) return; const L = $$(".ln", pre), sl = $("#chamada"), F = $("#chFun");
+    if (chP === 2) voa(sl, "4, 5", L[4], F); if (chP === 6) voa(sl, "3, 2", L[5], F); if (chP === 5 || chP === 8) voa(sl, chP === 5 ? "20" : "6", F, $("#chMem")); if (chP === 9) voa(sl, "26", $("#chMem"), $("#chTela")); }
+
+  // Refatorar: as linhas repetidas viram uma função
+  const DUP = 'print("=" * 20)', marca = () => { const L = $$("#rCod .ln"); (rRef ? RD : RA).split("\n").forEach((t, k) => !rRef && t === DUP && L[k].classList.add("dup")); };
+  $("#rVai").onclick = async () => { const v = comeca("refat"); if (!rRef) { rPinta(); marca(); await esp(1300); if (!v()) return; $$("#rCod .dup").forEach(l => l.classList.add("sobe")); await esp(450); if (!v()) return; } rRef = !rRef; rPinta(); if (rRef) { await Deck.escreve($("#rCod"), 9, 50); if (v()) confete($("#refat")); } };
+  $("#rRoda").onclick = async () => { const v = comeca("refat2") && comeca("refat"), o = $("#rOut"), r = await saidaDe(rRef ? RD : RA); o.textContent = ""; for (const l of (r.erro ? r.erro.message : r.txt).trimEnd().split("\n")) { if (!v()) return; o.textContent += l + "\n"; await esp(170); } };
+
+  // print ou return: por onde o valor anda
+  const PRS = [[["F", "V", "10"], ["V", "T", "10"]], [["F", "T", "10"], ["F", "V", "None"], ["V", "T", "None"]], [["F", "V", "10"]], [["F", "V", "10"], ["V", "T", "10"]], [["F", "V", "Oi, Bia"], ["V", "T", "Oi, Bia!"]]];
+  $("#prCena").innerHTML = `<svg viewBox="0 0 700 192" preserveAspectRatio="xMidYMid slice"><rect width="700" height="192" fill="#F1E7D2"/><rect y="164" width="700" height="28" fill="#CDBFA8"/><path d="M160 104H262M396 104H440" stroke="#8D9399" stroke-width="6" stroke-dasharray="10 8"/><path d="M90 42V20H548V34" fill="none" stroke="#8D9399" stroke-width="4" stroke-dasharray="8 8"/><g id="prF" transform="translate(90 112) scale(.52)">${maq("função", "def")}</g><g id="prV" class="prV" ${TR}><rect x="262" y="58" width="134" height="106" rx="6" fill="#fff"/><path d="M262 88H396" /></g><text x="329" y="80" text-anchor="middle" style="font-size:16px">programa</text><text id="prVT" x="329" y="134" text-anchor="middle" fill="#0B6B73" style="font-size:22px"></text><g ${TR}><path d="M540 146H580V166H540z" fill="#8D9399"/><rect x="446" y="22" width="240" height="128" rx="10" fill="#34373D"/></g></svg>`;
+  async function prAnima(k) { const v = comeca("pvr"), sl = $("#pvr"), T = $("#prTela"), N = { F: $("#prF"), V: $("#prV"), T }; let tx = ""; T.innerHTML = "<small># tela</small>"; $("#prVT").textContent = ""; $("#prCena").classList.add("mov"); await esp(700); $("#prCena").classList.remove("mov");
+    for (const [de, pa, val] of PRS[k]) { if (!v()) return; await voa(sl, esc(val), N[de], N[pa]); if (!v()) return; if (pa === "T") { tx += val + "\n"; T.innerHTML = "<small># tela</small>" + `<span class="g">${esc(tx)}</span>`; } else { $("#prVT").textContent = val; } await esp(500); }
+    if (!tx && v()) { $("#prVT").textContent = ""; T.innerHTML = '<small># tela</small><span class="cin">(vazia)</span>'; } }
+
+  // Frete: balança e robô na linha que roda
+  function ftGuia(S) { const L = { chama: 9, par: 0, else: 5, extra: 6, volta: 9, print: 10 }; guiaEm($("#ftRb"), $("#ftCod"), S ? S.i ?? L[S.t] : -1); if (S && S.t === "par") voa($("#frete"), ftN(ftP) + " kg", $("#ftBal"), $$("#ftCod .ln")[0]); if (S && S.t === "volta") voa($("#frete"), "R$ " + ftN(ftPl.find(q => q.t === "ret").v), $("#ftAval"), $$("#ftCod .ln")[9]); }
+  function ftBal() { const s = .42 + Math.min(ftP, 12) * .062; $("#ftBal").innerHTML = `<svg viewBox="0 0 196 170" preserveAspectRatio="xMidYMid slice"><rect width="196" height="170" fill="#E4F2F3"/><g ${TR}><path d="M28 124H168V112H28z" fill="#CFD6D8"/><path d="M44 124H152L160 158H36z" fill="#34373D"/><rect x="58" y="130" width="80" height="22" rx="3" fill="#9FE3B4"/></g><text x="98" y="147" text-anchor="middle" style="font-size:16px">${ftN(ftP)} kg</text><g transform="translate(98 111) scale(${s})"><g ${TR}><rect x="-50" y="-84" width="100" height="84" fill="#E09A45"/><path d="M-12 -84V-54H12V-84z" fill="#F7DDB4"/></g></g></svg>`; }
+
+  // Roteiro
+  const EST = [[90, 60], [400, 130], [130, 220], [410, 310], [130, 400], [400, 490]];
+  $("#trilha").innerHTML = `<path d="M${EST.map(p => p.join(" ")).join("L")}" fill="none" stroke="#111214" stroke-width="5" stroke-dasharray="12 10"/>` + EST.map(([x, y], i) => `<circle class="est" cx="${x}" cy="${y}" r="36"/><text class="nn" x="${x}" y="${y}">${i + 1}</text>`).join("") + `<g class="anda"><g transform="translate(20 58) scale(.72)">${ROBO}</g></g>`;
+  addEventListener("deck:passo", ({ detail: { slide, passo } }) => {
+    if (slide.id === "roteiro") { const [x, y] = EST[Math.max(0, passo - 1)]; $("#trilha .anda").style.transform = passo ? `translate(${x + 66}px,${y - 26}px)` : "translate(30px,20px)"; ["est", "nn"].forEach(c => $$("#trilha ." + c).forEach((e, i) => e.classList.toggle("on", i < passo))); }
+  });
+
+
+
+
+
+  // Resumo com lacunas
+  const LAC = ["snake_case", "porquê", "def", "return", "None"];
+  const FRA = [["Nomes de variáveis em ", 0, ". O comentário explica o ", 1, "."], ["Crio a função com ", 2, " e devolvo o resultado com ", 3, "."], ["Função sem return devolve ", 4, ". Repetiu código? Vira função."]]; let lv = 0;
+  function recap() {
+    lv = 0; $("#recapF").innerHTML = FRA.map(f => `<p>${f.map(x => typeof x === "number" ? `<span class="lac" data-l="${x}">&nbsp;</span>` : x).join("")}</p>`).join("");
+    $("#recapB").innerHTML = ["return", "MAIÚSCULAS", "None", "def", "print", "porquê", "snake_case", "input"].map(w => `<button class="btn sec">${w}</button>`).join("");
+    const vez = () => $$("#recapF .lac").forEach(l => l.classList.toggle("vez", +l.dataset.l === lv)); vez(); caixa("#recapE", "Clique na palavra que completa a lacuna <b>amarela</b>.");
+    $$("#recapB .btn").forEach(b => (b.onclick = () => {
+      if (lv >= LAC.length) return; const w = b.textContent;
+      if (w !== LAC[lv]) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); caixa("#recapE", `❌ “${w}” não completa essa frase. Leia de novo em voz alta.`, "erro"); return; }
+      const l = $(`#recapF [data-l="${lv}"]`); l.textContent = w; l.classList.add("cheia"); b.classList.add("foi"); lv++; vez(); $$("#recapF p").forEach(p => p.classList.toggle("ok", !$$(".lac:not(.cheia)", p).length));
+      caixa("#recapE", lv === LAC.length ? "🎉 Resumo completo! Agora explique uma das frases para o colega do lado." : "✅ Isso! Próxima lacuna.", "ok"); if (lv === LAC.length) confete($("#recap"));
+    }));
+  }
+  Deck.on("recap", { entra: recap }); Deck.on("fim", { entra(s) { setTimeout(() => s.hidden || confete(s), 700); } });
 })();
 </script>
 </body>
