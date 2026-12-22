@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 04 — Operadores aritméticos, relacionais e lógicos</title>
-<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/deck.css?v=3">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
   .code { font-variant-ligatures:none; }
@@ -350,6 +350,105 @@
   #porteiro .ptPorta small { font:700 18px/1.3 var(--mono); margin-top:14px; text-align:center; padding:0 16px; }
   #porteiro .ptPorta.sim { background:#E3F5EA; color:#128A4A; border-color:#128A4A; } #porteiro .ptPorta.nao { background:#FDECEC; color:var(--acento); border-color:var(--acento); }
   #porteiro .ptExp { left:900px; top:572px; width:604px; height:256px; }
+  /* ===== versão viva ===== */
+  .slide pre.code { margin:0; } .acs { display:flex; gap:12px; flex-wrap:wrap; } .acs .btn { padding:14px 18px; font-size:17px; }
+  .painelV { background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } .painelV > * { position:absolute; }
+  .fs, .ruim .fh, .triste .fh { display:none; } .ruim .fs, .triste .fs { display:inline; }
+  .br { transition:transform .35s var(--ease); } .b1 { transform:rotate(16deg); } .b2 { transform:rotate(-16deg); } .ruim .b2, .triste .b2 { transform:rotate(-120deg); }
+  .festa .b1 { transform:rotate(140deg); } .festa .b2 { transform:rotate(-140deg); }
+  .anda .p1 { animation:pas .22s ease-in-out infinite alternate; } .anda .p2 { animation:pas .22s ease-in-out infinite alternate-reverse; } @keyframes pas { from { transform:rotate(-30deg); } to { transform:rotate(30deg); } }
+  .fala2 .b2 { animation:gesto .5s ease-in-out infinite alternate; } @keyframes gesto { from { transform:rotate(-40deg); } to { transform:rotate(-100deg); } }
+  .ruim { animation:treme .3s linear 3; }
+  #capa .term { top:745px; width:640px; min-height:70px; line-height:1.6; white-space:pre; }
+  .impacto .rodape { width:860px; }
+
+  #roteiro .trilha { left:980px; top:270px; width:524px; height:560px; } #roteiro .trilha .est { fill:var(--branco); stroke:var(--tinta); stroke-width:4; transition:.4s; } #roteiro .trilha .est.on { fill:var(--acento); stroke:var(--acento); } #roteiro .trilha text { text-anchor:middle; dominant-baseline:central; font:400 30px var(--tit); } #roteiro .trilha text.on { fill:#fff; } #roteiro .trilha .anda { transition:transform .9s var(--mola); }
+  #recap .fr { left:96px; top:270px; width:1408px; display:flex; flex-direction:column; gap:20px; } #recap .fr p { margin:0; padding:26px 30px; font:600 29px/1.5 var(--txt); background:var(--branco); border:2px solid var(--linha); transition:.4s; } #recap .fr p.ok { border-color:var(--ok); background:#E3F5EA; }
+  #recap .lac { display:inline-block; min-width:190px; text-align:center; border-bottom:4px dashed var(--acento); color:var(--acento); line-height:1.2; } #recap .lac.vez { background:#FFE9A8; } #recap .lac.cheia { border-bottom-style:solid; animation:pop .5s var(--mola); }
+  #recap .bco { left:96px; top:655px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; } #recap .bco .btn { font-size:20px; padding:16px 22px; text-transform:none; letter-spacing:0; } #recap .bco .btn.foi { opacity:.15; pointer-events:none; } #recap .bco .btn.treme { animation:treme .35s linear 2; }
+  #recap .expl { left:96px; top:784px; width:1408px; height:58px; padding:12px 20px; }
+  #fim .tchau { left:1140px; top:230px; width:320px; height:440px; } #fim .tchau .b2 { transform:none; animation:tchau .45s ease-in-out infinite alternate; } @keyframes tchau { from { transform:rotate(-92deg); } to { transform:rotate(-128deg); } }
+  #capa h1 span { line-height:1.18; } #fim h1 span { line-height:1.2; } .impacto h1 > span { line-height:1.16; } .impacto h1 { font-size:120px; }
+  .guiaX { margin:0; top:257px; } .tabsX { top:308px; }
+  .pc { font:700 30px/1 var(--mono); padding:15px 18px; background:#fff; border:3px solid var(--tc,var(--tinta)); color:var(--tc,var(--tinta)); border-radius:8px; white-space:nowrap; box-shadow:0 5px 0 var(--tc,var(--tinta)); display:inline-block; font-variant-ligatures:none; }
+  .voa3 { position:absolute; z-index:15; pointer-events:none; margin:0; transition:transform .65s cubic-bezier(.45,0,.25,1); }
+  #roteiro .lista li { font-size:28px; }
+
+  .bx { background:#E0A468; border:3px solid var(--tinta); border-radius:0 0 8px 8px; margin-top:12px; position:relative; } .bx::before, .bx::after { content:""; position:absolute; top:-15px; height:12px; width:46%; background:#C98345; border:3px solid var(--tinta); border-bottom:0; box-sizing:border-box; } .bx::before { left:-3px; transform:skewX(28deg); transform-origin:bottom; } .bx::after { right:-3px; transform:skewX(-28deg); transform-origin:bottom; } .bx span { background:#fff; margin:8px 8px 6px; padding:5px 9px; border-radius:4px; } .bx.novo { background:#FFCF7D; } .memX .bx b { background:var(--tinta); }
+  .rb { width:120px; height:180px; }
+  .conta { display:flex; align-items:center; justify-content:center; gap:10px; font:700 38px/1 var(--mono); font-variant-ligatures:none; }
+  .conta .pz { padding:.4em .5em; background:#fff; border:3px solid var(--tc,var(--tinta)); color:var(--tc,var(--tinta)); border-radius:8px; box-shadow:0 5px 0 var(--tc,var(--tinta)); transition:transform .4s cubic-bezier(.5,0,.3,1), background .3s; white-space:nowrap; }
+  .conta .po { padding:.3em .2em; transition:.3s; } .conta .sel { background:#FFE08A; } .conta .po.sel { border-radius:8px; }
+  .t-int { --tc:#0A8A94; } .t-float { --tc:#C26A00; } .t-str { --tc:#D7141D; } .t-bool { --tc:#6A4BC4; }
+  .trv, .prt { transition:transform .9s var(--mola); }
+  .fio2 { stroke:#111214; stroke-width:9; } .cor { stroke:#FFC933; stroke-width:5; stroke-dasharray:14 12; opacity:0; } .cor.lig { opacity:1; animation:corre .5s linear infinite; } @keyframes corre { to { stroke-dashoffset:-26; } }
+  .alav { transition:transform .3s var(--mola); } .chv text { font:700 22px/1 var(--mono); } .chv:hover .alav circle { fill:#FF6A70; }
+  .raio { opacity:0; transition:.3s; } .lam.lig .raio { opacity:1; } .vid { transition:fill .3s; } .lam.lig .vid { fill:#FFD54A; }
+  .anda5 { transition:transform .8s linear; }
+
+  #capa .term { white-space:pre; }
+  #gancho .mist { top:500px; } #gancho .mist .conta { justify-content:flex-start; height:76px; margin-bottom:12px; } #gancho .mist b.big { font-size:80px; } #gancho .mist p { font-size:24px; }
+  .viva { left:930px; top:210px; width:574px; height:450px; }
+  #impacto1 .conta { left:0; right:0; top:60px; height:90px; font-size:34px; } #impacto1 .rb { left:40px; top:215px; } #impacto1 .fala { left:196px; top:225px; width:330px; margin:0; font:600 25px/1.4 var(--txt); }
+  #impacto2 .bl { left:47px; top:60px; width:480px; height:312px; } #impacto2 .vd { left:0; right:0; bottom:20px; text-align:center; font:700 34px/1 var(--mono); font-variant-ligatures:none; }
+  #impacto3 .cc { left:20px; top:24px; width:534px; height:310px; } #impacto3 .vd { left:20px; right:20px; bottom:22px; text-align:center; font:700 25px/1.4 var(--mono); }
+  #impacto3 .chv text { font-size:21px; }
+
+  /* calculadora com bolinhas */
+  #calc .bols { position:absolute; left:34px; right:34px; bottom:22px; height:152px; display:flex; flex-direction:column; justify-content:flex-end; gap:10px; } #calc .bols > div { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; } #calc .bols p { margin:0; font:500 20px/1.3 var(--txt); color:#c8ccd0; } #calc .bols p b { color:#ffb454; }
+  .bo { width:17px; height:17px; border-radius:50%; background:#33AAB3; display:inline-block; animation:popin .3s var(--mola) both; } .bo.b { background:#EF4B50; } .bo.x { background:none; border:2px dashed #6B6F76; box-sizing:border-box; } .bo.s { background:#ffb454; } .gb { display:inline-flex; gap:5px; padding:5px 7px; border:2px solid #6B6F76; border-radius:20px; } .fl { display:flex; gap:6px; width:100%; }
+  #calc .maq .res { font-size:92px; margin-top:14px; } #calc .maq .res small { margin-top:8px; font-size:22px; } #calc .maq .res.erro { font-size:30px; }
+
+  /* pizza */
+  #pizza .mesa { left:96px; top:270px; width:1408px; height:324px; background:#D8A566; box-sizing:border-box; } #pizza .mesa svg { left:0; top:0; width:1402px; height:318px; }
+  #pizza .ft2 { transition:transform .55s cubic-bezier(.45,0,.25,1); } #pizza .ft2.sob { filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 4px #fff); } #pizza .mesa text { font:700 20px/1 var(--mono); text-anchor:middle; }
+  #pizza .ctl { left:96px; top:618px; width:430px; gap:26px; } #pizza .rep3 { left:96px; top:752px; display:flex; gap:12px; }
+  #pizza .rs { left:560px; top:614px; width:944px; gap:10px; } #pizza .rs > div { padding:9px 22px; min-height:64px; box-sizing:border-box; } #pizza .rs b { font-size:42px; min-width:120px; } #pizza .rs code { min-width:190px; } #pizza .rs b.lg { font-size:30px; min-width:120px; }
+
+  /* notas */
+  #troco .nt { width:88px; height:42px; box-sizing:border-box; display:grid; place-items:center; padding:0; border:2px solid var(--tinta); position:relative; margin-right:-34px; border-radius:3px; font-size:19px; box-shadow:-2px 0 0 rgba(0,0,0,.12); } #troco .nt::before { content:""; position:absolute; inset:4px; border:1px solid rgba(0,0,0,.4); border-radius:2px; } #troco .nt.n1 { width:44px; height:44px; border-radius:50%; margin-right:2px; font-size:14px; background:#D9C27A; } #troco .nt.n1::before { border-radius:50%; } #troco .gaveta { padding-right:46px; } #troco .gaveta small { width:100%; }
+  #troco .bx { margin-top:0; background:var(--branco); } #troco .bx::before, #troco .bx::after { display:none; } #troco .bx span { margin:0; }
+
+  /* preveja */
+  #preveja .placX { top:640px; margin:0; } #preveja .pjN { left:96px; top:680px; }
+
+  /* ordem */
+  #ordem .esc { top:276px; gap:10px; } #ordem .esc div { transition:.3s; border-left:8px solid transparent; } #ordem .esc div.on { background:#FFE9A8; border-left-color:var(--acento); transform:translateX(10px); }
+  #ordem .tabs { top:276px; } #ordem .palco { left:680px; top:344px; width:824px; height:150px; box-sizing:border-box; } #ordem .palco .conta { inset:0; } #ordem .palco .po { cursor:pointer; padding:.3em .35em; border-radius:8px; } #ordem .palco .po:hover { background:var(--papel2); } #ordem .palco .po.treme { animation:treme .3s linear 2; color:var(--acento); }
+  #ordem .hist { left:680px; top:510px; width:824px; height:204px; box-sizing:border-box; padding:14px 22px; font-size:21px; line-height:1.42; } #ordem .ordE { left:680px; top:728px; width:824px; height:104px; box-sizing:border-box; }
+  #ordem .propria { left:96px; top:620px; width:560px; display:flex; gap:10px; align-items:center; } #ordem .propria .inX { width:330px; } #ordem .propria .btn { padding:14px 16px; font-size:16px; } #ordem .acoes { top:700px; }
+
+  /* balança */
+  #balanca .bal { left:96px; top:476px; width:560px; height:356px; } #balanca .lst { gap:8px; } #balanca .lst div { padding:12px 22px; font-variant-ligatures:none; animation:popin .35s var(--mola) both; } #balanca .nota { top:760px; margin:0; }
+  #igual .bx { margin-top:0; } #igual .bx::before, #igual .bx::after { display:none; }
+
+  /* circuito */
+  #lampada .opsl { width:860px; top:276px; } #lampada .cir { left:96px; top:356px; width:860px; height:474px; box-sizing:border-box; } #lampada .cir > svg { left:0; top:0; } #lampada .chv text { font-size:24px; } #lampada .expr { left:996px; top:276px; width:508px; font-size:34px; line-height:1.35; } #lampada .tab { left:996px; top:392px; width:508px; } #lampada .tab th, #lampada .tab td { padding:13px 12px; } #lampada .anal { left:996px; top:660px; width:508px; height:170px; box-sizing:border-box; margin:0; font-size:21px; }
+  #tabela .tvCaso { display:flex; gap:14px; align-items:center; padding:10px 16px; box-sizing:border-box; } #tabela .tvCaso .cc { flex:none; width:396px; height:228px; } #tabela .tvCaso p { margin:0; font:500 19px/1.4 var(--txt); } #tabela .chv text { font-size:26px; } #tabela .tvExp { box-sizing:border-box; }
+  .tvR.vez, .tvC.vez { outline:4px solid var(--ambar); outline-offset:-4px; }
+
+  /* porteiro */
+  #porteiro .ptCod { font-size:18px; line-height:1.36; padding:13px 20px; box-sizing:border-box; } #porteiro .ptPorta { display:block; background:#EFE3CC; padding:0; overflow:hidden; box-sizing:border-box; } #porteiro .ptPorta svg { position:absolute; inset:0; width:100%; height:100%; } #porteiro .ptPorta .fol { transition:transform .45s; transform-origin:556px 0; } #porteiro .ptPorta.abre .fol { transform:scaleX(.14); }
+  #porteiro .ptVer { position:absolute; left:14px; top:12px; font:400 32px/1 var(--tit); padding:8px 14px; background:#fff; border:3px solid; color:inherit; } #porteiro .ptVer:empty { display:none; } #porteiro .prox5 { left:1300px; top:264px; padding:11px 14px; font-size:14px; width:176px; text-align:center; } #porteiro .ptExp { box-sizing:border-box; font-size:19px; }
+
+  /* cinema */
+  #cinema .catraca { display:block; background:#EFE3CC; border:3px solid var(--tinta); border-bottom:14px solid var(--acento); box-sizing:border-box; height:500px; overflow:hidden; } #cinema .catraca svg { position:absolute; left:0; top:0; width:438px; height:483px; } #cinema .catraca b { position:absolute; left:0; right:0; top:26px; font-size:50px; } #cinema .catraca span { position:absolute; left:0; right:0; top:88px; font-size:19px; color:#ffb454; } #cinema .trip { transition:transform .7s; transform-origin:226px 330px; } #cinema .linhas code { font-size:24px; }
+
+  /* placar */
+  #placar .tela { background:#CDE9EC; display:block; border:3px solid var(--tinta); box-sizing:border-box; overflow:hidden; } #placar .tela svg { position:absolute; inset:0; width:100%; height:100%; } #placar .quad { position:absolute; right:16px; top:14px; background:#0E1113; padding:12px 20px; text-align:center; min-width:130px; } #placar .quad b { display:block; font-size:78px; margin-top:8px; } #placar .tela code { position:absolute; left:16px; top:14px; background:#0E1113; color:#5fd3dc; padding:13px 16px; font-size:25px; } #placar .tela code:empty { display:none; } #placar .it { transition:.35s; } #placar .it.foi { opacity:0; transform:translateY(-34px); } #placar .code { margin:0; } #placar .nota { margin:0; top:696px; }
+  #terminal .modal { left:176px; top:500px; }
+  #vf .sit { animation:popin .4s var(--mola) both; } #vf .placar { top:806px; } #vf .regras { margin:0; } #vf .sit p { font-variant-ligatures:none; }
+  #stage, #stage * { font-variant-ligatures:none !important; }
+  #preveja .pjN, #porteiro .prox5 { position:absolute; }
+  #capa .term { top:762px; } #pizza .cab .tit { margin-top:32px; }
+  #gancho .mist .conta { height:90px; margin:14px 0 20px; font-size:44px; } #gancho .mist b.big { display:none; }
+  #recap .fr { gap:14px; } #recap .fr p { padding:18px 28px; font-size:27px; } #recap .lac { min-width:140px; }
+  #placar .it[data-k="3"] { transform-box:fill-box; transform-origin:100% 100%; } #placar .it[data-k="3"].foi { opacity:1; transform:rotate(82deg); }
+  #ordem .esc div { padding:9px 18px; } #ordem .esc span { font-size:18px; } #ordem .hist { font-size:19px; line-height:1.36; } #ordem .propria { top:624px; }
+  #troco .trCod { line-height:1.28; } #troco .gaveta { height:188px; box-sizing:border-box; } #troco .trExp { top:640px; height:194px; box-sizing:border-box; }
+  #igual .memX { height:122px; box-sizing:border-box; } #igual .bx { display:flex; align-items:center; border-radius:6px; } #igual .bx b { padding:18px 14px; font-size:20px; } #igual .bx span { font-size:26px; } #igual .bx i { margin:0 12px 0 0; } #igual .igTela { top:450px; height:140px; font-size:17px; line-height:1.36; box-sizing:border-box; padding:10px 22px; }
+  #porteiro .ptVer { font-size:26px; padding:7px 11px; } #porteiro .ptPassos { font-size:20px; line-height:1.9; } #impacto3 .chv text { font-size:26px; }
+  #pizza .mesa { top:280px; } #ordem .hist { padding:11px 22px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 04" data-tema="papel">
@@ -362,7 +461,7 @@
     <div class="olho en" style="--d:100">// AULA 04 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>CONTAS E</span><span class="en destaque" style="--d:380">COMPARAÇÕES</span></h1>
     <p class="sub en" style="--d:600">Operadores aritméticos, relacionais e lógicos: o Python calcula, compara e responde True ou False.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; print(8 / 2 * (2 + 2))</div>
+    <div class="term en term-cursor" style="--d:800"></div>
   </section>
 
   <!-- 2 GANCHO -->
@@ -379,13 +478,14 @@
       <button class="op" data-p="16"><span class="l">B</span><code>16</code></button>
       <button class="op" data-p="16.0"><span class="l">C</span><code>16.0</code></button>
     </div>
-    <div class="mist" id="gMist"><b class="big" id="gRes"></b><p id="gTxt"></p></div>
+    <div class="mist" id="gMist"><div class="conta" id="gConta"></div><b class="big" id="gRes"></b><p id="gTxt"></p></div>
   </section>
 
   <!-- 3 IMPACTO 1 -->
   <section class="slide impacto" id="impacto1" data-nome="O Python segue regras">
     <h1 class="mega"><span class="en">O Python</span><span class="en" style="--d:200">não chuta.</span><span class="en destaque" style="--d:400">Segue regras.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">Hoje: as regras das <b>contas</b>, das <b>comparações</b> e do <b>verdadeiro ou falso</b>.</p>
+    <div class="painelV viva enr" style="--d:500"><div class="conta" id="i1C"></div><div class="rb" id="i1R" data-robo></div><p class="fala" id="i1F"></p></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Hoje: as regras das <b>contas</b>, das <b>comparações</b> e do <b>verdadeiro ou falso</b>.</p>
   </section>
 
   <!-- 4 ROTEIRO -->
@@ -399,7 +499,7 @@
       <li data-s="5">Atalhos de atribuição: += e -=</li>
       <li data-s="6">Desafio: o rolê da pizza 🍕</li>
     </ul>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/balanca.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 04</span></figure>
+    <svg class="trilha en" style="--d:200" viewBox="0 0 524 560" id="trilha"></svg>
   </section>
 
   <!-- 5 CALCULADORA -->
@@ -414,23 +514,23 @@
       <button data-o="/">/</button><button data-o="//">//</button><button data-o="%">%</button>
     </div>
     <p class="nota en" style="--d:400">Antes de clicar, a turma fala o resultado. Depois, troque os números e tente <b>dividir por 0</b>.</p>
-    <div class="maq enr" style="--d:300"><h4>PYTHON</h4><div class="linha-c" id="cLinha">&gt;&gt;&gt; escolha um operador</div><div class="res" id="cRes"></div></div>
+    <div class="maq enr" style="--d:300"><h4>PYTHON</h4><div class="linha-c" id="cLinha">&gt;&gt;&gt; escolha um operador</div><div class="res" id="cRes"></div><div class="bols" id="calBols"></div></div>
   </section>
 
   <!-- 6 PIZZA -->
   <section class="slide" id="pizza" data-nome="// e % na pizza">
     <header class="cab"><span class="cod">// 06 · divisão</span><h2 class="tit enx">Três divisões, uma pizza</h2></header>
-    <svg class="zoom" style="--d:200" id="pzSvg" viewBox="0 0 460 460"></svg>
-    <div class="ctl en" style="--d:300" data-sem-clique>
+    <div class="painelV mesa en" style="--d:150"><svg id="pzSvg" viewBox="0 0 1402 318"></svg></div>
+    <div class="ctl en" style="--d:250" data-sem-clique>
       <div><span class="rot">FATIAS</span><div class="stp"><button data-c="f" data-d="-1">−</button><b id="pzF">10</b><button data-c="f" data-d="1">+</button></div></div>
       <div><span class="rot">AMIGOS</span><div class="stp"><button data-c="a" data-d="-1">−</button><b id="pzA">3</b><button data-c="a" data-d="1">+</button></div></div>
     </div>
-    <div class="rs">
-      <div data-s="1" style="--tc:var(--frio)"><code id="pzQ1"></code><b id="pzR1"></b><span>cada um come<br>(divisão inteira)</span></div>
-      <div data-s="2" style="--tc:var(--ambar)"><code id="pzQ2"></code><b id="pzR2"></b><span>fatias que sobram<br>(resto)</span></div>
-      <div data-s="3" style="--tc:var(--acento)"><code id="pzQ3"></code><b id="pzR3" style="font-size:30px;min-width:340px"></b><span>divisão exata:<br>não dá para cortar assim 😅</span></div>
+    <div class="rep3 en" style="--d:300" data-sem-clique><button class="btn" id="pzVai">🍕 Repartir</button><button class="btn sec" id="pzZ">↺</button></div>
+    <div class="rs enr" style="--d:300">
+      <div style="--tc:var(--frio)"><code id="pzQ1"></code><b id="pzR1"></b><span>fatias inteiras para cada um (divisão inteira)</span></div>
+      <div style="--tc:var(--ambar)"><code id="pzQ2"></code><b id="pzR2"></b><span>fatias que sobram na caixa (resto)</span></div>
+      <div style="--tc:var(--acento)"><code id="pzQ3"></code><b class="lg" id="pzR3"></b><span id="pzT3"></span></div>
     </div>
-    <div class="leg" id="pzLeg"></div>
   </section>
 
   <section class="slide" id="troco" data-nome="Máquina do troco">
@@ -452,20 +552,24 @@
     <div class="pjPassos enr" style="--d:250" id="pjPassos"></div>
     <div class="caixaX pjExp enr" style="--d:300" id="pjExp"></div>
     <p class="placX en" style="--d:350" id="pjPlac"></p>
+    <button class="btn pjN en" id="pjN" data-sem-clique>Próxima ▶</button>
   </section>
 
   <!-- 7 ORDEM -->
   <section class="slide" id="ordem" data-nome="A ordem das contas">
     <header class="cab"><span class="cod">// 09 · precedência</span><h2 class="tit enx">Quem vem primeiro?</h2></header>
-    <div class="esc">
+    <div class="esc" id="ordEsc">
       <div class="enx" style="--d:150"><b>1</b><code>( )</code><span>parênteses: sempre primeiro</span></div>
       <div class="enx" style="--d:280"><b>2</b><code>**</code><span>potência</span></div>
       <div class="enx" style="--d:410"><b>3</b><code>* / // %</code><span>da esquerda para a direita</span></div>
       <div class="enx" style="--d:540"><b>4</b><code>+ -</code><span>da esquerda para a direita</span></div>
     </div>
+    <div class="propria en" style="--d:500" data-sem-clique><input class="inX" id="ordIn" maxlength="26" spellcheck="false" autocomplete="off" placeholder="invente: 5 + 2 * 3"><button class="btn sec" id="ordUsa">usar esta</button></div>
+    <div class="acoes en" style="--d:500" data-sem-clique><button class="btn" id="ordProx">▶ Resolver um passo</button><button class="btn sec" id="ordReset">↺</button></div>
     <div class="tabs en" style="--d:300" id="ordTabs" data-sem-clique></div>
-    <div class="dv en" style="--d:350" id="ordDv"></div>
-    <div class="acoes en" style="--d:500" data-sem-clique><button class="btn" id="ordProx">▶ Próximo passo</button><button class="btn sec" id="ordReset">↺</button></div>
+    <div class="painelV palco en" style="--d:350" data-sem-clique><div class="conta" id="ordC"></div></div>
+    <div class="escuro2 hist en" style="--d:400" id="ordH"></div>
+    <div class="caixaX ordE en" style="--d:450" id="ordE"></div>
   </section>
 
   <!-- 8 QUIZ 1 -->
@@ -484,10 +588,9 @@
 
   <!-- 9 IMPACTO 2 -->
   <section class="slide impacto liso" id="impacto2" data-nome="Programas comparam">
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/balanca.jpg" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">Programas</span><span class="en" style="--d:200">também</span><span class="en destaque" style="--d:400">comparam.</span></h1>
-    <p class="rodape" data-s="1" style="width:760px">Toda comparação responde com um <b>bool</b>: <b>True</b> ou <b>False</b>.</p>
+    <h1 class="mega"><span class="en">Programas</span><span class="en" style="--d:200">também</span><span class="en destaque" style="--d:400">comparam.</span></h1>
+    <div class="painelV viva enr" style="--d:500"><div class="bl" id="i2B"></div><div class="vd" id="i2V"></div></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Toda comparação responde com um <b>bool</b>: <b>True</b> ou <b>False</b>.</p>
   </section>
 
   <!-- 10 BALANÇA -->
@@ -500,11 +603,9 @@
     <div class="pre en" style="--d:300" data-sem-clique>
       <button data-a="7" data-b="10">7 e 10</button><button data-a="10" data-b="10.0">10 e 10.0</button><button data-a='"5"' data-b="5">"5" e 5</button><button data-a='"gato"' data-b='"Gato"'>"gato" e "Gato"</button>
     </div>
-    <div class="bal zoom" style="--d:300"><div class="poste"></div><div class="base"></div>
-      <div class="trave" id="bTrave"><div class="prato e" id="bPe" style="--tc:var(--frio)"><i></i><div id="bVa"></div></div><div class="prato d" id="bPd" style="--tc:var(--ambar)"><i></i><div id="bVb"></div></div></div>
-    </div>
+    <div class="bal zoom" style="--d:300" id="bBal"></div>
     <div class="lst enr" style="--d:300" id="bLst"></div>
-    <p class="nota en" style="--d:500">Repare: o resultado é sempre <b>True</b> ou <b>False</b>.</p>
+    <p class="nota en" style="--d:500" id="bNota">Repare: o resultado é sempre <b>True</b> ou <b>False</b>.</p>
   </section>
 
   <!-- 11 = x == -->
@@ -531,21 +632,19 @@
 
   <!-- 13 IMPACTO 3 -->
   <section class="slide impacto liso" id="impacto3" data-nome="Duas condições">
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/portas.jpg" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E quando são</span><span class="en destaque" style="--d:200">duas condições?</span></h1>
-    <p class="rodape" data-s="1" style="width:760px">“Tem 14 anos <b>e</b> tem ingresso?” Para isso existem <b>and</b>, <b>or</b> e <b>not</b>.</p>
+    <h1 class="mega"><span class="en">E quando</span><span class="en" style="--d:200">são duas</span><span class="en destaque" style="--d:400">condições?</span></h1>
+    <div class="painelV viva enr" style="--d:500"><div class="cc" id="i3C"></div><div class="vd" id="i3V"></div></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">“Tem 14 anos <b>e</b> tem ingresso?” Para isso existem <b>and</b>, <b>or</b> e <b>not</b>.</p>
   </section>
 
   <!-- 14 LÂMPADA -->
   <section class="slide" id="lampada" data-nome="and, or, not">
     <header class="cab"><span class="cod">// 16 · lógicos</span><h2 class="tit enx">Acende ou não acende?</h2></header>
     <div class="opsl en" style="--d:200" data-sem-clique><button data-o="and">and</button><button data-o="or">or</button><button data-o="not">not</button></div>
-    <div class="chaves en" style="--d:300" data-sem-clique><div><label>A</label><button class="tg" id="lA"></button></div><div id="lBw"><label>B</label><button class="tg" id="lB"></button></div></div>
+    <div class="painelV cir en" style="--d:300" data-sem-clique id="lCir"></div>
     <div class="expr" id="lExpr"></div>
-    <p class="anal" id="lAnal"></p>
-    <div class="lamp zoom" style="--d:300" id="lLamp"><div class="bulbo"></div><div class="rosca"></div><div class="fio"></div></div>
     <table class="tab enr" style="--d:400" id="lTab"></table>
+    <div class="caixaX anal enr" style="--d:450" id="lAnal"></div>
   </section>
 
   <section class="slide" id="tabela" data-nome="Tabela-verdade">
@@ -565,6 +664,7 @@
     <div class="escuro2 ptCod en" style="--d:200" id="ptCod"></div>
     <div class="ptPassos enr" style="--d:200" id="ptPassos"></div>
     <div class="ptPorta enr" style="--d:250" id="ptPorta"></div>
+    <button class="btn prox5 enr" style="--d:300" id="ptFila" data-sem-clique>Próximo ▶</button>
     <div class="caixaX ptExp enr" style="--d:300" id="ptExp"></div>
   </section>
 
@@ -584,7 +684,7 @@
   <section class="slide" id="placar" data-nome="+= e -=">
     <header class="cab"><span class="cod">// 20 · atribuição</span><h2 class="tit enx">O placar do jogo: += e -=</h2></header>
 <pre class="code en" style="--d:200" id="plCod"></pre>
-    <div class="tela enr" style="--d:300"><small>PONTOS</small><b id="plN">?</b><code id="plEq"></code></div>
+    <div class="tela enr" style="--d:300"><svg viewBox="0 0 704 380" id="plSvg"></svg><div class="quad"><small>PONTOS</small><b id="plN">?</b></div><code id="plEq"></code></div>
     <p class="nota en" style="--d:400"><b>pontos += 10</b> é um atalho para <b>pontos = pontos + 10</b>. Pega o valor que já está na caixa e atualiza.</p>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="plProx">▶ Próxima linha</button><button class="btn sec" id="plReset">↺</button></div>
   </section>
@@ -681,22 +781,19 @@ print(cada &lt;= 20)</textarea></div>
 
   <!-- 21 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 25 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p>Contas: + - * / // % **. Parênteses primeiro. <b>/</b> sempre dá float; <b>//</b> descarta a parte decimal; <b>%</b> é o resto.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p>Comparações (== != &gt; &lt; &gt;= &lt;=) respondem True ou False. <b>=</b> guarda, <b>==</b> pergunta.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p><b>and</b>: os dois. <b>or</b>: basta um. <b>not</b>: inverte. <b>+=</b> e <b>-=</b> atualizam a variável.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 25 · resumo</span><h2 class="tit enx">Complete o resumo</h2></header>
+    <div class="fr en" style="--d:150" id="recapF"></div><div class="bco en" style="--d:300" id="recapB"></div><div class="caixaX expl en" style="--d:400" id="recapE"></div>
   </section>
 
   <!-- 22 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <div class="tchau flutua" data-robo></div>
     <p class="prox en" style="--d:500">Próxima aula → Decisões: com o True e o False de hoje, o programa vai escolher o caminho.</p>
   </section>
 
 </div>
-<script src="deck/deck.js?v=2"></script>
+<script src="deck/deck.js?v=3"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -854,6 +951,82 @@ print(cada &lt;= 20)</textarea></div>
   }
   window.__py = { calcula, roda }; // para testes
 
+  const esp = ms => new Promise(r => setTimeout(r, ms)), corrida2 = {};
+  const comeca = id => { const t = corrida2[id] = (corrida2[id] || 0) + 1; return () => corrida2[id] === t && !document.getElementById(id).hidden; };
+  const caixa = (sel, html, c = "") => { const e = $(sel); e.classList.remove("erro", "ok"); if (c) e.classList.add(c); e.innerHTML = html; };
+  const cara = (el, c = "") => { ["anda", "triste", "ruim", "festa", "fala2"].forEach(k => el.classList.remove(k)); if (c) { void el.offsetWidth; el.classList.add(c); } };
+  const digi = async (el, t, v, ms = 45) => { for (let i = 0; i <= t.length && v(); i++) { el.textContent = t.slice(0, i); await esp(ms); } };
+  $$("pre[data-escreve]").forEach(p => { p.title = "Clique para escrever de novo"; p.setAttribute("data-sem-clique", ""); p.addEventListener("click", () => Deck.escreve(p, undefined, 100)); });
+  addEventListener("deck:entra", e => $$("pre[data-escreve]", e.detail.slide).forEach(p => p.textContent && Deck.escreve(p)));
+  // Traço padrão das ilustrações e o robô da capa (origem = chão, entre os pés)
+  const TR = 'stroke="#111214" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const braco = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -62px"><path d="M${x} -62V-40" stroke="#111214" stroke-width="15"/><path d="M${x} -62V-40" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="-33" r="8" fill="#0A8A94"/></g>`;
+  const perna = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -32px"><path d="M${x} -32V-10" stroke="#111214" stroke-width="15"/><path d="M${x} -31V-10" stroke="#fff" stroke-width="9"/><path d="M${x - 8} -1V-6Q${x - 7} -13 ${x} -13Q${x + 13} -12 ${x + 14} -1z" fill="#0A8A94"/></g>`;
+  const ROBO = `<g ${TR} fill="none">${braco("b1", -23)}${perna("p1", -9)}${perna("p2", 9)}<path d="M-9 -74H9V-66H-9z" fill="#111214"/><path d="M-20 -68H20Q24 -68 23 -62L19 -34Q18 -28 12 -28H-12Q-18 -28 -19 -34L-23 -62Q-24 -68 -20 -68z" fill="#fff"/><path d="M-17 -36L-18 -30H18L17 -36z" fill="#111214"/><circle cx="8" cy="-52" r="6.5" fill="#0A8A94"/>
+    <g class="cab3"><path d="M0 -120V-130" stroke-width="4"/><circle cy="-134" r="5.5" fill="#C26A00"/><rect x="-43" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="30" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="-36" y="-121" width="72" height="50" rx="24" fill="#fff"/><rect x="-26" y="-111" width="54" height="31" rx="14" fill="#111214"/><path d="M-27 -113Q-22 -117 -14 -117" stroke="#CFD6D8" stroke-width="4"/>
+    <g class="fh" stroke="#fff"><path d="M-14 -97Q-9 -105 -4 -97M8 -97Q13 -105 18 -97"/><path d="M-3 -90Q2 -84 7 -90"/></g><g class="fs" stroke="#fff"><path d="M-15 -96L-6 -101M19 -96L10 -101"/><path d="M-4 -86Q2 -92 8 -86"/></g></g>${braco("b2", 23)}</g>`;
+  const roboSvg = `<svg viewBox="-50 -146 100 150" style="width:100%;height:100%;overflow:visible">${ROBO}</svg>`;
+  $$("[data-robo]").forEach(e => (e.innerHTML = roboSvg));
+
+  // Pessoas no mesmo traço do robô (origem = chão, entre os pés)
+  const pessoa = (pele, cab, cam, cal, est = 0) => {
+    const br = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -66px"><path d="M${x} -66V-38" stroke="#111214" stroke-width="15"/><path d="M${x} -66V-38" stroke="${pele}" stroke-width="9"/><path d="M${x} -66V-55" stroke="#111214" stroke-width="18"/><path d="M${x} -66V-56" stroke="${cam}" stroke-width="12"/></g>`;
+    const pn = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -34px"><path d="M${x} -34V-9" stroke="#111214" stroke-width="17"/><path d="M${x} -34V-9" stroke="${cal}" stroke-width="11"/><path d="M${x - 8} -1V-7Q${x - 7} -12 ${x} -12Q${x + 13} -11 ${x + 14} -1z" fill="#fff"/></g>`;
+    const tras = est === 1 ? `<path d="M-29 -112Q-34 -146 0 -146Q34 -146 29 -112L31 -82Q24 -76 16 -80H-16Q-24 -76 -31 -82z" fill="${cab}"/>` : "";
+    const frente = est === 1 ? `<path d="M-26 -108Q-28 -140 0 -140Q28 -140 26 -110Q14 -114 8 -126Q-4 -112 -26 -108z" fill="${cab}"/>` : est === 2 ? `<path d="M-27 -110Q-38 -116 -32 -127Q-34 -140 -20 -141Q-12 -152 0 -146Q12 -152 20 -141Q34 -140 32 -127Q38 -116 27 -110Q24 -122 12 -123Q0 -118 -12 -123Q-24 -122 -27 -110z" fill="${cab}"/>` : `<path d="M-27 -108Q-32 -143 2 -143Q30 -142 27 -112Q22 -124 10 -125Q-14 -122 -20 -124Q-24 -118 -27 -108z" fill="${cab}"/>`;
+    return `<g ${TR} fill="none">${tras}${br("b1", -20)}${pn("p1", -8)}${pn("p2", 8)}<path d="M-6 -86H6V-72H-6z" fill="${pele}"/><path d="M-14 -76H14Q22 -75 22 -66L18 -32H-18L-22 -66Q-22 -75 -14 -76z" fill="${cam}"/><g class="cab3"><circle cy="-110" r="27" fill="${pele}"/>${frente}<path d="M0 -108V-105M13 -108V-105" stroke-width="5"/><path class="fh" d="M-1 -96Q6 -90 13 -96"/><path class="fs" d="M-1 -92Q6 -99 13 -92"/></g>${br("b2", 20)}</g>`;
+  };
+  const GENTE = [["Ana", "#F0C09A", "#3A2418", "#D7141D", "#3B4A6B", 1], ["Kaio", "#9C6238", "#17120F", "#0A8A94", "#444", 2], ["Bia", "#F6D3B4", "#B5532A", "#C26A00", "#3B4A6B", 1], ["Theo", "#E3AE84", "#4A2C18", "#6B3FA0", "#444", 0], ["Luna", "#7B4A2B", "#17120F", "#2E7D32", "#3B4A6B", 1], ["Davi", "#F0C09A", "#17120F", "#1565C0", "#444", 0]];
+  const gente = i => pessoa(...GENTE[i % 6].slice(1));
+
+  // Conta em peças: cada operação se funde na ordem do Python
+  const contaTok = s => { const T = lexer(s).map(t => { if (t.k === "num") return { n: t.v.includes(".") ? V("float", parseFloat(t.v)) : V("int", parseInt(t.v, 10)) }; if (t.k === "op" && ["+", "-", "*", "/", "//", "%", "**", "(", ")"].includes(t.v)) return { o: t.v }; throw new Error("Use só números, operadores e parênteses."); }); parser(lexer(s)); if (T.some((t, i) => t.o && "+-".includes(t.o) && (!T[i - 1] || (T[i - 1].o && T[i - 1].o !== ")")))) throw new Error("Use só números positivos."); return T; };
+  function contaProx(T) {
+    let a = 0, b = T.length; const f = T.findIndex(t => t.o === ")"); if (f >= 0) { b = f; for (a = f; T[a].o !== "("; a--); a++; }
+    const I = []; for (let i = a; i < b; i++) if (T[i].o) I.push(i); if (!I.length) return null;
+    const pot = I.filter(i => T[i].o === "**"), mul = I.filter(i => ["*", "/", "//", "%"].includes(T[i].o));
+    return pot.length ? { i: pot[pot.length - 1], r: 2, par: f >= 0 } : mul.length ? { i: mul[0], r: 3, par: f >= 0, emp: mul.length > 1 } : { i: I[0], r: 4, par: f >= 0, emp: I.length > 1 };
+  }
+  const contaTxt = T => T.map(t => t.o || rep(t.n)).join(" ").replace(/\( /g, "(").replace(/ \)/g, ")");
+  const contaPoe = (el, T) => { el.innerHTML = T.map((t, i) => `<span class="${t.o ? "po" : "pz t-" + t.n.t}" data-i="${i}">${t.o ? t.o : rep(t.n)}</span>`).join(""); const n = contaTxt(T).length; el.style.fontSize = n > 34 ? "20px" : n > 24 ? "27px" : ""; };
+  async function contaFunde(el, T, P, v) {
+    const s = $$("[data-i]", el), i = P.i, a = s[i - 1], o = s[i], b = s[i + 1]; [a, o, b].forEach(x => x.classList.add("sel")); await esp(750); if (!v()) return null;
+    a.style.transform = `translateX(${(o.offsetLeft + o.offsetWidth / 2) - (a.offsetLeft + a.offsetWidth / 2)}px) scale(.7)`; b.style.transform = `translateX(${(o.offsetLeft + o.offsetWidth / 2) - (b.offsetLeft + b.offsetWidth / 2)}px) scale(.7)`; await esp(420); if (!v()) return null;
+    const n = bin(T[i].o, T[i - 1].n, T[i + 1].n); let N = [...T.slice(0, i - 1), { n }, ...T.slice(i + 2)], k = i - 1;
+    if (N[k - 1]?.o === "(" && N[k + 1]?.o === ")") { N = [...N.slice(0, k - 1), { n }, ...N.slice(k + 2)]; k--; }
+    contaPoe(el, N); const z = $(`[data-i="${k}"]`, el); z.animate([{ transform: "scale(1.5)" }, { transform: "scale(1)" }], { duration: 380, easing: "cubic-bezier(.34,1.56,.64,1)" }); return N;
+  }
+
+  // Balança: o prato mais pesado desce de verdade
+  const BAL = `<svg viewBox="0 0 800 520" style="width:100%;height:100%;overflow:visible"><g ${TR}><path d="M388 90H412L424 420H376z" fill="#111214"/><path d="M340 420H460Q474 444 480 452H320Q326 444 340 420z" fill="#111214"/><path d="M280 458H520Q540 462 544 496H256Q260 462 280 458z" fill="#111214"/><circle cx="400" cy="30" r="17" fill="#111214"/><path d="M392 44H408V84H392z" fill="#111214"/></g>
+    <g class="trv" style="transform-origin:400px 100px"><path d="M130 94Q300 100 400 72Q500 100 670 94V108Q500 112 400 128Q300 112 130 108z" fill="#111214"/>${[[130, "e"], [670, "d"]].map(([x, c]) => `<circle cx="${x}" cy="101" r="15" fill="#111214"/><g class="prt" style="transform-origin:${x}px 101px"><path d="M${x} 101L${x - 118} 330M${x} 101L${x + 118} 330" stroke="#111214" stroke-width="5"/><g class="peso ${c}"></g><path d="M${x - 128} 326H${x + 128}Q${x + 80} 378 ${x} 378Q${x - 80} 378 ${x - 128} 326z" fill="#111214"/></g>`).join("")}</g><circle cx="400" cy="100" r="25" fill="#111214" stroke="#fff" stroke-width="5"/></svg>`;
+  function pesa(host, a, b, ta, tb) {
+    if (!host.firstChild) host.innerHTML = BAL;
+    const na = isNum(a) ? +a.v : null, nb = isNum(b) ? +b.v : null, ang = na === null || nb === null || na === nb ? 0 : na > nb ? -9 : 9, mx = Math.max(Math.abs(na || 0), Math.abs(nb || 0), 1);
+    [["e", 130, a, ta, na, "#D7141D", "#EF4B50", "#8B1217"], ["d", 670, b, tb, nb, "#0A8A94", "#33AAB3", "#07575E"]].forEach(([c, x, , t, n, c1, c2, c3]) => {
+      const s = n === null ? 108 : 78 + 50 * Math.abs(n) / mx, fz = Math.min(44, (s - 12) / Math.max(1, t.length) / .6), y = 325, l = x - s / 2 - 8;
+      $(".peso." + c, host).innerHTML = n === null ? `<path d="M${x - 58} ${y}V${y - 84}H${x + 40}L${x + 58} ${y - 66}V${y}z" fill="#fff" ${TR}/><path d="M${x + 40} ${y - 84}V${y - 66}H${x + 58}" fill="#ddd" ${TR}/><text x="${x}" y="${y - 28}" text-anchor="middle" style="font:700 ${Math.min(36, 100 / t.length / .6)}px var(--mono)" fill="${c1}">${esc(t)}</text>` : `<path d="M${l} ${y - s}L${l + 20} ${y - s - 18}H${l + s + 20}L${l + s} ${y - s}z" fill="${c2}"/><path d="M${l + s} ${y - s}L${l + s + 20} ${y - s - 18}V${y - 18}L${l + s} ${y}z" fill="${c3}"/><rect x="${l}" y="${y - s}" width="${s}" height="${s}" fill="${c1}"/><text x="${l + s / 2}" y="${y - s / 2 + fz * .35}" text-anchor="middle" style="font:700 ${fz}px var(--mono)" fill="#fff">${esc(t)}</text>`;
+    });
+    $(".trv", host).style.transform = `rotate(${ang}deg)`; $$(".prt", host).forEach(p => (p.style.transform = `rotate(${-ang}deg)`));
+  }
+
+  // Circuito real: pilha, chaves e lâmpada. and = em série, or = em paralelo, not = chave que abre quando apertada
+  function circuito(host, op, rot = ["A", "B"], muda) {
+    const W = { and: ["M70 190V80H190", "M280 80H360", "M450 80H560V306H616"], or: ["M70 190V110H150", "M470 110H560V306H616"], not: ["M70 190V80H260", "M350 80H560V306H616"] }[op], S = { and: [[190, 80], [360, 80]], or: [[255, 50], [255, 170]], not: [[260, 80]] }[op];
+    const ram = op === "or" ? [["M150 110V50H255", 0], ["M345 50H470V110", 0], ["M150 110V170H255", 1], ["M345 170H470V110", 1]] : [];
+    const fio = (d, c) => `<path class="fio2" d="${d}"/><path class="cor ${c}" d="${d}"/>`;
+    host.innerHTML = `<svg viewBox="${op === "or" ? "0 -26 760 456" : "0 0 760 440"}" style="width:100%;height:100%"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${[...W, "M650 344V404H70V282"].map(d => fio(d, "tot")).join("")}${ram.map(([d, k]) => fio(d, "r" + k)).join("")}</g>
+      <g ${TR}><rect x="42" y="196" width="56" height="86" rx="7" fill="#C26A00"/><rect x="42" y="226" width="56" height="56" rx="7" fill="#111214"/><path d="M58 186H82V196H58z" fill="#CFD6D8"/></g><g stroke="#fff" stroke-width="5"><path d="M60 256H80"/><path d="M60 211H80M70 201V221"/></g>
+      ${S.map(([x, y], k) => `<g class="chv" data-k="${k}"><rect x="${x - 14}" y="${y - 50}" width="118" height="96" fill="transparent"/><g class="alav" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y}H${x + 90}" stroke="#111214" stroke-width="14" stroke-linecap="round"/><path d="M${x} ${y}H${x + 90}" stroke="#D7141D" stroke-width="7" stroke-linecap="round"/><circle cx="${x + 62}" cy="${y - 8}" r="10" fill="#D7141D" stroke="#111214" stroke-width="3"/></g><circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#111214" stroke-width="4"/><circle cx="${x + 90}" cy="${y}" r="9" fill="#fff" stroke="#111214" stroke-width="4"/><text x="${x + 45}" y="${y + 36}" text-anchor="middle"></text></g>`).join("")}
+      <g class="lam"><g class="raio" stroke="#D7141D" stroke-width="7" stroke-linecap="round"><path d="M650 112V88M588 138L571 121M712 138L729 121M562 200H540M738 200H760"/></g><path class="vid" d="M650 130C605 130 580 163 580 200C580 236 612 250 618 286H682C688 250 720 236 720 200C720 163 695 130 650 130z" fill="#E6E6E0" ${TR} style="stroke-width:5"/><path d="M638 284L632 224Q622 204 634 204Q644 206 650 222Q656 206 666 204Q678 204 668 224L662 284" fill="none" stroke="#111214" stroke-width="4"/><path d="M600 170Q612 148 632 144" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g ${TR} fill="#A9AFB3"><rect x="616" y="286" width="68" height="16" rx="7"/><rect x="616" y="302" width="68" height="16" rx="7"/><rect x="620" y="318" width="60" height="14" rx="7"/><path d="M632 332H668L660 346H640z" fill="#5B6167"/></g></g></svg>`;
+    if (muda) $$(".chv", host).forEach(c => { c.style.cursor = "pointer"; c.addEventListener("click", () => muda(+c.dataset.k)); });
+    return (a, b) => {
+      const val = [a, b], r = op === "and" ? a && b : op === "or" ? a || b : !a;
+      $$(".chv", host).forEach(c => { const k = +c.dataset.k, fecha = op === "not" ? !val[k] : val[k]; $(".alav", c).style.transform = `rotate(${fecha ? 0 : -32}deg)`; const cx = $("text", c).getAttribute("x"), lg = rot[k].length > 1; $("text", c).innerHTML = `${rot[k]}${lg ? "" : " = "}<tspan ${lg ? `x="${cx}" dy="30"` : ""} fill="${val[k] ? "#128A4A" : "#D7141D"}">${val[k] ? "True" : "False"}</tspan>`; });
+      $$(".tot", host).forEach(p => p.classList.toggle("lig", r)); [0, 1].forEach(k => $$(".r" + k, host).forEach(p => p.classList.toggle("lig", val[k]))); $(".lam", host).classList.toggle("lig", r); return r;
+    };
+  }
+
   // Quizzes simples
   $$(".quiz:not(#relampago)").forEach(q => {
     $$(".op", q).forEach(o => o.addEventListener("click", () => {
@@ -878,7 +1051,8 @@ print(cada &lt;= 20)</textarea></div>
     try {
       const r = await calcula(gExp.value); const txt = rep(r); out.textContent = txt;
       if (gExp.value.replace(/\s/g, "") !== "8/2*(2+2)") { $("#gMist").classList.remove("on"); return; }
-      $("#gRes").textContent = txt;
+      out.textContent = ""; $("#gTxt").innerHTML = "";
+      $("#gMist").classList.add("on"); { const v = comeca("gancho"); let T = contaTok(gExp.value), P; contaPoe($("#gConta"), T); await esp(700); while (v() && (P = contaProx(T))) { T = await contaFunde($("#gConta"), T, P, v); if (!T) return; await esp(700); } if (!v()) return; out.textContent = txt; }
       const msg = { "16.0": "🎯 Acertou até o <b>.0</b>! ", "16": "Quase! Faltou o <b>.0</b>. ", "1": "Muita gente pensa 8 ÷ (2 × 4) = 1. " }[palpite] || "";
       $("#gTxt").innerHTML = msg + "O Python faz <b>/</b> e <b>*</b> da esquerda para a direita: 8 / 2 = 4.0 e 4.0 * 4 = 16.0. E por que <b>.0</b>? É o que vamos descobrir.";
       $$("#gancho .op").forEach(o => { o.classList.remove("sel"); if (o.dataset.p === "16.0") o.classList.add("certa"); else if (o.dataset.p === palpite) o.classList.add("errada"); });
@@ -896,55 +1070,15 @@ print(cada &lt;= 20)</textarea></div>
     $("#cLinha").innerHTML = `&gt;&gt;&gt; ${esc(a)} ${cOp} ${esc(b)}`; res.className = "res";
     calcula(`${a} ${cOp} ${b}`).then(x => { res.innerHTML = `${esc(rep(x))}<small>${NOMES[cOp]} · tipo: ${x.t}</small>`; })
       .catch(e => { res.className = "res erro"; res.textContent = e.message; })
-      .finally(() => res.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" }));
+      .finally(() => bolas() && 0 || res.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" }));
   }
   $$("#calc .ops7 button").forEach(b => b.addEventListener("click", () => { cOp = b.dataset.o; $$("#calc .ops7 button").forEach(o => o.classList.toggle("on", o === b)); calc(); }));
   ["#cA", "#cB"].forEach(s => { parar($(s)); $(s).addEventListener("input", calc); });
-  Deck.on("calc", { entra() { cOp = null; $("#cA").value = "17"; $("#cB").value = "5"; $$("#calc .ops7 button").forEach(o => o.classList.remove("on")); $("#cLinha").innerHTML = "&gt;&gt;&gt; escolha um operador"; $("#cRes").textContent = ""; } });
+  Deck.on("calc", { entra() { cOp = null; $("#cA").value = "17"; $("#cB").value = "5"; $$("#calc .ops7 button").forEach(o => o.classList.remove("on")); $("#cLinha").innerHTML = "&gt;&gt;&gt; escolha um operador"; $("#cRes").textContent = ""; $("#calBols").innerHTML = ""; } });
 
-  // PIZZA
-  const CORES = ["#0A8A94", "#C26A00", "#6B3FA0", "#D7141D", "#2E7D32", "#1565C0"];
-  const NOMEA = ["Ana", "Kaio", "Bia", "Theo", "Luna", "Davi"];
   let pzF = 10, pzA = 3;
-  function pizza() {
-    const q = Math.floor(pzF / pzA), r = pzF % pzA, cx = 230, cy = 230, R = 214;
-    let svg = `<circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="#E9C27A"/>`;
-    for (let k = 0; k < pzF; k++) {
-      const a0 = -Math.PI / 2 + k * 2 * Math.PI / pzF, a1 = a0 + 2 * Math.PI / pzF, cor = k < q * pzA ? CORES[k % pzA] : "#cfcfcf";
-      svg += pzF === 1 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${cor}"/>` : `<path d="M${cx} ${cy}L${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)}A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}Z" fill="${cor}"/>`;
-    }
-    $("#pzSvg").innerHTML = svg;
-    $("#pzF").textContent = pzF; $("#pzA").textContent = pzA;
-    $("#pzQ1").textContent = `${pzF} // ${pzA}`; $("#pzR1").textContent = q;
-    $("#pzQ2").textContent = `${pzF} % ${pzA}`; $("#pzR2").textContent = r;
-    $("#pzQ3").textContent = `${pzF} / ${pzA}`; $("#pzR3").textContent = rep(V("float", pzF / pzA));
-    $("#pzLeg").innerHTML = NOMEA.slice(0, pzA).map((n, k) => `<span style="background:${CORES[k]}">${n}: ${q} fatia${q === 1 ? "" : "s"}</span>`).join("") + (r ? `<span style="background:#999">sobra: ${r}</span>` : "");
-  }
-  $$("#pizza .stp button").forEach(b => b.addEventListener("click", () => {
-    const d = +b.dataset.d; if (b.dataset.c === "f") pzF = Math.min(16, Math.max(1, pzF + d)); else pzA = Math.min(6, Math.max(1, pzA + d)); pizza();
-  }));
+  $$("#pizza .stp button").forEach(b => b.addEventListener("click", () => { const d = +b.dataset.d; if (b.dataset.c === "f") pzF = Math.min(16, Math.max(1, pzF + d)); else pzA = Math.min(6, Math.max(1, pzA + d)); pizza(); }));
   Deck.on("pizza", { entra() { pzF = 10; pzA = 3; pizza(); } });
-  pizza();
-
-  // ORDEM: passo a passo
-  const ORD = [
-    { t: "8 / 2 * (2 + 2)", p: [["8 / 2 * <mark>(2 + 2)</mark>", "parênteses primeiro"], ["<mark>8 / 2</mark> * 4", "/ e * empatam: vai da esquerda para a direita"], ["<mark>4.0 * 4</mark>", "/ já deixou o resultado float"], ["16.0", "resultado"]] },
-    { t: "2 + 3 * 4 ** 2 / 8", p: [["2 + 3 * <mark>4 ** 2</mark> / 8", "** antes de * e /"], ["2 + <mark>3 * 16</mark> / 8", "* e / da esquerda para a direita"], ["2 + <mark>48 / 8</mark>", "agora a divisão"], ["<mark>2 + 6.0</mark>", "+ fica por último"], ["8.0", "resultado"]] },
-    { t: "(10 - 4) * 2 + 7 % 3", p: [["<mark>(10 - 4)</mark> * 2 + 7 % 3", "parênteses primeiro"], ["<mark>6 * 2</mark> + 7 % 3", "* e % antes de +"], ["12 + <mark>7 % 3</mark>", "resto de 7 dividido por 3"], ["<mark>12 + 1</mark>", "+ por último"], ["13", "resultado: int (não teve /)"]] }
-  ];
-  let oi = 0, op_ = 0;
-  $("#ordTabs").innerHTML = ORD.map((o, k) => `<button data-k="${k}">${esc(o.t)}</button>`).join("");
-  function ordReset() { op_ = 0; $$("#ordTabs button").forEach((b, k) => b.classList.toggle("on", k === oi)); $("#ordDv").innerHTML = `<p>${esc(ORD[oi].t)}<small>expressão inicial: qual parte o Python resolve primeiro?</small></p>`; $("#ordProx").disabled = false; }
-  $$("#ordTabs button").forEach(b => b.addEventListener("click", () => { oi = +b.dataset.k; ordReset(); }));
-  $("#ordProx").onclick = () => {
-    const P = ORD[oi].p; if (op_ >= P.length) return;
-    const [h, r] = P[op_], ult = op_ === P.length - 1;
-    if (op_ === 0) $("#ordDv").innerHTML = "";
-    $("#ordDv").insertAdjacentHTML("beforeend", `<p class="${ult ? "fim" : ""}">${ult ? "= " : ""}${h}<small>${r}</small></p>`);
-    op_++; if (op_ >= P.length) $("#ordProx").disabled = true;
-  };
-  $("#ordReset").onclick = ordReset;
-  Deck.on("ordem", { entra() { oi = 0; ordReset(); } });
 
   // BALANÇA
   function lit(s) {
@@ -956,11 +1090,10 @@ print(cada &lt;= 20)</textarea></div>
   }
   function balanca() {
     const a = $("#bA").value.trim(), b = $("#bB").value.trim();
-    $("#bVa").textContent = a; $("#bVb").textContent = b;
-    const lst = ["==", "!=", ">", "<", ">=", "<="].map(o => { let r; try { r = cmp(o, lit(a), lit(b)); } catch (e) { return `<div><span>${esc(a)} ${o} ${esc(b)}</span><em class="vF">${esc(e.message.split(":")[0])}</em></div>`; } return `<div><span>${esc(a)} ${o} ${esc(b)}</span><span class="${r ? "vT" : "vF"}">${r ? "True" : "False"}</span></div>`; });
+    
+    const lst = ["==", "!=", ">", "<", ">=", "<="].map((o, i) => { let r; try { r = cmp(o, lit(a), lit(b)); } catch (e) { return `<div style="animation-delay:${i * .12}s"><span>${esc(a)} ${o} ${esc(b)}</span><em class="vF">${esc(e.message.split(":")[0])}</em></div>`; } return `<div style="animation-delay:${i * .12}s"><span>${esc(a)} ${o} ${esc(b)}</span><span class="${r ? "vT" : "vF"}">${r ? "True" : "False"}</span></div>`; });
     $("#bLst").innerHTML = lst.join("");
-    let ang = 0; try { const x = lit(a), y = lit(b); if (isNum(x) && isNum(y)) ang = +x.v > +y.v ? -8 : +x.v < +y.v ? 8 : 0; } catch (e) { }
-    $("#bTrave").style.transform = `rotate(${ang}deg)`; $("#bPe").style.transform = $("#bPd").style.transform = `rotate(${-ang}deg)`;
+    try { const x = lit(a), y = lit(b); pesa($("#bBal"), x, y, a, b); $("#bNota").innerHTML = isNum(x) && isNum(y) ? "O maior pesa mais e desce. Repare: a resposta é sempre <b>True</b> ou <b>False</b>." : x.t === "str" && y.t === "str" ? "Texto não tem peso. O Python compara <b>letra por letra</b>, e maiúscula é diferente de minúscula." : "Texto e número: dá para perguntar se é <b>igual</b> (nunca é). Maior ou menor dá <b>TypeError</b>."; } catch (e) { $("#bNota").innerHTML = "Digite um número ou um texto entre aspas."; }
   }
   ["#bA", "#bB"].forEach(s => { parar($(s)); $(s).addEventListener("input", balanca); });
   $$("#balanca .pre button").forEach(b => b.addEventListener("click", () => { $("#bA").value = b.dataset.a; $("#bB").value = b.dataset.b; balanca(); }));
@@ -983,25 +1116,8 @@ print(cada &lt;= 20)</textarea></div>
   let lO = "and", lA = true, lB = false;
   const ANAL = { and: "<b>and</b>: as <b>duas</b> chaves precisam estar ligadas.", or: "<b>or</b>: <b>basta uma</b> chave ligada.", not: "<b>not</b>: <b>inverte</b>. True vira False, False vira True." };
   const f = (o, a, b) => o === "and" ? a && b : o === "or" ? a || b : !a;
-  function lamp() {
-    $$("#lampada .opsl button").forEach(b => b.classList.toggle("on", b.dataset.o === lO));
-    [["#lA", lA], ["#lB", lB]].forEach(([s, v]) => { const b = $(s); b.textContent = TF(v); b.className = "tg " + (v ? "on" : "off"); });
-    $("#lBw").style.visibility = lO === "not" ? "hidden" : "visible";
-    const r = f(lO, lA, lB);
-    $("#lExpr").innerHTML = (lO === "not" ? `not <span class="${cl(lA)}">${TF(lA)}</span>` : `<span class="${cl(lA)}">${TF(lA)}</span> ${lO} <span class="${cl(lB)}">${TF(lB)}</span>`) + `<br>→ <span class="${cl(r)}">${TF(r)}</span>`;
-    $("#lAnal").innerHTML = ANAL[lO];
-    $("#lLamp").classList.toggle("on", r);
-    const rows = lO === "not" ? [[true], [false]] : [[true, true], [true, false], [false, true], [false, false]];
-    $("#lTab").innerHTML = (lO === "not" ? "<tr><th>A</th><th>not A</th></tr>" : `<tr><th>A</th><th>B</th><th>A ${lO} B</th></tr>`) +
-      rows.map(([a, b]) => `<tr class="${a === lA && (lO === "not" || b === lB) ? "ag" : ""}"><td class="${cl(a)}">${TF(a)}</td>${lO === "not" ? "" : `<td class="${cl(b)}">${TF(b)}</td>`}<td class="${cl(f(lO, a, b))}">${TF(f(lO, a, b))}</td></tr>`).join("");
-  }
-  $$("#lampada .opsl button").forEach(b => b.addEventListener("click", () => { lO = b.dataset.o; lamp(); }));
-  $("#lA").onclick = () => { lA = !lA; lamp(); }; $("#lB").onclick = () => { lB = !lB; lamp(); };
-  Deck.on("lampada", { entra() { lO = "and"; lA = true; lB = false; lamp(); } });
-  lamp();
-
   // CINEMA
-  let ciIng = true, ciEst = false;
+  let ciIng = true, ciEst = false, ciT;
   function cinema() {
     const id = +$("#ciId").value; $("#ciIdV").textContent = id;
     [["#ciIng", ciIng], ["#ciEst", ciEst]].forEach(([s, v]) => { const b = $(s); b.textContent = TF(v); b.className = "tg " + (v ? "on" : "off"); });
@@ -1009,8 +1125,8 @@ print(cada &lt;= 20)</textarea></div>
     $("#ciLinhas").innerHTML =
       `<div><code><span class="f">pode_entrar</span> = idade &gt;= <span class="n">14</span> <span class="k">and</span> tem_ingresso</code><code class="pas">= ${id} &gt;= 14 and ${sp(ciIng)}  →  ${sp(c1)} and ${sp(ciIng)}  →  ${sp(pode)}</code></div>` +
       `<div><code><span class="f">meia</span> = idade &lt; <span class="n">18</span> <span class="k">or</span> estudante</code><code class="pas">= ${id} &lt; 18 or ${sp(ciEst)}  →  ${sp(c2)} or ${sp(ciEst)}  →  ${sp(meia)}</code></div>`;
-    $("#ciCat").classList.toggle("sim", pode);
-    $("#ciMsg").textContent = pode ? "ENTRA ✅" : "BARRADO ⛔";
+    $("#ciCat").classList.toggle("sim", pode); clearTimeout(ciT); ciT = setTimeout(() => $("#cinema").hidden || ciCena(pode), 350);
+    $("#ciMsg").textContent = pode ? "ENTRA" : "BARRADO";
     $("#ciMeia").innerHTML = `pode_entrar = ${TF(pode)}<br>meia = ${TF(meia)}`;
   }
   $("#ciId").addEventListener("input", cinema); parar($("#ciId"));
@@ -1022,15 +1138,9 @@ print(cada &lt;= 20)</textarea></div>
   const PL = [["pontos = 0", 0, "começa zerado"], ["pontos += 10", 10, "pontos = pontos + 10"], ["pontos += 5", 15, "pontos = pontos + 5"], ["pontos -= 3", 12, "pontos = pontos - 3"], ["pontos *= 2", 24, "pontos = pontos * 2"]];
   let pi = 0;
   $("#plCod").innerHTML = PL.map(([l]) => { const [, o, n] = l.match(/^pontos (\S+) (\d+)$/); return `<span class="ln"><span class="f">pontos</span> ${o} <span class="n">${n}</span></span>`; }).join("");
-  function plReset() { pi = 0; $$("#plCod .ln").forEach(l => l.classList.remove("feita", "agora")); $("#plN").textContent = "?"; $("#plEq").textContent = ""; $("#plProx").disabled = false; }
-  $("#plProx").onclick = () => {
-    if (pi >= PL.length) return;
-    const [, v, eq] = PL[pi]; $$("#plCod .ln").forEach((l, k) => { l.classList.toggle("agora", k === pi); l.classList.toggle("feita", k < pi); });
-    const n = $("#plN"); n.textContent = v; n.animate([{ transform: "scale(1.35)", color: "#5fd3dc" }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(.34,1.56,.64,1)" });
-    $("#plEq").textContent = eq; pi++; if (pi >= PL.length) { $("#plProx").disabled = true; }
-  };
-  $("#plReset").onclick = plReset;
-  Deck.on("placar", { entra: plReset });
+  let plReset;
+  $("#plReset").onclick = () => plReset();
+  Deck.on("placar", { entra() { plReset(); Deck.escreve($("#plCod"), 22, 500); } });
 
   // CÉLULA COM PERGUNTA (simulação do DEV CODE)
   const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
@@ -1134,14 +1244,15 @@ print(cada &lt;= 20)</textarea></div>
     { c: "print(2 + 3 * 4)", o: [["20", "int"], ["14", "int"], ["24", "int"], ["9", "int"]], r: 1, p: ["2 + 3 * 4", "primeiro a multiplicação: 3 * 4 = 12", "2 + 12 = <b>14</b>"], e: "Precedência: <b>* antes de +</b>, como na matemática. Para somar primeiro, use parênteses: (2 + 3) * 4 = 20." }
   ];
   let pjI = 0, pjAc = 0, pjResp = false;
-  function pjMostra() { const P = PJ[pjI]; pjResp = false; $("#pjCod").innerHTML = `<small># ${pjI + 1} de ${PJ.length}</small><span class="ln">${escX(P.c)}</span>`;
+  $("#pjN").onclick = () => { pjI++; pjMostra(); };
+  function pjMostra() { const P = PJ[pjI]; comeca("preveja"); $("#pjN").style.visibility = "hidden"; pjResp = false; $("#pjCod").innerHTML = `<small># ${pjI + 1} de ${PJ.length}</small><span class="ln">${escX(P.c)}</span>`; Deck.escreve($("#pjCod"), 30, 200);
     $("#pjOps").innerHTML = P.o.map(([v, t], i) => `<button class="opX" data-i="${i}">${escX(v)}<small>${t}</small></button>`).join(""); $$("#pjOps .opX").forEach(b => b.onclick = () => pjEsc(+b.dataset.i, b));
     $("#pjPassos").innerHTML = "<small># passo a passo do Python</small>?"; $("#pjExp").className = "caixaX pjExp on"; $("#pjExp").innerHTML = "Olhe o <b>operador</b> e os <b>tipos</b> (tem aspas? tem ponto?). Depois escolha."; $("#pjPlac").textContent = `Acertos: ${pjAc}/${PJ.length}`; }
   async function pjEsc(i, b) { if (pjResp) return; pjResp = true; const P = PJ[pjI], ok = i === P.r; if (ok) pjAc++;
-    $$("#pjOps .opX")[P.r].classList.add("certa"); if (!ok) b.classList.add("errada");
-    $("#pjPassos").innerHTML = "<small># passo a passo do Python</small>"; for (const s of P.p) { $("#pjPassos").insertAdjacentHTML("beforeend", `<div>→ ${s}</div>`); await slp(500); }
+    $$("#pjOps .opX")[P.r].classList.add("certa"); if (!ok) b.classList.add("errada"); const vv = comeca("preveja");
+    $("#pjPassos").innerHTML = "<small># passo a passo do Python</small>"; for (const s of P.p) { $("#pjPassos").insertAdjacentHTML("beforeend", `<div>→ ${s}</div>`); await slp(800); if (!vv()) return; }
     $("#pjExp").className = "caixaX pjExp on " + (ok ? "ok" : "erro"); $("#pjExp").innerHTML = (ok ? "✅ " : "❌ ") + P.e; $("#pjPlac").textContent = `Acertos: ${pjAc}/${PJ.length}`;
-    await slp(3800); if (pjI < PJ.length - 1) { pjI++; pjMostra(); } else { $("#pjExp").className = "caixaX pjExp on ok"; $("#pjExp").innerHTML = `🏁 ${pjAc}/${PJ.length}! Resumo: <b>/</b> dá float · <b>//</b> corta · <b>%</b> resto · <b>**</b> potência · com <b>texto</b>, + junta e * repete.`; if (pjAc === PJ.length) confete($("#preveja")); } }
+    if (pjI < PJ.length - 1) $("#pjN").style.visibility = "visible"; else { await slp(3500); if (!vv()) return; $("#pjExp").className = "caixaX pjExp on ok"; $("#pjExp").innerHTML = `🏁 ${pjAc}/${PJ.length}! Resumo: <b>/</b> dá float · <b>//</b> corta · <b>%</b> resto · <b>**</b> potência · com <b>texto</b>, + junta e * repete.`; if (pjAc === PJ.length) confete($("#preveja")); } }
   Deck.on("preveja", { entra() { pjI = 0; pjAc = 0; pjMostra(); } });
 
   // ===== Porteiro da festa
@@ -1150,16 +1261,7 @@ print(cada &lt;= 20)</textarea></div>
   function ptIn() { $("#ptIn").innerHTML = `<span class="lbX">idade</span><input class="inX" id="ptId" value="${ptD.idade}">` + [["convite", "🎟 convite"], ["vip", "⭐ vip"], ["barrado", "🚫 barrado"]].map(([k, t]) => `<button class="ptT${k === "barrado" ? " mau" : ""}${ptD[k] ? " on" : ""}" data-k="${k}">${t}: ${TFp(ptD[k])}</button>`).join("");
     $$("#ptIn .ptT").forEach(b => b.onclick = () => { ptD[b.dataset.k] = !ptD[b.dataset.k]; ptIn(); ptCalc(); });
     const inp = $("#ptId"); inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { ptD.idade = parseInt(inp.value, 10) || 0; ptCalc(); } }); inp.addEventListener("change", () => { ptD.idade = parseInt(inp.value, 10) || 0; ptCalc(); }); }
-  async function ptCalc() { const { idade, convite, vip, barrado } = ptD, a = idade >= 18, b = convite || vip, c = !barrado, r = a && b && c;
-    $("#ptCod").innerHTML = `<small># festa.py</small><span class="ln">idade = ${idade}; convite = ${TFp(convite)}; vip = ${TFp(vip)}; barrado = ${TFp(barrado)}</span><span class="ln"> </span><span class="ln">entra = idade >= 18 and (convite or vip) and not barrado</span><span class="ln">print("Pode entrar?", entra)</span>`;
-    const S = [`① <b>idade >= 18</b> → ${idade} >= 18 → <span class="${a ? "T" : "F"}">${TFp(a)}</span>`, `② <b>(convite or vip)</b> → ${TFp(convite)} or ${TFp(vip)} → <span class="${b ? "T" : "F"}">${TFp(b)}</span> <small>(parênteses primeiro)</small>`, `③ <b>not barrado</b> → not ${TFp(barrado)} → <span class="${c ? "T" : "F"}">${TFp(c)}</span>`, `④ ${TFp(a)} and ${TFp(b)} and ${TFp(c)} → <span class="${r ? "T" : "F"}">${TFp(r)}</span>`];
-    $("#ptPassos").innerHTML = ""; $("#ptPorta").className = "ptPorta"; $("#ptPorta").innerHTML = "…";
-    for (const s of S) { $("#ptPassos").insertAdjacentHTML("beforeend", `<div>${s}</div>`); await slp(350); }
-    const pq = !a ? "menor de 18" : !b ? "sem convite e não é VIP" : !c ? "está na lista de barrados" : "";
-    $("#ptPorta").className = "ptPorta " + (r ? "sim" : "nao"); $("#ptPorta").innerHTML = (r ? "🎉 ENTRA!" : "⛔ NÃO ENTRA") + `<small>${r ? "as três condições deram True" : "motivo: " + pq}</small>`;
-    $("#ptExp").className = "caixaX ptExp on " + (r ? "ok" : "erro");
-    $("#ptExp").innerHTML = r ? "Com <b>and</b>, todas as partes precisam ser True — e foram! Agora tente fazer o <b>or</b> dar False: desligue convite <b>e</b> vip." : `Basta <b>uma</b> parte False para o <b>and</b> inteiro virar False. ` + (!b ? "O <b>or</b> só dá False quando convite <b>e</b> vip são False." : !c ? "O <b>not</b> inverte: barrado True vira False." : "Mude a idade para 18: o <b>&gt;=</b> inclui o próprio 18!"); }
-  Deck.on("porteiro", { entra() { ptD = { idade: 17, convite: true, vip: false, barrado: false }; ptIn(); ptCalc(); } });
+  Deck.on("porteiro", { entra() { ptQ = 0; ptD = { idade: 17, convite: true, vip: false, barrado: false }; ptIn(); ptCalc(); } });
 
   // ===== helpers novos
   const slp = ms => new Promise(r => setTimeout(r, ms));
@@ -1192,7 +1294,7 @@ print(cada &lt;= 20)</textarea></div>
     if (igI < IG.length) { igCod(); $("#igExp").innerHTML += `<br><small>👉 Linha ${igI + 1}: o que ela faz?</small>`; }
     else { igI = IG.length; igCod(); $("#igExp").className = "caixaX igExp on ok"; $("#igExp").innerHTML = `🏁 Fim! ${igAc}/${IG.length} acertos. Resumo: <b>=</b> muda a caixa e não mostra nada · <b>==</b> só pergunta e devolve True/False · usar = no lugar de == dá <b>erro</b>.`; if (igAc === IG.length) confete($("#igual")); }
   });
-  Deck.on("igual", { entra: igZera });
+  Deck.on("igual", { entra() { igZera(); Deck.escreve($("#igCod"), 16, 400); } });
 
   // ===== Máquina do troco
   const NOTAS = [50, 20, 10, 5, 2, 1];
@@ -1208,7 +1310,7 @@ print(cada &lt;= 20)</textarea></div>
     const n = NOTAS[trP - 1], t = trM.troco, q = Math.floor(t / n), r = t % n, velho = t;
     $("#trCod").innerHTML = trCodH(trP * 2);
     trM["n" + n] = q; trM.troco = r; $("#trMem").innerHTML = memHTML(trM, "troco", { troco: velho });
-    for (let i = 0; i < q; i++) $("#trGav").insertAdjacentHTML("beforeend", `<span class="nt n${n}">${n === 1 ? "R$1" : "R$ " + n}</span>`);
+    for (let i = 0; i < q; i++) $("#trGav").insertAdjacentHTML("beforeend", `<span class="nt n${n}" style="animation-delay:${i * .12}s">${n === 1 ? "R$1" : n}</span>`); if (q) $$("#trGav .nt").slice(-q).forEach((e, i) => e.animate([{ transform: "translate(-420px,60px) rotate(-14deg)", opacity: 0 }, { opacity: 1, offset: .2 }, { transform: "none", opacity: 1 }], { duration: 620, delay: i * 120, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" }));
     $("#trExp").className = "caixaX trExp on"; $("#trExp").innerHTML = `<b>R$ ${n}:</b> <code>${velho} // ${n} = ${q}</code> → ${q === 1 ? "cabe" : "cabem"} <b>${q}</b> ${q === 1 ? "nota" : "notas"}. <code>${velho} % ${n} = ${r}</code> → sobram <b>R$ ${r}</b> para as próximas.` + (r === 0 ? "<br>🎯 Sobrou 0: troco completo!" : "");
     trP++;
     if (trP > NOTAS.length || r === 0) { trP = NOTAS.length + 1; const tot = Object.keys(trM).filter(k => k[0] === "n").reduce((a, k) => a + trM[k], 0);
@@ -1233,18 +1335,158 @@ print(cada &lt;= 20)</textarea></div>
     tvO = o; tvR = [null, null, null, null]; $$("#tvTabs .tgX").forEach(b => b.classList.toggle("on", b.dataset.o === o));
     $("#tvGrid").innerHTML = `<div class="tvH">A</div><div class="tvH">B</div><div class="tvH">A ${o} B</div>` + LIN.map(([a, b], i) => `<div class="tvC ${a ? "T" : "F"}">${TF2(a)}</div><div class="tvC ${b ? "T" : "F"}">${TF2(b)}</div><button class="tvR vazio" data-i="${i}">?</button>`).join("");
     $$("#tvGrid .tvR").forEach(c => c.onclick = () => { const i = +c.dataset.i; tvR[i] = tvR[i] === null ? true : !tvR[i]; c.textContent = TF(tvR[i]); c.className = "tvR"; });
-    $("#tvCaso").className = "caixaX tvCaso on"; $("#tvCaso").innerHTML = TV[o].caso;
-    $("#tvExp").className = "caixaX tvExp on"; $("#tvExp").innerHTML = "Pense em cada linha como uma <b>situação</b> do exemplo ao lado. Preencha as 4 e confira.";
+    comeca("tabela"); tvCirc();
+    $("#tvExp").className = "caixaX tvExp on"; $("#tvExp").innerHTML = "Pense em cada linha como uma <b>situação</b> do exemplo ao lado. Preencha as 4 e aperte <b>Conferir</b>: o circuito testa linha por linha.";
   }
-  $("#tvConf").onclick = () => {
-    if (tvR.includes(null)) { $("#tvExp").className = "caixaX tvExp on erro"; $("#tvExp").innerHTML = "Ainda tem célula com <b>?</b>. Clique para escolher True ou False."; return; }
-    let erros = 0, msg = "";
-    $$("#tvGrid .tvR").forEach((c, i) => { const [a, b] = LIN[i], certo = TV[tvO].f(a, b), ok = tvR[i] === certo; c.className = "tvR " + (ok ? "ok" : "no"); if (!ok) { erros++; if (!msg) msg = `Linha ${i + 1}: <code>${TF2(a)} ${tvO} ${TF2(b)}</code> dá <b>${TF(certo)}</b>.`; } });
-    if (!erros) { $("#tvExp").className = "caixaX tvExp on ok"; $("#tvExp").innerHTML = `✅ Tabela de <b>${tvO}</b> completa! ${TV[tvO].dica}` + (tvO === "and" ? "<br><small>👉 Agora clique em <b>A or B</b>.</small>" : ""); confete($("#tabela")); }
-    else { $("#tvExp").className = "caixaX tvExp on erro"; $("#tvExp").innerHTML = `❌ ${erros} ${erros === 1 ? "célula errada" : "células erradas"} (em vermelho). ${msg}<br>${TV[tvO].dica}`; }
-  };
   $("#tvZera").onclick = () => tvMostra(tvO);
   Deck.on("tabela", { entra() { tvMostra("and"); } });
+  /* ===== versão viva ===== */
+  Deck.on("capa", { async entra() { const v = comeca("capa"), t = $("#capa .term"); while (v()) for (const [c, r] of [["8 / 2 * (2 + 2)", "16.0"], ["17 % 5", "2"], ["10 > 7", "True"], ["True and False", "False"]]) { await digi(t, `> print(${c})`, v); await esp(500); if (!v()) return; t.textContent += "\n" + r; await esp(1900); if (!v()) return; } } });
+  // peça que voa de um elemento a outro
+  const voa = async (slide, html, de, para, cls = "") => {
+    const R0 = slide.getBoundingClientRect(), k = R0.width / 1600, a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), e = document.createElement("div");
+    e.className = "pc voa3 " + cls; e.innerHTML = html; slide.append(e); const w = e.offsetWidth / 2, h = e.offsetHeight / 2, X = r => (r.left + r.width / 2 - R0.left) / k - w, Y = r => (r.top + r.height / 2 - R0.top) / k - h;
+    e.style.left = "0"; e.style.top = "0"; e.style.transform = `translate(${X(a)}px,${Y(a)}px)`; void e.offsetWidth; e.style.transform = `translate(${X(b)}px,${Y(b)}px) scale(.8)`; await esp(680); e.remove();
+  };
+
+  // Roteiro
+  const EST = [[90, 60], [400, 130], [130, 220], [410, 310], [130, 400], [400, 490]];
+  $("#trilha").innerHTML = `<path d="M${EST.map(p => p.join(" ")).join("L")}" fill="none" stroke="#111214" stroke-width="5" stroke-dasharray="12 10"/>` + EST.map(([x, y], i) => `<circle class="est" cx="${x}" cy="${y}" r="36"/><text class="nn" x="${x}" y="${y}">${i + 1}</text>`).join("") + `<g class="anda"><g transform="translate(20 58) scale(.72)">${ROBO}</g></g>`;
+  addEventListener("deck:passo", ({ detail: { slide, passo } }) => {
+    if (slide.id === "roteiro") { const [x, y] = EST[Math.max(0, passo - 1)]; $("#trilha .anda").style.transform = passo ? `translate(${x + 66}px,${y - 26}px)` : "translate(30px,20px)"; ["est", "nn"].forEach(c => $$("#trilha ." + c).forEach((e, i) => e.classList.toggle("on", i < passo))); }
+  });
+
+
+
+  // O Python segue regras
+  const PQ = (T, P) => P.par ? "Primeiro, o que está entre <b>parênteses</b>." : P.r === 2 ? "Agora a <b>potência</b> **." : P.r === 3 ? (P.emp ? "Empate entre * / // %: vai da <b>esquerda para a direita</b>." : `O <b>${T[P.i].o}</b> vem antes de + e -.`) : P.emp ? "Empate entre + e -: vai da <b>esquerda para a direita</b>." : `Por último, o <b>${T[P.i].o}</b>.`;
+  Deck.on("impacto1", { async entra() { const v = comeca("impacto1"), C = $("#i1C"), F = $("#i1F"), R = $("#i1R"); while (v()) for (const s of ["2 + 3 * 4", "(2 + 3) * 4", "8 / 2 * 4"]) { let T = contaTok(s), P; contaPoe(C, T); cara(R); F.innerHTML = "Qual conta vem primeiro?"; await esp(1700); if (!v()) return; while ((P = contaProx(T))) { cara(R, "fala2"); F.innerHTML = PQ(T, P); T = await contaFunde(C, T, P, v); if (!T) return; await esp(1300); if (!v()) return; } cara(R, "festa"); F.innerHTML = `Resultado: <b>${contaTxt(T)}</b>. Sempre igual, porque a regra é sempre a mesma.`; await esp(2600); if (!v()) return; } } });
+
+  // Calculadora: bolinhas mostram a conta
+  async function bolas() {
+    const B = $("#calBols"); B.innerHTML = ""; if (!cOp) return; let a, b; try { a = lit($("#cA").value.trim()); b = lit($("#cB").value.trim()); } catch (e) { return; }
+    if (a.t !== "int" || b.t !== "int" || a.v < 0 || b.v < 0) return; a = a.v; b = b.v; const bo = (n, c = "", d = 0) => Array.from({ length: n }, (_, i) => `<i class="bo ${c}" style="animation-delay:${Math.min(1.2, (d + i) * .03)}s"></i>`).join(""), P = t => `<p>${t}</p>`;
+    if (cOp === "+" && a + b <= 90) B.innerHTML = `<div>${bo(a)}${bo(b, "b", a)}</div>` + P(`<b>${a}</b> azuis e <b>${b}</b> vermelhas: juntas são <b>${a + b}</b>.`);
+    else if (cOp === "-" && a <= 90 && b <= a) B.innerHTML = `<div>${bo(a - b)}${bo(b, "x", a - b)}</div>` + P(`Tirou <b>${b}</b>: sobraram <b>${a - b}</b>.`);
+    else if (cOp === "*" && a && b && Math.min(a, b) <= 5 && Math.max(a, b) <= 34) { const l = Math.min(a, b), m = Math.max(a, b); B.innerHTML = `<div>${Array.from({ length: l }, (_, i) => `<span class="fl">${bo(m, "", i * 5)}</span>`).join("")}</div>` + P(`<b>${l}</b> ${l > 1 ? "fileiras" : "fileira"} de <b>${m}</b>.`); }
+    else if (cOp === "**" && b > 0 && b <= 8) B.innerHTML = P(`<b>${Array(b).fill(a).join(" × ")}</b>`) + P(b > 1 ? `O ${a} multiplicado por ele mesmo: aparece ${b} vezes na conta.` : "Elevado a 1, continua igual.");
+    else if (["/", "//", "%"].includes(cOp) && b > 0 && a <= 60) { const q = Math.floor(a / b), r = a % b; B.innerHTML = `<div>${Array.from({ length: q }, (_, i) => `<span class="gb">${bo(b, "", i * b)}</span>`).join("")}${bo(r, "s", q * b)}</div>` + P(cOp === "%" ? `Grupos de ${b}: o <b>%</b> só quer saber o que <b>sobrou: ${r}</b>.` : cOp === "//" ? `Quantos grupos completos de ${b}? <b>${q}</b>. O que sobra é ignorado.` : `<b>${q}</b> ${q === 1 ? "grupo completo" : "grupos completos"}${r ? ` e mais um pedaço (${r} de ${b})` : ""}. A <b>/</b> conta até o pedaço.`); }
+  }
+
+  // Pizza: as fatias vão mesmo para os pratos
+  const PZ = [185, 160, 140], fatia = (n, R) => { if (n === 1) return `<circle r="${R}" fill="#C98345" ${TR}/><circle r="${R * .88}" fill="#F7CE68"/>` + [0, 60, 120, 180, 240, 300].map(a => `<circle cx="${R * .55 * Math.cos(a * Math.PI / 180)}" cy="${R * .55 * Math.sin(a * Math.PI / 180)}" r="${R * .12}" fill="#C8302B"/>`).join(""); const h = Math.PI / n, S = r => `M0 0L${r * Math.cos(h)} ${-r * Math.sin(h)}A${r} ${r} 0 ${n === 1 ? 1 : 0} 1 ${r * Math.cos(h)} ${r * Math.sin(h)}z`, p = Math.min(R * .12, R * .6 * Math.sin(h) * .7); return `<path d="${S(R)}" fill="#C98345" ${TR}/><path d="${S(R * .88)}" fill="#F7CE68"/><circle cx="${R * .64}" r="${p}" fill="#C8302B"/>${n < 9 ? `<circle cx="${R * .36}" cy="${R * .05}" r="${p * .62}" fill="#C8302B"/><circle cx="${R * .5}" cy="${-R * .1}" r="${p * .3}" fill="#2E7D32"/>` : ""}`; };
+  const pzX = k => 390 + (1402 - 390) / pzA * (k + .5);
+  function pizza() {
+    comeca("pizza"); $("#pzF").textContent = pzF; $("#pzA").textContent = pzA;
+    let s = `<rect x="22" y="6" width="326" height="306" rx="8" fill="#EFE3CC" ${TR}/><circle cx="185" cy="160" r="148" fill="#F6EFE0"/>`;
+    for (let k = 0; k < pzA; k++) { const x = pzX(k); s += `<clipPath id="pzc${k}"><circle cx="${x}" cy="54" r="44"/></clipPath><circle cx="${x}" cy="54" r="44" fill="#F6EFE0" ${TR}/><g clip-path="url(#pzc${k})"><g transform="translate(${x} 172)">${gente(k)}</g></g><circle cx="${x}" cy="54" r="44" fill="none" ${TR}/><text x="${x}" y="122">${GENTE[k][0]}</text><circle cx="${x}" cy="222" r="80" fill="#fff" ${TR}/><circle cx="${x}" cy="222" r="68" fill="#F3F3EE"/>`; }
+    for (let k = 0; k < pzF; k++) s += `<g class="ft2" data-k="${k}" style="transform:translate(${PZ[0]}px,${PZ[1]}px) rotate(${k * 360 / pzF - 90}deg)">${fatia(pzF, PZ[2])}</g>`;
+    $("#pzSvg").innerHTML = s; ["//", "%", "/"].forEach((o, i) => { $("#pzQ" + (i + 1)).textContent = `${pzF} ${o} ${pzA}`; $("#pzR" + (i + 1)).textContent = "?"; }); $("#pzT3").innerHTML = "a conta exata, com a parte decimal";
+  }
+  $("#pzVai").onclick = async () => {
+    pizza(); const v = comeca("pizza"), q = Math.floor(pzF / pzA), r = pzF % pzA, G = $$("#pzSvg .ft2"); $("#pzR1").textContent = 0; await esp(250); if (!v()) return;
+    for (let k = 0; k < q * pzA; k++) { const a = k % pzA, j = Math.floor(k / pzA), g = G[k]; g.parentNode.append(g); void g.getBoundingClientRect(); g.style.transform = `translate(${pzX(a)}px,222px) rotate(${j * 360 / pzF - 90}deg) scale(.48)`; await esp(pzF > 10 ? 230 : 320); if (!v()) return; if (a === pzA - 1) { $("#pzR1").textContent = j + 1; await esp(300); if (!v()) return; } }
+    await esp(350); if (!v()) return; G.slice(q * pzA).forEach(g => g.classList.add("sob")); $("#pzR2").textContent = r; await esp(800); if (!v()) return;
+    const d = pzF / pzA; $("#pzR3").textContent = Number.isInteger(d) ? rep(V("float", d)) : String(d).length > 7 ? String(d).slice(0, 6) + "…" : String(d); $("#pzT3").innerHTML = r ? `para ser justo, ${r > 1 ? "as fatias da sobra teriam" : "a fatia da sobra teria"} que ser ${r > 1 ? "cortadas" : "cortada"}` : "deu exato e, mesmo assim, a <b>/</b> responde float";
+  };
+  $("#pzZ").onclick = pizza;
+
+  // Precedência: clique no operador certo
+  const ORD = ["8 / 2 * (2 + 2)", "2 + 3 * 4 ** 2 / 8", "(10 - 4) * 2 + 7 % 3"]; let oS = ORD[0], oT, oOc = false, oEr = 0, oCl = 0;
+  $("#ordTabs").innerHTML = ORD.map(o => `<button>${o}</button>`).join("");
+  function ordReset() { comeca("ordem"); oOc = false; oEr = 0; oCl = 0; oT = contaTok(oS); contaPoe($("#ordC"), oT); $$("#ordTabs button").forEach((b, i) => b.classList.toggle("on", ORD[i] === oS)); $$("#ordEsc div").forEach(d => d.classList.remove("on")); $("#ordH").innerHTML = `<small># passo a passo</small><span class="ln">${contaTxt(oT)}</span>`; caixa("#ordE", "Sua vez: <b>clique no operador</b> que o Python resolve primeiro. Errou? Ele explica."); $("#ordProx").disabled = false; }
+  async function ordPasso(clic) {
+    if (oOc) return; const P = contaProx(oT); if (!P) return; $$("#ordEsc div").forEach((d, i) => d.classList.toggle("on", i === (P.par ? 0 : P.r - 1)));
+    if (clic !== undefined && clic !== P.i) { oEr++; const e = $(`#ordC [data-i="${clic}"]`); e.classList.remove("treme"); void e.offsetWidth; e.classList.add("treme"); caixa("#ordE", `❌ Ainda não é a vez do <b>${oT[clic].o}</b>. Olhe a regra acesa ao lado e tente de novo.`, "erro"); return; }
+    if (clic === undefined) oCl = 1; oOc = true; const v = comeca("ordem"); caixa("#ordE", (clic === undefined ? "" : "✅ ") + PQ(oT, P), "ok"); let N; try { N = await contaFunde($("#ordC"), oT, P, v); } catch (e) { oOc = false; contaPoe($("#ordC"), oT); caixa("#ordE", `<b>${esc(e.message)}</b><br>Não dá para dividir por zero.`, "erro"); $("#ordProx").disabled = true; return; }
+    if (!N) return; oT = N; oOc = false; $("#ordH").insertAdjacentHTML("beforeend", `<span class="ln${N.length === 1 ? " at" : ""}">= ${contaTxt(N)}</span>`);
+    if (N.length === 1) { $("#ordProx").disabled = true; caixa("#ordE", `🏁 Resultado: <b>${contaTxt(N)}</b>, do tipo <b>${N[0].n.t}</b>. ${N[0].n.t === "float" ? "Teve / ou número com ponto, por isso é float." : "Não teve /, por isso continua int."} ${oEr || oCl ? "" : "Vocês não erraram nenhum!"}`, "ok"); }
+  }
+  $("#ordC").addEventListener("click", e => { const s = e.target.closest(".po"); if (s && !"()".includes(s.textContent)) ordPasso(+s.dataset.i); });
+  $("#ordProx").onclick = () => ordPasso(); $("#ordReset").onclick = ordReset; $$("#ordTabs button").forEach((b, i) => (b.onclick = () => { oS = ORD[i]; ordReset(); }));
+  $("#ordUsa").onclick = () => { const s = $("#ordIn").value.trim(); try { const T = contaTok(s); if (T.length < 3) throw new Error("Escreva uma conta com pelo menos um operador."); if (T.filter(t => t.o && !"()".includes(t.o)).length > 5) throw new Error("Use no máximo 5 operadores."); if (T.some(t => t.n && +t.n.v > 999)) throw new Error("Use números até 999."); if (T.filter(t => t.o === "**").length > 1) throw new Error("Use só uma potência por conta."); oS = s; ordReset(); } catch (e) { caixa("#ordE", `<b>${esc(e.message)}</b>`, "erro"); } };
+  parar($("#ordIn")); $("#ordIn").addEventListener("keydown", e => e.key === "Enter" && $("#ordUsa").click());
+  Deck.on("ordem", { entra() { oS = ORD[0]; $("#ordIn").value = ""; ordReset(); } });
+
+  // Programas comparam
+  Deck.on("impacto2", { async entra() { const v = comeca("impacto2"), B = $("#i2B"), D = $("#i2V"); while (v()) for (const [a, o, b] of [[7, ">", 10], [12, ">", 5], [8, "==", 8], [3, ">=", 9]]) { pesa(B, V("int", a), V("int", b), String(a), String(b)); D.innerHTML = `${a} ${esc(o)} ${b} ?`; await esp(1500); if (!v()) return; const r = cmp(o, V("int", a), V("int", b)); D.innerHTML = `${a} ${esc(o)} ${b} → <span class="${cl(r)}">${TF(r)}</span>`; D.animate([{ transform: "scale(1.2)" }, { transform: "none" }], 300); await esp(2100); if (!v()) return; } } });
+
+  // Duas condições
+  Deck.on("impacto3", { async entra() { const v = comeca("impacto3"), set = circuito($("#i3C"), "and", ["14 anos", "ingresso"]), D = $("#i3V"); while (v()) for (const [a, b] of [[false, false], [true, false], [true, true], [false, true]]) { const r = set(a, b); D.innerHTML = `<span class="${cl(a)}">${TF(a)}</span> and <span class="${cl(b)}">${TF(b)}</span> → <span class="${cl(r)}">${TF(r)}</span><br>${r ? "Entra no cinema!" : "Falta alguma coisa…"}`; await esp(2200); if (!v()) return; } } });
+
+  // Circuito do and, or, not
+  let lSet; const LX = { and: "<b>Chaves em fila.</b> A corrente passa por A <b>e</b> por B. Se uma estiver aberta, o caminho quebra e a lâmpada apaga.", or: "<b>Dois caminhos.</b> A corrente pode ir por A <b>ou</b> por B. Basta um caminho fechado para acender.", not: "<b>Chave ao contrário.</b> Quando A é True, ela <b>abre</b> o circuito. O not inverte: True vira False." };
+  function lamp(novo) {
+    if (novo) { lSet = circuito($("#lCir"), lO, ["A", "B"], k => { if (k) lB = !lB; else lA = !lA; lamp(); }); $$("#lampada .opsl button").forEach(b => b.classList.toggle("on", b.dataset.o === lO)); caixa("#lAnal", LX[lO] + "<br><small>👆 Clique nas chaves vermelhas.</small>"); }
+    const r = lSet(lA, lB), n = lO === "not", q = x => `<span class="${cl(x)}">${TF(x)}</span>`; $("#lExpr").innerHTML = (n ? `not ${q(lA)}` : `${q(lA)} ${lO} ${q(lB)}`) + `<br>→ ${q(r)}`;
+    $("#lTab").innerHTML = (n ? "<tr><th>A</th><th>not A</th></tr>" : `<tr><th>A</th><th>B</th><th>A ${lO} B</th></tr>`) + (n ? [[true], [false]] : [[true, true], [true, false], [false, true], [false, false]]).map(([a, b]) => `<tr class="${a === lA && (n || b === lB) ? "ag" : ""}"><td class="${cl(a)}">${TF(a)}</td>${n ? "" : `<td class="${cl(b)}">${TF(b)}</td>`}<td class="${cl(f(lO, a, b))}">${TF(f(lO, a, b))}</td></tr>`).join("");
+  }
+  $$("#lampada .opsl button").forEach(b => (b.onclick = () => { lO = b.dataset.o; lamp(1); }));
+  Deck.on("lampada", { entra() { lO = "and"; lA = true; lB = false; lamp(1); } });
+
+  // Tabela-verdade: o circuito confere cada linha
+  const tvCirc = () => { $("#tvCaso").innerHTML = `<div class="cc"></div><p>${TV[tvO].caso}</p>`; const s = circuito($("#tvCaso .cc"), tvO); s(false, false); return s; };
+  $("#tvConf").onclick = async () => {
+    if (tvR.includes(null)) { caixa("#tvExp", "Ainda tem célula com <b>?</b>. Clique para escolher True ou False.", "erro"); return; }
+    const v = comeca("tabela"), o = tvO, C = $$("#tvGrid .tvC"), R = $$("#tvGrid .tvR"), resp = [...tvR], s = tvCirc(); let er = 0, msg = ""; R.forEach(c => (c.className = "tvR"));
+    for (let i = 0; i < 4; i++) { const [a, b] = LIN[i], L = [C[i * 2], C[i * 2 + 1], R[i]]; L.forEach(x => x.classList.add("vez")); caixa("#tvExp", `🔎 Linha ${i + 1}: ligando o circuito com A = <b>${TF2(a)}</b> e B = <b>${TF2(b)}</b>…`); const r = s(a, b); await esp(1150); if (!v() || tvO !== o) return; L.forEach(x => x.classList.remove("vez")); const ok = resp[i] === r; R[i].classList.add(ok ? "ok" : "no"); if (!ok) { er++; msg = msg || `Linha ${i + 1}: <code>${TF2(a)} ${o} ${TF2(b)}</code> dá <b>${TF2(r)}</b>.`; } }
+    if (!er) { caixa("#tvExp", `✅ Tabela de <b>${o}</b> completa! ${TV[o].dica}` + (o === "and" ? "<br><small>👉 Agora clique em <b>A or B</b>.</small>" : ""), "ok"); confete($("#tabela")); } else caixa("#tvExp", `❌ ${er} ${er === 1 ? "célula errada" : "células erradas"} (em vermelho). ${msg}<br>${TV[o].dica}`, "erro");
+  };
+
+  // Porteiro: a pessoa chega, o robô confere e a porta abre (ou não)
+  let ptQ = 0; const FILA = [{ idade: 17, convite: true, vip: false, barrado: false }, { idade: 22, convite: true, vip: false, barrado: false }, { idade: 30, convite: false, vip: false, barrado: false }, { idade: 18, convite: false, vip: true, barrado: false }, { idade: 25, convite: true, vip: true, barrado: true }];
+  async function ptCalc() {
+    const v = comeca("porteiro"), { idade, convite, vip, barrado } = ptD, a = idade >= 18, b = convite || vip, c = !barrado, r = a && b && c, P = $("#ptPorta"), s = x => `<span class="${x ? "T" : "F"}">${TFp(x)}</span>`;
+    $("#ptCod").innerHTML = `<small># célula</small><span class="ln">idade = ${idade}</span><span class="ln">convite = ${TFp(convite)}</span><span class="ln">vip = ${TFp(vip)}</span><span class="ln">barrado = ${TFp(barrado)}</span><span class="ln">entra = idade >= 18 and (convite or vip) and not barrado</span><span class="ln">print("Pode entrar?", entra)</span>`;
+    P.className = "ptPorta"; const tg = [[`${idade} anos`, "#111214"], ...(convite ? [["convite", "#0A8A94"]] : []), ...(vip ? [["VIP", "#C26A00"]] : [])];
+    P.innerHTML = `<svg viewBox="0 0 604 240"><rect y="206" width="604" height="40" fill="#C9A27A"/><path d="M0 206H604" ${TR}/><g ${TR}><path d="M458 206V40H566V206z" fill="#6A4320"/><path d="M468 206V50H556V206z" fill="#FFE08A"/><g class="fol"><path d="M468 206V50H556V206z" fill="#D7141D"/><circle cx="482" cy="132" r="5" fill="#FFE08A"/></g></g><rect x="462" y="6" width="100" height="28" fill="#111214"/><text x="512" y="27" text-anchor="middle" style="font:700 18px var(--mono)" fill="#FFE08A">FESTA</text><g transform="translate(415 214) scale(.92)" class="gR">${ROBO}</g><g class="anda5 gP" style="transform:translate(-60px,216px)"><g class="gI">${gente(ptQ)}</g>${tg.map(([t, k], i) => `<g transform="translate(-92 ${-140 + i * 30})"><rect x="-50" y="-14" width="100" height="26" rx="5" fill="${k}"/><text text-anchor="middle" y="6" style="font:700 16px var(--mono)" fill="#fff">${t}</text></g>`).join("")}</g></svg><div class="ptVer"></div>`;
+    const gP = $(".gP", P), gI = $(".gI", P), gR = $(".gR", P); void gP.getBoundingClientRect(); gI.classList.add("anda"); gP.style.transform = "translate(300px,216px)";
+    const S = [`① <b>idade >= 18</b> → ${idade} >= 18 → ${s(a)}`, `② <b>(convite or vip)</b> → ${TFp(convite)} or ${TFp(vip)} → ${s(b)}`, `③ <b>not barrado</b> → not ${TFp(barrado)} → ${s(c)}`, `④ ${TFp(a)} and ${TFp(b)} and ${TFp(c)} → ${s(r)}`];
+    $("#ptPassos").innerHTML = ""; caixa("#ptExp", "O robô está conferindo as três condições. <b>Entra ou não entra?</b> Deem o palpite!"); await esp(850); if (!v()) return; gI.classList.remove("anda"); gR.classList.add("fala2");
+    for (const t of S) { $("#ptPassos").insertAdjacentHTML("beforeend", `<div>${t}</div>`); await esp(900); if (!v()) return; }
+    const pq = !a ? "menor de 18" : !b ? "sem convite e sem VIP" : "está na lista de barrados"; gR.classList.remove("fala2"); $(".ptVer", P).textContent = r ? "ENTRA!" : "NÃO ENTRA"; P.classList.add(r ? "sim" : "nao");
+    caixa("#ptExp", r ? "Com <b>and</b>, todas as partes precisam ser True. E foram! Agora faça o <b>or</b> dar False: desligue convite <b>e</b> vip." : `<b>Motivo: ${pq}.</b> ` + "Basta <b>uma</b> parte False para o <b>and</b> inteiro virar False. " + (!a ? "Mude a idade para 18: o <b>&gt;=</b> inclui o próprio 18!" : !b ? "O <b>or</b> só dá False quando convite <b>e</b> vip são False." : "O <b>not</b> inverte: barrado True vira False."), r ? "ok" : "erro");
+    if (r) { gR.classList.add("festa"); P.classList.add("abre"); await esp(450); if (!v()) return; gI.classList.add("anda"); gP.style.transition = "transform .9s linear, opacity .3s .75s"; gP.style.transform = "translate(516px,210px)"; $$(".gP > g:not(.gI)", P).forEach(g => (g.style.opacity = 0)); gP.style.opacity = 0; await esp(1200); if (v()) P.classList.remove("abre"); }
+    else { gR.classList.add("ruim"); gI.classList.add("triste"); }
+  }
+  $("#ptFila").onclick = () => { ptQ = (ptQ + 1) % FILA.length; ptD = { ...FILA[ptQ] }; ptIn(); ptCalc(); };
+
+  // Catraca do cinema
+  $("#ciCat").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 438 483"><rect width="438" height="152" fill="#111214"/><path d="M0 152H438" ${TR}/>${Array.from({ length: 15 }, (_, i) => `<circle cx="${16 + i * 29}" cy="12" r="5" fill="#FFD54A"/>`).join("")}<rect y="430" width="438" height="60" fill="#9C3B3B"/><path d="M0 430H438" ${TR}/><g ${TR}><path d="M196 430V262Q196 250 208 250H244Q256 250 256 262V430z" fill="#CFD6D8"/><rect x="206" y="262" width="40" height="26" rx="5" fill="#111214"/><circle id="ciLuz" cx="226" cy="275" r="8"/></g><g class="anda5" id="ciP"><g id="ciPi" transform="scale(1.12)">${gente(3)}</g></g><g class="trip" id="ciTr">${[180, 300, 60].map(a => `<path d="M226 330L${226 + 66 * Math.cos(a * Math.PI / 180)} ${330 + 66 * Math.sin(a * Math.PI / 180)}" stroke="#111214" stroke-width="15" stroke-linecap="round"/><path d="M226 330L${226 + 66 * Math.cos(a * Math.PI / 180)} ${330 + 66 * Math.sin(a * Math.PI / 180)}" stroke="#A9AFB3" stroke-width="8" stroke-linecap="round"/>`).join("")}</g><circle cx="226" cy="330" r="13" fill="#5B6167" ${TR}/></svg>`);
+  let ciG = 0;
+  async function ciCena(pode) {
+    const v = comeca("cinema"), p = $("#ciP"), q = $("#ciPi"); q.classList.remove("anda", "triste", "festa"); $("#ciLuz").setAttribute("fill", "#FFD54A"); p.style.transition = "none"; p.style.transform = "translate(-50px,440px)"; void p.getBoundingClientRect(); p.style.transition = ""; await esp(300); if (!v()) return;
+    q.classList.add("anda"); p.style.transform = "translate(108px,440px)"; await esp(800); if (!v()) return; q.classList.remove("anda"); await esp(300); if (!v()) return; $("#ciLuz").setAttribute("fill", pode ? "#2ECC71" : "#D7141D");
+    if (!pode) { q.classList.add("triste"); return; } q.classList.add("anda"); ciG += 120; $("#ciTr").style.transform = `rotate(${ciG}deg)`; p.style.transform = "translate(350px,440px)"; await esp(850); if (v()) { q.classList.remove("anda"); q.classList.add("festa"); }
+  }
+
+  // Placar: cada linha é uma jogada
+  const PLX = [70, 205, 335, 455, 590], plS = $("#plSvg");
+  plS.innerHTML = `<path d="M0 300Q120 210 260 290Q400 190 560 280Q640 240 704 280V380H0z" fill="#9FD3B0"/><rect y="318" width="704" height="70" fill="#C98345"/><rect y="312" width="704" height="16" fill="#2E7D32"/><path d="M0 312H704" ${TR}/>${[[205, 32, "+10"], [335, 25, "+5"]].map(([x, r, t], i) => `<g class="it" data-k="${i + 1}"><circle cx="${x}" cy="172" r="${r}" fill="#FFC933" ${TR}/><circle cx="${x}" cy="172" r="${r - 7}" fill="none" stroke="#C26A00" stroke-width="2"/><text x="${x}" y="178" text-anchor="middle" style="font:700 ${r * .55}px var(--mono)">${t}</text></g>`).join("")}<g class="it" data-k="3" ${TR}><path d="M474 306L484 262H496L506 306z" fill="#E8622A"/><path d="M480 281H500L502 292H478z" fill="#fff"/><path d="M464 306H516V314H464z" fill="#E8622A"/></g><text x="490" y="352" text-anchor="middle" style="font:700 19px var(--mono)" fill="#fff">-3</text><g class="it" data-k="4"><path d="M590 154L602 182L632 184L609 204L616 233L590 217L564 233L571 204L548 184L578 182z" fill="#6B3FA0" ${TR}/><text x="590" y="206" text-anchor="middle" style="font:700 19px var(--mono)" fill="#fff">x2</text></g><g class="anda5" id="plR"><g id="plP"><g id="plI" transform="scale(.72)">${ROBO}</g></g></g>`;
+  let plOc = false; const plVai = x => ($("#plR").style.transform = `translate(${x}px,314px)`);
+  plReset = function () { comeca("placar"); plOc = false; pi = 0; $$("#plCod .ln").forEach(l => l.classList.remove("feita", "agora")); $("#plN").textContent = "?"; $("#plEq").textContent = ""; $("#plProx").disabled = false; $$("#plSvg .it").forEach(i => i.classList.remove("foi")); $("#plI").classList.remove("anda", "festa", "ruim"); $("#plR").style.transition = "none"; plVai(PLX[0]); void $("#plR").getBoundingClientRect(); $("#plR").style.transition = ""; };
+  $("#plProx").onclick = async () => {
+    if (plOc || pi >= PL.length) return; plOc = true; const v = comeca("placar"), k = pi++, [l, val] = PL[k], de = k ? PL[k - 1][1] : 0, I = $("#plI"), E = $("#plEq"), N = $("#plN"), [, o, n] = l.match(/^pontos (\S+) (\d+)$/); $$("#plCod .ln").forEach((x, i) => { x.classList.toggle("agora", i === k); x.classList.toggle("feita", i < k); });
+    if (!k) { E.textContent = "pontos recebe 0"; N.textContent = 0; I.classList.add("festa"); await esp(900); I.classList.remove("festa"); plOc = !v(); return; }
+    I.classList.remove("festa", "ruim"); E.textContent = `pontos = pontos ${o[0]} ${n}`; I.classList.add("anda"); plVai(PLX[k]); await esp(820); if (!v()) return; I.classList.remove("anda"); E.textContent = `pontos = ${de} ${o[0]} ${n}`;
+    if (k === 3) { I.classList.add("ruim"); $(`#plSvg .it[data-k="3"]`).classList.add("foi"); await esp(350); } else { I.classList.add("festa"); $("#plP").animate([{ transform: "none" }, { transform: "translateY(-42px)" }, { transform: "none" }], { duration: 620, easing: "ease-in-out" }); await esp(310); $(`#plSvg .it[data-k="${k}"]`).classList.add("foi"); } if (!v()) return;
+    await esp(650); if (!v()) return; for (let i = 1; i <= 12; i++) { N.textContent = Math.round(de + (val - de) * i / 12); await esp(35); if (!v()) return; } N.animate([{ transform: "scale(1.35)" }, { transform: "none" }], 350); E.textContent = `pontos = ${val}`; if (k !== 3) I.classList.remove("festa"); plOc = false; if (pi >= PL.length) $("#plProx").disabled = true;
+  };
+  // Resumo com lacunas
+  const LAC = ["float", "resto", "==", "and", "or", "+="];
+  const FRA = [["A divisão com / sempre dá ", 0, ". O // corta a parte decimal e o % mostra o ", 1, "."], ["Um = guarda na variável. Para perguntar se é igual, use ", 2, ". A resposta é True ou False."], ["O ", 3, " exige as duas condições. Para o ", 4, ", basta uma. E ", 5, " soma no valor que já estava guardado."]]; let lv = 0;
+  function recap() {
+    lv = 0; $("#recapF").innerHTML = FRA.map(f => `<p>${f.map(x => typeof x === "number" ? `<span class="lac" data-l="${x}">&nbsp;</span>` : x).join("")}</p>`).join("");
+    $("#recapB").innerHTML = ["or", "==", "float", "not", "+=", "resto", "and", "!="].map(w => `<button class="btn sec">${w}</button>`).join("");
+    const vez = () => $$("#recapF .lac").forEach(l => l.classList.toggle("vez", +l.dataset.l === lv)); vez(); caixa("#recapE", "Clique na palavra que completa a lacuna <b>amarela</b>.");
+    $$("#recapB .btn").forEach(b => (b.onclick = () => {
+      if (lv >= LAC.length) return; const w = b.textContent;
+      if (w !== LAC[lv]) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); caixa("#recapE", `❌ “${w}” não completa essa frase. Leia de novo em voz alta.`, "erro"); return; }
+      const l = $(`#recapF [data-l="${lv}"]`); l.textContent = w; l.classList.add("cheia"); b.classList.add("foi"); lv++; vez(); $$("#recapF p").forEach(p => p.classList.toggle("ok", !$$(".lac:not(.cheia)", p).length));
+      caixa("#recapE", lv === LAC.length ? "🎉 Resumo completo! Agora explique uma das frases para o colega do lado." : "✅ Isso! Próxima lacuna.", "ok"); if (lv === LAC.length) confete($("#recap"));
+    }));
+  }
+  Deck.on("recap", { entra: recap }); Deck.on("fim", { entra(s) { setTimeout(() => s.hidden || confete(s), 700); } });
 })();
 </script>
 </body>
