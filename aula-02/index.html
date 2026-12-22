@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 02 — Linguagens e ambiente Python</title>
-<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/deck.css?v=3">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; }
   .code { font-variant-ligatures:none; }
@@ -344,6 +344,98 @@
   #recap .card p { font:600 26px/1.35 var(--txt); margin:0; }
   #fim h1 { left:96px; top:260px; }
   #fim .prox { left:96px; top:700px; font:500 28px/1.4 var(--txt); color:var(--tinta2); width:1300px; }
+  /* ===== versão viva ===== */
+  .slide pre.code { margin:0; } .acs { display:flex; gap:12px; flex-wrap:wrap; } .acs .btn { padding:14px 18px; font-size:17px; }
+  .painelV { background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } .painelV > * { position:absolute; }
+  .fs, .ruim .fh, .triste .fh { display:none; } .ruim .fs, .triste .fs { display:inline; }
+  .br { transition:transform .35s var(--ease); } .b1 { transform:rotate(16deg); } .b2 { transform:rotate(-16deg); } .ruim .b2, .triste .b2 { transform:rotate(-120deg); }
+  .festa .b1 { transform:rotate(140deg); } .festa .b2 { transform:rotate(-140deg); }
+  .anda .p1 { animation:pas .22s ease-in-out infinite alternate; } .anda .p2 { animation:pas .22s ease-in-out infinite alternate-reverse; } @keyframes pas { from { transform:rotate(-30deg); } to { transform:rotate(30deg); } }
+  .fala2 .b2 { animation:gesto .5s ease-in-out infinite alternate; } @keyframes gesto { from { transform:rotate(-40deg); } to { transform:rotate(-100deg); } }
+  .ruim { animation:treme .3s linear 3; }
+  #capa .term { top:745px; width:640px; min-height:70px; line-height:1.6; white-space:pre; }
+  .impacto .rodape { width:860px; }
+
+  /* lâmpadas */
+  #impacto1 h1 { font-size:120px; } #impacto1 .byteL { left:900px; top:200px; width:604px; height:470px; }
+  #impacto1 .lamps { left:22px; top:22px; width:554px; display:grid; grid-template-columns:repeat(8,1fr); gap:6px; }
+  .lamp { all:unset; cursor:pointer; text-align:center; font:700 28px/1 var(--mono); } .lamp svg { width:100%; display:block; } .lamp .vd { fill:#D5D8D6; transition:.15s; } .lamp.on .vd { fill:#FFD23F; } .lamp .raio2 { opacity:0; } .lamp.on .raio2 { opacity:1; } .lamp.on b { color:var(--acento); } .lamp small { display:block; margin-top:8px; font:600 15px/1 var(--mono); color:var(--cinza); }
+  #impacto1 .res { left:22px; top:206px; width:554px; text-align:center; } #impacto1 .res b { display:block; font:400 150px/1 var(--tit); color:var(--acento); } #impacto1 .res span { font:600 21px/1.4 var(--txt); }
+  #impacto1 .acsL { left:22px; bottom:18px; width:554px; justify-content:center; display:flex; gap:10px; } #impacto1 .acsL button { all:unset; cursor:pointer; padding:10px 16px; border:2px solid var(--tinta); font:700 16px/1 var(--mono); } #impacto1 .acsL button:hover { background:var(--tinta); color:#fff; }
+
+  #roteiro .trilha { left:980px; top:270px; width:524px; height:560px; } #roteiro .trilha .est { fill:var(--branco); stroke:var(--tinta); stroke-width:4; transition:.4s; } #roteiro .trilha .est.on { fill:var(--acento); stroke:var(--acento); } #roteiro .trilha text { text-anchor:middle; dominant-baseline:central; font:400 30px var(--tit); } #roteiro .trilha text.on { fill:#fff; } #roteiro .trilha .anda { transition:transform .9s var(--mola); }
+
+  /* fale com o robô */
+  #linguagem .cx { top:262px; width:660px; padding:24px 28px; } #linguagem .cx p { font-size:27px; } #linguagem .rot { left:96px; top:440px; font:700 17px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--tinta2); margin:0; }
+  #linguagem .cmds { left:96px; top:474px; width:660px; display:grid; grid-template-columns:1fr 1fr; gap:10px; } #linguagem .cmds button { all:unset; cursor:pointer; background:#0E1113; color:#E8EAE3; border-left:6px solid var(--ambar); padding:14px 16px; font:600 21px/1.2 var(--mono); transition:.2s; } #linguagem .cmds button:hover { transform:translateX(5px); } #linguagem .cmds button.on { background:#C26A00; }
+  #linguagem .expl { left:96px; top:712px; width:660px; height:130px; } #linguagem .sala { left:810px; top:262px; width:694px; height:580px; } #linguagem .sala > div { transition:transform .5s ease-in-out; } #linguagem .rb { left:40px; top:270px; width:130px; height:195px; }
+  #linguagem .rb.pula { animation:pulo .5s ease-out; } @keyframes pulo { 50% { translate:0 -120px; } }
+  #linguagem .bal { left:28px; top:28px; right:28px; background:#fff; border:3px solid var(--tinta); border-radius:14px; padding:14px 20px; font:600 23px/1.35 var(--txt); }
+
+  /* elevador */
+  #niveis .nvs { width:300px; } #niveis .nv { box-sizing:border-box; width:300px; height:98px; } #niveis .nv.on { transform:none; }
+  #niveis .poco { left:408px; top:316px; width:120px; height:422px; background:#34373D; border:3px solid var(--tinta); overflow:hidden; } #niveis .poco::before { content:""; position:absolute; left:55px; top:0; width:4px; height:100%; background:#8D9399; } #niveis .cabina { position:absolute; left:6px; top:2px; width:102px; height:96px; background:#FFF3C4; border:3px solid var(--tinta); transition:transform .9s cubic-bezier(.5,0,.3,1); } #niveis .cabina div { position:absolute; left:18px; top:4px; width:58px; height:84px; }
+
+  /* história */
+  #historia .marco { top:290px; cursor:pointer; } #historia .trilho { top:480px; } #historia .marco p { margin-top:138px; } #historia .marco::after { transition:.3s; } #historia .marco.sel::after { transform:scale(1.5); }
+  #historia .palco { left:96px; top:680px; width:1408px; height:156px; } #historia .dica { left:24px; bottom:10px; margin:0; font:500 19px/1.3 var(--txt); color:var(--tinta2); } #historia .pal { left:0; right:0; top:48px; text-align:center; font:400 44px/1 var(--tit); }
+  .chs { left:24px; top:18px; display:flex; gap:14px; } .ch { width:44px; height:84px; border:3px solid var(--tinta); border-radius:22px; background:#D5D8D6; position:relative; transition:.2s; } .ch::after { content:""; position:absolute; left:4px; top:44px; width:30px; height:30px; border-radius:50%; background:var(--tinta); transition:.2s; } .ch.on { background:#FFD23F; } .ch.on::after { top:4px; }
+  #historia .gr { font:700 38px/1 var(--mono); top:42px; } #historia .palco .code { left:24px; top:14px; padding:12px 22px; font-size:22px; } #historia .sai { left:760px; top:14px; background:#0E1113; color:#6be39a; font:600 22px/1.5 var(--mono); padding:12px 22px; }
+  .cartao { left:24px; top:14px; width:760px; height:92px; background:#F3DFA6; border:3px solid var(--tinta); clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 24px); } .cartao i { position:absolute; width:9px; height:17px; background:var(--tinta); opacity:0; } .cartao i.on { opacity:1; }
+
+  /* tradutor */
+  #impacto2 h1 { font-size:124px; } #impacto2 .trad { left:985px; top:190px; width:519px; height:500px; } #impacto2 .trad .rb { left:185px; top:150px; width:150px; height:225px; } #impacto2 .trad .en1, #impacto2 .trad .sa1 { left:24px; right:24px; text-align:center; font:700 27px/1.3 var(--mono); padding:14px; } #impacto2 .en1 { top:24px; background:#0E1113; color:#C3E88D; } #impacto2 .sa1 { bottom:24px; background:#E6F5F6; border:3px solid var(--frio); color:var(--frio); font-size:20px !important; min-height:86px; word-break:break-word; }
+
+  /* corrida */
+  .pista { padding-left:122px; position:absolute; } .pista .rb { position:absolute; left:16px; top:28px; width:86px; height:130px; } .pista .bar { display:none; } .chips5 { display:flex; gap:8px; margin:12px 0 10px; } .chips5 i { flex:1; font:700 15px/34px var(--mono); font-style:normal; text-align:center; border:2px solid var(--tinta); background:#fff; transition:.2s; } .chips5 i.tr { background:#FFD98F; } .chips5 i.ex { background:#8FD9AE; transform:translateY(-4px); } .chips5 .exe { flex:none; width:128px; background:#34373D; color:#fff; opacity:0; } .chips5 .exe.on { opacity:1; animation:pop .4s var(--mola); }
+  .leg5 { left:620px; top:252px; }
+
+  /* erro na linha 3 */
+  #simula .tela .rb { position:absolute; right:14px; bottom:12px; width:76px; height:114px; background:#fff; border-radius:12px; padding:8px; }
+  #simula .code { padding:28px 30px; } #simula .nota { top:744px; }
+
+  /* por dentro */
+  #cpython .etapas { top:310px; } #cpython .et svg { height:92px; display:block; margin:0 auto 6px; } #cpython .et { padding:14px 22px 18px; } #cpython .pacote { left:96px; top:272px; width:150px; height:40px; background:var(--acento); color:#fff; font:700 17px/40px var(--mono); text-align:center; transition:transform .9s cubic-bezier(.5,0,.3,1), background .4s; z-index:3; }
+  .girando { animation:gira 3s linear infinite; transform-box:fill-box; transform-origin:center; }
+
+  /* números */
+  #numeros .card { min-height:400px; } #numeros .usos { height:150px; position:relative; } #numeros .usos b { position:absolute; inset:0; display:flex; align-items:center; font-size:70px; } #numeros .podio { display:flex; align-items:flex-end; gap:8px; height:150px; } #numeros .podio i { flex:1; background:var(--papel2); border:3px solid var(--tinta); transform-origin:bottom; animation:cresceP 1s var(--mola) both; font:400 40px/1 var(--tit); font-style:normal; text-align:center; padding-top:8px; } #numeros .podio i:nth-child(2) { background:var(--acento); color:#fff; } @keyframes cresceP { from { transform:scaleY(0); } }
+
+  /* bloco de notas × DEV CODE */
+  #ide .jan { width:690px; height:390px; top:330px; background:#fff; border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } #ide .jan h4 { margin:0; padding:12px 18px; font:700 18px/1 var(--txt); background:#E2E2DC; border-bottom:3px solid var(--tinta); } #ide #jD h4 { background:#D10A0A; color:#fff; } #ide #jN { left:96px; } #ide #jD { left:814px; } #ide .jan pre { margin:0; padding:18px 22px 6px; font:500 25px/1.6 var(--mono); min-height:140px; color:#111; font-variant-ligatures:none; } #ide #jD .k { color:#8A2BB8; } #ide #jD .f { color:#0B63C5; } #ide #jD .s { color:#A8321B; } #ide #jD .n { color:#0A7A4B; }
+  #ide .sq { text-decoration:underline wavy #D7141D 3px; text-underline-offset:6px; } #ide .sd { margin:0 22px; padding:12px 16px; font:600 20px/1.45 var(--txt); min-height:92px; border-top:2px dashed var(--linha); } #ide .sd code { font:600 21px/1.4 var(--mono); }
+  #ide .acs { left:96px; top:262px; } #ide .expl { left:96px; top:738px; width:1408px; height:104px; }
+
+  /* regras */
+  #regras .grade4 { top:262px; } #regras .card { cursor:pointer; padding:20px 24px; gap:10px; height:250px; font:inherit; text-align:left; transition:.3s var(--ease); } #regras .card:hover { transform:translateY(-6px); } #regras .card.on { background:#FFF3C4; } #regras .card .icw { width:56px; height:56px; }
+  #regras .demo { left:96px; top:536px; width:1408px; height:240px; } #regras .demo .rb { left:36px; top:48px; width:110px; height:165px; } #regras .nota { top:790px; font-size:23px; }
+  #regras .tx { left:900px; top:0; width:502px; height:100%; padding:26px 28px; border-left:3px solid var(--tinta); font:500 22px/1.45 var(--txt); display:flex; align-items:center; } #regras .cel3 { left:190px; top:34px; width:670px; height:172px; background:#f7f7f7; border:2px solid #bbb; border-radius:8px; padding:20px 24px; font:600 24px/1.5 var(--mono); white-space:pre; }
+  .tecla { display:inline-block; padding:8px 16px; border:3px solid var(--tinta); border-radius:8px; background:#fff; box-shadow:0 6px 0 var(--tinta); font:700 24px/1 var(--mono); animation:tecla 1.2s infinite; } @keyframes tecla { 40% { transform:translateY(6px); box-shadow:0 0 0 var(--tinta); } } .nao3 { display:inline-block; background:var(--acento); color:#fff; padding:8px 14px; animation:pop .4s var(--mola) both; } .some3 { display:inline-block; animation:some3 1.2s 1s ease-in both; } @keyframes some3 { to { transform:scale(0) rotate(180deg); opacity:0; } }
+
+  #instalador .prog { height:12px; background:#ddd; margin-top:8px; } #instalador .prog i { display:block; height:100%; background:var(--ok); animation:encheP 1.5s linear both; } @keyframes encheP { from { width:0; } to { width:100%; } }
+  #vscode .acs { left:1100px; top:752px; }
+  #vscode .nb-aba { font:600 17px/1 var(--txt); padding:12px 16px; border-bottom:3px solid #D10A0A; background:#fafafa; width:auto; align-self:flex-start; }
+
+  /* resumo */
+  #recap .fr { left:96px; top:270px; width:1408px; display:flex; flex-direction:column; gap:20px; } #recap .fr p { margin:0; padding:26px 30px; font:600 29px/1.5 var(--txt); background:var(--branco); border:2px solid var(--linha); transition:.4s; } #recap .fr p.ok { border-color:var(--ok); background:#E3F5EA; }
+  #recap .lac { display:inline-block; min-width:190px; text-align:center; border-bottom:4px dashed var(--acento); color:var(--acento); line-height:1.2; } #recap .lac.vez { background:#FFE9A8; } #recap .lac.cheia { border-bottom-style:solid; animation:pop .5s var(--mola); }
+  #recap .bco { left:96px; top:655px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; } #recap .bco .btn { font-size:20px; padding:16px 22px; text-transform:none; letter-spacing:0; } #recap .bco .btn.foi { opacity:.15; pointer-events:none; } #recap .bco .btn.treme { animation:treme .35s linear 2; }
+  #recap .expl { left:96px; top:784px; width:1408px; height:58px; padding:12px 20px; }
+  #fim .tchau { left:1140px; top:230px; width:320px; height:440px; } #fim .tchau .b2 { transform:none; animation:tchau .45s ease-in-out infinite alternate; } @keyframes tchau { from { transform:rotate(-92deg); } to { transform:rotate(-128deg); } }
+
+  /* ajustes finos */
+  #capa h1 span { line-height:1.18; } #fim h1 span { line-height:1.2; } .impacto h1 > span { line-height:1.16; }
+  .tabsX { top:308px; }
+  .nv b { margin-bottom:9px; } #niveis .nvCod { height:186px; } #niveis .medidor { top:522px; }
+  #cpython .etapas { top:336px; } #cpython .et svg { height:62px; } #cpython .et b { font-size:38px; } #cpython .et { padding:12px 14px 14px; } #cpython .et span { font-size:18px; } #cpython .pacote { top:286px; } #cpython .cpArt, #cpython .cpExp { top:566px; height:206px; } #cpython .rowX { top:788px; }
+  #ide .jan pre { font-size:29px; min-height:158px; } #ide .sd { font-size:23px; } #ide .sd code { font-size:25px; }
+  @keyframes some3 { to { transform:scale(0); opacity:0; } } .some3 { transform-origin:left center; } #regras .cel3 { top:26px; height:188px; padding:16px 24px; }
+  #instalador .aviso { position:static; transform:none; max-width:none; color:var(--tinta); text-align:left; }
+  #vscode .nb-cel { flex-direction:row; align-self:stretch; } #vscode .nb-cel code, #vscode .nb-out { font-size:23px; } #vscode .nb-tool { font-size:18px; } #vscode .nb-exp { font-size:18px; }
+  #terminal .modal { left:176px; top:474px; }
+  #erros .rowX { top:500px; } #erros .pergX { top:574px; height:262px; }
+  #quiz3 .pergunta { font-size:39px; }
+  .guiaX { margin:0; top:257px; } #instalador .aviso { translate:none; left:auto; top:auto; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 02" data-tema="papel">
@@ -356,7 +448,7 @@
     <div class="olho en" style="--d:100">// AULA 02 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>FALANDO A LÍNGUA</span><span class="en destaque" style="--d:380">DA MÁQUINA</span></h1>
     <p class="sub en" style="--d:600">Linguagens de programação, compilar × interpretar e o nosso ambiente: DEV CODE + Colab.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; ▷ executar célula</div>
+    <div class="term en term-cursor" style="--d:800"></div>
   </section>
 
   <!-- 2 GANCHO -->
@@ -374,13 +466,13 @@
   <!-- 3 IMPACTO -->
   <section class="slide impacto" id="impacto1" data-nome="Só 0 e 1">
     <h1 class="mega"><span class="en">O computador</span><span class="en" style="--d:200">só entende</span><span class="en destaque" style="--d:400">0 e 1.</span></h1>
-    <div class="bits en" style="--d:600" data-scr>01001111 01001100 11000011 10000001</div>
-    <p class="rodape" data-s="1" style="top:760px">Uma <b>linguagem de programação</b> é a ponte entre o que <b>nós</b> pensamos e o que a <b>máquina</b> executa.</p>
+    <div class="byteL painelV enr" style="--d:500" data-sem-clique><div class="lamps" id="lamps"></div><div class="res"><b id="lampL">A</b><span id="lampT"></span></div><div class="acsL"><button data-w="OLA">▶ Escrever OLA</button><button data-w="PYTHON">▶ Escrever PYTHON</button><button data-w="">Apagar</button></div></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">Uma <b>linguagem de programação</b> é a ponte entre o que <b>nós</b> pensamos e o que a <b>máquina</b> executa.</p>
   </section>
 
   <!-- 3b MESMO OLÁ EM 4 LINGUAGENS -->
   <section class="slide" id="linguas" data-nome="O mesmo Olá em 4 linguagens">
-    <header class="cab"><span class="cod">// 03 · comparação</span><h2 class="tit enx">O mesmo “Olá” em 4 linguagens</h2></header>
+    <header class="cab"><span class="cod">// 04 · comparação</span><h2 class="tit enx">O mesmo “Olá” em 4 linguagens</h2></header>
     <div class="abas en" style="--d:150">
       <button class="aba on" data-l="bin">Máquina</button><button class="aba" data-l="asm">Assembly</button><button class="aba" data-l="c">C</button><button class="aba" data-l="py">Python</button>
     </div>
@@ -390,7 +482,7 @@
 
   <!-- 4 ROTEIRO -->
   <section class="slide" id="roteiro" data-nome="O que vamos ver">
-    <header class="cab"><span class="cod">// 04 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
+    <header class="cab"><span class="cod">// 05 · roteiro</span><h2 class="tit enx">O que vamos ver hoje</h2></header>
     <ul class="lista">
       <li data-s="1">O que é uma linguagem de programação</li>
       <li data-s="2">Princípios e características: sintaxe, semântica, níveis</li>
@@ -398,20 +490,22 @@
       <li data-s="4">IDE: o DEV CODE e o projeto Colab</li>
       <li data-s="5">Desafio: a mensagem da fileira 🐍</li>
     </ul>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/oficina.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 02</span></figure>
+    <svg class="trilha en" style="--d:200" viewBox="0 0 524 560" id="trilha"></svg>
   </section>
 
   <!-- 5 DEFINIÇÃO -->
   <section class="slide def" id="linguagem" data-nome="O que é linguagem">
-    <header class="cab"><span class="cod">// 05 · conceito</span><h2 class="tit enx">O que é uma linguagem?</h2></header>
-    <div class="cx canto en" style="--d:200"><p>Um conjunto de <b>regras</b> e <b>palavras</b> para escrever instruções que um computador consegue <b>executar</b>.</p></div>
-    <p class="fonte en" style="--d:400">Como um idioma: tem vocabulário (comandos), gramática (sintaxe) e significado (semântica).</p>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/maquinas.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">da válvula ao notebook</span></figure>
+    <header class="cab"><span class="cod">// 06 · conceito</span><h2 class="tit enx">O que é uma linguagem?</h2></header>
+    <div class="cx canto en" style="--d:150"><p>Um conjunto de <b>regras</b> e <b>palavras</b> para escrever instruções que um computador consegue <b>executar</b>.</p></div>
+    <p class="rot en" style="--d:200">Dê uma ordem ao robô. Quais ele entende?</p>
+    <div class="cmds en" style="--d:250" id="linC"></div>
+    <div class="caixaX expl en" style="--d:300" id="linE"></div>
+    <div class="sala painelV enr" style="--d:300"><svg viewBox="0 0 694 580" style="inset:0;width:100%;height:100%"><rect width="694" height="440" fill="#FBF1DC"/><rect y="440" width="694" height="140" fill="#D8A566"/><path d="M0 440H694" stroke="#111214" stroke-width="4"/><g stroke="#B9833F" stroke-width="3"><path d="M105 440L60 580M225 440L200 580M345 440L345 580M465 440L490 580M585 440L635 580"/></g><g stroke="#111214" stroke-width="4" stroke-linejoin="round"><path d="M548 440V190H668V440z" fill="#0A8A94"/><path d="M566 210H650V300H566zM566 320H650V420H566z" fill="#08757D"/><circle cx="658" cy="312" r="6" fill="#FFD23F"/><path d="M90 200H220V290H90z" fill="#CFEAF0"/><path d="M155 200V290M90 245H220"/></g></svg><div class="rb" id="linR" data-robo></div><div class="bal" id="linB"></div></div>
   </section>
 
   <!-- 6 PRINCÍPIOS -->
   <section class="slide" id="principios" data-nome="Sintaxe e semântica">
-    <header class="cab"><span class="cod">// 06 · princípios</span><h2 class="tit enx">Laboratório: sintaxe × semântica</h2></header>
+    <header class="cab"><span class="cod">// 07 · princípios</span><h2 class="tit enx">Laboratório: sintaxe × semântica</h2></header>
     <p class="guiaX en" style="--d:100"><b>Sintaxe</b> = a forma (gramática). <b>Semântica</b> = o significado (o que faz). Classifique cada código e veja o que o Python responde.</p>
     <div class="tabsX en" style="--d:150" id="labTabs"></div>
     <div class="escuro2 labCod en" style="--d:200" id="labCod"></div>
@@ -427,7 +521,7 @@
 
   <!-- 7 NÍVEIS -->
   <section class="slide" id="niveis" data-nome="Níveis de linguagem">
-    <header class="cab"><span class="cod">// 07 · características</span><h2 class="tit enx">O elevador das linguagens</h2></header>
+    <header class="cab"><span class="cod">// 08 · características</span><h2 class="tit enx">O elevador das linguagens</h2></header>
     <p class="guiaX en" style="--d:100">A mesma tarefa — <b>somar 2 + 3 e guardar o total</b> — em 4 níveis. Clique num andar ou aperte <b>⬇ Traduzir</b> para descer até a máquina.</p>
     <div class="nvs en" style="--d:150" id="nvs">
       <button class="nv" data-n="3"><b>NÍVEL 3 · ALTO</b><span>Python</span></button>
@@ -435,6 +529,7 @@
       <button class="nv" data-n="1"><b>NÍVEL 1</b><span>Assembly</span></button>
       <button class="nv" data-n="0"><b>NÍVEL 0 · BAIXO</b><span>Máquina</span></button>
     </div>
+    <div class="poco en" style="--d:150"><div class="cabina" id="nvCab"><div data-robo></div></div></div>
     <div class="escuro2 nvCod enr" style="--d:200" id="nvCod"></div>
     <div class="medidor enr" style="--d:250"><span>👀 Fácil de ler</span><div class="bar"><i id="nvH" style="background:var(--frio)"></i></div><b id="nvHt"></b><span>⚙️ Perto do processador</span><div class="bar"><i id="nvM" style="background:var(--acento)"></i></div><b id="nvMt"></b></div>
     <div class="caixaX nvExp enr" style="--d:300" id="nvExp"></div>
@@ -444,18 +539,19 @@
   <!-- 8 HISTÓRIA -->
   <section class="slide liso" id="historia" data-nome="Linha do tempo">
     <img class="img-bg" src="img/maquinas.jpg" alt="" onerror="this.remove()">
-    <header class="cab"><span class="cod">// 08 · história</span><h2 class="tit enx">Como chegamos até aqui</h2></header>
+    <header class="cab"><span class="cod">// 09 · história</span><h2 class="tit enx">Como chegamos até aqui</h2></header>
     <div class="trilho cortina"></div>
-    <div class="marco" data-s="1" style="left:96px"><b>1940s</b><h3>Código de máquina</h3><p>Programar = ligar fios e chaves, zeros e uns.</p></div>
-    <div class="marco" data-s="2" style="left:386px"><b>1949</b><h3>Assembly</h3><p>Apelidos curtos para instruções da máquina.</p></div>
-    <div class="marco" data-s="3" style="left:676px"><b>1957</b><h3>Fortran</h3><p>1ª linguagem de alto nível popular (IBM).</p></div>
-    <div class="marco" data-s="4" style="left:966px"><b>1972</b><h3>C</h3><p>Base de sistemas como Linux e Windows.</p></div>
-    <div class="marco" data-s="5" style="left:1256px"><b>1991</b><h3>Python</h3><p>Guido van Rossum: legível como inglês.</p></div>
+    <div class="marco" data-sem-clique data-s="1" style="left:96px"><b>1940s</b><h3>Código de máquina</h3><p>Programar = ligar fios e chaves, zeros e uns.</p></div>
+    <div class="marco" data-sem-clique data-s="2" style="left:386px"><b>1949</b><h3>Assembly</h3><p>Apelidos curtos para instruções da máquina.</p></div>
+    <div class="marco" data-sem-clique data-s="3" style="left:676px"><b>1957</b><h3>Fortran</h3><p>1ª linguagem de alto nível popular (IBM).</p></div>
+    <div class="marco" data-sem-clique data-s="4" style="left:966px"><b>1972</b><h3>C</h3><p>Base de sistemas como Linux e Windows.</p></div>
+    <div class="marco" data-sem-clique data-s="5" style="left:1256px"><b>1991</b><h3>Python</h3><p>Guido van Rossum: legível como inglês.</p></div>
+    <div class="palco painelV en" style="--d:400" id="hisP"></div>
   </section>
 
   <!-- 9 QUIZ 1 -->
   <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
-    <header class="cab"><span class="cod">// 09 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 10 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">O código roda, mas a média sai errada. Que tipo de erro é esse?</p>
     <div class="ops en" style="--d:300">
@@ -470,53 +566,55 @@
   <!-- 10 IMPACTO 2 -->
   <section class="slide impacto" id="impacto2" data-nome="Quem traduz?">
     <h1 class="mega"><span class="en">Se a máquina só</span><span class="en" style="--d:200">entende 0 e 1…</span><span class="en destaque" style="--d:400" data-digita="quem traduz?" data-atraso="700"></span></h1>
+    <div class="trad painelV enr" style="--d:500"><div class="en1" id="tr1"></div><div class="rb" id="trR" data-robo></div><div class="sa1" id="tr2"></div></div>
     <p class="rodape" data-s="1">Existem dois tradutores: o <b>compilador</b> e o <b>interpretador</b>.</p>
   </section>
 
   <!-- 11 COMPARA -->
   <section class="slide" id="compara" data-nome="Compilador x interpretador">
-    <header class="cab"><span class="cod">// 11 · tipos</span><h2 class="tit enx">Corrida: compilada × interpretada</h2></header>
+    <header class="cab"><span class="cod">// 12 · tipos</span><h2 class="tit enx">Corrida: compilada × interpretada</h2></header>
     <p class="guiaX en" style="--d:100">Os dois tradutores vão rodar o <b>mesmo programa</b>. Quem mostra o resultado primeiro? Aperte <b>1ª execução</b> e depois <b>2ª execução</b>.</p>
-    <div class="escuro2 crCod en" style="--d:200"><small># programa.py — 5 linhas</small>print("Bem-vindo!")
+    <div class="escuro2 crCod en" style="--d:200"><small># programa — 5 linhas</small><span class="cc">print("Bem-vindo!")
 nome = "Ana"
 print("Oi,", nome)
 total = 2 + 3
-print("Total:", total)</div>
-    <div class="pista enr" style="--d:250" id="pC"><span class="tempo">0,0 s</span><h4>Compilador<em>📚 tradutora de livro: traduz tudo antes</em></h4><div class="bar"><i></i></div><div class="fase"></div><div class="saida"></div></div>
-    <div class="pista enr" style="--d:300" id="pI"><span class="tempo">0,0 s</span><h4>Interpretador<em>🎤 intérprete ao vivo: linha por linha</em></h4><div class="bar"><i></i></div><div class="fase"></div><div class="saida"></div></div>
+print("Total:", total)</span></div>
+    <div class="pista enr" style="--d:250" id="pC"><div class="rb" data-robo></div><span class="tempo">0,0 s</span><h4>Compilador<em>📚 tradutora de livro: traduz tudo antes</em></h4><div class="bar"><i></i></div><div class="chips5"><i>linha 1</i><i>linha 2</i><i>linha 3</i><i>linha 4</i><i>linha 5</i><i class="exe">programa.exe</i></div><div class="fase"></div><div class="saida"></div></div>
+    <div class="pista enr" style="--d:300" id="pI"><div class="rb" data-robo></div><span class="tempo">0,0 s</span><h4>Interpretador<em>🎤 intérprete ao vivo: linha por linha</em></h4><div class="bar"><i></i></div><div class="chips5"><i>linha 1</i><i>linha 2</i><i>linha 3</i><i>linha 4</i><i>linha 5</i></div><div class="fase"></div><div class="saida"></div></div>
     <div class="rowX en" style="--d:350"><button class="btn" id="cr1">▶ 1ª execução</button><button class="btn sec" id="cr2">▶ 2ª execução (de novo)</button></div>
     <div class="caixaX crExp en" style="--d:400" id="crExp"></div>
   </section>
 
   <!-- 12 SIMULADOR -->
   <section class="slide" id="simula" data-nome="Simulador: compilar x interpretar">
-    <header class="cab"><span class="cod">// 12 · simulador</span><h2 class="tit enx">Com um erro na linha 3…</h2></header>
-<pre class="code en" style="--d:200"><span class="lnx" data-i="0"><span class="f">print</span>(<span class="s">"Linha 1"</span>)</span><span class="lnx" data-i="1"><span class="f">print</span>(<span class="s">"Linha 2"</span>)</span><span class="lnx" data-i="2"><span class="f">prnt</span>(<span class="s">"Linha 3"</span>)  <span class="c"># erro!</span></span><span class="lnx" data-i="3"><span class="f">print</span>(<span class="s">"Linha 4"</span>)</span></pre>
-    <div class="tela enr" id="telaC" style="--d:300"><h4>COMPILADOR</h4><div class="out"></div></div>
-    <div class="tela enr" id="telaI" style="--d:400"><h4>INTERPRETADOR</h4><div class="out"></div></div>
+    <header class="cab"><span class="cod">// 13 · simulador</span><h2 class="tit enx">Com um erro na linha 3…</h2></header>
+<pre class="code en" style="--d:200" data-escreve><span class="lnx" data-i="0"><span class="f">print</span>(<span class="s">"Linha 1"</span>)</span><span class="lnx" data-i="1"><span class="f">print</span>(<span class="s">"Linha 2"</span>)</span><span class="lnx" data-i="2"><span class="f">prnt</span>(<span class="s">"Linha 3"</span>)  <span class="c"># erro!</span></span><span class="lnx" data-i="3"><span class="f">print</span>(<span class="s">"Linha 4"</span>)</span></pre>
+    <div class="tela enr" id="telaC" style="--d:300"><h4>COMPILADOR</h4><div class="out"></div><div class="rb" id="siC" data-robo></div></div>
+    <div class="tela enr" id="telaI" style="--d:400"><h4>INTERPRETADOR</h4><div class="out"></div><div class="rb" id="siI" data-robo></div></div>
     <div class="acoes en" style="--d:500"><button class="btn" id="bComp">▶ Compilar</button><button class="btn" id="bInt" style="background:var(--frio)">▶ Interpretar</button><button class="btn sec" id="bLimpa">↺</button></div>
     <p class="nota" data-s="1">O compilador acha o erro <b>antes de rodar qualquer coisa</b>. O interpretador executa até tropeçar.</p>
   </section>
 
   <!-- 13 CPYTHON -->
   <section class="slide" id="cpython" data-nome="Python por dentro">
-    <header class="cab"><span class="cod">// 13 · por dentro</span><h2 class="tit enx">E o Python, como faz? Siga o código</h2></header>
+    <header class="cab"><span class="cod">// 14 · por dentro</span><h2 class="tit enx">E o Python, como faz? Siga o código</h2></header>
     <p class="guiaX en" style="--d:100">Aperte <b>⏭ Próxima etapa</b> e acompanhe o <code>print("Olá")</code> por dentro do Python, uma etapa de cada vez.</p>
     <div class="etapas en" style="--d:150">
-      <div class="et" data-e="0"><b>Seu código</b><span>o que você escreve</span><code>ola.py</code></div>
+      <div class="et" data-e="0"><svg viewBox="0 0 100 100" stroke="#111214" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6H64L82 24V94H20z" fill="#fff"/><path d="M64 6V24H82" fill="#FFD98F"/><path d="M32 42H60M32 56H70M32 70H52" stroke="#0A8A94"/></svg><b>Seu código</b><span>o que você escreve</span><code>ola.py</code></div>
       <div class="sx">→</div>
-      <div class="et" data-e="1"><b>Bytecode</b><span>compila para um código intermediário</span><code>ola.pyc</code></div>
+      <div class="et" data-e="1"><svg viewBox="0 0 130 100" stroke="#111214" stroke-width="4" stroke-linejoin="round"><g class="girando"><path d="M44 14h12l3 10 9 4 9-6 9 9-6 9 4 9 10 3v12l-10 3-4 9 6 9-9 9-9-6-9 4-3 0h-12l-3-4-9-4-9 6-9-9 6-9-4-9-8-3V48l8-3 4-9-6-9 9-9 9 6 9-4z" fill="#C26A00"/><circle cx="50" cy="55" r="12" fill="#fff"/></g></svg><b>Bytecode</b><span>compila para um código intermediário</span><code>ola.pyc</code></div>
       <div class="sx">→</div>
-      <div class="et" data-e="2"><b>Máquina virtual</b><span>a PVM interpreta e executa</span><code>python.exe</code></div>
+      <div class="et" data-e="2"><svg viewBox="0 0 130 100" stroke="#111214" stroke-width="4" stroke-linejoin="round"><rect x="10" y="8" width="110" height="68" rx="6" fill="#34373D"/><rect x="20" y="18" width="90" height="48" fill="#0E1113"/><path d="M52 76L46 92H84L78 76" fill="#D5D8D6"/><path d="M30 34L40 42L30 50M46 50H62" stroke="#6be39a" fill="none"/></svg><b>Máquina virtual</b><span>a PVM interpreta e executa</span><code>python.exe</code></div>
     </div>
+    <div class="pacote" id="cpPac"></div>
     <div class="escuro2 cpArt en" style="--d:250" id="cpArt"></div>
     <div class="caixaX cpExp enr" style="--d:300" id="cpExp"></div>
-    <div class="rowX en" style="--d:350"><button class="btn" id="cpVai">⏭ Próxima etapa</button><button class="btn sec" id="cpZera">↺ Recomeçar</button></div>
+    <div class="rowX en" style="--d:350"><button class="btn" id="cpVai">⏭ Próxima etapa</button><button class="btn sec" id="cpAuto">▶ Assistir tudo</button><button class="btn sec" id="cpZera">↺ Recomeçar</button></div>
   </section>
 
   <!-- 14 CLASSIFICA (QUIZ 2) -->
   <section class="slide" id="classifica" data-nome="Quiz 2: classifique">
-    <header class="cab"><span class="cod">// 14 · quiz 2/3</span><h2 class="tit enx">Compilada ou interpretada?</h2></header>
+    <header class="cab"><span class="cod">// 15 · quiz 2/3</span><h2 class="tit enx">Compilada ou interpretada?</h2></header>
     <div class="cards en" style="--d:200">
       <div class="sit" data-r="i"><p>Python</p><small>A nossa linguagem do curso.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
       <div class="sit" data-r="c"><p>C</p><small>Gera um .exe antes de rodar.</small><div class="bt"><button data-v="c">Compilada</button><button data-v="i">Interpretada</button></div></div>
@@ -530,11 +628,11 @@ print("Total:", total)</div>
 
   <!-- 15 NÚMEROS -->
   <section class="slide" id="numeros" data-nome="Por que Python?">
-    <header class="cab"><span class="cod">// 15 · por que python</span><h2 class="tit enx">Por que Python?</h2></header>
+    <header class="cab"><span class="cod">// 16 · por que python</span><h2 class="tit enx">Por que Python?</h2></header>
     <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>#1</b><p>linguagem mais popular no TIOBE (nov/2026) e no IEEE Spectrum 2025</p></div>
-      <div class="card canto pop" style="--d:250"><b>20,86<small>%</small></b><p>das buscas no índice TIOBE — mais que o dobro do 3º colocado, Java</p></div>
-      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="ia"></div><p>usado em IA, dados, automação, web e até no YouTube e no Instagram</p></div>
+      <div class="card canto pop" style="--d:100"><div class="podio"><i style="height:62%;animation-delay:.5s">2</i><i style="height:100%;animation-delay:.9s">🐍 1</i><i style="height:44%;animation-delay:.3s">3</i></div><p>linguagem mais popular no TIOBE (nov/2026) e no IEEE Spectrum 2025</p></div>
+      <div class="card canto pop" style="--d:250"><b><span id="numC">0,00</span><small>%</small></b><p>das buscas no índice TIOBE — mais que o dobro do 3º colocado, Java</p></div>
+      <div class="card canto pop" style="--d:400"><div class="usos"><b><span id="numU" class="term-cursor"></span></b></div><p>usado em IA, dados, automação, web e até no YouTube e no Instagram</p></div>
     </div>
     <p class="fonte en" style="--d:600">Fontes: TIOBE Index (nov/2026) · IEEE Spectrum Top Programming Languages 2025 · Stack Overflow Survey 2025</p>
   </section>
@@ -549,33 +647,29 @@ print("Total:", total)</div>
 
   <!-- 17 EDITOR x DEV CODE -->
   <section class="slide" id="ide" data-nome="Editor x IDE">
-    <header class="cab"><span class="cod">// 17 · ambiente</span><h2 class="tit enx">Bloco de notas × DEV CODE</h2></header>
-    <table class="tab en" style="--d:200">
-      <tr><th>Recurso</th><th>Bloco de notas</th><th>IDE · DEV CODE</th></tr>
-      <tr><td>Cores no código (realce)</td><td class="n">✗</td><td class="s">✓</td></tr>
-      <tr><td>Aponta erros enquanto digita</td><td class="n">✗</td><td class="s">✓</td></tr>
-      <tr><td>Notebook estilo Colab (células + resultado)</td><td class="n">✗</td><td class="s">✓</td></tr>
-      <tr><td>Python pronto para usar ao criar o projeto</td><td class="n">✗</td><td class="s">✓</td></tr>
-      <tr><td>Pergunta sobre o seu código antes de rodar</td><td class="n">✗</td><td class="s">✓</td></tr>
-    </table>
-    <p class="nota" data-s="1"><b>IDE</b> = Ambiente de Desenvolvimento Integrado. A nossa é o <b>DEV CODE</b>, feita para quem está aprendendo.</p>
+    <header class="cab"><span class="cod">// 18 · ambiente</span><h2 class="tit enx">Bloco de notas × DEV CODE</h2></header>
+    <div class="acs en" style="--d:150" id="ideB"><button class="btn sec" data-k="0">⌨ Digitar</button><button class="btn sec" data-k="1">🧱 Errar de propósito</button><button class="btn sec" data-k="2">▷ Rodar</button><button class="btn sec" data-k="3">❓ Entender</button></div>
+    <div class="jan enx" id="jN" style="--d:200"><h4>📄 Bloco de notas</h4><pre></pre><div class="sd"></div></div>
+    <div class="jan enr" id="jD" style="--d:300"><h4>DEV CODE · aula.ipynb</h4><pre></pre><div class="sd"></div></div>
+    <div class="caixaX expl en" style="--d:400" id="ideE"></div>
   </section>
 
   <!-- 18 REGRAS DO DEV CODE -->
   <section class="slide" id="regras" data-nome="As regras do DEV CODE">
-    <header class="cab"><span class="cod">// 18 · dev code</span><h2 class="tit enx">As regras do jogo</h2></header>
-    <div class="grade4">
-      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="ia" data-corta></div><h3>Sem IA</h3><p>Nada de Copilot, chat ou sugestões automáticas.</p></div>
-      <div class="card canto pop" style="--d:220"><div class="icw" data-ic="caneta"></div><h3>Sem colar</h3><p>Copiar e colar bloqueados: o código é digitado por você.</p></div>
-      <div class="card canto pop" style="--d:340"><div class="icw" data-ic="alvo"></div><h3>Pergunta no ▶</h3><p>Antes de rodar, a IDE pergunta sobre o seu código. Só roda se acertar.</p></div>
-      <div class="card canto pop" style="--d:460"><div class="icw" data-ic="x"></div><h3>Colou arquivo?</h3><p>Código colado na pasta do projeto é apagado.</p></div>
+    <header class="cab"><span class="cod">// 19 · dev code</span><h2 class="tit enx">As regras do jogo</h2></header>
+    <div class="grade4" id="regG">
+      <button class="card canto pop" style="--d:100"><div class="icw" data-ic="ia" data-corta></div><h3>Sem IA</h3><p>Nada de Copilot, chat ou sugestões automáticas.</p></button>
+      <button class="card canto pop" style="--d:220"><div class="icw" data-ic="caneta"></div><h3>Sem colar</h3><p>Copiar e colar bloqueados: o código é digitado por você.</p></button>
+      <button class="card canto pop" style="--d:340"><div class="icw" data-ic="alvo"></div><h3>Pergunta no ▶</h3><p>Antes de rodar, a IDE pergunta sobre o seu código.</p></button>
+      <button class="card canto pop" style="--d:460"><div class="icw" data-ic="x"></div><h3>Colou arquivo?</h3><p>Código colado na pasta do projeto é apagado.</p></button>
     </div>
-    <p class="nota" data-s="1">Objetivo: você <b>escrever</b> e <b>entender</b> o próprio código. Quem entende, programa.</p>
+    <div class="demo painelV en" style="--d:500"><div class="rb" id="regR" data-robo></div><div class="cel3" id="regC"></div><div class="tx"><span id="regT"></span></div></div>
+    <p class="nota en" style="--d:600">Objetivo: você <b>escrever</b> e <b>entender</b> o próprio código. Quem entende, programa.</p>
   </section>
 
   <!-- 19 INSTALAR + CRIAR PROJETO -->
   <section class="slide" id="instalador" data-nome="Criar o projeto">
-    <header class="cab"><span class="cod">// 19 · primeiro projeto</span><h2 class="tit enx">Crie o seu projeto</h2></header>
+    <header class="cab"><span class="cod">// 20 · primeiro projeto</span><h2 class="tit enx">Crie o seu projeto</h2></header>
     <div class="lado2 enx" style="--d:200"><ul class="lista">
       <li>1. Abra o <b>DEV CODE</b> (já está no computador)</li>
       <li>2. Na <b>Tela Inicial</b>, veja os tipos de projeto</li>
@@ -596,25 +690,27 @@ print("Total:", total)</div>
 
   <!-- 20 ANATOMIA DO NOTEBOOK -->
   <section class="slide" id="vscode" data-nome="Anatomia do notebook">
-    <header class="cab"><span class="cod">// 20 · interface</span><h2 class="tit enx">Anatomia do projeto Colab</h2></header>
+    <header class="cab"><span class="cod">// 21 · interface</span><h2 class="tit enx">Anatomia do projeto Colab</h2></header>
     <div class="nb en" style="--d:200">
       <div class="nb-top">DEV CODE · aula02</div>
       <div class="nb-corpo">
-        <button class="zona nb-exp" data-z="exp">▾ aula02<br>&nbsp; ▸ .venv<br>&nbsp; aula.ipynb<br>&nbsp; requirements.txt</button>
+        <button class="zona nb-exp" data-z="exp">▾ aula02<br>&nbsp; aula.ipynb</button>
         <div class="nb-main">
+          <button class="zona nb-aba" data-z="md">aula.ipynb</button>
           <button class="zona nb-tool" data-z="tool">＋ Código &nbsp; ▷ Executar Tudo &nbsp; ↻ Reiniciar</button>
-          <button class="zona nb-md" data-z="md"><b>Atividade 01</b>Faça um programa que pergunte o seu nome.</button>
+          
           <button class="zona nb-cel" data-z="cel"><span class="play">▷</span><code>nome = input("Seu nome: ")<br>print("Olá,", nome)</code></button>
           <button class="zona nb-out" data-z="out">Seu nome: Ana<br>Olá, Ana</button>
         </div>
       </div>
     </div>
+    <div class="acs en" style="--d:400"><button class="btn" id="vsTour">▶ Fazer o tour</button></div>
     <div class="info enr" style="--d:300" id="vsInfo"><b>CLIQUE NUMA ÁREA</b><h3>Explore</h3><p>Toque em cada parte do notebook para descobrir para que serve.</p></div>
   </section>
 
   <!-- 21 RODE A CÉLULA (teste DEV CODE) -->
   <section class="slide" id="terminal" data-nome="Rode a célula">
-    <header class="cab"><span class="cod">// 21 · mão no teclado</span><h2 class="tit enx">Rode a célula, do jeito DEV CODE</h2></header>
+    <header class="cab"><span class="cod">// 22 · mão no teclado</span><h2 class="tit enx">Rode a célula, do jeito DEV CODE</h2></header>
     <div class="cel en" style="--d:200" data-sem-clique>
       <button class="play2" id="celPlay" title="Executar célula">▷</button>
       <div class="cel-ed"><div class="nums" id="celNums"></div><textarea id="celCod" spellcheck="false">nome = input("Seu nome: ")
@@ -641,7 +737,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
 
   <!-- 22 ERROS -->
   <section class="slide" id="erros" data-nome="Deu ruim?">
-    <header class="cab"><span class="cod">// 22 · socorro</span><h2 class="tit enx">Deu ruim? Simule e aprenda</h2></header>
+    <header class="cab"><span class="cod">// 23 · socorro</span><h2 class="tit enx">Deu ruim? Simule e aprenda</h2></header>
     <p class="guiaX en" style="--d:100">Esta é uma célula do DEV CODE. Teste os botões e veja <b>o que acontece</b> e <b>o que fazer</b> em cada situação.</p>
     <div class="escuro2 cel en" style="--d:150" id="erCel"></div>
     <div class="toast" id="erToast">📋 Colar está bloqueado</div>
@@ -652,7 +748,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
 
   <!-- 23 QUIZ 3 -->
   <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
-    <header class="cab"><span class="cod">// 23 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
+    <header class="cab"><span class="cod">// 24 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que acontece quando você aperta ▷ numa célula do DEV CODE?</p>
     <div class="ops en" style="--d:300">
@@ -666,7 +762,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
 
   <!-- 24 PRÁTICA -->
   <section class="slide" id="pratica" data-nome="Desafio da aula">
-    <header class="cab"><span class="cod">// 24 · desafio da aula</span><h2 class="tit enx">Desafio: a mensagem da fileira</h2></header>
+    <header class="cab"><span class="cod">// 25 · desafio da aula</span><h2 class="tit enx">Desafio: a mensagem da fileira</h2></header>
     <ol class="passos-d">
       <li data-s="1"><b>1</b><span>Pegue a mensagem da <b>sua fileira</b> e decifre com a tabela, como no começo da aula.</span></li>
       <li data-s="2"><b>2</b><span>No DEV CODE, crie um projeto <b>Colab</b>.</span></li>
@@ -685,7 +781,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
 
   <!-- 24 RELÂMPAGO -->
   <section class="slide quiz" id="relampago" data-nome="Quiz relâmpago">
-    <header class="cab"><span class="cod">// 25 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
+    <header class="cab"><span class="cod">// 26 · desafio final</span><h2 class="tit enx">Quiz relâmpago</h2></header>
     <div class="pts" id="rlPts">0</div>
     <div class="barra"><i id="rlBarra"></i></div>
     <p class="pergunta" id="rlP"></p>
@@ -696,22 +792,19 @@ print("Bem-vindo à aula 02!")</textarea></div>
 
   <!-- 25 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 26 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p>Linguagem = regras (sintaxe) + significado (semântica) para falar com a máquina.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p>Compilada traduz tudo antes; interpretada traduz linha a linha. Python é interpretado.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p>Nossa oficina: DEV CODE → projeto Colab. Para rodar, entenda o código.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 27 · resumo</span><h2 class="tit enx">Complete o resumo</h2></header>
+    <div class="fr en" style="--d:150" id="recapF"></div><div class="bco en" style="--d:300" id="recapB"></div><div class="caixaX expl en" style="--d:400" id="recapE"></div>
   </section>
 
   <!-- 26 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <div class="tchau flutua" data-robo></div>
     <p class="prox en" style="--d:500">Próxima aula → Variáveis, constantes, tipos de dados e entrada/saída.</p>
   </section>
 
 </div>
-<script src="deck/deck.js?v=2"></script>
+<script src="deck/deck.js?v=3"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -723,6 +816,24 @@ print("Bem-vindo à aula 02!")</textarea></div>
     const ps = Array.from({ length: 140 }, () => ({ x: 800, y: 520, vx: (Math.random() - .5) * 26, vy: -Math.random() * 22 - 6, r: Math.random() * 6.28, s: 6 + Math.random() * 10, c: cores[Math.random() * 5 | 0] }));
     let t = 0; (function f() { x.clearRect(0, 0, 1600, 900); ps.forEach(p => { p.vy += .6; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
   }
+
+  const esp = sleep, corrida2 = {};
+  const comeca = id => { const t = corrida2[id] = (corrida2[id] || 0) + 1; return () => corrida2[id] === t && !document.getElementById(id).hidden; };
+  const caixa = (sel, html, c = "") => { const e = $(sel); e.classList.remove("erro", "ok"); if (c) e.classList.add(c); e.innerHTML = html; };
+  const cara = (el, c = "") => { ["anda", "triste", "ruim", "festa", "fala2"].forEach(k => el.classList.remove(k)); if (c) { void el.offsetWidth; el.classList.add(c); } };
+  const digi = async (el, t, v, ms = 45) => { for (let i = 0; i <= t.length && v(); i++) { el.textContent = t.slice(0, i); await esp(ms); } };
+  $$("pre[data-escreve]").forEach(p => { p.title = "Clique para escrever de novo"; p.setAttribute("data-sem-clique", ""); p.addEventListener("click", () => Deck.escreve(p, undefined, 100)); });
+  addEventListener("deck:entra", e => $$("pre[data-escreve]", e.detail.slide).forEach(p => p.textContent && Deck.escreve(p)));
+  // Traço padrão das ilustrações e o robô da capa (origem = chão, entre os pés)
+  const TR = 'stroke="#111214" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const braco = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -62px"><path d="M${x} -62V-40" stroke="#111214" stroke-width="15"/><path d="M${x} -62V-40" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="-33" r="8" fill="#0A8A94"/></g>`;
+  const perna = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -32px"><path d="M${x} -32V-10" stroke="#111214" stroke-width="15"/><path d="M${x} -31V-10" stroke="#fff" stroke-width="9"/><path d="M${x - 8} -1V-6Q${x - 7} -13 ${x} -13Q${x + 13} -12 ${x + 14} -1z" fill="#0A8A94"/></g>`;
+  const ROBO = `<g ${TR} fill="none">${braco("b1", -23)}${perna("p1", -9)}${perna("p2", 9)}<path d="M-9 -74H9V-66H-9z" fill="#111214"/><path d="M-20 -68H20Q24 -68 23 -62L19 -34Q18 -28 12 -28H-12Q-18 -28 -19 -34L-23 -62Q-24 -68 -20 -68z" fill="#fff"/><path d="M-17 -36L-18 -30H18L17 -36z" fill="#111214"/><circle cx="8" cy="-52" r="6.5" fill="#0A8A94"/>
+    <g class="cab3"><path d="M0 -120V-130" stroke-width="4"/><circle cy="-134" r="5.5" fill="#C26A00"/><rect x="-43" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="30" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="-36" y="-121" width="72" height="50" rx="24" fill="#fff"/><rect x="-26" y="-111" width="54" height="31" rx="14" fill="#111214"/><path d="M-27 -113Q-22 -117 -14 -117" stroke="#CFD6D8" stroke-width="4"/>
+    <g class="fh" stroke="#fff"><path d="M-14 -97Q-9 -105 -4 -97M8 -97Q13 -105 18 -97"/><path d="M-3 -90Q2 -84 7 -90"/></g><g class="fs" stroke="#fff"><path d="M-15 -96L-6 -101M19 -96L10 -101"/><path d="M-4 -86Q2 -92 8 -86"/></g></g>${braco("b2", 23)}</g>`;
+  const roboSvg = `<svg viewBox="-50 -146 100 150" style="width:100%;height:100%;overflow:visible">${ROBO}</svg>`;
+  $$("[data-robo]").forEach(e => (e.innerHTML = roboSvg));
+
 
   // Quizzes simples
   $$(".quiz:not(#relampago)").forEach(q => {
@@ -777,7 +888,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
     const [niv, nome, txt, cod] = LING[l], linhas = l === "bin" ? "40 bytes" : cod.split("\n").length + (cod.split("\n").length > 1 ? " linhas" : " linha");
     $("#linguasInfo").innerHTML = `<b>${niv}</b><h3>${nome}</h3><p>${txt}</p><div class="n">${linhas.split(" ")[0]}<small>${linhas.split(" ")[1]}</small></div>`;
     lc.textContent = ""; let n = 0; clearInterval(lc._t);
-    lc.style.fontSize = l === "py" ? "64px" : "20px";
+    lc.style.fontSize = ({ py: "64px", c: "32px", asm: "25px", bin: "28px" })[l];
     lc._t = setInterval(() => { n += l === "bin" ? 12 : 3; lc.textContent = cod.slice(0, n); if (n >= cod.length) clearInterval(lc._t); }, 16);
   }
   $$("#linguas .aba").forEach(a => a.addEventListener("click", () => mostraLing(a.dataset.l)));
@@ -799,7 +910,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
   $$("#labTabs .tgX").forEach(b => b.onclick = () => labMostra(+b.dataset.k));
   function labMostra(k) {
     labK = k; labResp = false; $$("#labTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", labAc.has(i)); });
-    $("#labCod").innerHTML = `<small># código ${k + 1} de ${LAB.length}</small>` + LAB[k].c.replace(/</g, "&lt;");
+    $("#labCod").innerHTML = `<small># código ${k + 1} de ${LAB.length}</small><span class="cc">${LAB[k].c.replace(/</g, "&lt;")}</span>`; Deck.escreve($("#labCod .cc"), 40, 300);
     $$("#labOps .opX").forEach(b => b.classList.remove("certa", "errada"));
     $("#labCon").innerHTML = '<small># saída do Python</small><span style="color:#6B6F76">(classifique para rodar)</span>';
     $("#labExp").className = "caixaX labExp on"; $("#labExp").innerHTML = "🤔 Leia com calma. Pergunte: <b>está escrito do jeito certo?</b> E se rodar, <b>faz o que deveria?</b>";
@@ -828,7 +939,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
   let nvRod = false;
   function nvMostra(n) {
     const [c, h, m, e] = NV[n]; $$("#nvs .nv").forEach(b => b.classList.toggle("on", +b.dataset.n === n));
-    $("#nvCod").innerHTML = `<small># nível ${n} — somar 2 + 3 e guardar</small>` + c.replace(/;([^\n]*)/g, '<span style="color:#6B6F76">;$1</span>');
+    $("#nvCab").style.transform = `translateY(${(3 - n) * 108}px)`; $("#nvCod").innerHTML = `<small># nível ${n} — somar 2 + 3 e guardar</small><span class="cc">${c.replace(/;([^\n]*)/g, '<span style="color:#6B6F76">;$1</span>')}</span>`; Deck.escreve($("#nvCod .cc"), n ? 22 : 12, 500);
     $("#nvH").style.width = h + "%"; $("#nvHt").textContent = h + "%"; $("#nvM").style.width = m + "%"; $("#nvMt").textContent = m + "%";
     $("#nvExp").className = "caixaX nvExp on"; $("#nvExp").innerHTML = e;
   }
@@ -845,14 +956,14 @@ print("Bem-vindo à aula 02!")</textarea></div>
   const SAI = ["Bem-vindo!", "", "Oi, Ana", "", "Total: 5"];
   let crRod = false, crFoi = false;
   const fmtS = t => (t / 1000).toFixed(1).replace(".", ",") + " s";
-  function pista(id) { const P = $("#" + id); return { bar: $(".bar i", P), fase: $(".fase", P), sai: $(".saida", P), tempo: $(".tempo", P), zera() { this.bar.style.width = "0"; this.fase.textContent = ""; this.sai.textContent = ""; this.tempo.textContent = "0,0 s"; } }; }
+  function pista(id) { const P = $("#" + id); return { bar: $(".bar i", P), fase: $(".fase", P), sai: $(".saida", P), tempo: $(".tempo", P), rb: $(".rb", P), ch: $$(".chips5 i:not(.exe)", P), exe: $(".exe", P), zera(seg) { cara(this.rb); this.ch.forEach(c => (c.className = "")); if (this.exe) this.exe.className = "exe" + (seg ? " on" : ""); this.bar.style.width = "0"; this.fase.textContent = ""; this.sai.textContent = ""; this.tempo.textContent = "0,0 s"; } }; }
   const PC = pista("pC"), PI = pista("pI");
   function relogio(P, t0) { return setInterval(() => P.tempo.textContent = fmtS(performance.now() - t0), 50); }
   async function corre(P, plano) { const t0 = performance.now(), r = relogio(P, t0); let prim = null;
-    for (const [fase, ms, pct, linha] of plano) { P.fase.textContent = fase; P.bar.style.transition = `width ${ms}ms linear`; P.bar.style.width = pct + "%"; await sleep(ms); if (linha) { P.sai.textContent += (P.sai.textContent ? " · " : "") + linha; if (prim === null) prim = performance.now() - t0; } }
-    clearInterval(r); const tot = performance.now() - t0; P.tempo.textContent = fmtS(tot); return { prim, tot }; }
+    cara(P.rb, "fala2"); for (const [fase, ms, pct, linha] of plano) { const nl = +(fase.match(/linha (\d)/) || [])[1]; if (/INTEIRO/.test(fase)) P.ch.forEach((c, i) => setTimeout(() => c.classList.add("tr"), (i + .6) * ms / 5)); if (/gerou/.test(fase)) P.exe.classList.add("on"); if (nl) { P.ch[nl - 1].classList.add("tr"); setTimeout(() => P.ch[nl - 1].classList.add("ex"), ms * .7); } P.fase.textContent = fase; P.bar.style.transition = `width ${ms}ms linear`; P.bar.style.width = pct + "%"; await sleep(ms); if (linha) { P.sai.textContent += (P.sai.textContent ? " · " : "") + linha; if (prim === null) prim = performance.now() - t0; } }
+    cara(P.rb, "festa"); clearInterval(r); const tot = performance.now() - t0; P.tempo.textContent = fmtS(tot); return { prim, tot }; }
   async function corrida(seg) {
-    if (crRod) return; crRod = true; PC.zera(); PI.zera(); $("#crExp").className = "caixaX crExp on"; $("#crExp").innerHTML = "🏁 Valendo! Observe <b>quando aparece a primeira saída</b> em cada pista.";
+    if (crRod) return; crRod = true; PC.zera(seg); PI.zera(); $("#crExp").className = "caixaX crExp on"; $("#crExp").innerHTML = "🏁 Valendo! Observe <b>quando aparece a primeira saída</b> em cada pista.";
     const planoC = (seg ? [["✔ já existe programa.exe — nada para traduzir", 200, 10]] : [["📚 traduzindo o programa INTEIRO…", 2600, 70], ["💾 gerou programa.exe", 300, 75]]).concat(SAI.map((s2, i) => [`⚡ executando linha ${i + 1}`, 120, (seg ? 10 : 75) + (i + 1) * (seg ? 18 : 5), s2]));
     const planoI = SAI.map((s2, i) => [`🎤 traduz e executa a linha ${i + 1}`, 700, (i + 1) * 20, s2]);
     const [c, it] = await Promise.all([corre(PC, planoC), corre(PI, planoI)]);
@@ -865,7 +976,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
   }
   $("#cr1").onclick = () => corrida(false);
   $("#cr2").onclick = () => { if (!crFoi) { $("#crExp").className = "caixaX crExp on erro"; $("#crExp").innerHTML = "Primeiro rode a <b>1ª execução</b>: na 2ª vez o compilador aproveita o .exe que criou."; return; } corrida(true); };
-  Deck.on("compara", { entra() { PC.zera(); PI.zera(); crFoi = false; $("#crExp").className = "caixaX crExp on"; $("#crExp").innerHTML = "Palpite: quem você acha que mostra <b>“Bem-vindo!”</b> primeiro? Pense e aperte <b>▶ 1ª execução</b>."; } });
+  Deck.on("compara", { entra() { Deck.escreve($("#compara .cc"), 24, 500); PC.zera(); PI.zera(); crFoi = false; $("#crExp").className = "caixaX crExp on"; $("#crExp").innerHTML = "Palpite: quem você acha que mostra <b>“Bem-vindo!”</b> primeiro? Pense e aperte <b>▶ 1ª execução</b>."; } });
 
   // ===== Python por dentro
   const CP = [
@@ -876,12 +987,14 @@ print("Bem-vindo à aula 02!")</textarea></div>
   ];
   let cpI = -1;
   function cpShow() {
+    const q = $("#cpPac"), pos = [130, 629, 1128, 1128][Math.max(0, cpI)]; q.style.transform = `translateX(${pos}px)`; q.style.background = ["#D7141D", "#C26A00", "#0A8A94", "#128A4A"][Math.max(0, cpI)]; q.textContent = ["print(…)", "bytecode", "PVM roda", "Olá!"][Math.max(0, cpI)]; q.style.opacity = cpI < 0 ? 0 : 1;
     $$("#cpython .et").forEach(e => { const k = +e.dataset.e; e.classList.toggle("on", k === cpI); e.classList.toggle("feito", k < cpI || cpI === 3); });
     if (cpI < 0) { $("#cpArt").innerHTML = '<small># esperando…</small>aperte ⏭ Próxima etapa'; $("#cpExp").className = "caixaX cpExp on"; $("#cpExp").innerHTML = "Vamos seguir o código <code>print(\"Olá\")</code> desde que você digita até aparecer na tela."; return; }
-    $("#cpArt").innerHTML = CP[cpI][0]; $("#cpExp").className = "caixaX cpExp on" + (cpI === 3 ? " ok" : ""); $("#cpExp").innerHTML = CP[cpI][1];
+    $("#cpArt").innerHTML = CP[cpI][0]; Deck.escreve($("#cpArt"), 16, 500); $("#cpExp").className = "caixaX cpExp on" + (cpI === 3 ? " ok" : ""); $("#cpExp").innerHTML = CP[cpI][1];
   }
-  $("#cpVai").onclick = () => { if (cpI < 3) { cpI++; cpShow(); } };
-  $("#cpZera").onclick = () => { cpI = -1; cpShow(); };
+  $("#cpVai").onclick = () => { comeca("cpython"); if (cpI < 3) { cpI++; cpShow(); } };
+  $("#cpAuto").onclick = async () => { const v = comeca("cpython"); cpI = -1; while (v() && cpI < 3) { cpI++; cpShow(); await sleep(4200); } };
+  $("#cpZera").onclick = () => { comeca("cpython"); cpI = -1; cpShow(); };
   Deck.on("cpython", { entra() { cpI = -1; cpShow(); } });
 
   // ===== Socorro DEV CODE
@@ -913,20 +1026,20 @@ print("Bem-vindo à aula 02!")</textarea></div>
   const marca = (i, cls) => lns.forEach((l, k) => { l.classList.toggle("ativa", k === i && cls === "ativa"); l.classList.toggle("erro", k === i && cls === "erro"); });
   let rodando = false;
   $("#bComp").onclick = async () => {
-    if (rodando) return; rodando = true; oC.innerHTML = "&gt; analisando o arquivo…";
+    if (rodando) return; rodando = true; cara($("#siC"), "fala2"); oC.innerHTML = "&gt; analisando o arquivo…";
     for (let i = 0; i < 4; i++) { marca(i, i === 2 ? "erro" : "ativa"); await sleep(450); if (i === 2) break; }
-    oC.innerHTML += '<br><span class="r">ERRO na linha 3: prnt não existe</span><br><span class="r">Nada foi executado.</span>'; rodando = false;
+    cara($("#siC"), "triste"); oC.innerHTML += '<br><span class="r">ERRO na linha 3: prnt não existe</span><br><span class="r">Nada foi executado.</span>'; rodando = false;
   };
   $("#bInt").onclick = async () => {
-    if (rodando) return; rodando = true; oI.innerHTML = "";
+    if (rodando) return; rodando = true; oI.innerHTML = ""; cara($("#siI"), "fala2");
     for (let i = 0; i < 4; i++) {
       marca(i, i === 2 ? "erro" : "ativa"); await sleep(700);
-      if (i === 2) { oI.innerHTML += '<span class="r">NameError: name \'prnt\'<br>is not defined (linha 3)</span>'; break; }
+      if (i === 2) { cara($("#siI"), "triste"); oI.innerHTML += '<span class="r">NameError: name \'prnt\'<br>is not defined (linha 3)</span>'; break; }
       oI.innerHTML += `<span class="g">Linha ${i + 1}</span><br>`;
     }
     rodando = false;
   };
-  $("#bLimpa").onclick = () => { oC.innerHTML = oI.innerHTML = ""; marca(-1); };
+  $("#bLimpa").onclick = () => { oC.innerHTML = oI.innerHTML = ""; marca(-1); cara($("#siC")); cara($("#siI")); };
   Deck.on("simula", { entra() { $("#bLimpa").onclick(); } });
 
   // Classificação
@@ -942,7 +1055,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
   $$("#instalador .proj").forEach(p => p.addEventListener("click", () => {
     $$("#instalador .proj").forEach(o => o.classList.remove("ok", "no"));
     if (p.dataset.p === "colab") {
-      p.classList.add("ok"); aviso.className = "aviso on bom"; aviso.innerHTML = "Criando o projeto <b>aula02</b>…";
+      p.classList.add("ok"); aviso.className = "aviso on bom"; aviso.innerHTML = "Criando o projeto <b>aula02</b>…<div class=\"prog\"><i></i></div>";
       setTimeout(() => { aviso.innerHTML = "✅ Projeto <b>aula02</b> criado com <b>aula.ipynb</b>. Bora codar!"; confete($("#instalador")); }, 1600);
     } else { void p.offsetWidth; p.classList.add("no"); aviso.className = "aviso on"; aviso.innerHTML = "Esse tipo é para outros projetos. Para as aulas de lógica usamos o <b>Colab (notebook Python)</b>."; }
   }));
@@ -952,7 +1065,7 @@ print("Bem-vindo à aula 02!")</textarea></div>
   const ZONAS = {
     exp: ["Explorador", "Os arquivos do projeto. O mais importante é o aula.ipynb: é nele que ficam as suas células."],
     tool: ["Barra do notebook", "＋ Código cria uma nova célula de código, Executar Tudo roda todas as células."],
-    md: ["Célula de texto", "Enunciado da atividade e anotações. Não é executada, só lida."],
+    md: ["Aba do arquivo", "Mostra qual notebook está aberto. Confira se é o aula.ipynb antes de começar a digitar."],
     cel: ["Célula de código", "Onde você digita o Python. O ▷ executa, mas antes o DEV CODE faz uma pergunta."],
     out: ["Resultado", "A saída aparece logo abaixo da célula. O input() também é respondido aqui."]
   };
@@ -976,10 +1089,10 @@ print("Bem-vindo à aula 02!")</textarea></div>
     L.forEach((l, k) => {
       const s = l.trim(); if (!s) return;
       if (/^\w+\s*=\s*input\(/.test(s)) {
-        qs.push({ k, q: `Qual estrutura / comando é usado na linha ${k + 1}: ${s}?`, ops: ["Entrada de dados (ler do teclado)", "Saída de dados (imprimir na tela)", "Laço de repetição", "Definição de função"], c: 0 });
-        qs.push({ k, q: `Qual o tipo do valor que ${s.split("=")[0].trim()} recebe na linha ${k + 1}?`, ops: ["str (texto)", "int (inteiro)", "float (decimal)", "bool (verdadeiro/falso)"], c: 0 });
+        qs.push({ k, q: `Qual estrutura / comando é usado na linha ${k + 1}: ${s}?`, ops: ["Entrada de dados (ler do teclado)", "Saída de dados (imprimir na tela)", "Repetição", "Seleção (se / senão)"], c: 0 });
+        qs.push({ k, q: `Onde fica guardado o que a pessoa digitar na linha ${k + 1}?`, ops: [`Em ${s.split("=")[0].trim()}`, "Na internet", "No teclado", "Não fica guardado"], c: 0 });
       } else if (/^print\(/.test(s)) {
-        qs.push({ k, q: `Qual estrutura / comando é usado na linha ${k + 1}: ${s}?`, ops: ["Saída de dados (imprimir na tela)", "Laço de repetição", "Definição de função / método", "Importação de biblioteca"], c: 0 });
+        qs.push({ k, q: `Qual estrutura / comando é usado na linha ${k + 1}: ${s}?`, ops: ["Saída de dados (imprimir na tela)", "Entrada de dados (ler do teclado)", "Repetição", "Seleção (se / senão)"], c: 0 });
         const m = s.match(/^print\("([^"]*)"\)$/);
         if (m) qs.push({ k, q: `O que a linha ${k + 1} mostra na tela?`, ops: [m[1], `"${m[1]}"`, "print", "Nada"], c: 0 });
       }
@@ -1067,6 +1180,108 @@ print("Bem-vindo à aula 02!")</textarea></div>
   }
   $("#rlDeNovo").onclick = () => { qi = 0; pts = 0; rl(); };
   Deck.on("relampago", { entra() { qi = 0; pts = 0; rl(); } });
+  /* ===== versão viva ===== */
+  Deck.on("capa", { async entra() { const v = comeca("capa"), t = $("#capa .term"); while (v()) { await digi(t, "> ▷ executar célula", v); await esp(500); if (!v()) return; const a = t.textContent, f = "\nOlá, turma! 🐍"; const cs = [...f]; for (let i = 1; i <= cs.length && v(); i++) { t.textContent = a + cs.slice(0, i).join(""); await esp(45); } await esp(3200); } } });
+
+  // Lâmpadas: 8 bits formam uma letra
+  const PESO = [128, 64, 32, 16, 8, 4, 2, 1]; let bits = [0, 1, 0, 0, 0, 0, 0, 1];
+  $("#lamps").innerHTML = PESO.map((p, i) => `<button class="lamp" data-i="${i}"><svg viewBox="0 0 66 96"><g ${TR}><g class="raio2" stroke="#C26A00"><path d="M33 3V9M8 14L13 19M58 14L53 19"/></g><path class="vd" d="M33 15C18 15 11 26 12 37C13 48 22 51 23 62H43C44 51 53 48 54 37C55 26 48 15 33 15z"/><path d="M24 68H42M26 76H40" stroke-width="7"/><path d="M27 45L33 36L39 45" fill="none"/></g></svg><b>0</b><small>${p}</small></button>`).join("");
+  function mostraBits() { $$("#lamps .lamp").forEach((l, i) => { l.classList.toggle("on", !!bits[i]); $("b", l).textContent = bits[i]; }); const n = bits.reduce((s, b, i) => s + b * PESO[i], 0), ok = n > 32 && n < 127; $("#lampL").textContent = ok ? String.fromCharCode(n) : "·"; $("#lampT").innerHTML = `${bits.map((b, i) => (b ? PESO[i] : 0)).filter(Boolean).join(" + ") || "0"} = <b style="display:inline;font:800 21px var(--txt)">${n}</b>${ok ? ` → letra ou símbolo nº ${n}` : " → sem letra visível"}`; }
+  const poeLetra = ch => { bits = [...ch.charCodeAt(0).toString(2).padStart(8, "0")].map(Number); mostraBits(); };
+  $$("#lamps .lamp").forEach(l => (l.onclick = () => { comeca("impacto1"); bits[+l.dataset.i] ^= 1; mostraBits(); }));
+  $$("#impacto1 .acsL button").forEach(b => (b.onclick = async () => { const v = comeca("impacto1"), w = b.dataset.w; if (!w) { bits = bits.map(() => 0); mostraBits(); return; } for (const ch of w) { if (!v()) return; poeLetra(ch); await esp(1100); } }));
+  Deck.on("impacto1", { entra() { comeca("impacto1"); poeLetra("A"); } });
+
+  // Roteiro
+  const EST = [[90, 70], [400, 150], [130, 270], [410, 370], [200, 490]];
+  $("#trilha").innerHTML = `<path d="M${EST.map(p => p.join(" ")).join("L")}" fill="none" stroke="#111214" stroke-width="5" stroke-dasharray="12 10"/>` + EST.map(([x, y], i) => `<circle class="est" cx="${x}" cy="${y}" r="36"/><text class="nn" x="${x}" y="${y}">${i + 1}</text>`).join("") + `<g class="anda"><g transform="translate(20 58) scale(.72)">${ROBO}</g></g>`;
+  addEventListener("deck:passo", ({ detail: { slide, passo } }) => {
+    if (slide.id === "roteiro") { const [x, y] = EST[Math.max(0, passo - 1)]; $("#trilha .anda").style.transform = passo ? `translate(${x + 66}px,${y - 26}px)` : "translate(30px,20px)"; ["est", "nn"].forEach(c => $$("#trilha ." + c).forEach((e, i) => e.classList.toggle("on", i < passo))); }
+    if (slide.id === "historia") historia(passo);
+  });
+
+  // Fale com o robô
+  const CMD = [
+    ["andar(3)", "ok", "Andei 3 passos.", "✅ Palavra conhecida (<b>andar</b>), escrita na forma certa e com um número exato. O robô executou."],
+    ["pular(2)", "ok", "Pulei 2 vezes.", "✅ <b>pular</b> também está no vocabulário dele. Mudou a palavra, mudou o significado."],
+    ["andar(3", "sin", "Erro: cadê o parêntese final?", "❌ A palavra existe, mas a <b>forma</b> está incompleta. Isso é gramática: a <b>sintaxe</b>."],
+    ["voar(3)", "nome", "Não conheço a palavra “voar”.", "❌ A forma está certa, mas <b>voar</b> não existe no vocabulário desta linguagem."],
+    ["anda um pouquinho", "sin", "Não entendi nada…", "❌ Para nós é claro. Para a máquina não segue <b>regra</b> nenhuma da linguagem dela."],
+    ["andar(-3)", "ok", "Andei 3 passos para trás.", "✅ Forma certa e palavra conhecida. O sinal de menos mudou o <b>significado</b>: a <b>semântica</b>."]
+  ]; const linR = $("#linR"); let linX = 1;
+  const linPoe = () => (linR.style.transform = `translateX(${linX * 100}px)`);
+  $("#linC").innerHTML = CMD.map(c => `<button>${c[0]}</button>`).join("");
+  $$("#linC button").forEach((b, k) => (b.onclick = async () => {
+    const v = comeca("linguagem"), [cod, tipo, fala, ex] = CMD[k], B = $("#linB"); $$("#linC button").forEach(x => x.classList.toggle("on", x === b)); cara(linR); linPoe(); caixa("#linE", "🤖 Lendo a ordem…");
+    await digi(B, "> " + cod, v, 50); await esp(350); if (!v()) return;
+    if (tipo !== "ok") { cara(linR, "ruim"); linR.classList.add("triste"); B.textContent = fala; caixa("#linE", ex, "erro"); return; }
+    const n = +cod.match(/-?\d/) * (cod.includes("-") ? 1 : 1);
+    if (cod.startsWith("andar")) { const passos = cod.includes("-") ? -3 : 3, alvo = linX + passos; if (alvo > 4 || alvo < 0) { linX = passos > 0 ? 0 : 3; linPoe(); await esp(600); } if (!v()) return; cara(linR, "anda"); for (let i = 1; i <= 3 && v(); i++) { linX += Math.sign(passos); linPoe(); B.textContent = `Passo ${i} de 3…`; await esp(600); } if (!v()) return; cara(linR); }
+    else for (let i = 1; i <= 2 && v(); i++) { linR.classList.remove("pula"); void linR.offsetWidth; linR.classList.add("pula"); B.textContent = `Pulo ${i} de 2!`; await esp(650); }
+    if (!v()) return; linR.classList.remove("pula"); B.textContent = fala; caixa("#linE", ex, "ok");
+  }));
+  Deck.on("linguagem", { entra() { comeca("linguagem"); linX = 1; linPoe(); cara(linR); $$("#linC button").forEach(b => b.classList.remove("on")); $("#linB").textContent = "Oi! Eu só entendo a minha linguagem."; caixa("#linE", "Clique em uma ordem. Toda linguagem tem <b>vocabulário</b> (comandos), <b>gramática</b> (sintaxe) e <b>significado</b> (semântica)."); } });
+
+  // História viva
+  async function historia(k) {
+    const v = comeca("historia"), P = $("#hisP"); $$("#historia .marco").forEach((m, i) => m.classList.toggle("sel", i === k - 1));
+    if (!k) { P.innerHTML = '<div class="pal">Aperte → para viajar no tempo</div>'; return; }
+    if (k === 1) { P.innerHTML = `<div class="chs">${"<div class='ch'></div>".repeat(8)}</div><div class="gr" style="left:560px"></div><p class="dica">Cada chave ligada vale 1. Uma chave errada e o programa inteiro falha.</p>`; const c = $$(".ch", P); while (v()) { const i = Math.random() * 8 | 0; c[i].classList.toggle("on"); $(".gr", P).textContent = "= " + c.map(x => +x.classList.contains("on")).join(""); await esp(420); } }
+    if (k === 2) { P.innerHTML = '<div class="gr" style="left:40px;color:var(--frio)"></div><div class="gr" style="left:760px"></div><p class="dica">Em vez de decorar números, a pessoa escreve um apelido. O montador traduz.</p>'; const [a, b] = $$(".gr", P); while (v()) for (const [x, y] of [["10111000 00000010", "mov eax, 2"], ["10000011 11000000 00000011", "add eax, 3"]]) { b.textContent = ""; await digi(a, x, v, 25); if (!v()) return; await esp(300); await digi(b, "→ " + y, v, 60); if (!v()) return; await esp(1500); } }
+    if (k === 3) { P.innerHTML = `<div class="cartao">${Array.from({ length: 96 }, (_, i) => `<i style="left:${34 + (i / 4 | 0) * 29}px;top:${8 + (i % 4) * 20}px"></i>`).join("")}</div><div class="gr" style="left:830px;top:36px"></div><p class="dica">O programa em Fortran era furado em cartões de papel, uma linha por cartão.</p>`; const is = $$("i", P), g = $(".gr", P); while (v()) { is.forEach(x => x.classList.remove("on")); const t = "TOTAL = 2 + 3"; for (let c = 0; c < 24 && v(); c++) { if (c < t.length) g.textContent = t.slice(0, c + 1); is[c * 4 + (c * 7) % 4].classList.add("on"); if (c % 3) is[c * 4 + (c * 5 + 1) % 4].classList.add("on"); await esp(90); } await esp(1700); } }
+    if (k > 3) { const c4 = k === 4; P.innerHTML = `<pre class="code">${c4 ? '<span class="f">printf</span>(<span class="s">"Ola, turma!\\n"</span>);' : '<span class="f">print</span>(<span class="s">"Olá, turma!"</span>)'}</pre><div class="sai"></div><p class="dica">${c4 ? "Esta linha ainda precisa ficar dentro de um programa com mais regras em volta." : "Só isto já é um programa completo."}</p>`; while (v()) { $(".sai", P).textContent = ">"; await Deck.escreve($(".code", P), 50, 250); if (!v()) return; await esp(500); if (!v()) return; $(".sai", P).textContent = c4 ? "> Ola, turma!" : "> Olá, turma!"; await esp(2800); } }
+  }
+  $$("#historia .marco").forEach((m, i) => m.addEventListener("click", () => historia(i + 1)));
+
+  // Quem traduz?
+  Deck.on("impacto2", { async entra() { const v = comeca("impacto2"), R = $("#trR"), a = $("#tr1"), b = $("#tr2"); while (v()) for (const t of ['print("Oi")', "2 + 3", 'nome = "Ana"']) { b.textContent = ""; cara(R); await digi(a, t, v, 60); if (!v()) return; cara(R, "fala2"); const z = [...t].slice(0, 6).map(c => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ") + (t.length > 6 ? " …" : ""); await digi(b, z, v, 26); if (!v()) return; cara(R, "festa"); await esp(1500); } } });
+
+  // Números
+  Deck.on("numeros", { async entra() { const v = comeca("numeros"), e = $("#numC"), t0 = performance.now(); (function f(t) { if (!v()) return; const p = Math.max(0, Math.min(1, (t - t0) / 1800)); e.textContent = (20.86 * (1 - (1 - p) ** 3)).toFixed(2).replace(".", ","); if (p < 1) requestAnimationFrame(f); })(t0); while (v()) for (const u of ["IA", "dados", "web", "automação", "YouTube", "Instagram"]) { await digi($("#numU"), u, v, 80); await esp(1100); if (!v()) return; } } });
+
+  // Bloco de notas × DEV CODE
+  const IDC = ['nome = <span class="s">"Ana"</span>\n<span class="f">print</span>(<span class="s">"Oi,"</span>, nome)', 'nome = <span class="s">"Ana"</span>\n<span class="sq"><span class="f">print</span>(<span class="s">"Oi,"</span>, nome</span>'];
+  const pN = $("#jN pre"), pD = $("#jD pre"), sN = $("#jN .sd"), sD = $("#jD .sd");
+  async function ide(k) {
+    const v = comeca("ide"); $$("#ideB .btn").forEach((b, i) => b.classList.toggle("sec", i !== k)); sN.innerHTML = sD.innerHTML = ""; const c = IDC[k === 1 ? 1 : 0]; pD.innerHTML = c; pN.textContent = pD.textContent; pN._ls = pD._ls = null;
+    if (k < 2) { caixa("#ideE", "⌨ Digitando o mesmo código nos dois…"); await Promise.race([Promise.all([Deck.escreve(pN, 45, 200), Deck.escreve(pD, 45, 200)]), esp(5200)]); if (!v()) return; }
+    if (k === 0) { sN.innerHTML = "Tudo da mesma cor."; sD.innerHTML = "🎨 Texto, comando e variável com cores diferentes."; caixa("#ideE", "<b>Realce de cores:</b> no DEV CODE você enxerga o que é texto e o que é comando. Se a cor sair estranha, provavelmente faltou uma aspa."); }
+    if (k === 1) { sN.innerHTML = "Nenhum aviso…"; sD.innerHTML = "🔴 <b>Linha 2:</b> o parêntese não foi fechado."; caixa("#ideE", "<b>Aviso de erro:</b> faltou o <b>)</b>. O bloco de notas não percebe nada. O DEV CODE sublinha a linha <b>enquanto você digita</b>.", "erro"); }
+    if (k === 2) { await esp(600); if (!v()) return; sN.innerHTML = "Não tem botão de rodar: é só texto."; sD.innerHTML = "▷ rodando…"; await esp(900); if (!v()) return; sD.innerHTML = "<code>Oi, Ana</code>"; caixa("#ideE", "<b>Rodar na hora:</b> o Python já vem pronto no projeto e o resultado aparece embaixo da célula.", "ok"); }
+    if (k === 3) { sN.innerHTML = "Não ajuda a estudar."; sD.innerHTML = "❓ <b>O que a linha 2 mostra?</b><br>Só roda se você acertar."; caixa("#ideE", "<b>IDE</b> = Ambiente de Desenvolvimento Integrado: escrever, conferir e rodar no mesmo lugar. A nossa é o <b>DEV CODE</b>, feita para quem está aprendendo."); }
+  }
+  $$("#ideB .btn").forEach(b => (b.onclick = () => ide(+b.dataset.k))); Deck.on("ide", { entra() { setTimeout(() => $("#ide").hidden || ide(0), 700); } });
+
+  // Regras com demonstração
+  const regR = $("#regR"), regC = $("#regC");
+  async function regra(k) {
+    const v = comeca("regras"), T = t => ($("#regT").innerHTML = t); $$("#regG .card").forEach((c, i) => c.classList.toggle("on", i === k)); cara(regR); T("");
+    if (k === 0) { await digi(regC, "IA, faz o exercício pra mim?", v); await esp(500); if (!v()) return; regC.innerHTML += '\n<span class="nao3">Não tem IA aqui</span>'; cara(regR, "triste"); T("A IA faria o exercício, mas quem precisa aprender é <b>você</b>. Aqui a cabeça que pensa é a sua."); }
+    if (k === 1) { regC.innerHTML = '<span class="tecla">Ctrl</span> + <span class="tecla">V</span>'; await esp(1500); if (!v()) return; regC.innerHTML += '\n\n<span class="nao3">Colar está bloqueado</span>'; cara(regR, "triste"); T("Digitando, você repara em cada aspa e parêntese. Errar uma letra também ensina."); }
+    if (k === 2) { await digi(regC, "print(2 + 3)", v); await esp(500); if (!v()) return; regC.textContent += "\n❓ O que aparece na tela?"; await esp(1300); if (!v()) return; regC.textContent += "  → 5"; await esp(700); if (!v()) return; regC.innerHTML = 'print(2 + 3)\n✅ Certo! Rodando…\n<span style="color:var(--ok)">5</span>'; cara(regR, "festa"); T("Acertou a pergunta, a célula <b>roda</b>. Errou, espera um pouco, relê o código e tenta de novo."); }
+    if (k === 3) { regC.innerHTML = '📁 aula02\n   📄 aula.ipynb\n   <span class="some3">📄 resposta_do_colega.py</span>'; await esp(2400); if (!v()) return; cara(regR, "triste"); T("O arquivo colado sumiu. O <b>aula.ipynb</b>, que você escreveu, continua lá."); }
+  }
+  $$("#regG .card").forEach((c, i) => (c.onclick = () => regra(i))); Deck.on("regras", { entra() { setTimeout(() => $("#regras").hidden || regra(0), 1200); } });
+
+  // Tour pelo notebook
+  $("#vsTour").onclick = async () => { const v = comeca("vscode"); for (const z of $$("#vscode .zona")) { if (!v()) return; z.click(); await esp(3000); } };
+  $$("#vscode .zona").forEach(z => z.addEventListener("pointerdown", () => comeca("vscode")));
+
+  // Resumo com lacunas
+  const LAC = ["sintaxe", "semântica", "compilada", "interpretada", "Colab"];
+  const FRA = [["Linguagem = regras (", 0, ") + significado (", 1, ")."], ["A ", 2, " traduz tudo antes; a ", 3, " traduz linha por linha, como o Python."], ["Nossa oficina: DEV CODE → projeto ", 4, ". Para rodar, entenda o código."]]; let lv = 0;
+  function recap() {
+    lv = 0; $("#recapF").innerHTML = FRA.map(f => `<p>${f.map(x => typeof x === "number" ? `<span class="lac" data-l="${x}">&nbsp;</span>` : x).join("")}</p>`).join("");
+    $("#recapB").innerHTML = ["interpretada", "binário", "semântica", "Colab", "compilada", "bloco de notas", "sintaxe"].map(w => `<button class="btn sec">${w}</button>`).join("");
+    const vez = () => $$("#recapF .lac").forEach(l => l.classList.toggle("vez", +l.dataset.l === lv)); vez(); caixa("#recapE", "Clique na palavra que completa a lacuna <b>amarela</b>.");
+    $$("#recapB .btn").forEach(b => (b.onclick = () => {
+      if (lv >= LAC.length) return; const w = b.textContent;
+      if (w !== LAC[lv]) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); caixa("#recapE", `❌ “${w}” não completa essa frase. Leia de novo em voz alta.`, "erro"); return; }
+      const l = $(`#recapF [data-l="${lv}"]`); l.textContent = w; l.classList.add("cheia"); b.classList.add("foi"); lv++; vez(); $$("#recapF p").forEach(p => p.classList.toggle("ok", !$$(".lac:not(.cheia)", p).length));
+      caixa("#recapE", lv === LAC.length ? "🎉 Resumo completo! Agora explique uma das frases para o colega do lado." : "✅ Isso! Próxima lacuna.", "ok"); if (lv === LAC.length) confete($("#recap"));
+    }));
+  }
+  Deck.on("recap", { entra: recap }); Deck.on("fim", { entra(s) { setTimeout(() => s.hidden || confete(s), 700); } });
 })();
 </script>
 </body>
