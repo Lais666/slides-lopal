@@ -402,6 +402,7 @@
 
   #memoria .cena { width:760px; } #erros .erCod { height:140px; } #erros .rowX { top:508px; } #erros .erTb { top:572px; height:182px; font-size:18px; padding:14px 24px; } #erros .placX { top:772px; margin:0; } #constantes .ctOA, #constantes .ctOB { font-size:17px; padding:14px 24px; }
   #pratica .resp { min-height:468px; box-sizing:border-box; } #pratica .ficha .corpo { font-variant-ligatures:none; } #conversao .fns { top:458px; } #conversao .cvExp { top:676px; height:154px; }
+  #nomes .nmExp.fraco { background:#FFF3D6; border-color:var(--ambar,#C26A00); } #nomes .votos .btn { font-size:18px; padding:17px 20px; } #nomes .teste3 { left:980px; width:524px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 03" data-tema="papel">
@@ -481,14 +482,14 @@
   <!-- 7 NOMES -->
   <section class="slide" id="nomes" data-nome="Nome vale ou não vale?">
     <header class="cab"><span class="cod">// 07 · quiz 1/3</span><h2 class="tit enx">Scanner de nomes: vale ou não vale?</h2></header>
-    <p class="guiaX en" style="--d:100">Vote com a turma e veja o scanner conferir <b>letra por letra</b>. Depois teste um nome inventado por vocês.</p>
+    <p class="guiaX en" style="--d:100">O scanner faz duas perguntas: <b>① o Python aceita?</b> <b>② o nome explica o que tem dentro?</b> Votem e depois inventem um nome.</p>
     <div class="tabsX en" style="--d:150" id="nmTabs"></div>
     <div class="esteira en" style="--d:200"><div class="letras" id="nmL"></div><i class="laser3" id="nmZ"></i></div>
-    <div class="rowX votos en" style="--d:250" data-sem-clique><button class="btn" id="nmS">✓ Vale</button><button class="btn sec" id="nmN">✕ Não vale</button></div>
+    <div class="rowX votos en" style="--d:250" data-sem-clique><button class="btn" id="nmS">✓ Vale</button><button class="btn sec" id="nmR">! Vale, mas é ruim</button><button class="btn sec" id="nmN">✕ Não vale</button></div>
     <div class="teste3 en" style="--d:250" data-sem-clique><span class="lbX">seu nome</span><input class="inX" id="nmIn" maxlength="14" spellcheck="false" autocomplete="off" placeholder="ex.: pontos"><button class="btn" id="nmVai">Escanear</button></div>
     <div class="caixaX nmExp en" style="--d:300" id="nmE"></div>
     <p class="placX en" style="--d:350" id="nmP"></p>
-    <p class="regras" data-s="1">Letras, números e <b>_</b>. Não começa com número. Sem espaço. Evite acento. <b>Idade</b> e <b>idade</b> são nomes diferentes.</p>
+    <p class="regras" data-s="1"><b>Regra:</b> letras, números e <b>_</b>; não começa com número; sem espaço. <b>Boa prática:</b> nome que explica o conteúdo, em minúsculas e sem acento.</p>
   </section>
 
   <!-- 8 CONSTANTES -->
@@ -577,12 +578,12 @@
     <header class="cab"><span class="cod">// 15 · mistério resolvido</span><h2 class="tit enx">Por que deu 2020? Teste você</h2></header>
     <p class="guiaX en" style="--d:100">Digite dois números e rode os <b>dois programas</b>. Olhe a <b>etiqueta de tipo</b> na memória: é ela que decide se o <b>+</b> soma ou junta.</p>
     <div class="stIn en" style="--d:150" data-sem-clique><span class="lbX">1º número</span><input class="inX" id="stN1" value="20"><span class="lbX">2º número</span><input class="inX" id="stN2" value="20"><button class="btn" id="stVai" style="padding:12px 18px;font-size:16px">▶ Rodar os dois</button></div>
-    <div class="escuro2 stA en" style="--d:200"><small># programa A — sem conversão</small><span class="cc">a = input("1º número: ")
-b = input("2º número: ")
-print(a + b)</span></div>
-    <div class="escuro2 stB enr" style="--d:200"><small># programa B — com int()</small><span class="cc">a = int(input("1º número: "))
-b = int(input("2º número: "))
-print(a + b)</span></div>
+    <div class="escuro2 stA en" style="--d:200"><small># programa A — sem conversão</small><span class="cc">numero1 = input("1º número: ")
+numero2 = input("2º número: ")
+print(numero1 + numero2)</span></div>
+    <div class="escuro2 stB enr" style="--d:200"><small># programa B — com int()</small><span class="cc">numero1 = int(input("1º número: "))
+numero2 = int(input("2º número: "))
+print(numero1 + numero2)</span></div>
     <div class="memX memA en" style="--d:250" id="stMA"></div>
     <div class="memX memB enr" style="--d:250" id="stMB"></div>
     <div class="escuro2 oA en" style="--d:300" id="stOA"></div>
@@ -876,8 +877,8 @@ print(type(idade))</textarea></div>
   // ===== Variável: adivinhe o valor
   const VA = [
     { l: ["pontos = 10", "pontos = 25"], q: "Quanto vale <code>pontos</code> no final?", o: ["10", "25", "35"], c: 1, w: "Uma caixa guarda <b>um valor por vez</b>. O 25 <b>substituiu</b> o 10 — não somou." },
-    { l: ["a = 5", "a = a + 2"], q: "Quanto vale <code>a</code> no final?", o: ["5", "7", "a + 2"], c: 1, w: "Leia da <b>direita para a esquerda</b>: o Python calcula <code>a + 2</code> (5 + 2 = 7) e <b>guarda de volta</b> em a." },
-    { l: ["x = 3", "y = x", "x = 10"], q: "Quanto vale <code>y</code> no final?", o: ["3", "10", "x"], c: 0, w: "<code>y = x</code> copiou o <b>valor</b> 3 naquele momento. Mudar x depois <b>não mexe</b> em y." },
+    { l: ["vidas = 5", "vidas = vidas + 2"], q: "Quanto vale <code>vidas</code> no final?", o: ["5", "7", "vidas + 2"], c: 1, w: "Leia da <b>direita para a esquerda</b>: o Python calcula <code>vidas + 2</code> (5 + 2 = 7) e <b>guarda de volta</b> em vidas." },
+    { l: ["nota = 3", "copia = nota", "nota = 10"], q: "Quanto vale <code>copia</code> no final?", o: ["3", "10", "nota"], c: 0, w: "<code>copia = nota</code> copiou o <b>valor</b> 3 naquele momento. Mudar nota depois <b>não mexe</b> em copia." },
     { l: ['nome = "Ana"', 'Nome = "Bia"', "print(nome)"], q: "O que aparece na tela?", o: ["Ana", "Bia", "Erro"], c: 0, w: "<code>nome</code> e <code>Nome</code> são <b>caixas diferentes</b>: maiúscula conta! O print mostrou a caixa <code>nome</code>." }
   ];
   const vaAc = new Set(); let vaK = 0, vaResp = false;
@@ -990,8 +991,8 @@ print(type(idade))</textarea></div>
     const a = $("#stN1").value.trim(), b = $("#stN2").value.trim(), ehInt = x => /^-?\d+$/.test(x);
     $("#stMA").innerHTML = memHTML({}); $("#stMB").innerHTML = memHTML({}); $("#stOA").innerHTML = '<small># saída A</small>…'; $("#stOB").innerHTML = '<small># saída B</small>…';
     $("#stExp").className = "caixaX stExp on"; $("#stExp").innerHTML = "▶ Rodando… os dois programas recebem <b>exatamente</b> o mesmo que você digitou.";
-    await sleep(700); $("#stMA").innerHTML = memHTML({ a, b }, "b");
-    if (ehInt(a) && ehInt(b)) $("#stMB").innerHTML = memHTML({ a: { n: +a }, b: { n: +b } }, "b");
+    await sleep(700); $("#stMA").innerHTML = memHTML({ numero1: a, numero2: b }, "numero2");
+    if (ehInt(a) && ehInt(b)) $("#stMB").innerHTML = memHTML({ numero1: { n: +a }, numero2: { n: +b } }, "numero2");
     await sleep(900); $("#stOA").innerHTML = `<small># saída A</small><span class="r">${escX(a)}<span class="jt">${escX(b)}</span></span>`;
     if (ehInt(a) && ehInt(b)) { $("#stOB").innerHTML = `<small># saída B</small><span class="g">${+a + +b}</span>`; { const g = $("#stOB .g"), t0 = performance.now(), A0 = +a, B0 = +b; (function f(t) { const p = Math.max(0, Math.min(1, (t - t0) / 800)); g.textContent = Math.round(A0 + B0 * p); if (p < 1) requestAnimationFrame(f); })(t0); }
       $("#stExp").className = "caixaX stExp on ok"; $("#stExp").innerHTML = `Mesmo teclado, resultados diferentes! Em A as caixas são <b>str</b>, e <b>+</b> entre textos <b>junta</b>: “${escX(a)}” + “${escX(b)}” = “${escX(a + b)}”. Em B o <b>int()</b> converteu, as caixas viraram <b>int</b> e o <b>+</b> <b>somou</b>: ${+a + +b}.`; }
@@ -1205,22 +1206,33 @@ print(type(idade))</textarea></div>
   Deck.on("memoria", { entra() { comeca("memoria"); memReset(); Deck.escreve($("#memCod"), 26, 500); } });
 
   // Scanner de nomes
-  const NOM = [["nome_aluno", 1, "Letras e _ : tudo permitido. O _ faz o papel do espaço."], ["2nota", 0, "Começa com <b>número</b>. O 2 poderia vir no fim: nota2."], ["minha idade", 0, "Tem um <b>espaço</b> no meio. O Python acha que são duas palavras. Use minha_idade."], ["nota2", 1, "Número pode, desde que <b>não seja o primeiro</b>."], ["print-nome", 0, "O <b>hífen</b> é o sinal de menos: o Python tentaria fazer uma conta."], ["_total", 1, "Pode começar com _ sem problema."], ["True", 0, "É uma <b>palavra reservada</b>: já tem dono no Python."], ["cidade", 1, "Simples e claro: só de ler, já se sabe o que tem dentro."]];
+  const NOM = [["nome_aluno", 1, "Letras e _ : tudo permitido. O _ faz o papel do espaço."], ["2nota", 0, "Começa com <b>número</b>. O 2 poderia vir no fim: nota2."], ["minha idade", 0, "Tem um <b>espaço</b> no meio. O Python acha que são duas palavras. Use minha_idade."], ["nota2", 1, "Número pode, desde que <b>não seja o primeiro</b>."], ["print-nome", 0, "O <b>hífen</b> é o sinal de menos: o Python tentaria fazer uma conta."], ["x", 2, "O Python aceita, mas <b>x</b> não diz nada: é idade? preço? nota? Troque por um nome que explique, como <b>preco</b>."], ["True", 0, "É uma <b>palavra reservada</b>: já tem dono no Python."], ["cidade", 1, "Simples e claro: só de ler, já se sabe o que tem dentro."]];
   const RES3 = ["True", "False", "None", "if", "else", "elif", "while", "for", "and", "or", "not", "in", "is", "def", "return", "import", "class", "pass", "break", "from", "as", "try", "with", "del", "global", "lambda", "yield", "raise", "assert", "except", "finally", "continue", "nonlocal", "async", "await"];
   const letra3 = (c, i, n) => RES3.includes(n) ? "no" : /[A-Za-z_]/.test(c) ? "ok" : /\d/.test(c) ? (i ? "ok" : "no") : /[À-ÿ]/.test(c) ? "av" : "no";
   let nmK = 0, nmAc = new Set(), nmOc = false;
   $("#nmTabs").innerHTML = NOM.map((n, i) => `<button class="tgX">${i + 1}</button>`).join("");
   const nmPoe = n => { $("#nmL").innerHTML = [...n].map((c, i) => `<span class="lt" style="animation-delay:${i * 40}ms">${c === " " ? "&nbsp;" : esc(c)}</span>`).join(""); $("#nmZ").style.opacity = 0; };
-  function nmMostra(k) { comeca("nomes"); nmK = k; nmOc = false; $$("#nmTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", nmAc.has(i)); }); nmPoe(NOM[k][0]); caixa("#nmE", "Este nome pode ser usado em uma variável? Votem: <b>vale</b> ou <b>não vale</b>?"); $("#nmP").textContent = `Acertos: ${nmAc.size}/8`; }
+  function nmMostra(k) { comeca("nomes"); nmK = k; nmOc = false; $$("#nmTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", nmAc.has(i)); }); nmPoe(NOM[k][0]); nmTom(false); caixa("#nmE", "Este nome pode ser usado em uma variável? Votem: <b>vale</b>, <b>vale, mas é ruim</b> ou <b>não vale</b>?"); $("#nmP").textContent = `Acertos: ${nmAc.size}/8`; }
   async function nmScan(n, v) {
     const z = $("#nmZ"), pai = $("#nmL").getBoundingClientRect(), k = pai.width / 1402; z.style.opacity = 1; let ruim = 0, av = 0; const ls = $$("#nmL .lt");
     for (let i = 0; i < ls.length; i++) { const r = ls[i].getBoundingClientRect(); z.style.transition = "transform .16s linear"; z.style.transform = `translateX(${(r.left - pai.left + r.width / 2) / k}px)`; await esp(190); if (!v()) return; const c = letra3([...n][i], i, n); ls[i].classList.add(c); ruim += c === "no"; av += c === "av"; }
     z.style.opacity = 0; return { ruim, av };
   }
-  const nmVota = async voto => { if (nmOc) return; if (nmK < 0) { nmMostra(0); return; } nmOc = true; const v = comeca("nomes"), k = nmK, [n, ok, ex] = NOM[k]; caixa("#nmE", "🔎 Escaneando letra por letra…"); await nmScan(n, v); if (!v()) return; const ac = voto === ok; if (ac) nmAc.add(k); $$("#nmTabs .tgX")[k].classList.toggle("feito", nmAc.has(k)); caixa("#nmE", `${ac ? "✅ Acertaram!" : "❌ Não foi dessa vez."} <b>${esc(n)}</b> ${ok ? "vale" : "não vale"}. ${ex}`, ac ? "ok" : "erro"); $("#nmP").textContent = `Acertos: ${nmAc.size}/8`; if (nmAc.size === 8) confete($("#nomes")); };
-  $("#nmS").onclick = () => nmVota(1); $("#nmN").onclick = () => nmVota(0); $$("#nmTabs .tgX").forEach((b, i) => (b.onclick = () => nmMostra(i)));
-  $("#nmVai").onclick = async () => { const n = $("#nmIn").value; if (!n.trim()) { caixa("#nmE", "Digite um nome primeiro."); return; } const v = comeca("nomes"); nmK = -1; nmOc = true; $$("#nmTabs .tgX").forEach(b => b.classList.remove("on")); nmPoe(n); caixa("#nmE", "🔎 Escaneando o nome de vocês…"); await esp(500); const r = await nmScan(n, v); if (!v()) return; nmOc = false;
-    caixa("#nmE", r.ruim ? `❌ <b>${esc(n)}</b> não vale. ${RES3.includes(n) ? "É uma palavra reservada do Python." : /^\d/.test(n) ? "Não pode começar com número." : /\s/.test(n) ? "Não pode ter espaço: use _ no lugar." : "Só pode ter letras, números e _."}` : r.av ? `⚠️ <b>${esc(n)}</b> funciona, mas <b>evite acento</b>: é fácil digitar diferente depois e o Python não achar a caixa.` : `✅ <b>${esc(n)}</b> vale! Pergunta final: quem ler esse nome entende o que tem dentro da caixa?`, r.ruim ? "erro" : r.av ? "" : "ok"); };
+  // O Python aceita, mas o nome ajuda quem lê?
+  const COMANDOS = ["print", "input", "int", "float", "str", "bool", "type"];
+  const nomeFraco = n => { const m = n.toLowerCase().replace(/[_\d]+$/, "").replace(/^_+/, "");
+    if (COMANDOS.includes(n)) return `já é um comando. Se virar variável, o comando para de funcionar.`;
+    if (m.length <= 2) return "é curto demais: ninguém sabe se é idade, preço ou nota. Troque por um nome que explique, como <b>preco</b>.";
+    if (/^(.)\1+$/.test(m) || !/[aeiouáéíóúâêôãõ]/.test(m) || /^(asd|qwe|zxc|abc)/.test(m)) return "parece letra digitada ao acaso: não explica nada. Troque por um nome como <b>nota_final</b>.";
+    if (["var", "variavel", "variável", "valor", "coisa", "teste", "dado", "dados", "info", "temp", "tmp", "aux", "nome_variavel", "caixa", "algo"].includes(m)) return "é genérico demais: serve para qualquer coisa. Valor de quê? Diga o que é, como <b>preco_lanche</b>.";
+    if (n === n.toUpperCase()) return "está todo em MAIÚSCULAS, e isso fica reservado para as <b>constantes</b>, que vêm já já. Em variável, use minúsculas.";
+    if (/[A-Z]/.test(n)) return `tem letra maiúscula. A boa prática é usar minúsculas e _: <b>${esc(n.replace(/([a-z\d])([A-Z])/g, "$1_$2").toLowerCase())}</b>.`;
+    return ""; };
+  const nmTom = t => { $("#nmE").classList.toggle("fraco", t); if (t) $$("#nmL .lt").forEach(l => { l.classList.remove("ok"); l.classList.add("av"); }); };
+  const nmVota = async voto => { if (nmOc) return; if (nmK < 0) { nmMostra(0); return; } nmOc = true; const v = comeca("nomes"), k = nmK, [n, ok, ex] = NOM[k]; caixa("#nmE", "🔎 Escaneando letra por letra…"); await nmScan(n, v); if (!v()) return; const ac = voto === ok; if (ac) nmAc.add(k); $$("#nmTabs .tgX")[k].classList.toggle("feito", nmAc.has(k)); caixa("#nmE", `${ac ? "✅ Acertaram!" : "❌ Não foi dessa vez."} <b>${esc(n)}</b> ${ok === 2 ? "vale, mas é um nome ruim" : ok ? "vale" : "não vale"}. ${ex}`, ac ? "ok" : "erro"); if (ok === 2) nmTom(ac); $("#nmP").textContent = `Acertos: ${nmAc.size}/8`; if (nmAc.size === 8) confete($("#nomes")); };
+  $("#nmS").onclick = () => nmVota(1); $("#nmR").onclick = () => nmVota(2); $("#nmN").onclick = () => nmVota(0); $$("#nmTabs .tgX").forEach((b, i) => (b.onclick = () => nmMostra(i)));
+  $("#nmVai").onclick = async () => { const n = $("#nmIn").value; if (!n.trim()) { caixa("#nmE", "Digite um nome primeiro."); return; } const v = comeca("nomes"); nmK = -1; nmOc = true; $$("#nmTabs .tgX").forEach(b => b.classList.remove("on")); nmPoe(n); nmTom(false); caixa("#nmE", "🔎 Escaneando o nome de vocês…"); await esp(500); const r = await nmScan(n, v); if (!v()) return; nmOc = false; const fr = nomeFraco(n);
+    caixa("#nmE", r.ruim ? `❌ <b>${esc(n)}</b> não vale. ${RES3.includes(n) ? "É uma palavra reservada do Python." : /^\d/.test(n) ? "Não pode começar com número." : /\s/.test(n) ? "Não pode ter espaço: use _ no lugar." : "Só pode ter letras, números e _."}` : r.av ? `⚠️ <b>${esc(n)}</b> funciona, mas <b>evite acento</b>: é fácil digitar diferente depois e o Python não achar a caixa.` : fr ? `⚠️ <b>① O Python aceita. ② ${/[A-Z]/.test(n) ? "Mas dá para melhorar" : "Mas é um nome ruim"}:</b> <b>${esc(n)}</b> ${fr}` : `✅ <b>① O Python aceita.</b> ② Agora a turma decide: só de ler <b>${esc(n)}</b>, dá para saber o que tem dentro da caixa? Se não der, inventem um nome melhor.`, r.ruim ? "erro" : r.av || fr ? "" : "ok"); if (!r.ruim && (r.av || fr)) nmTom(true); };
   $("#nmIn").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#nmVai").click(); });
   Deck.on("nomes", { entra() { nmAc = new Set(); $("#nmIn").value = ""; nmMostra(0); } });
 
