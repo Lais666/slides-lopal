@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 06 — Repetição: for e while</title>
-<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/deck.css?v=3">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
   .code { font-variant-ligatures:none; }
@@ -282,6 +282,65 @@
   #conserta .ciOps .opX { font:600 19px/1.3 var(--mono); white-space:pre; text-align:left; }
   #conserta .ciExp { left:840px; top:574px; width:664px; height:250px; }
   #conserta .placX { left:96px; top:800px; }
+  /* ===== versão viva ===== */
+  .slide pre.code { margin:0; } .acs { display:flex; gap:12px; flex-wrap:wrap; } .acs .btn { padding:14px 18px; font-size:17px; }
+  .painelV { background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } .painelV > * { position:absolute; }
+  .fs, .ruim .fh, .triste .fh { display:none; } .ruim .fs, .triste .fs { display:inline; }
+  .br { transition:transform .35s var(--ease); } .b1 { transform:rotate(16deg); } .b2 { transform:rotate(-16deg); } .ruim .b2, .triste .b2 { transform:rotate(-120deg); }
+  .festa .b1 { transform:rotate(140deg); } .festa .b2 { transform:rotate(-140deg); }
+  .anda .p1 { animation:pas .22s ease-in-out infinite alternate; } .anda .p2 { animation:pas .22s ease-in-out infinite alternate-reverse; } @keyframes pas { from { transform:rotate(-30deg); } to { transform:rotate(30deg); } }
+  .fala2 .b2 { animation:gesto .5s ease-in-out infinite alternate; } @keyframes gesto { from { transform:rotate(-40deg); } to { transform:rotate(-100deg); } }
+  .ruim { animation:treme .3s linear 3; }
+  #capa .term { top:745px; width:640px; min-height:70px; line-height:1.6; white-space:pre; }
+  .impacto .rodape { width:860px; }
+
+  #roteiro .trilha { left:980px; top:270px; width:524px; height:560px; } #roteiro .trilha .est { fill:var(--branco); stroke:var(--tinta); stroke-width:4; transition:.4s; } #roteiro .trilha .est.on { fill:var(--acento); stroke:var(--acento); } #roteiro .trilha text { text-anchor:middle; dominant-baseline:central; font:400 30px var(--tit); } #roteiro .trilha text.on { fill:#fff; } #roteiro .trilha .anda { transition:transform .9s var(--mola); }
+  #recap .fr { left:96px; top:270px; width:1408px; display:flex; flex-direction:column; gap:20px; } #recap .fr p { margin:0; padding:26px 30px; font:600 29px/1.5 var(--txt); background:var(--branco); border:2px solid var(--linha); transition:.4s; } #recap .fr p.ok { border-color:var(--ok); background:#E3F5EA; }
+  #recap .lac { display:inline-block; min-width:190px; text-align:center; border-bottom:4px dashed var(--acento); color:var(--acento); line-height:1.2; } #recap .lac.vez { background:#FFE9A8; } #recap .lac.cheia { border-bottom-style:solid; animation:pop .5s var(--mola); }
+  #recap .bco { left:96px; top:655px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; } #recap .bco .btn { font-size:20px; padding:16px 22px; text-transform:none; letter-spacing:0; } #recap .bco .btn.foi { opacity:.15; pointer-events:none; } #recap .bco .btn.treme { animation:treme .35s linear 2; }
+  #recap .expl { left:96px; top:784px; width:1408px; height:58px; padding:12px 20px; }
+  #fim .tchau { left:1140px; top:230px; width:320px; height:440px; } #fim .tchau .b2 { transform:none; animation:tchau .45s ease-in-out infinite alternate; } @keyframes tchau { from { transform:rotate(-92deg); } to { transform:rotate(-128deg); } }
+  #capa h1 span { line-height:1.18; } #fim h1 span { line-height:1.2; } .impacto h1 > span { line-height:1.16; } .impacto h1 { font-size:120px; }
+  .guiaX { margin:0; top:257px; } .tabsX { top:308px; }
+  .voa3 { position:absolute; z-index:15; pointer-events:none; margin:0; transition:transform .65s cubic-bezier(.45,0,.25,1); }
+  #roteiro .lista li { font-size:28px; }
+
+  #stage, #stage * { font-variant-ligatures:none !important; }
+  .rb { width:120px; height:180px; } .anda5 { transition:transform .8s linear; } .viva { left:930px; top:210px; width:574px; height:450px; } .viva svg, .cena5 svg { left:0; top:0; width:100%; height:100%; }
+  .vivo .ln { min-height:1.2em; } .vivo .ln.on { animation:acende .3s; } @keyframes acende { from { background:#ffb454; } }
+  #capa .carro { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } #capa .carro svg { width:1040px; height:585px; } #capa .term { top:762px; min-height:100px; }
+
+  .rb svg { left:0; top:0; } .quiz .pergunta, .quiz .expl { margin:0; } .quizc .pergunta { top:262px; } .quizc .expl { top:640px; width:660px; }
+  #recap .fr { gap:14px; } #recap .fr p { padding:18px 28px; font-size:27px; } #recap .lac { min-width:140px; }
+  #capa .term { top:745px; min-height:110px; font-size:20px; } #capa .esteira { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } .cena6 svg { left:0; top:0; width:100%; height:100%; } .cena6 text { font-family:var(--mono); font-weight:700; }
+
+  /* lousa */
+  #gancho .lousa { justify-content:flex-start; } #gancho .lousa p.novaL { min-height:35px; } #gancho .giz { left:650px; top:560px; width:240px; height:236px; z-index:2; } #gancho .giz svg { width:100%; height:100%; } #gancho .cont { left:650px; width:226px; margin:0; } #gancho .toco { display:inline-block; width:22px; height:9px; margin-left:4px; background:#fff; border-radius:3px; transform:rotate(-35deg); }
+  /* corrida */
+  #impacto1 h1 { font-size:104px; width:820px; } #impacto1 .chao { stroke-dasharray:46 30; animation:corre .35s linear infinite; } #impacto1 .para .chao { animation-play-state:paused; } @keyframes corre { to { stroke-dashoffset:76; } }
+  #impacto2 h1 { width:830px !important; font-size:100px !important; } #impacto2 .leg { left:0; right:0; bottom:0; height:62px; margin:0; display:flex; align-items:center; justify-content:center; gap:22px; background:#111214; color:#E8EAE3; font:600 23px/1 var(--mono); } #impacto2 .leg b { padding:8px 12px; } .leg .T { background:#C26A00; color:#fff; } .leg .F { background:#6be39a; color:#111214; }
+  /* pedras do range */
+  .pd rect { transition:fill .25s; } .pd.foi rect { fill:#0A8A94; } .pd.foi text { fill:#fff; } .pd.corta rect { fill:#D7141D; } .pd.corta text { fill:#fff; } .pd.pulada rect { fill:#D9D9D2; stroke-dasharray:6 5; } .pd text { text-anchor:middle; dominant-baseline:central; }
+  #rng .cena6 { left:800px; top:280px; width:704px; height:270px; } #rng .chips { top:566px; height:170px; padding:12px; gap:8px; } #rng .chips span { font-size:21px; padding:9px 13px; } #rng .nota { top:752px; margin:0; } #rng .code { margin:0; }
+  .pvN.vez { animation:pulsa .3s; outline:4px solid #ffb454; }
+  /* blocos do acumulador */
+  #mesa .nota, #mesa .saida { margin:0; } #mesa .blocos { left:800px; top:700px; width:704px; height:118px; } #mesa .blocos b { left:14px; top:12px; font:700 20px/1 var(--mono); } #mesa .blocos i { top:46px; width:41px; height:52px; border:2px solid var(--tinta); box-sizing:border-box; display:grid; place-items:center; font:700 18px/1 var(--mono); font-style:normal; color:#fff; animation:cai .4s cubic-bezier(.3,0,.5,1.3) both; } @keyframes cai { from { transform:translateY(-90px); opacity:0; } }
+  #media .voa3 { font:700 22px/1 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#F7E39A; }
+  /* portão da senha */
+  #senha .lado div { padding:12px 20px; font-size:21px; } #senha .cena6 { left:920px; top:690px; width:584px; height:130px; } #senha .portao { transition:transform .7s; } #senha .portao.abre { transform:translateY(-112px); } #senha .code { margin:0; }
+  /* pista do laço */
+  #infinito .console { top:560px; height:260px; } #infinito .cena6 { left:860px; top:280px; width:644px; height:264px; } #infinito .nota { margin:0; } #infinito .code { margin:0; }
+  /* pote de moedas */
+  #cofre .cfPote { border:none; background:none; border-radius:0; width:165px; height:246px; overflow:visible; top:376px; } #cofre .cfPote svg { position:absolute; width:100%; height:100%; } .moe { animation:moeda .55s cubic-bezier(.5,0,.8,1) both; } @keyframes moeda { from { transform:translateY(-190px); } }
+  #conserta .ciRb { left:708px; top:676px; width:70px; height:102px; } #conserta .placX { margin:0; } #conserta .quente ~ .ciRb .p1, #conserta .quente ~ .ciRb .p2 { animation-duration:.1s; }
+  #forwhile .voltas { left:96px; top:626px; width:700px; height:160px; box-sizing:border-box; padding:14px 18px; display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; } #forwhile .voltas > * { position:static; } #forwhile .voltas small { width:100%; font:700 14px/1 var(--mono); letter-spacing:.1em; color:var(--tinta2); } #forwhile .voltas span { font:700 18px/1 var(--mono); padding:9px 10px; border:2px solid var(--linha); color:var(--cinza); } #forwhile .voltas span.on { background:var(--frio); border-color:var(--frio); color:#fff; animation:popin .3s var(--mola); } #forwhile .voltas span.fimv { background:var(--ok); border-color:var(--ok); color:#fff; animation:popin .3s var(--mola); } #forwhile .placX { top:806px; margin:0; } #forwhile .fwProx { left:840px; top:772px; }
+  #pula .cena6 { left:800px; top:370px; width:704px; height:240px; } #pula .code { margin:0; } #pula .nota, #pula .saida { margin:0; } #terminal .modal { top:500px; } #prever .placX { margin:0; }
+
+  @keyframes acende { from { background:rgba(255,180,84,.45); } } #capa .sub { width:530px; font-size:26px; } #rng .caixa { top:596px; } #rng .acoes { top:614px; }
+  #prever .pvCod { font-size:24px; line-height:1.35; } #media .memX { height:152px; } #media .mdFila { top:478px; } #media .mdExp { top:558px; height:276px; }
+  #senha .code { font-size:22px; } #senha .acoes { top:550px; } #senha .console { top:622px; height:204px; font-size:19px; line-height:1.4; } #infinito .code { font-size:24px; } #infinito .ctl { top:532px; }
+  #cofre .cfTab { font-size:18px; } #cofre .cfTab td { padding:5px 10px; } #forwhile .fwProx { position:absolute; } #forwhile .voltas.mini { gap:6px; } #forwhile .voltas.mini span { font-size:15px; padding:7px 8px; } #pula .acoes { top:630px; }
+  #senha .acoes { top:557px; } #senha .console { top:628px; height:200px; } #infinito .ctl { top:542px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 06" data-tema="papel">
@@ -289,12 +348,12 @@
 
   <!-- 1 CAPA -->
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="esteira cena6"><svg viewBox="0 0 1040 585"><g stroke="#111214" stroke-width="4" stroke-linejoin="round"><path d="M150 440H178V585H150zM500 440H528V585H500zM880 440H908V585H880z" fill="#34373D"/><path d="M590 400V120H612V400zM788 400V120H810V400z" fill="#0A8A94"/></g><g id="cxs"></g><rect x="-60" y="400" width="1160" height="46" rx="23" fill="#111214"/><path id="correia" d="M-400 423H1500" stroke="#F0F0EC" stroke-width="6" stroke-dasharray="38 25.33"/><g id="prensa" stroke="#111214" stroke-width="4" stroke-linejoin="round"><path d="M686 60H714V190H686z" fill="#CFD6D8"/><path d="M650 186H750V214H650z" fill="#D7141D"/></g><path d="M572 84H828V136H572z" fill="#0A8A94" stroke="#111214" stroke-width="4" stroke-linejoin="round"/><circle cx="700" cy="110" r="10" fill="#FFC933" stroke="#111214" stroke-width="4"/></svg></div>
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// AULA 06 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>DE NOVO E</span><span class="en destaque" style="--d:380">DE NOVO</span></h1>
     <p class="sub en" style="--d:600">Estruturas de repetição: for, while, contador, acumulador, break e continue.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; for i in range(100):</div>
+    <div class="term en term-cursor" style="--d:800"></div>
   </section>
 
   <!-- 2 GANCHO -->
@@ -302,6 +361,7 @@
     <header class="cab"><span class="cod">// 02 · desafio</span><h2 class="tit enx">Escreva 100 vezes na lousa</h2></header>
     <div class="lousa zoom" style="--d:200" id="gLousa"></div>
     <div class="cont" id="gCont">0</div>
+    <div class="giz"><svg viewBox="-60 -150 120 156"><g id="gQuem"></g></svg></div>
     <div class="lado enr" style="--d:300" data-sem-clique>
       <p>Castigo: escrever <b>100 vezes</b> “Vou prestar atenção na aula”. Quem topa fazer à mão?</p>
       <button class="btn sec" id="gMao">✍ Uma linha à mão</button>
@@ -315,7 +375,8 @@
   <!-- 3 IMPACTO 1 -->
   <section class="slide impacto" id="impacto1" data-nome="O computador não cansa">
     <h1 class="mega"><span class="en">O computador</span><span class="en" style="--d:200">não cansa.</span><span class="en destaque" style="--d:400">Ele repete.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">2 linhas de código fazem 100, 1000 ou 1 milhão de vezes. Isso é um <b>laço de repetição</b>.</p>
+    <div class="painelV viva cena6 enr" style="--d:500"><svg viewBox="0 0 574 450"><g id="i1A"><rect width="574" height="225" fill="#F1D9A8"/><rect y="180" width="574" height="45" fill="#D7643A"/><path class="chao" d="M0 204H650" stroke="#fff" stroke-width="5"/><g transform="translate(110 192) scale(1.05)"><g id="i1Pa"></g></g><g id="i1Suor" fill="#4FB3E8" stroke="#111214" stroke-width="2"><path d="M152 60q9 13 0 18q-9 -5 0 -18zM66 74q8 12 0 17q-8 -5 0 -17z"/></g><text id="i1Ta" x="200" y="104" style="font-size:27px"></text></g><g id="i1B" transform="translate(0 225)"><rect width="574" height="225" fill="#CDE9EC"/><rect y="180" width="574" height="45" fill="#D7643A"/><path class="chao" d="M0 204H650" stroke="#fff" stroke-width="5"/><g transform="translate(110 192) scale(1.05)"><g id="i1Rb"></g></g><text id="i1Tb" x="200" y="104" style="font-size:27px"></text></g><path d="M0 225H574" stroke="#111214" stroke-width="4"/></svg></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px">2 linhas de código fazem 100, 1000 ou 1 milhão de vezes. Isso é um <b>laço de repetição</b>.</p>
   </section>
 
   <!-- 4 ROTEIRO -->
@@ -329,7 +390,7 @@
       <li data-s="5">break e continue</li>
       <li data-s="6">Desafio: adivinhe o número 🔢</li>
     </ul>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/segredo.svg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">aula 06</span></figure>
+    <svg class="trilha en" style="--d:200" viewBox="0 0 524 560" id="trilha"></svg>
   </section>
 
   <!-- 5 RANGE -->
@@ -340,10 +401,11 @@
       <div><span class="rot">FIM</span><input class="cx-in" id="rB" value="6"></div>
       <div><span class="rot">PASSO</span><input class="cx-in" id="rC" value="1"></div>
     </div>
-<pre class="code en" style="--d:300" id="rCod"></pre>
+<pre class="code vivo en" style="--d:300" id="rCod"></pre>
     <div class="caixa en" style="--d:350"><div class="et">i</div><div class="vl" id="rI">?</div></div>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="rVai">▶ Rodar</button></div>
-    <div class="chips enr" style="--d:300" id="rChips"></div>
+    <div class="painelV cena6 enr" style="--d:300" id="rCena"></div>
+    <div class="chips enr" style="--d:350" id="rChips"></div>
     <p class="nota en" style="--d:500">A cada volta, <b>i</b> recebe o próximo número. O <b>fim não entra</b>: range(1, 6) para no 5.</p>
   </section>
 
@@ -377,8 +439,9 @@
     <header class="cab"><span class="cod">// 08 · acumulador</span><h2 class="tit enx">Teste de mesa: soma de 1 a 5</h2></header>
 <pre class="code vivo en" style="--d:200" id="mCod"></pre>
     <table class="enr" style="--d:300" id="mTab"></table>
+    <div class="painelV blocos enr" style="--d:350" id="mBl"></div>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="mProx">▶ Próximo passo</button><button class="btn sec" id="mReset">↺</button></div>
-    <p class="nota en" style="--d:500"><b>Acumulador</b>: começa em 0 e vai somando (<b>total += n</b>). <b>Contador</b>: soma de 1 em 1 (<b>cont += 1</b>).</p>
+    <p class="nota en" style="--d:500"><b>Acumulador</b>: começa em 0 e vai somando (<b>total += numero</b>). <b>Contador</b>: soma de 1 em 1 (<b>contador += 1</b>).</p>
     <div class="saida" id="mOut"></div>
   </section>
 
@@ -395,21 +458,16 @@
 
   <!-- 8 IMPACTO 2 -->
   <section class="slide impacto liso" id="impacto2" data-nome="Quantas voltas?">
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px" src="img/voltas.svg" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <h1 class="mega" style="width:900px;font-size:130px"><span class="en">E quando você</span><span class="en" style="--d:200">não sabe quantas</span><span class="en destaque" style="--d:400">voltas?</span></h1>
-    <p class="rodape" data-s="1" style="width:760px"><b>while</b> = “enquanto”. Repete enquanto a condição for <b>True</b>.</p>
+    <h1 class="mega"><span class="en">E quando você</span><span class="en" style="--d:200">não sabe quantas</span><span class="en destaque" style="--d:400">voltas?</span></h1>
+    <div class="painelV viva cena6 enr" style="--d:500"><svg viewBox="0 0 574 450"><rect width="574" height="450" fill="#EFE3CC"/><rect y="340" width="574" height="110" fill="#1F6B4A"/><path d="M0 340H574" stroke="#111214" stroke-width="4"/><text id="i2C" x="548" y="50" text-anchor="end" style="font-size:24px"></text><g transform="translate(110 372) scale(1.25)"><g id="i2R"></g></g><g id="dado"><rect x="-52" y="-52" width="104" height="104" rx="18" fill="#fff" stroke="#111214" stroke-width="4"/><g id="dadoP"></g></g></svg><p class="leg" id="i2L"></p></div>
+    <p class="rodape" data-s="1" style="top:730px;width:1300px"><b>while</b> = “enquanto”. Repete enquanto a condição for <b>True</b>.</p>
   </section>
 
   <!-- 9 WHILE: senha -->
   <section class="slide" id="senha" data-nome="while: a senha">
     <header class="cab"><span class="cod">// 11 · while</span><h2 class="tit enx">while: só sai com a senha</h2></header>
-<pre class="code en" style="--d:200"><span class="f">senha</span> = <span class="s">""</span>
-<span class="f">tentativas</span> = <span class="n">0</span>
-<span class="k">while</span> senha != <span class="s">"python"</span>:
-    <span class="f">senha</span> = <span class="f">input</span>(<span class="s">"Senha: "</span>)
-    <span class="f">tentativas</span> += <span class="n">1</span>
-<span class="f">print</span>(<span class="s">f"Entrou em {tentativas} tentativas!"</span>)</pre>
+<pre class="code vivo en" style="--d:200" id="sCod"></pre>
+    <div class="painelV cena6 enr" style="--d:400" id="sCena"></div>
     <div class="acoes en" style="--d:300" data-sem-clique><button class="btn" id="sVai">▶ Rodar</button></div>
     <div class="console en" style="--d:350" id="sOut" data-sem-clique><span class="c">aperte ▶ e tente adivinhar a senha (dica: a linguagem da aula)</span></div>
     <div class="lado">
@@ -424,8 +482,9 @@
   <section class="slide" id="infinito" data-nome="Laço infinito">
     <header class="cab"><span class="cod">// 12 · cuidado!</span><h2 class="tit enx">O laço que nunca acaba</h2></header>
 <pre class="code vivo en" style="--d:200" id="iCod"></pre>
-    <div class="ctl en" style="--d:300" data-sem-clique><span>Linha <b>x += 1</b>:</span><button class="tg on" id="iTg">tem</button><button class="btn" id="iVai">▶ Rodar</button></div>
+    <div class="ctl en" style="--d:300" data-sem-clique><span>Linha <b>contador += 1</b>:</span><button class="tg on" id="iTg">tem</button><button class="btn" id="iVai">▶ Rodar</button></div>
     <p class="nota en" style="--d:400">Se nada muda dentro do while, a condição é <b>True para sempre</b> e o programa não termina: você precisa parar a célula. Sempre atualize a variável da condição!</p>
+    <div class="painelV cena6 enr" style="--d:250" id="iCena"></div>
     <div class="console enr" style="--d:300" id="iOut"></div>
   </section>
 
@@ -435,7 +494,7 @@
     <div class="cfIn en" style="--d:150" data-sem-clique><span class="lbX">meta</span><input class="inX" id="cfMeta" value="100"><span class="lbX">guardo/mês</span><input class="inX" id="cfMes" value="30"><button class="btn sec" id="cfUsa" style="padding:12px 16px;font-size:15px">usar</button></div>
     <div class="escuro2 cfCod en" style="--d:200" id="cfCod"></div>
     <div class="rowX cfRow en" style="--d:250"><button class="btn" id="cfVai">⏭ Próxima volta</button><button class="btn sec" id="cfTudo">⏩ Tudo</button><button class="btn sec" id="cfZera">↺</button></div>
-    <div class="cfPote enr" style="--d:200"><div class="cfAgua" id="cfAgua"></div><span id="cfTxt">R$ 0</span></div>
+    <div class="cfPote enr" style="--d:200"><svg viewBox="0 0 165 246" id="cfSvg"></svg></div>
     <div class="cfTab enr" style="--d:250" id="cfTab"></div>
     <div class="caixaX cfExp enr" style="--d:300" id="cfExp"></div>
   </section>
@@ -447,6 +506,7 @@
     <div class="escuro2 ciCod en" style="--d:200" id="ciCod"></div>
     <div class="rowX ciRow en" style="--d:250"><button class="btn" id="ciRoda">▶ Rodar</button><button class="btn sec" id="ciPara">■ Parar</button></div>
     <div class="ciCont enr" style="--d:200"><small>VOLTAS</small><b id="ciN">0</b><span id="ciVar"></span></div>
+    <div class="rb ciRb" id="ciRb" data-robo></div>
     <div class="ciOps enr" style="--d:250" id="ciOps"></div>
     <div class="caixaX ciExp enr" style="--d:300" id="ciExp"></div>
     <p class="placX en" style="--d:350" id="ciPlac"></p>
@@ -460,6 +520,7 @@
     <div class="rowX fwOps en" style="--d:200" id="fwOps"><button class="opX" data-v="for">🔢 for — sei quantas vezes</button><button class="opX" data-v="while">⏳ while — até acontecer</button></div>
     <div class="escuro2 fwCod enr" style="--d:250" id="fwCod"></div>
     <div class="caixaX fwExp enr" style="--d:300" id="fwExp"></div>
+    <div class="painelV voltas en" style="--d:250" id="fwVol"></div><button class="btn fwProx" id="fwProx" data-sem-clique>Próxima →</button>
     <p class="placX en" style="--d:350" id="fwPlac"></p>
   </section>
 
@@ -468,17 +529,17 @@
     <header class="cab"><span class="cod">// 16 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 2/3</div>
     <p class="pergunta en" style="--d:150">Faça o teste de mesa: o que aparece?</p>
-<pre class="code en" style="--d:250"><span class="f">x</span> = <span class="n">10</span>
-<span class="k">while</span> x &gt; <span class="n">0</span>:
-    <span class="f">x</span> -= <span class="n">3</span>
-<span class="f">print</span>(x)</pre>
+<pre class="code en" style="--d:250" data-escreve><span class="f">energia</span> = <span class="n">10</span>
+<span class="k">while</span> energia &gt; <span class="n">0</span>:
+    <span class="f">energia</span> -= <span class="n">3</span>
+<span class="f">print</span>(energia)</pre>
     <div class="ops en" style="--d:300">
       <button class="op"><span class="l">A</span><code>0</code></button>
       <button class="op"><span class="l">B</span><code>1</code></button>
       <button class="op" data-certa><span class="l">C</span><code>-2</code></button>
       <button class="op"><span class="l">D</span>Laço infinito</button>
     </div>
-    <p class="expl">✅ x vale 10 → 7 → 4 → 1 → -2. Com -2, <b>x &gt; 0</b> é False e o laço para.</p>
+    <p class="expl">✅ energia vale 10 → 7 → 4 → 1 → -2. Com -2, <b>energia &gt; 0</b> é False e o laço para.</p>
   </section>
 
   <!-- 13 BREAK / CONTINUE -->
@@ -488,7 +549,7 @@
       <button class="tg on" data-r="0">sem nada</button><button class="tg" data-r="1">break quando i == 6</button><button class="tg" data-r="2">continue quando i % 2 == 0</button>
     </div>
 <pre class="code vivo en" style="--d:300" id="pCod"></pre>
-    <div class="fila enr" style="--d:300" id="pFila"></div>
+    <div class="painelV cena6 enr" style="--d:300" id="pCena"></div>
     <div class="acoes en" style="--d:400" data-sem-clique><button class="btn" id="pVai">▶ Rodar</button></div>
     <div class="saida" id="pOut"></div>
     <p class="nota en" style="--d:500"><b>break</b>: sai do laço na hora. <b>continue</b>: pula o resto desta volta e vai para a próxima.</p>
@@ -527,7 +588,7 @@ for i in range(1, 11):
     <header class="cab"><span class="cod">// 19 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 3/3</div>
     <p class="pergunta en" style="--d:150">O que aparece na tela?</p>
-<pre class="code en" style="--d:250"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">10</span>):
+<pre class="code en" style="--d:250" data-escreve><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">10</span>):
     <span class="k">if</span> i == <span class="n">4</span>:
         <span class="k">break</span>
     <span class="f">print</span>(i)</pre>
@@ -573,22 +634,19 @@ for i in range(1, 11):
 
   <!-- 18 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 22 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p><b>for i in range(início, fim, passo)</b>: repete um número certo de vezes. O fim não entra.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p><b>while condição:</b> repete enquanto for True. Atualize a variável, senão vira laço infinito.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p>Contador (+= 1) e acumulador (+= valor). <b>break</b> sai do laço; <b>continue</b> pula a volta.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 22 · resumo</span><h2 class="tit enx">Complete o resumo</h2></header>
+    <div class="fr en" style="--d:150" id="recapF"></div><div class="bco en" style="--d:300" id="recapB"></div><div class="caixaX expl en" style="--d:400" id="recapE"></div>
   </section>
 
   <!-- 19 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <div class="tchau flutua" data-robo></div>
     <p class="prox en" style="--d:500">Próxima aula → Listas: guardar vários valores numa variável só (e percorrer com for).</p>
   </section>
 
 </div>
-<script src="deck/deck.js?v=2"></script>
+<script src="deck/deck.js?v=3"></script>
 <script src="py.js"></script>
 <script>
 (() => {
@@ -614,6 +672,35 @@ for i in range(1, 11):
     try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
   }
 
+  const esp = ms => new Promise(r => setTimeout(r, ms)), corrida2 = {};
+  const comeca = id => { const t = corrida2[id] = (corrida2[id] || 0) + 1; return () => corrida2[id] === t && !document.getElementById(id).hidden; };
+  const caixa = (sel, html, c = "") => { const e = $(sel); e.classList.remove("erro", "ok"); if (c) e.classList.add(c); e.innerHTML = html; };
+  const cara = (el, c = "") => { ["anda", "triste", "ruim", "festa", "fala2"].forEach(k => el.classList.remove(k)); if (c) { void el.offsetWidth; el.classList.add(c); } };
+  const digi = async (el, t, v, ms = 45) => { for (let i = 0; i <= t.length && v(); i++) { el.textContent = t.slice(0, i); await esp(ms); } };
+  $$("pre[data-escreve]").forEach(p => { p.title = "Clique para escrever de novo"; p.setAttribute("data-sem-clique", ""); p.addEventListener("click", () => Deck.escreve(p, undefined, 100)); });
+  addEventListener("deck:entra", e => $$("pre[data-escreve]", e.detail.slide).forEach(p => p.textContent && Deck.escreve(p)));
+  // Traço padrão das ilustrações e o robô da capa (origem = chão, entre os pés)
+  const TR = 'stroke="#111214" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const braco = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -62px"><path d="M${x} -62V-40" stroke="#111214" stroke-width="15"/><path d="M${x} -62V-40" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="-33" r="8" fill="#0A8A94"/></g>`;
+  const perna = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -32px"><path d="M${x} -32V-10" stroke="#111214" stroke-width="15"/><path d="M${x} -31V-10" stroke="#fff" stroke-width="9"/><path d="M${x - 8} -1V-6Q${x - 7} -13 ${x} -13Q${x + 13} -12 ${x + 14} -1z" fill="#0A8A94"/></g>`;
+  const ROBO = `<g ${TR} fill="none">${braco("b1", -23)}${perna("p1", -9)}${perna("p2", 9)}<path d="M-9 -74H9V-66H-9z" fill="#111214"/><path d="M-20 -68H20Q24 -68 23 -62L19 -34Q18 -28 12 -28H-12Q-18 -28 -19 -34L-23 -62Q-24 -68 -20 -68z" fill="#fff"/><path d="M-17 -36L-18 -30H18L17 -36z" fill="#111214"/><circle cx="8" cy="-52" r="6.5" fill="#0A8A94"/>
+    <g class="cab3"><path d="M0 -120V-130" stroke-width="4"/><circle cy="-134" r="5.5" fill="#C26A00"/><rect x="-43" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="30" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="-36" y="-121" width="72" height="50" rx="24" fill="#fff"/><rect x="-26" y="-111" width="54" height="31" rx="14" fill="#111214"/><path d="M-27 -113Q-22 -117 -14 -117" stroke="#CFD6D8" stroke-width="4"/>
+    <g class="fh" stroke="#fff"><path d="M-14 -97Q-9 -105 -4 -97M8 -97Q13 -105 18 -97"/><path d="M-3 -90Q2 -84 7 -90"/></g><g class="fs" stroke="#fff"><path d="M-15 -96L-6 -101M19 -96L10 -101"/><path d="M-4 -86Q2 -92 8 -86"/></g></g>${braco("b2", 23)}</g>`;
+  const roboSvg = `<svg viewBox="-50 -146 100 150" style="width:100%;height:100%;overflow:visible">${ROBO}</svg>`;
+  $$("[data-robo]").forEach(e => (e.innerHTML = roboSvg));
+
+  // Pessoas no mesmo traço do robô (origem = chão, entre os pés)
+  const pessoa = (pele, cab, cam, cal, est = 0) => {
+    const br = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -66px"><path d="M${x} -66V-38" stroke="#111214" stroke-width="15"/><path d="M${x} -66V-38" stroke="${pele}" stroke-width="9"/><path d="M${x} -66V-55" stroke="#111214" stroke-width="18"/><path d="M${x} -66V-56" stroke="${cam}" stroke-width="12"/></g>`;
+    const pn = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -34px"><path d="M${x} -34V-9" stroke="#111214" stroke-width="17"/><path d="M${x} -34V-9" stroke="${cal}" stroke-width="11"/><path d="M${x - 8} -1V-7Q${x - 7} -12 ${x} -12Q${x + 13} -11 ${x + 14} -1z" fill="#fff"/></g>`;
+    const tras = est === 1 ? `<path d="M-29 -112Q-34 -146 0 -146Q34 -146 29 -112L31 -82Q24 -76 16 -80H-16Q-24 -76 -31 -82z" fill="${cab}"/>` : "";
+    const frente = est === 1 ? `<path d="M-26 -108Q-28 -140 0 -140Q28 -140 26 -110Q14 -114 8 -126Q-4 -112 -26 -108z" fill="${cab}"/>` : est === 2 ? `<path d="M-27 -110Q-38 -116 -32 -127Q-34 -140 -20 -141Q-12 -152 0 -146Q12 -152 20 -141Q34 -140 32 -127Q38 -116 27 -110Q24 -122 12 -123Q0 -118 -12 -123Q-24 -122 -27 -110z" fill="${cab}"/>` : `<path d="M-27 -108Q-32 -143 2 -143Q30 -142 27 -112Q22 -124 10 -125Q-14 -122 -20 -124Q-24 -118 -27 -108z" fill="${cab}"/>`;
+    return `<g ${TR} fill="none">${tras}${br("b1", -20)}${pn("p1", -8)}${pn("p2", 8)}<path d="M-6 -86H6V-72H-6z" fill="${pele}"/><path d="M-14 -76H14Q22 -75 22 -66L18 -32H-18L-22 -66Q-22 -75 -14 -76z" fill="${cam}"/><g class="cab3"><circle cy="-110" r="27" fill="${pele}"/>${frente}<path d="M0 -108V-105M13 -108V-105" stroke-width="5"/><path class="fh" d="M-1 -96Q6 -90 13 -96"/><path class="fs" d="M-1 -92Q6 -99 13 -92"/></g>${br("b2", 20)}</g>`;
+  };
+  const GENTE = [["Ana", "#F0C09A", "#3A2418", "#D7141D", "#3B4A6B", 1], ["Kaio", "#9C6238", "#17120F", "#0A8A94", "#444", 2], ["Bia", "#F6D3B4", "#B5532A", "#C26A00", "#3B4A6B", 1], ["Theo", "#E3AE84", "#4A2C18", "#6B3FA0", "#444", 0], ["Luna", "#7B4A2B", "#17120F", "#2E7D32", "#3B4A6B", 1], ["Davi", "#F0C09A", "#17120F", "#1565C0", "#444", 0]];
+  const gente = i => pessoa(...GENTE[i % 6].slice(1));
+
+
   // Quizzes simples
   $$(".quiz:not(#relampago)").forEach(q => {
     $$(".op", q).forEach(o => o.addEventListener("click", () => {
@@ -628,94 +715,56 @@ for i in range(1, 11):
   // GANCHO: lousa
   let gLin = 0, gMaos = 0, gRodando = false;
   const FRASE = "Vou prestar atenção na aula";
-  function lousaAdd(n) { const p = document.createElement("p"); p.innerHTML = `<small>${n}</small>${FRASE}`; const l = $("#gLousa"); l.appendChild(p); while (l.children.length > 13) l.firstChild.remove(); $("#gCont").textContent = n; }
-  $("#gMao").onclick = () => { if (gRodando || gLin >= 100) return; gLin++; gMaos++; lousaAdd(gLin); $("#gPlac").innerHTML = `Linhas de código escritas: <b>${gMaos}</b> · faltam ${100 - gLin} 😩`; };
+  function lousaAdd(n, txt = FRASE) { const p = document.createElement("p"); p.innerHTML = `<small>${n}</small><span>${txt}</span>`; const l = $("#gLousa"); l.appendChild(p); while (l.children.length > 13) l.firstChild.remove(); $("#gCont").textContent = n; return p; }
+  $("#gMao").onclick = async () => { if (gRodando || gLin >= 100) return; const v = comeca("gancho"); gRodando = true; $("#gQuem").innerHTML = gente(1); cara($("#gQuem"), "fala2"); gLin++; gMaos++; const p = lousaAdd(gLin, ""), s = $("span", p), g = document.createElement("i"); g.className = "toco"; p.append(g);
+    for (let k = 1; k <= FRASE.length; k++) { s.textContent = FRASE.slice(0, k); await esp(48); if (!v()) return; } g.remove(); cara($("#gQuem"), gMaos > 2 ? "triste" : ""); gRodando = false; $("#gPlac").innerHTML = `Linhas de código escritas: <b>${gMaos}</b> · faltam ${100 - gLin} 😩`; };
   $("#gPy").onclick = async () => {
-    if (gRodando) return; gRodando = true; $("#gCod").classList.add("on");
-    $("#gLousa").innerHTML = ""; gLin = 0;
-    let buf = ""; await roda(`for i in range(100):\n    print("${FRASE}")`, { print: () => { } });
-    for (let k = 1; k <= 100; k++) { lousaAdd(k); await sleep(k < 10 ? 120 : 18); }
+    if (gRodando) return; const v = comeca("gancho"); gRodando = true; $("#gQuem").innerHTML = ROBO; cara($("#gQuem"), "fala2"); $("#gCod").classList.add("on"); $("#gLousa").innerHTML = ""; gLin = 0; $("#gCont").textContent = 0; Deck.escreve($("#gCod"), 22, 100); await esp(2300); if (!v()) return;
+    await roda(`for i in range(100):\n    print("${FRASE}")`, { print: () => { } });
+    for (let k = 1; k <= 100; k++) { lousaAdd(k); await esp(k < 10 ? 120 : 22); if (!v()) return; }
     gLin = 100; $("#gPlac").innerHTML = `À mão: <b>${gMaos}</b> linha${gMaos === 1 ? "" : "s"} de código para ${gMaos} frase${gMaos === 1 ? "" : "s"}.<br>Python: <b>2 linhas</b> para 100 frases. 🚀`;
-    confete($("#gancho")); gRodando = false;
+    cara($("#gQuem"), "festa"); confete($("#gancho")); gRodando = false;
   };
-  Deck.on("gancho", { entra() { gLin = 0; gMaos = 0; $("#gLousa").innerHTML = ""; $("#gCont").textContent = "0"; $("#gCod").classList.remove("on"); $("#gPlac").textContent = "Linhas de código escritas: 0"; } });
+  Deck.on("gancho", { entra() { comeca("gancho"); gRodando = false; $("#gQuem").innerHTML = gente(1); cara($("#gQuem")); gLin = 0; gMaos = 0; $("#gLousa").innerHTML = ""; $("#gCont").textContent = "0"; $("#gCod").classList.remove("on"); $("#gPlac").textContent = "Linhas de código escritas: 0"; } });
 
   // RANGE
   let rT = 0;
   function rCod() { const a = $("#rA").value.trim(), b = $("#rB").value.trim(), c = $("#rC").value.trim(); pintaCod($("#rCod"), `for i in range(${a}, ${b}, ${c}):\n    print(i)`); return `for i in range(${a}, ${b}, ${c}):\n    print(i)`; }
-  $("#rVai").onclick = async () => {
-    const cod = rCod(), id = ++rT, ch = $("#rChips"); ch.innerHTML = ""; $("#rI").textContent = "?";
-    const r = await saidaDe(cod);
-    if (r.erro) { ch.innerHTML = `<b style="color:var(--acento);font:600 22px var(--mono)">${esc(r.erro.message)}</b>`; return; }
-    const vs = r.txt.trim() ? r.txt.trim().split("\n") : [];
-    if (!vs.length) ch.innerHTML = `<b style="font:600 22px var(--txt);color:var(--tinta2)">Nenhuma volta! O início já passou do fim.</b>`;
-    for (const v of vs.slice(0, 40)) { if (id !== rT) return; $("#rI").textContent = v; $("#rI").animate([{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 250 }); ch.insertAdjacentHTML("beforeend", `<span>${esc(v)}</span>`); await sleep(vs.length > 15 ? 80 : 380); }
-    if (id === rT) ch.insertAdjacentHTML("beforeend", `<span class="fim">${esc($("#rB").value.trim())}</span>`);
-  };
   ["#rA", "#rB", "#rC"].forEach(s => { parar($(s)); $(s).addEventListener("input", rCod); });
-  Deck.on("rng", { entra() { rT++; $("#rA").value = 1; $("#rB").value = 6; $("#rC").value = 1; rCod(); $("#rChips").innerHTML = ""; $("#rI").textContent = "?"; } });
   rCod();
 
   // TESTE DE MESA
-  const MC = "total = 0\nfor n in range(1, 6):\n    total += n\nprint(total)";
+  const MC = "total = 0\nfor numero in range(1, 6):\n    total += numero\nprint(total)";
   const MP = [[0, null, 0]]; { let t = 0; for (let n = 1; n <= 5; n++) { MP.push([1, n, t]); t += n; MP.push([2, n, t]); } MP.push([3, 5, 15]); }
   let mi = 0;
-  function mReset() { mi = 0; pintaCod($("#mCod"), MC); $("#mTab").innerHTML = "<tr><th>VOLTA</th><th>n</th><th>total</th></tr>"; $("#mOut").textContent = ""; $("#mProx").disabled = false; }
+  function mReset() { mi = 0; pintaCod($("#mCod"), MC); $("#mTab").innerHTML = "<tr><th>VOLTA</th><th>numero</th><th>total</th></tr>"; $("#mOut").textContent = ""; $("#mBl").innerHTML = "<b>total</b>"; $("#mProx").disabled = false; }
   $("#mProx").onclick = () => {
     if (mi >= MP.length) return; const [ln, n, t] = MP[mi]; pintaCod($("#mCod"), MC, ln);
     const tab = $("#mTab");
     if (ln === 0) tab.insertAdjacentHTML("beforeend", `<tr><td>início</td><td>—</td><td class="novo">0</td></tr>`);
     if (ln === 1) tab.insertAdjacentHTML("beforeend", `<tr><td>${n}ª</td><td class="novo">${n}</td><td>${t}</td></tr>`);
-    if (ln === 2) { const tr = tab.rows[tab.rows.length - 1]; tr.children[1].classList.remove("novo"); tr.children[2].textContent = t; tr.children[2].classList.add("novo"); }
+    if (ln === 2) { const B = $("#mBl"), q = $$("i", B).length; $("b", B).textContent = `total = ${t - n} + ${n} = ${t}`; for (let k = 0; k < n; k++) B.insertAdjacentHTML("beforeend", `<i style="left:${14 + (q + k) * 45}px;background:${["#D7141D", "#0A8A94", "#C26A00", "#6B3FA0", "#128A4A"][n - 1]};animation-delay:${k * 90}ms">${n}</i>`); const tr = tab.rows[tab.rows.length - 1]; tr.children[1].classList.remove("novo"); tr.children[2].textContent = t; tr.children[2].classList.add("novo"); }
     if (ln === 3) { $("#mOut").innerHTML = `Saída: <span style="color:var(--acento);font-size:40px">15</span>`; confete($("#mesa")); }
     mi++; if (mi >= MP.length) $("#mProx").disabled = true;
   };
   $("#mReset").onclick = mReset;
-  Deck.on("mesa", { entra: mReset });
+  Deck.on("mesa", { entra() { mReset(); Deck.escreve($("#mCod"), 28, 300); } });
   mReset();
 
   // WHILE: senha (interativo)
   const SENHA = 'senha = ""\ntentativas = 0\nwhile senha != "python":\n    senha = input("Senha: ")\n    tentativas += 1\nprint(f"Entrou em {tentativas} tentativas!")';
-  let sId = 0;
-  $("#sVai").onclick = async () => {
-    const out = $("#sOut"), id = ++sId; out.innerHTML = "";
-    const io = ioEm(out), io2 = { ...io, print: (t, e) => { if (id === sId) io.print(t, e); }, input: async p => { const v = await io.input(p); while (out.childNodes.length > 14) out.firstChild.remove(); return v; } };
-    try { await roda(SENHA, io2); if (id === sId) confete($("#senha")); } catch (e) { out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
-  };
-  Deck.on("senha", { entra() { sId++; $("#sOut").innerHTML = '<span class="c">aperte ▶ e tente adivinhar a senha (dica: a linguagem da aula)</span>'; } });
-
   // INFINITO
-  let iTem = true, iId = 0;
-  const iCodigo = () => `x = 1\nwhile x <= 5:\n    print(x)${iTem ? "\n    x += 1" : ""}\nprint("Fim!")`;
+  let iTem = true;
+  const iCodigo = () => `contador = 1\nwhile contador <= 5:\n    print(contador)${iTem ? "\n    contador += 1" : ""}\nprint("Fim!")`;
   function iPinta() { pintaCod($("#iCod"), iCodigo()); const b = $("#iTg"); b.textContent = iTem ? "tem" : "esqueci"; b.classList.toggle("on", iTem); }
   $("#iTg").onclick = () => { iTem = !iTem; iPinta(); };
-  $("#iVai").onclick = async () => {
-    const id = ++iId, out = $("#iOut"); out.innerHTML = ""; out.classList.remove("alerta");
-    const r = await saidaDe(iCodigo(), [], 60), linhas = r.txt.trim().split("\n");
-    for (const l of linhas) { if (id !== iId) return; out.insertAdjacentHTML("beforeend", `<div>${esc(l)}</div>`); while (out.children.length > 16) out.firstChild.remove(); await sleep(r.erro ? 45 : 200); }
-    if (r.erro) { out.insertAdjacentHTML("beforeend", `<div class="r">… e continua para sempre!<br>${esc(r.erro.message)}</div>`); out.classList.add("alerta"); }
-  };
-  Deck.on("infinito", { entra() { iId++; iTem = true; iPinta(); $("#iOut").innerHTML = ""; $("#iOut").classList.remove("alerta"); } });
   iPinta();
 
   // BREAK / CONTINUE
   const PR = ["for i in range(1, 11):\n    print(i)", "for i in range(1, 11):\n    if i == 6:\n        break\n    print(i)", "for i in range(1, 11):\n    if i % 2 == 0:\n        continue\n    print(i)"];
-  let pR = 0, pId = 0;
-  function pMonta() { pintaCod($("#pCod"), PR[pR]); $("#pFila").innerHTML = Array.from({ length: 10 }, (_, k) => `<span>${k + 1}<small></small></span>`).join(""); $("#pOut").textContent = ""; $$("#pula .regras .tg").forEach(b => b.classList.toggle("on", +b.dataset.r === pR)); }
-  $$("#pula .regras .tg").forEach(b => b.onclick = () => { pR = +b.dataset.r; pId++; pMonta(); });
-  $("#pVai").onclick = async () => {
-    const id = ++pId; pMonta(); const sp = $$("#pFila span"), r = await saidaDe(PR[pR]), saiu = r.txt.trim().split("\n").map(Number);
-    for (let k = 1; k <= 10; k++) {
-      if (id !== pId) return; const s = sp[k - 1];
-      if (pR === 1 && k === 6) { s.className = "par"; $("small", s).textContent = "BREAK"; for (let j = k; j < 10; j++) sp[j].className = "nao"; break; }
-      if (saiu.includes(k)) s.className = "ok"; else { s.className = "pul"; $("small", s).textContent = "continue"; }
-      await sleep(260);
-    }
-    if (id === pId) $("#pOut").innerHTML = `Saída: ${saiu.join(" ")}`;
-  };
-  Deck.on("pula", { entra() { pId++; pR = 0; pMonta(); } });
-  pMonta();
-
+  let pR = 0;
+  function pMonta() { pintaCod($("#pCod"), PR[pR]); pTr = trilho($("#pCena"), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], null); $("#pOut").textContent = ""; $$("#pula .regras .tg").forEach(b => b.classList.toggle("on", +b.dataset.r === pR)); }
+  $$("#pula .regras .tg").forEach(b => b.onclick = () => { pR = +b.dataset.r; comeca("pula"); pMonta(); });
   // CÉLULA COM PERGUNTA (simulação do DEV CODE)
   const ta = $("#celCod"), nums = $("#celNums"), outC = $("#celOut"), modal = $("#celModal"), S = $("#terminal");
   let aprovado = null, espera = 0;
@@ -801,7 +850,7 @@ if palpite != secreto:
   $("#dVai").onclick = jogo;
   pintaCod($("#fResp"), JOGO);
   $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
-  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); setTimeout(() => document.activeElement && document.activeElement.blur(), 80); } });
 
   // Quiz relâmpago
   const QS = [
@@ -809,7 +858,7 @@ if palpite != secreto:
     ["Quantas vezes roda:  for i in range(3):", ["2", "3", "4", "Infinitas"], 1, "0, 1 e 2: três voltas."],
     ["O while repete enquanto a condição for…", ["True", "False", "zero", "um texto"], 0, "Quando vira False, o laço para."],
     ["Para que serve o break?", ["Sair do laço na hora", "Pular só esta volta", "Repetir de novo", "Dar erro"], 0, "Pular a volta é o continue."],
-    ["total += n dentro do for é um…", ["contador", "acumulador", "laço infinito", "erro"], 1, "Vai somando os valores: acumulador."]
+    ["total += numero dentro do for é um…", ["contador", "acumulador", "laço infinito", "erro"], 1, "Vai somando os valores: acumulador."]
   ];
   let qi = 0, pts = 0; const R = $("#relampago");
   function rl() {
@@ -833,22 +882,23 @@ if palpite != secreto:
 
   // ===== for ou while: classifique
   const FW = [
-    { s: "Mostrar a tabuada do 7, de 1 a 10.", r: "for", c: "for i in range(1, 11):\n    print(7 * i)", e: "Sabemos <b>exatamente</b> quantas voltas: 10. Número conhecido → <b>for</b>." },
-    { s: "Pedir a senha até a pessoa acertar.", r: "while", c: 'senha = ""\nwhile senha != "1234":\n    senha = input("Senha: ")', e: "Ninguém sabe se a pessoa acerta na 1ª ou na 10ª tentativa. Repete <b>até acontecer</b> → <b>while</b>." },
-    { s: "Somar as notas dos 30 alunos da turma.", r: "for", c: "soma = 0\nfor i in range(30):\n    soma = soma + float(input())", e: "30 alunos = 30 voltas, número conhecido antes de começar → <b>for</b>." },
-    { s: "Ler números até a pessoa digitar 0.", r: "while", c: "n = int(input())\nwhile n != 0:\n    n = int(input())", e: "Não dá para saber quando virá o 0. A parada depende de um <b>acontecimento</b> → <b>while</b>." },
-    { s: "Contagem regressiva de 10 até 1.", r: "for", c: "for i in range(10, 0, -1):\n    print(i)", e: "10 voltas, conhecidas. O range com passo <b>-1</b> conta para trás → <b>for</b>." },
-    { s: "Guardar dinheiro todo mês até juntar R$ 500.", r: "while", c: "saldo = 0\nwhile saldo < 500:\n    saldo = saldo + 70", e: "A parada é uma <b>condição</b> (saldo chegar em 500), não um número de voltas escrito → <b>while</b>." }
+    { v: [7,14,21,28,35,42,49,56,63,70], s: "Mostrar a tabuada do 7, de 1 a 10.", r: "for", c: "for i in range(1, 11):\n    print(7 * i)", e: "Sabemos <b>exatamente</b> quantas voltas: 10. Número conhecido → <b>for</b>." },
+    { v: ["1111","abcd","4321","1234"], s: "Pedir a senha até a pessoa acertar.", r: "while", c: 'senha = ""\nwhile senha != "1234":\n    senha = input("Senha: ")', e: "Ninguém sabe se a pessoa acerta na 1ª ou na 10ª tentativa. Repete <b>até acontecer</b> → <b>while</b>." },
+    { v: Array.from({length:30},(_,k)=>k+1), s: "Somar as notas dos 30 alunos da turma.", r: "for", c: "soma = 0\nfor i in range(30):\n    soma = soma + float(input())", e: "30 alunos = 30 voltas, número conhecido antes de começar → <b>for</b>." },
+    { v: [8,3,12,5,0], s: "Ler números até a pessoa digitar 0.", r: "while", c: "numero = int(input())\nwhile numero != 0:\n    numero = int(input())", e: "Não dá para saber quando virá o 0. A parada depende de um <b>acontecimento</b> → <b>while</b>." },
+    { v: [10,9,8,7,6,5,4,3,2,1], s: "Contagem regressiva de 10 até 1.", r: "for", c: "for i in range(10, 0, -1):\n    print(i)", e: "10 voltas, conhecidas. O range com passo <b>-1</b> conta para trás → <b>for</b>." },
+    { v: [70,140,210,280,350,420,490,560], s: "Guardar dinheiro todo mês até juntar R$ 500.", r: "while", c: "saldo = 0\nwhile saldo < 500:\n    saldo = saldo + 70", e: "A parada é uma <b>condição</b> (saldo chegar em 500), não um número de voltas escrito → <b>while</b>." }
   ];
   let fwI = 0, fwAc = 0, fwResp = false;
-  function fwMostra() { const F = FW[fwI]; fwResp = false; $$("#fwOps .opX").forEach(b => b.classList.remove("certa", "errada"));
+  function fwMostra() { const F = FW[fwI]; fwResp = false; comeca("forwhile"); $("#fwProx").style.visibility = "hidden"; $("#fwVol").innerHTML = "<small>AS VOLTAS APARECEM AQUI</small>"; $$("#fwOps .opX").forEach(b => b.classList.remove("certa", "errada"));
     $("#fwCard").innerHTML = `<small>SITUAÇÃO ${fwI + 1} DE ${FW.length}</small>${F.s}`; $("#fwCod").innerHTML = '<small># código</small><span class="cin">responda para ver</span>';
     $("#fwExp").className = "caixaX fwExp on"; $("#fwExp").innerHTML = "Pergunta-chave: <b>antes de começar</b>, eu já sei quantas vezes vai repetir?"; $("#fwPlac").textContent = `Acertos: ${fwAc}/${FW.length}`; }
   $$("#fwOps .opX").forEach(b => b.onclick = async () => { if (fwResp) return; fwResp = true; const F = FW[fwI], ok = b.dataset.v === F.r; if (ok) fwAc++;
     $(`#fwOps .opX[data-v="${F.r}"]`).classList.add("certa"); if (!ok) b.classList.add("errada");
     $("#fwCod").innerHTML = "<small># código</small>" + escX(F.c).split("\n").map(l => `<span class="ln">${l}</span>`).join("");
     $("#fwExp").className = "caixaX fwExp on " + (ok ? "ok" : "erro"); $("#fwExp").innerHTML = (ok ? "✅ " : "❌ ") + F.e; $("#fwPlac").textContent = `Acertos: ${fwAc}/${FW.length}`;
-    await slp(3200); if (fwI < FW.length - 1) { fwI++; fwMostra(); } else { $("#fwExp").className = "caixaX fwExp on ok"; $("#fwExp").innerHTML = `🏁 ${fwAc}/${FW.length}! Regra de bolso: <b>sei quantas vezes → for</b>. <b>Até algo acontecer → while</b>.`; if (fwAc === FW.length) confete($("#forwhile")); } });
+    Deck.escreve($("#fwCod"), 16, 0); await fwVoltas(F); $("#fwProx").style.visibility = ""; });
+  $("#fwProx").onclick = () => { $("#fwProx").style.visibility = "hidden"; if (fwI < FW.length - 1) { fwI++; fwMostra(); } else { $("#fwExp").className = "caixaX fwExp on ok"; $("#fwExp").innerHTML = `🏁 ${fwAc}/${FW.length}! Regra de bolso: <b>sei quantas vezes → for</b>. <b>Até algo acontecer → while</b>.`; if (fwAc === FW.length) confete($("#forwhile")); } };
   Deck.on("forwhile", { entra() { fwI = 0; fwAc = 0; fwMostra(); } });
 
   // ===== Preveja o range
@@ -858,14 +908,14 @@ if palpite != secreto:
   const pvTxt = ([a, b, p]) => p === 1 ? (a === 0 && pvI === 0 ? `range(${b})` : `range(${a}, ${b})`) : `range(${a}, ${b}, ${p})`;
   function pvMostra() { const R = PV[pvI]; pvSel = []; pvFeito = false;
     $("#pvCod").innerHTML = `<small># desafio ${pvI + 1} de ${PV.length}</small><span class="ln">for i in ${pvTxt(R)}:</span><span class="ln">    print(i)</span>`;
-    pvDesenha(); $("#pvSai").innerHTML = '<small># tela</small><span class="cin">…</span>';
+    pvDesenha(); Deck.escreve($("#pvCod"), 24, 200); $("#pvSai").innerHTML = '<small># tela</small><span class="cin">…</span>';
     $("#pvExp").className = "caixaX pvExp on"; $("#pvExp").innerHTML = `Começa em <b>${R[0]}</b>, para <b>antes</b> de <b>${R[1]}</b>, passo <b>${R[2]}</b>. Clique nos números na ordem.` + (R[0] === R[1] ? " <small>(Pode ser que não mostre nada!)</small>" : "");
     $("#pvPlac").textContent = `Acertos: ${pvAc}/${PV.length}`; }
   function pvDesenha(marca) { $("#pvNums").innerHTML = Array.from({ length: 16 }, (_, n) => { const k = pvSel.indexOf(n); return `<button class="pvN${k >= 0 ? " on" : ""}${marca ? " " + (marca[n] || "") : ""}" data-n="${n}">${n}${k >= 0 ? `<i>${k + 1}º</i>` : ""}</button>`; }).join("");
     $$("#pvNums .pvN").forEach(b => b.onclick = () => { if (pvFeito) return; const n = +b.dataset.n, k = pvSel.indexOf(n); k >= 0 ? pvSel.splice(k, 1) : pvSel.push(n); pvDesenha(); }); }
   $("#pvConf").onclick = async () => { if (pvFeito) return; pvFeito = true; const R = PV[pvI], certo = pvGera(R), ok = certo.length === pvSel.length && certo.every((v, i) => v === pvSel[i]);
     const marca = {}; pvSel.forEach(n => marca[n] = certo.includes(n) ? "ok" : "no"); certo.forEach(n => { if (!pvSel.includes(n)) marca[n] = "faltou"; }); pvDesenha(marca);
-    let t = ""; $("#pvSai").innerHTML = "<small># tela</small>"; for (const v of certo) { t += v + "\n"; $("#pvSai").innerHTML = "<small># tela</small>" + `<span class="g">${t.trim().split("\n").join("  ")}</span>`; await slp(250); }
+    let t = ""; $("#pvSai").innerHTML = "<small># tela</small>"; for (const v of certo) { t += v + "\n"; $$("#pvNums .pvN").forEach(b => b.classList.toggle("vez", +b.dataset.n === v)); $("#pvSai").innerHTML = "<small># tela</small>" + `<span class="g">${t.trim().split("\n").join("  ")}</span>`; await slp(420); if (PV[pvI] !== R || $("#prever").hidden) return; } $$("#pvNums .pvN").forEach(b => b.classList.remove("vez"));
     if (!certo.length) $("#pvSai").innerHTML = '<small># tela</small><span class="cin">(nada — 0 voltas)</span>';
     if (ok) pvAc++;
     const dica = R[2] < 0 ? "Passo <b>negativo</b> conta para <b>trás</b>, e para antes de chegar no fim." : !certo.length ? "Início igual ao fim: o range está <b>vazio</b>, o for dá <b>0 voltas</b>." : `O último é <b>${certo[certo.length - 1]}</b>: o próximo seria ${certo[certo.length - 1] + R[2]}, que já <b>não é menor</b> que ${R[1]}.`;
@@ -878,9 +928,10 @@ if palpite != secreto:
   // ===== Cofrinho com while
   let cfMeta = 100, cfMes = 30, cfS, cfM, cfL, cfFim, cfRod = false;
   function cfCodH(at) { const L = ["saldo = 0", "meses = 0", `while saldo < ${cfMeta}:`, `    saldo = saldo + ${cfMes}`, "    meses = meses + 1", 'print("Meses:", meses)'];
-    return "<small># cofrinho.py</small>" + L.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${t}</span>`).join(""); }
+    return "<small># célula</small>" + L.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${t}</span>`).join(""); }
   function cfTabH() { return `<table><tr><th>volta</th><th>saldo &lt; ${cfMeta}?</th><th>saldo</th><th>meses</th></tr>` + cfL.map((r, i) => `<tr class="${i === cfL.length - 1 ? "nova" : ""}"><td>${r[0]}</td><td class="${r[1] ? "T" : "F"}">${r[2]} → ${r[1] ? "True" : "False"}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("") + "</table>"; }
-  function cfPote() { $("#cfAgua").style.height = Math.min(100, cfS / cfMeta * 100) + "%"; $("#cfTxt").textContent = "R$ " + cfS; }
+  function cfPote() { const k = 172 / (cfMeta + cfMes), q = cfMes * k, y = 232 - cfMeta * k, S = $("#cfSvg"), ja = $$(".moe", S).length; if (ja > cfM || !cfM) S.innerHTML = ""; const novas = Array.from({ length: cfM }, (_, i) => `<g class="moe" style="${i < ja && ja <= cfM && cfM > 0 && S.dataset.k === String(k) ? "animation:none" : ""}"><rect x="26" y="${232 - q * (i + 1) + 1}" width="113" height="${q - 2}" rx="${Math.min(8, q / 3)}" fill="${i % 2 ? "#FFC933" : "#F2B31B"}" ${TR}/><text x="82" y="${232 - q * (i + .5) + 5}" text-anchor="middle" style="font:700 ${Math.min(16, q * .8)}px var(--mono)">${cfMes}</text></g>`).join("");
+    S.dataset.k = k; S.innerHTML = `<text x="82" y="16" text-anchor="middle" style="font:700 20px var(--mono)">R$ ${cfS}</text><path d="M14 36V222Q14 238 30 238H135Q151 238 151 222V36" fill="#EAF6F8" stroke="none"/>${novas}<path d="M14 36V222Q14 238 30 238H135Q151 238 151 222V36" fill="none" ${TR} stroke-width="5"/><path d="M8 36H157" ${TR} stroke-width="7"/><path d="M4 ${y}H161" stroke="#D7141D" stroke-width="4" stroke-dasharray="9 6"/><rect x="16" y="${y - 10}" width="42" height="20" rx="4" fill="#D7141D"/><text x="37" y="${y + 5}" text-anchor="middle" fill="#fff" style="font:700 14px var(--mono)">meta</text>`; }
   function cfZera() { cfS = 0; cfM = 0; cfL = []; cfFim = false; $("#cfCod").innerHTML = cfCodH([0, 1]); $("#cfTab").innerHTML = cfTabH(); cfPote();
     $("#cfExp").className = "caixaX cfExp on"; $("#cfExp").innerHTML = `Palpite: guardando <b>R$ ${cfMes}</b> por mês, em quantos meses passo de <b>R$ ${cfMeta}</b>? Saldo e meses começam em <b>0</b>.`; }
   function cfPasso() {
@@ -892,71 +943,201 @@ if palpite != secreto:
       $("#cfExp").className = "caixaX cfExp on ok"; $("#cfExp").innerHTML = `Pergunta: <code>${antes} &lt; ${cfMeta}</code>? <b>False</b> → <b>sai</b> do laço e mostra <b>Meses: ${cfM}</b>. O while rodou <b>${cfM}</b> vezes — ninguém escreveu esse número, foi a <b>condição</b> que decidiu!`; if (cfM) confete($("#cofre")); }
     $("#cfTab").innerHTML = cfTabH(); cfPote(); }
   $("#cfVai").onclick = () => { if (!cfRod) cfPasso(); };
-  $("#cfTudo").onclick = async () => { if (cfRod) return; cfRod = true; if (cfFim) cfZera(); while (!cfFim && cfL.length < 12) { cfPasso(); await slp(900); } cfRod = false; };
+  $("#cfTudo").onclick = async () => { if (cfRod) return; cfRod = true; if (cfFim) cfZera(); while (!cfFim && cfL.length < 12 && !$("#cofre").hidden) { cfPasso(); await slp(1500); } cfRod = false; };
   $("#cfZera").onclick = () => { if (!cfRod) cfZera(); };
   $("#cfUsa").onclick = () => { const a = parseInt($("#cfMeta").value, 10), b = parseInt($("#cfMes").value, 10);
     if (a > 0 && b > 0 && a / b <= 8 && a < 100000) { cfMeta = a; cfMes = b; cfZera(); } else { $("#cfExp").className = "caixaX cfExp on erro"; $("#cfExp").innerHTML = "Use números inteiros positivos, com no máximo <b>8 meses</b> (meta ÷ guardo ≤ 8) para caber na tabela."; } };
   ["#cfMeta", "#cfMes"].forEach(s => $(s).addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#cfUsa").onclick(); }));
-  Deck.on("cofre", { entra: cfZera });
+  Deck.on("cofre", { entra() { cfZera(); Deck.escreve($("#cfCod"), 12, 400); } });
 
   // ===== Média da turma
   let mdN = [8, 6.5, 10, 7], mdK, mdSoma, mdCont, mdFim, mdRod = false;
   const mdF = v => String(Math.round(v * 100) / 100);
-  function mdCodH(at) { const L = ["soma = 0          # somador", "qtd = 0           # contador", `for i in range(${mdN.length}):`, '    nota = float(input("Nota: "))', "    soma = soma + nota", "    qtd = qtd + 1", 'print("Média:", soma / qtd)'];
-    return "<small># media.py</small>" + L.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t)}</span>`).join(""); }
-  function mdMem(novo, velho = {}) { const m = { soma: mdSoma, qtd: mdCont }; if (mdK > 0 && !mdFim) m.nota = mdN[mdK - 1];
+  function mdCodH(at) { const L = ["soma = 0          # somador", "quantidade = 0    # contador", `for i in range(${mdN.length}):`, '    nota = float(input("Nota: "))', "    soma = soma + nota", "    quantidade = quantidade + 1", 'print("Média:", soma / quantidade)'];
+    return "<small># célula</small>" + L.map((t, i) => `<span class="ln${at.includes(i) ? " at" : ""}">${escX(t)}</span>`).join(""); }
+  function mdMem(novo, velho = {}) { const m = { soma: mdSoma, quantidade: mdCont }; if (mdK > 0 && !mdFim) m.nota = mdN[mdK - 1];
     $("#mdMem").innerHTML = "<h4>MEMÓRIA</h4>" + Object.keys(m).map(k => `<div class="bx t-${Number.isInteger(m[k]) ? "int" : "float"}${novo.includes(k) ? " novo" : ""}"><b>${k}</b><span>${velho[k] !== undefined ? `<s>${mdF(velho[k])}</s>` : ""}${mdF(m[k])}</span><i>${Number.isInteger(m[k]) && k !== "nota" ? "int" : "float"}</i></div>`).join(""); }
   function mdFila() { $("#mdFila").innerHTML = '<small style="font:600 14px var(--mono);color:var(--tinta2)">ENTRADAS:</small>' + mdN.map((v, i) => `<span class="mdF${i < mdK - 1 || mdFim ? " usada" : i === mdK - 1 ? " at" : ""}">${mdF(v)}</span>`).join(""); }
-  function mdZera() { mdK = 0; mdSoma = 0; mdCont = 0; mdFim = false; $("#mdCod").innerHTML = mdCodH([0, 1]); mdMem(["soma", "qtd"]); mdFila();
+  function mdZera() { mdK = 0; mdSoma = 0; mdCont = 0; mdFim = false; $("#mdCod").innerHTML = mdCodH([0, 1]); mdMem(["soma", "quantidade"]); mdFila();
     $("#mdExp").className = "caixaX mdExp on"; $("#mdExp").innerHTML = `As duas caixas <b>começam em 0</b>. Por quê? Porque ainda não somamos nada e não contamos ninguém. Se esquecer essa linha, o Python dá <b>NameError</b> na primeira volta.<br><br>Palpite: qual será a média de <b>${mdN.map(mdF).join(", ")}</b>?`; }
   function mdPasso() {
     if (mdFim) { mdZera(); return; }
     if (mdK < mdN.length) { const v = mdN[mdK], vs = mdSoma, vc = mdCont; mdK++; mdSoma = mdSoma + v; mdCont++;
-      $("#mdCod").innerHTML = mdCodH([2, 3, 4, 5]); mdMem(["nota", "soma", "qtd"], { soma: vs, qtd: vc }); mdFila();
-      $("#mdExp").className = "caixaX mdExp on"; $("#mdExp").innerHTML = `<b>Volta ${mdK} de ${mdN.length}</b> (i = ${mdK - 1})<br>① lê a nota: <b>${mdF(v)}</b><br>② <b>somador</b>: <code>soma = ${mdF(vs)} + ${mdF(v)}</code> → <b>${mdF(mdSoma)}</b> (o valor antigo + o novo)<br>③ <b>contador</b>: <code>qtd = ${vc} + 1</code> → <b>${mdCont}</b> (sempre soma 1, não importa a nota)`; }
+      $("#mdCod").innerHTML = mdCodH([2, 3, 4, 5]); mdMem(["nota", "soma", "quantidade"], { soma: vs, quantidade: vc }); mdFila(); const cxN = $$("#mdMem .bx").find(b => $("b", b).textContent === "nota"), alvo = $("span", cxN); alvo.style.opacity = 0; voa($("#media"), mdF(v), $$("#mdFila .mdF")[mdK - 1], alvo).then(() => (alvo.style.opacity = 1));
+      $("#mdExp").className = "caixaX mdExp on"; $("#mdExp").innerHTML = `<b>Volta ${mdK} de ${mdN.length}</b> (i = ${mdK - 1})<br>① lê a nota: <b>${mdF(v)}</b><br>② <b>somador</b>: <code>soma = ${mdF(vs)} + ${mdF(v)}</code> → <b>${mdF(mdSoma)}</b> (o valor antigo + o novo)<br>③ <b>contador</b>: <code>quantidade = ${vc} + 1</code> → <b>${mdCont}</b> (sempre soma 1, não importa a nota)`; }
     else { mdFim = true; const md = mdSoma / mdCont; $("#mdCod").innerHTML = mdCodH([6]); mdMem([]); mdFila();
       $("#mdExp").className = "caixaX mdExp on ok"; $("#mdExp").innerHTML = `O range acabou: o for <b>sai</b> e roda o print, que está <b>sem recuo</b>.<br><code>${mdF(mdSoma)} / ${mdCont}</code> = <b>Média: ${mdF(md)}</b><br><br>💡 Somador soma <b>o valor</b>; contador soma <b>1</b>. Juntos dão a média. Experimente trocar as notas lá em cima!`; confete($("#media")); }
   }
   $("#mdVai").onclick = () => { if (!mdRod) mdPasso(); };
-  $("#mdTudo").onclick = async () => { if (mdRod) return; mdRod = true; if (mdFim) mdZera(); while (!mdFim) { mdPasso(); await slp(1500); } mdRod = false; };
+  $("#mdTudo").onclick = async () => { if (mdRod) return; mdRod = true; if (mdFim) mdZera(); while (!mdFim && !$("#media").hidden) { mdPasso(); await slp(2200); } mdRod = false; };
   $("#mdZera").onclick = () => { if (!mdRod) mdZera(); };
   $("#mdUsa").onclick = () => { const v = $("#mdNotas").value.split(/[;,\s]+/).filter(Boolean).map(x => parseFloat(x)); if (v.length >= 1 && v.length <= 6 && v.every(x => !isNaN(x) && x >= 0 && x <= 10)) { mdN = v; mdZera(); } else { $("#mdExp").className = "caixaX mdExp on erro"; $("#mdExp").innerHTML = "Digite de <b>1 a 6 notas</b> entre 0 e 10, separadas por vírgula. Ex.: <code>8, 6.5, 10</code>"; } };
   $("#mdNotas").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("#mdUsa").onclick(); });
-  Deck.on("media", { entra: mdZera });
+  Deck.on("media", { entra() { mdZera(); Deck.escreve($("#mdCod"), 12, 400); } });
 
   // ===== Conserte o laço infinito
   const CI = [
-    { n: "não muda", c: ["i = 1", "while i <= 5:", "    print(i)"], alvo: 2, v: n => `i = 1 (nunca muda)`, por: "A caixa <b>i</b> começa em 1 e <b>ninguém muda ela</b> dentro do laço. A pergunta <code>1 &lt;= 5</code> é True para sempre.",
-      o: [["    i = i + 1   (nova linha no fim)", 1, "Agora a cada volta i cresce: 1, 2, 3, 4, 5, 6 → <code>6 &lt;= 5</code> False → <b>para em 5 voltas</b>."], ["while i < 5:", 0, "Trocar <= por < não adianta: i continua 1, e 1 &lt; 5 ainda é True para sempre."], ["    print(i + 1)", 0, "Isso só <b>mostra</b> i+1, não <b>guarda</b>. Sem <b>=</b>, a caixa i não muda."]] },
-    { n: "lado errado", c: ["i = 10", "while i > 0:", "    print(i)", "    i = i + 1"], alvo: 3, v: n => `i = ${10 + n}`, por: "A contagem é <b>regressiva</b>, mas <code>i = i + 1</code> <b>sobe</b>: 10, 11, 12… i fica cada vez mais longe de 0.",
-      o: [["    i = i + 2", 0, "Sobe mais rápido, mas continua subindo: nunca chega a 0."], ["    i = i - 1", 1, "Agora desce: 10, 9, … 1, 0 → <code>0 &gt; 0</code> False → <b>para em 10 voltas</b>."], ["while i > 100:", 0, "i começa em 10: <code>10 &gt; 100</code> é False logo de cara → <b>0 voltas</b>. Parou, mas não conta nada!"]] },
-    { n: "pulou o alvo", c: ["n = 1", "while n != 10:", "    print(n)", "    n = n + 2"], alvo: 1, v: n => `n = ${1 + 2 * n}`, por: "n anda de 2 em 2 a partir de 1: 1, 3, 5, 7, 9, <b>11</b>… Ele <b>pula o 10</b>! Então <code>n != 10</code> nunca fica False.",
-      o: [["while n < 10:", 1, "Com <b>&lt;</b>, não precisa acertar o 10 em cheio: 1, 3, 5, 7, 9 → 11 &lt; 10 False → <b>para em 5 voltas</b>. Mais seguro que <b>!=</b>."], ["while n != 11:", 0, "Até funcionaria aqui, mas é frágil: mudou o início ou o passo, volta o infinito. Prefira <b>&lt;</b>."], ["while n == 10:", 0, "n começa em 1: <code>1 == 10</code> é False → <b>0 voltas</b>. Não repete nada."]] }
+    { n: "não muda", c: ["contador = 1", "while contador <= 5:", "    print(contador)"], alvo: 2, v: n => `contador = 1 (nunca muda)`, por: "A caixa <b>contador</b> começa em 1 e <b>ninguém muda ela</b> dentro do laço. A pergunta <code>1 &lt;= 5</code> é True para sempre.",
+      o: [["    contador = contador + 1   (nova linha no fim)", 1, "Agora a cada volta contador cresce: 1, 2, 3, 4, 5, 6 → <code>6 &lt;= 5</code> False → <b>para em 5 voltas</b>."], ["while contador < 5:", 0, "Trocar <= por < não adianta: contador continua 1, e 1 &lt; 5 ainda é True para sempre."], ["    print(contador + 1)", 0, "Isso só <b>mostra</b> contador+1, não <b>guarda</b>. Sem <b>=</b>, a caixa <b>contador</b> não muda."]] },
+    { n: "lado errado", c: ["contador = 10", "while contador > 0:", "    print(contador)", "    contador = contador + 1"], alvo: 3, v: n => `contador = ${10 + n}`, por: "A contagem é <b>regressiva</b>, mas <code>contador = contador + 1</code> <b>sobe</b>: 10, 11, 12… contador fica cada vez mais longe de 0.",
+      o: [["    contador = contador + 2", 0, "Sobe mais rápido, mas continua subindo: nunca chega a 0."], ["    contador = contador - 1", 1, "Agora desce: 10, 9, … 1, 0 → <code>0 &gt; 0</code> False → <b>para em 10 voltas</b>."], ["while contador > 100:", 0, "contador começa em 10: <code>10 &gt; 100</code> é False logo de cara → <b>0 voltas</b>. Parou, mas não conta nada!"]] },
+    { n: "pulou o alvo", c: ["numero = 1", "while numero != 10:", "    print(numero)", "    numero = numero + 2"], alvo: 1, v: n => `numero = ${1 + 2 * n}`, por: "numero anda de 2 em 2 a partir de 1: 1, 3, 5, 7, 9, <b>11</b>… Ele <b>pula o 10</b>! Então <code>numero != 10</code> nunca fica False.",
+      o: [["while numero < 10:", 1, "Com <b>&lt;</b>, não precisa acertar o 10 em cheio: 1, 3, 5, 7, 9 → 11 &lt; 10 False → <b>para em 5 voltas</b>. Mais seguro que <b>!=</b>."], ["while numero != 11:", 0, "Até funcionaria aqui, mas é frágil: mudou o início ou o passo, volta o infinito. Prefira <b>&lt;</b>."], ["while numero == 10:", 0, "numero começa em 1: <code>1 == 10</code> é False → <b>0 voltas</b>. Não repete nada."]] }
   ];
   let ciK = 0, ciId = 0, ciResp = false; const ciAc = new Set();
   $("#ciTabs").innerHTML = CI.map((C, k) => `<button class="tgX" data-k="${k}">${k + 1}. ${C.n}</button>`).join("");
   $$("#ciTabs .tgX").forEach(b => b.onclick = () => ciMostra(+b.dataset.k));
   const ciCodH = (L, alvo) => "<small># nunca para…</small>" + L.map((t, i) => `<span class="ln${i === alvo ? " alvo" : ""}">${escX(t)}</span>`).join("");
-  function ciMostra(k) { ciId++; ciK = k; ciResp = false; const C = CI[k]; $("#conserta").classList.remove("lib"); $(".ciCont").classList.remove("quente");
+  function ciMostra(k) { ciId++; ciK = k; ciResp = false; const C = CI[k]; $("#conserta").classList.remove("lib"); $(".ciCont").classList.remove("quente"); cara($("#ciRb"));
     $$("#ciTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", ciAc.has(i)); });
-    $("#ciCod").innerHTML = ciCodH(C.c, -1); $("#ciN").textContent = "0"; $("#ciVar").textContent = "";
+    $("#ciCod").innerHTML = ciCodH(C.c, -1); Deck.escreve($("#ciCod"), 22, 200); $("#ciN").textContent = "0"; $("#ciVar").textContent = "";
     $("#ciOps").innerHTML = C.o.map(([t], i) => `<button class="opX" data-i="${i}">${escX(t)}</button>`).join("");
     $$("#ciOps .opX").forEach(b => b.onclick = () => ciEscolhe(+b.dataset.i, b));
     $("#ciExp").className = "caixaX ciExp on"; $("#ciExp").innerHTML = "Leia o código e aperte <b>▶ Rodar</b>. Observe a caixa da condição: ela está <b>chegando perto</b> de deixar a pergunta False?"; $("#ciPlac").textContent = `Consertados: ${ciAc.size}/3`; }
-  $("#ciRoda").onclick = async () => { const id = ++ciId, C = CI[ciK]; $(".ciCont").classList.add("quente");
+  $("#ciRoda").onclick = async () => { const id = ++ciId, C = CI[ciK]; $(".ciCont").classList.add("quente"); cara($("#ciRb"), "anda");
     for (let n = 1; n <= 99999 && id === ciId; n = Math.ceil(n * 1.35 + 3)) { $("#ciN").textContent = n.toLocaleString("pt-BR"); $("#ciVar").textContent = C.v(n); if (n > 3000 && !$("#conserta").classList.contains("lib")) ciTrava(); await slp(110); }
     if (id === ciId) { $("#ciN").textContent = "∞"; } };
   function ciTrava() { const C = CI[ciK]; $("#conserta").classList.add("lib"); $("#ciCod").innerHTML = ciCodH(C.c, C.alvo);
     $("#ciExp").className = "caixaX ciExp on erro"; $("#ciExp").innerHTML = `🔥 Travou! No DEV CODE você apertaria <b>■ parar</b> a célula.<br><b>Por quê?</b> ${C.por}<br><small>A linha culpada ficou vermelha. Escolha o conserto ao lado.</small>`; }
-  $("#ciPara").onclick = () => { ciId++; $(".ciCont").classList.remove("quente"); if (!$("#conserta").classList.contains("lib") && +$("#ciN").textContent.replace(/\D/g, "") > 0) ciTrava(); };
+  $("#ciPara").onclick = () => { ciId++; $(".ciCont").classList.remove("quente"); cara($("#ciRb")); if (!$("#conserta").classList.contains("lib") && +$("#ciN").textContent.replace(/\D/g, "") > 0) ciTrava(); };
   async function ciEscolhe(i, b) { if (ciResp) return; ciId++; const C = CI[ciK], [t, ok, why] = C.o[i], L = C.c.slice();
-    if (ciK === 0 && i === 0) L.push("    i = i + 1"); else L[C.alvo] = t;
+    if (ciK === 0 && i === 0) L.push("    contador = contador + 1"); else L[C.alvo] = t;
     $("#ciCod").innerHTML = ciCodH(L, ok ? -1 : C.alvo); b.classList.add(ok ? "certa" : "errada"); if (!ok) setTimeout(() => b.classList.remove("errada"), 1500);
-    const voltas = ok ? [5, 10, 5][ciK] : null; $(".ciCont").classList.remove("quente");
-    if (ok) { for (let n = 0; n <= voltas; n++) { $("#ciN").textContent = n; await slp(120); } $("#ciVar").textContent = "parou ✔"; }
+    const voltas = ok ? [5, 10, 5][ciK] : null; $(".ciCont").classList.remove("quente"); cara($("#ciRb"), ok ? "anda" : "ruim");
+    if (ok) { for (let n = 0; n <= voltas; n++) { $("#ciN").textContent = n; await slp(300); } $("#ciVar").textContent = "parou ✔"; cara($("#ciRb"), "festa"); }
     $("#ciExp").className = "caixaX ciExp on " + (ok ? "ok" : "erro"); $("#ciExp").innerHTML = (ok ? "✅ <b>Consertado!</b> " : "❌ <b>Ainda não.</b> ") + why + (ok ? "<br><br>💡 Todo while precisa de <b>algo que mude</b> lá dentro e que leve a condição a ficar <b>False</b>." : "");
     if (ok) { ciResp = true; ciAc.add(ciK); $$("#ciTabs .tgX")[ciK].classList.add("feito"); $("#ciPlac").textContent = `Consertados: ${ciAc.size}/3`; if (ciAc.size === 3) confete($("#conserta")); } }
   Deck.on("conserta", { entra() { ciMostra(0); }, sai() { ciId++; } });
+  $("#i1Pa").innerHTML = gente(5); $("#i1Rb").innerHTML = ROBO;
+  /* ===== versão viva ===== */
+  const seno = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+  const quadros = (ms, v, f) => new Promise(ok => { const t0 = performance.now(); (function q(t) { const p = Math.min(1, Math.max(0, (t - t0) / ms)); if (!v()) return ok(); f(p); p < 1 ? requestAnimationFrame(q) : ok(); })(t0); });
+  const voa = async (slide, html, de, para, cls = "") => {
+    const R0 = slide.getBoundingClientRect(), k = R0.width / 1600, a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), e = document.createElement("div");
+    e.className = "pc voa3 " + cls; e.innerHTML = html; slide.append(e); const w = e.offsetWidth / 2, h = e.offsetHeight / 2, X = r => (r.left + r.width / 2 - R0.left) / k - w, Y = r => (r.top + r.height / 2 - R0.top) / k - h;
+    e.style.left = "0"; e.style.top = "0"; e.style.transform = `translate(${X(a)}px,${Y(a)}px)`; void e.offsetWidth; e.style.transform = `translate(${X(b)}px,${Y(b)}px) scale(.8)`; await esp(680); e.remove();
+  };
+
+  const acende = (pre, k) => $$(".ln", pre).forEach((l, i) => l.classList.toggle("on", i === k));
+
+  $$(".console").forEach(c => new MutationObserver(() => (c.scrollTop = c.scrollHeight)).observe(c, { childList: true, subtree: true, characterData: true }));
+
+  // robô que pula de pedra em pedra
+  function trilho(host, lista, fim, passo = 1) {
+    const n = lista.length, w = Math.min(78, 566 / n), x0 = (704 - w * n) / 2, X = q => x0 + w * (lista.indexOf(q) + .5), Y = 176;
+    host.innerHTML = `<svg viewBox="0 0 704 264" preserveAspectRatio="xMidYMax slice"><rect width="704" height="264" fill="#E4F2F3"/><rect y="192" width="704" height="72" fill="#7CC7E8"/><path d="M60 236q14 -9 28 0t28 0M300 246q14 -9 28 0t28 0M540 234q14 -9 28 0t28 0" ${TR} stroke="#fff" fill="none"/><path d="M-4 268V${Y}H${x0 - 8}L${x0 - 2} 268zM708 268V${Y}H${704 - x0 + 8}L${704 - x0 + 2} 268z" fill="#9FD3B0" ${TR}/>${lista.map((q, i) => `<g class="pd" data-v="${q}"><rect x="${x0 + w * i + 3}" y="${Y}" width="${w - 6}" height="38" rx="9" fill="#fff" ${TR}/><text x="${X(q)}" y="${Y + 20}" style="font-size:${w > 50 ? 24 : 18}px">${q}</text></g>`).join("")}${fim === null ? "" : `<g ${TR}><path d="M${X(fim)} ${Y}V92" stroke-width="6"/><path d="M${X(fim) - 13} 40H${X(fim) + 13}L${X(fim) + 31} 58V80L${X(fim) + 13} 98H${X(fim) - 13}L${X(fim) - 31} 80V58z" fill="#D7141D"/></g><text x="${X(fim)}" y="76" text-anchor="middle" fill="#fff" style="font-size:20px">FIM</text>`}<g class="rob"><g class="rin" transform="scale(${w > 50 ? .55 : .46})">${ROBO}</g></g></svg>`;
+    const g = $(".rob", host), I = $(".rin", host); let px = passo > 0 ? x0 - 30 : 734 - x0; const poe = (a, b) => g.setAttribute("transform", `translate(${a} ${b})`); poe(px, Y);
+    return { I, async pula(alvo, cls, v, ms = 420) { const x = alvo === "fora" ? 726 - x0 : X(+alvo), de = px, alt = Math.min(90, 46 + Math.abs(x - de) * .16); await quadros(ms, v, p => poe(de + (x - de) * p, Y - alt * 4 * p * (1 - p))); px = x; if (cls && v()) $(`.pd[data-v="${alvo}"]`, host)?.classList.add(cls); } };
+  }
+
+  // Capa: a esteira carimba uma caixa por volta
+  Deck.on("capa", { async entra() {
+    const v = comeca("capa"), t = $("#capa .term"), F = $("#cxs"), P = $("#prensa"), cor = $("#correia"), COD = '> for i in range(1, 6):\n>     print("Caixa", i)', PASSO = 190; let off = 0;
+    const cx = (x, n) => `<g class="cx6" transform="translate(${x} 400)" ${TR}><path d="M-62 0V-108H62V0z" fill="#E09A45"/><path d="M-14 -108V-76H14V-108z" fill="#F7DDB4"/><text class="nx" y="-26" text-anchor="middle" stroke="none" fill="#D7141D" style="font-size:46px">${n || ""}</text></g>`;
+    t.textContent = ""; let L = [0, 1, 2, 3, 4].map(k => [700 - PASSO * k + PASSO, 0]).slice(1); const des = d => (F.innerHTML = L.map(([x, n]) => cx(x + d, n)).join("")); L = [[700 - PASSO, 0], [700 - PASSO * 2, 0], [700 - PASSO * 3, 0]]; des(0); await digi(t, COD, v, 45);
+    while (v()) { t.textContent = COD; for (let i = 1; i <= 5; i++) { await quadros(900, v, p => { const d = PASSO * seno(p); des(d); cor.setAttribute("stroke-dashoffset", -(off + d)); }); if (!v()) return; off += PASSO; L.forEach(c => (c[0] += PASSO)); L = L.filter(c => c[0] < 1200); L.push([700 - PASSO * 3, 0]); des(0);
+        await quadros(170, v, p => P.setAttribute("transform", `translate(0 ${78 * p})`)); if (!v()) return; L.find(c => Math.abs(c[0] - 700) < 5)[1] = i; des(0); t.textContent = COD + "\nCaixa " + i; await quadros(260, v, p => P.setAttribute("transform", `translate(0 ${78 * (1 - p)})`)); await esp(250); if (!v()) return; }
+      t.textContent = COD + "\nFim: 5 voltas, 5 caixas."; await esp(2200); }
+  } });
+  // Roteiro
+  const EST = [[90, 60], [400, 130], [130, 220], [410, 310], [130, 400], [400, 490]];
+  $("#trilha").innerHTML = `<path d="M${EST.map(p => p.join(" ")).join("L")}" fill="none" stroke="#111214" stroke-width="5" stroke-dasharray="12 10"/>` + EST.map(([x, y], i) => `<circle class="est" cx="${x}" cy="${y}" r="36"/><text class="nn" x="${x}" y="${y}">${i + 1}</text>`).join("") + `<g class="anda"><g transform="translate(20 58) scale(.72)">${ROBO}</g></g>`;
+  addEventListener("deck:passo", ({ detail: { slide, passo } }) => {
+    if (slide.id === "roteiro") { const [x, y] = EST[Math.max(0, passo - 1)]; $("#trilha .anda").style.transform = passo ? `translate(${x + 66}px,${y - 26}px)` : "translate(30px,20px)"; ["est", "nn"].forEach(c => $$("#trilha ." + c).forEach((e, i) => e.classList.toggle("on", i < passo))); }
+  });
+
+
+
+
+
+  // Quem cansa primeiro?
+  Deck.on("impacto1", { async entra() {
+    const v = comeca("impacto1"), A = $("#i1A"), B = $("#i1B"), pa = $("#i1Pa"), rb = $("#i1Rb"), ta = $("#i1Ta"), tb = $("#i1Tb"), num = x => Math.floor(x).toLocaleString("pt-BR"); $("#i1Suor").style.opacity = 0;
+    while (v()) { A.classList.remove("para"); cara(pa, "anda"); cara(rb, "anda"); $("#i1Suor").style.opacity = 0;
+      await quadros(3600, v, p => { ta.textContent = num(12 * p) + " voltas"; tb.textContent = num(1 + 400 * p * p) + " voltas"; }); if (!v()) return; A.classList.add("para"); cara(pa, "triste"); ta.textContent = "12 voltas… cansei!"; $("#i1Suor").style.opacity = 1;
+      await quadros(3800, v, p => (tb.textContent = num(400 + 999600 * p ** 3) + " voltas")); if (!v()) return; tb.textContent = "1.000.000 voltas"; await esp(2600); }
+  } });
+
+  // Não sei quantas voltas: joga até sair 6
+  const PIP = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }, face = n => PIP[n].map(([a, b]) => `<circle cx="${a * 27}" cy="${b * 27}" r="10" fill="${n === 6 ? "#D7141D" : "#111214"}"/>`).join(""), sorte = () => 1 + (Math.random() * 6 | 0);
+  Deck.on("impacto2", { async entra() {
+    const v = comeca("impacto2"), D = $("#dado"), pts = $("#dadoP"), R = $("#i2R"), c = $("#i2C"), l = $("#i2L"); $("#i2R").innerHTML = ROBO;
+    while (v()) { let n = 0, d = 0; c.textContent = "lançamentos: 0"; cara(R); l.innerHTML = "while dado != 6:"; D.setAttribute("transform", "translate(190 285) scale(.6)"); pts.innerHTML = face(1); await esp(900); if (!v()) return;
+      while (d !== 6) { cara(R, "fala2"); d = n > 7 ? 6 : sorte(); let g = 0; await quadros(850, v, p => { if (p * 9 > g) { g++; pts.innerHTML = face(sorte()); } const y = 330 - Math.abs(Math.sin(p * Math.PI * 2)) * 150 * (1 - p) - 0; D.setAttribute("transform", `translate(${190 + 230 * p} ${285 + (y - 285) * Math.min(1, p * 4)}) rotate(${720 * p}) scale(${.6 + .4 * p})`); }); if (!v()) return;
+        pts.innerHTML = face(d); n++; c.textContent = "lançamentos: " + n; l.innerHTML = `${d} != 6 <b class="${d === 6 ? "F" : "T"}">${d === 6 ? "False: para" : "True: de novo"}</b>`; cara(R, d === 6 ? "festa" : ""); await esp(d === 6 ? 2800 : 900); if (!v()) return; } }
+  } });
+
+  // for e range: uma pedra por volta
+  let rTr = null;
+  function rCena() { const q = ["#rA", "#rB", "#rC"].map(s => parseInt($(s).value, 10)), H = $("#rCena"); if (q.some(isNaN) || !q[2]) { H.innerHTML = ""; rTr = null; return null; } const [de, ate, passo] = q, vs = []; for (let k = de; (passo > 0 ? k < ate : k > ate) && vs.length < 30; k += passo) vs.push(k);
+    let L = []; if (Math.abs(ate - de) <= 12) for (let k = Math.min(de, ate); k <= Math.max(de, ate); k++) L.push(k); else { L = vs.slice(0, 12); if (vs.length <= 12) L.push(ate); if (passo < 0) L.reverse(); } rTr = trilho(H, L, L.includes(ate) ? ate : null, passo); return { vs, L }; }
+  $("#rVai").onclick = async () => {
+    const cod = rCod(), v = comeca("rng"), ch = $("#rChips"), P = $("#rCod"); ch.innerHTML = ""; $("#rI").textContent = "?"; const r = await saidaDe(cod), C = rCena(); if (!v()) return;
+    if (r.erro || !C) { ch.innerHTML = `<b style="color:var(--acento);font:600 20px var(--mono)">${r.erro ? esc(r.erro.message) : "Use números inteiros."}</b>`; return; }
+    const vs = r.txt.trim() ? r.txt.trim().split("\n") : []; if (!vs.length) { cara(rTr.I, "triste"); ch.innerHTML = '<b style="font:600 20px var(--txt);color:var(--tinta2)">Nenhuma volta! O início já está no fim (ou passou dele).</b>'; return; }
+    for (const q of vs.slice(0, 30)) { acende(P, 0); if (C.L.includes(+q)) await rTr.pula(q, "foi", v, vs.length > 12 ? 260 : 440); else await esp(90); if (!v()) return; $("#rI").textContent = q; $("#rI").animate([{ transform: "scale(1.4)" }, { transform: "none" }], { duration: 250 }); acende(P, 1); ch.insertAdjacentHTML("beforeend", `<span>${esc(q)}</span>`); await esp(vs.length > 12 ? 60 : 330); if (!v()) return; }
+    acende(P, -1); if (vs.length > 30) ch.insertAdjacentHTML("beforeend", "<span>…</span>"); ch.insertAdjacentHTML("beforeend", `<span class="fim">${esc($("#rB").value.trim())}</span>`); cara(rTr.I, "festa");
+  };
+  ["#rA", "#rB", "#rC"].forEach(s => $(s).addEventListener("input", () => { comeca("rng"); rCena(); $("#rChips").innerHTML = ""; $("#rI").textContent = "?"; }));
+  Deck.on("rng", { entra() { comeca("rng"); $("#rA").value = 1; $("#rB").value = 6; $("#rC").value = 1; rCod(); rCena(); $("#rChips").innerHTML = ""; $("#rI").textContent = "?"; Deck.escreve($("#rCod"), 30, 300); } });
+
+  // while: o portão só abre com a senha
+  $("#sCena").innerHTML = `<svg viewBox="0 0 584 130"><rect width="584" height="130" fill="#CDE9EC"/><rect x="330" width="254" height="130" fill="#FFE08A"/><rect y="112" width="584" height="20" fill="#8D9399"/><path d="M0 112H584" ${TR}/><g class="portao" id="sPor" ${TR}><rect x="318" y="0" width="26" height="112" fill="#D7141D"/><path d="M318 28H344M318 56H344M318 84H344"/></g><circle id="sLed" cx="296" cy="28" r="10" fill="#D7141D" ${TR}/><text x="356" y="72" style="font-size:20px">fim do while</text><g class="anda5" id="sRo" style="transform:translate(240px,114px)"><g transform="scale(.62)"><g id="sRi">${ROBO}</g></g></g></svg>`;
+  $("#sCod").innerHTML = SENHA.split("\n").map(l => `<span class="ln">${hl(l)}</span>`).join("");
+  const sLimpa = () => { $("#sPor").classList.remove("abre"); $("#sLed").setAttribute("fill", "#D7141D"); const r = $("#sRo"); r.style.transition = "none"; r.style.transform = "translate(240px,114px)"; void r.getBoundingClientRect(); r.style.transition = ""; cara($("#sRi")); acende($("#sCod"), -1); };
+  $("#sVai").onclick = async () => {
+    const out = $("#sOut"), v = comeca("senha"), P = $("#sCod"), nota = t => { const e = document.createElement("span"); e.className = "c"; e.textContent = t + "\n"; out.append(e); while (out.childNodes.length > 14) out.firstChild.remove(); }; out.innerHTML = ""; sLimpa(); const io = ioEm(out); let ult = "";
+    const passa = async k => { acende(P, k); await esp(480); }; await passa(0); await passa(1); if (!v()) return; await passa(2); nota('"" != "python" → True: entra');
+    try { await roda(SENHA, { ...io, print: t => { if (v()) io.print(t, "\n"); }, input: async p => { if (!v()) return "python"; acende(P, 3); const r = await io.input(p); if (!v()) return "python"; ult = r; await passa(4); await passa(2); const ok = r !== "python"; nota(`"${r}" != "python" → ${ok ? "True: repete" : "False: sai do laço"}`); if (ok) { cara($("#sRi"), "ruim"); await esp(500); } return r; } });
+      if (!v()) return; acende(P, 5); $("#sLed").setAttribute("fill", "#2ECC71"); $("#sPor").classList.add("abre"); await esp(650); if (!v()) return; cara($("#sRi"), "anda"); $("#sRo").style.transform = "translate(545px,114px)"; await esp(850); if (!v()) return; cara($("#sRi"), "festa"); confete($("#senha")); } catch (e) { out.insertAdjacentHTML("beforeend", `<span class="r">${esc(e.message)}</span>`); }
+  };
+  Deck.on("senha", { entra() { comeca("senha"); sLimpa(); $("#sOut").innerHTML = '<span class="c">aperte ▶ e tente adivinhar a senha (dica: a linguagem da aula)</span>'; } });
+
+  // laço infinito: o robô dá voltas na pista e só sai quando a condição vira False
+  $("#iCena").innerHTML = `<svg viewBox="0 0 644 264"><rect width="644" height="264" fill="#9FD3B0"/><path d="M430 150H660" stroke="#34373D" stroke-width="42"/><ellipse id="iPis" cx="250" cy="150" rx="190" ry="78" fill="none" stroke="#34373D" stroke-width="42"/><ellipse cx="250" cy="150" rx="190" ry="78" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/><path d="M444 150H644" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/><g id="iCan" ${TR} style="transform-origin:470px 176px;transition:transform .3s"><path d="M464 126H476V174H464z" fill="#D7141D"/></g><text x="560" y="116" text-anchor="middle" style="font-size:19px">saída</text><text id="iQ" x="250" y="142" text-anchor="middle" style="font-size:20px"></text><text id="iR" x="250" y="172" text-anchor="middle" style="font-size:22px"></text><g id="iRo"><g transform="scale(.58)"><g id="iRi">${ROBO}</g></g></g></svg>`;
+  const iPoe = (a, k = 1) => $("#iRo").setAttribute("transform", `translate(${250 + 190 * Math.cos(a) * k} ${158 + 78 * Math.sin(a)})`);
+  const iLimpa = () => { iPoe(0); cara($("#iRi")); $("#iCan").style.transform = ""; $("#iQ").textContent = "contador <= 5 ?"; $("#iR").textContent = ""; $("#iOut").innerHTML = ""; $("#iOut").classList.remove("alerta"); };
+  $("#iVai").onclick = async () => {
+    const v = comeca("infinito"), out = $("#iOut"), P = $("#iCod"), tem = iTem; iLimpa(); const r = await saidaDe(iCodigo(), [], 60), N = tem ? 5 : 26; let c = 1; await esp(300);
+    for (let k = 0; k <= N; k++) { if (!v()) return; const ok = c <= 5; acende(P, 1); $("#iQ").textContent = `${c} <= 5 ?`; $("#iR").textContent = ok ? "True" : "False"; $("#iR").setAttribute("fill", ok ? "#0B6B3A" : "#D7141D");
+      if (!ok) { $("#iCan").style.transform = "rotate(80deg)"; await esp(500); if (!v()) return; cara($("#iRi"), "anda"); await quadros(1000, v, p => $("#iRo").setAttribute("transform", `translate(${440 + 150 * p} 158)`)); if (!v()) return; cara($("#iRi"), "festa"); acende(P, 4); out.insertAdjacentHTML("beforeend", "<div>Fim!</div>"); return; }
+      const ms = tem ? 1100 : Math.max(200, 1000 - k * 70); await esp(tem ? 420 : k < 4 ? 350 : 0); if (!v()) return; cara($("#iRi"), "anda"); acende(P, 2); out.insertAdjacentHTML("beforeend", `<div>${c}</div>`); while (out.children.length > 7) out.firstChild.remove();
+      await quadros(ms, v, p => { iPoe(p * Math.PI * 2); if (tem && p > .7) acende(P, 3); }); if (tem) c++; }
+    if (!v()) return; cara($("#iRi"), "ruim"); $("#iR").textContent = "True para sempre!"; out.insertAdjacentHTML("beforeend", `<div class="r">… e continua para sempre!\n${r.erro ? esc(r.erro.message) : ""}</div>`); while (out.children.length > 4) out.firstChild.remove(); out.classList.add("alerta");
+  };
+  Deck.on("infinito", { entra() { comeca("infinito"); iTem = true; iPinta(); iLimpa(); } }); $("#iTg").addEventListener("click", () => { comeca("infinito"); iLimpa(); });
+
+  // break e continue: o robô nas pedras
+  let pTr;
+  $("#pVai").onclick = async () => {
+    const v = comeca("pula"); pMonta(); const P = $("#pCod"), r = await saidaDe(PR[pR]), saiu = r.txt.trim().split("\n").map(Number), ja = []; $("#pOut").textContent = "Saída: ";
+    for (let k = 1; k <= 10; k++) { acende(P, 0); await pTr.pula(k, "", v, 430); if (!v()) return; const pd = $(`#pCena .pd[data-v="${k}"]`); if (pR) { acende(P, 1); await esp(330); if (!v()) return; }
+      if (pR === 1 && k === 6) { acende(P, 2); pd.classList.add("corta"); await esp(700); if (!v()) return; await pTr.pula("fora", "", v, 900); if (!v()) return; cara(pTr.I, "festa"); $("#pOut").innerHTML = `Saída: ${ja.join(" ")}<br><span style="color:var(--acento)">break: saiu do laço no 6</span>`; acende(P, -1); return; }
+      if (!saiu.includes(k)) { acende(P, 2); pd.classList.add("pulada"); await esp(330); if (!v()) return; continue; }
+      acende(P, pR ? 3 : 1); pd.classList.add("foi"); ja.push(k); $("#pOut").textContent = "Saída: " + ja.join(" "); await esp(280); if (!v()) return; }
+    acende(P, -1); await pTr.pula("fora", "", v); if (v()) cara(pTr.I, "festa");
+  };
+  Deck.on("pula", { entra() { comeca("pula"); pR = 0; pMonta(); } });
+
+  // for ou while: as voltas acontecem
+  async function fwVoltas(F) { const v = comeca("forwhile"), H = $("#fwVol"); H.classList.toggle("mini", F.v.length > 12); if (F.r === "for") { H.innerHTML = `<small>${F.v.length} VOLTAS, JÁ SABIDAS ANTES DE COMEÇAR</small>` + F.v.map(t => `<span>${t}</span>`).join(""); for (const s of $$("span", H)) { await esp(F.v.length > 12 ? 70 : 170); if (!v()) return; s.classList.add("on"); } }
+    else { H.innerHTML = "<small>QUANTAS VOLTAS? SÓ RODANDO PARA SABER</small>"; for (let i = 0; i < F.v.length; i++) { await esp(480); if (!v()) return; H.insertAdjacentHTML("beforeend", `<span class="${i === F.v.length - 1 ? "fimv" : "on"}">${F.v[i]}${i === F.v.length - 1 ? " parou!" : ""}</span>`); } } }
+
+  // Resumo com lacunas
+  const LAC = ["for", "while", "infinito", "break", "continue"];
+  const FRA = [["Sei quantas voltas são? Uso ", 0, ". No range, o número do fim não entra."], ["Repito até algo acontecer? Uso ", 1, ". Se nada muda lá dentro, vira laço ", 2, "."], ["O ", 3, " sai do laço na hora. O ", 4, " pula só esta volta."]]; let lv = 0;
+  function recap() {
+    lv = 0; $("#recapF").innerHTML = FRA.map(f => `<p>${f.map(x => typeof x === "number" ? `<span class="lac" data-l="${x}">&nbsp;</span>` : x).join("")}</p>`).join("");
+    $("#recapB").innerHTML = ["break", "if", "while", "continue", "print", "for", "infinito"].map(w => `<button class="btn sec">${w}</button>`).join("");
+    const vez = () => $$("#recapF .lac").forEach(l => l.classList.toggle("vez", +l.dataset.l === lv)); vez(); caixa("#recapE", "Clique na palavra que completa a lacuna <b>amarela</b>.");
+    $$("#recapB .btn").forEach(b => (b.onclick = () => {
+      if (lv >= LAC.length) return; const w = b.textContent;
+      if (w !== LAC[lv]) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); caixa("#recapE", `❌ “${w}” não completa essa frase. Leia de novo em voz alta.`, "erro"); return; }
+      const l = $(`#recapF [data-l="${lv}"]`); l.textContent = w; l.classList.add("cheia"); b.classList.add("foi"); lv++; vez(); $$("#recapF p").forEach(p => p.classList.toggle("ok", !$$(".lac:not(.cheia)", p).length));
+      caixa("#recapE", lv === LAC.length ? "🎉 Resumo completo! Agora explique uma das frases para o colega do lado." : "✅ Isso! Próxima lacuna.", "ok"); if (lv === LAC.length) confete($("#recap"));
+    }));
+  }
+  Deck.on("recap", { entra: recap }); Deck.on("fim", { entra(s) { setTimeout(() => s.hidden || confete(s), 700); } });
 })();
 </script>
 </body>
