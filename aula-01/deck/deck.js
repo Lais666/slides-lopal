@@ -97,6 +97,20 @@
     el._t = setTimeout(function pr() { el.textContent = txt.slice(0, ++n); if (n < txt.length) el._t = setTimeout(pr, 45); }, atraso);
   };
 
+  /* código que se escreve sozinho: <pre class="code" data-escreve>; clique no código para escrever de novo */
+  Deck.escreve = (el, vel = +(el.dataset.vel || 30), atraso = +(el.dataset.atraso || 500)) => new Promise(ok => {
+    if (!el._ls || !el._ls[0]?.isConnected) {
+      el._ls = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) ns.push(w.currentNode);
+      ns.forEach(n => { const f = document.createDocumentFragment(); [...n.data].forEach(c => { const s = document.createElement("span"); s.className = "ltr"; s.textContent = c; el._ls.push(s); f.append(s); }); n.replaceWith(f); });
+    }
+    const ls = el._ls; let n = 0; clearTimeout(el._t); ls.forEach(s => (s.className = "ltr oc")); el.classList.add("escrevendo");
+    (function pr() {
+      if (n) ls[n - 1].classList.remove("cur");
+      if (n >= ls.length) { el.classList.remove("escrevendo"); return ok(); }
+      const s = ls[n++]; s.className = "ltr cur"; el._t = setTimeout(pr, n === 1 ? atraso : /\s/.test(s.textContent) ? vel * 1.6 : vel * (.6 + Math.random() * .8));
+    })();
+  });
+
   /* ---------- navegação ---------- */
   let i = 0, passo = 0, geral = false, ocupado = false;
   const total = slides.length, pad = n => String(n).padStart(2, "0");
