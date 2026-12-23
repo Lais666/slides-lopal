@@ -190,3 +190,8 @@ button { font: inherit; color: inherit; }
 @keyframes slideVai { from { opacity: 0; translate: 60px 0; } }
 @keyframes slideVem { from { opacity: 0; translate: -60px 0; } }
 .corte { display: none !important; }
+
+/* código que se escreve sozinho */
+.ltr.oc { visibility: hidden; }
+.ltr.cur { box-shadow: .5em 0 0 -1px #FFD166; }
+pre[data-escreve] { cursor: pointer; }

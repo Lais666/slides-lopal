@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 09 — Tratamento de erros</title>
-<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/deck.css?v=3">
 <style>
   :root { --frio:#0A8A94; --ambar:#C26A00; --roxo:#6B3FA0; }
   .code { font-variant-ligatures:none; }
@@ -294,6 +294,75 @@
   .atq.ok { border-color:#128A4A; background:#E3F5EA; } .atq.morreu { border-color:var(--acento); background:#FDECEC; animation:treme .4s; }
   .atq b { white-space:nowrap; } @keyframes treme { 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
   #blinda .blExp { left:840px; top:640px; width:664px; height:190px; }
+  /* ===== versão viva ===== */
+  .slide pre.code { margin:0; } .acs { display:flex; gap:12px; flex-wrap:wrap; } .acs .btn { padding:14px 18px; font-size:17px; }
+  .painelV { background:var(--branco); border:3px solid var(--tinta); box-shadow:var(--sombra); overflow:hidden; } .painelV > * { position:absolute; }
+  .fs, .ruim .fh, .triste .fh { display:none; } .ruim .fs, .triste .fs { display:inline; }
+  .br { transition:transform .35s var(--ease); } .b1 { transform:rotate(16deg); } .b2 { transform:rotate(-16deg); } .ruim .b2, .triste .b2 { transform:rotate(-120deg); }
+  .festa .b1 { transform:rotate(140deg); } .festa .b2 { transform:rotate(-140deg); }
+  .anda .p1 { animation:pas .22s ease-in-out infinite alternate; } .anda .p2 { animation:pas .22s ease-in-out infinite alternate-reverse; } @keyframes pas { from { transform:rotate(-30deg); } to { transform:rotate(30deg); } }
+  .fala2 .b2 { animation:gesto .5s ease-in-out infinite alternate; } @keyframes gesto { from { transform:rotate(-40deg); } to { transform:rotate(-100deg); } }
+  .ruim { animation:treme .3s linear 3; }
+  #capa .term { top:745px; width:640px; min-height:70px; line-height:1.6; white-space:pre; }
+  .impacto .rodape { width:860px; }
+
+  #roteiro .trilha { left:980px; top:270px; width:524px; height:560px; } #roteiro .trilha .est { fill:var(--branco); stroke:var(--tinta); stroke-width:4; transition:.4s; } #roteiro .trilha .est.on { fill:var(--acento); stroke:var(--acento); } #roteiro .trilha text { text-anchor:middle; dominant-baseline:central; font:400 30px var(--tit); } #roteiro .trilha text.on { fill:#fff; } #roteiro .trilha .anda { transition:transform .9s var(--mola); }
+  #recap .fr { left:96px; top:270px; width:1408px; display:flex; flex-direction:column; gap:20px; } #recap .fr p { margin:0; padding:26px 30px; font:600 29px/1.5 var(--txt); background:var(--branco); border:2px solid var(--linha); transition:.4s; } #recap .fr p.ok { border-color:var(--ok); background:#E3F5EA; }
+  #recap .lac { display:inline-block; min-width:190px; text-align:center; border-bottom:4px dashed var(--acento); color:var(--acento); line-height:1.2; } #recap .lac.vez { background:#FFE9A8; } #recap .lac.cheia { border-bottom-style:solid; animation:pop .5s var(--mola); }
+  #recap .bco { left:96px; top:655px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; } #recap .bco .btn { font-size:20px; padding:16px 22px; text-transform:none; letter-spacing:0; } #recap .bco .btn.foi { opacity:.15; pointer-events:none; } #recap .bco .btn.treme { animation:treme .35s linear 2; }
+  #recap .expl { left:96px; top:784px; width:1408px; height:58px; padding:12px 20px; }
+  #fim .tchau { left:1140px; top:230px; width:320px; height:440px; } #fim .tchau .b2 { transform:none; animation:tchau .45s ease-in-out infinite alternate; } @keyframes tchau { from { transform:rotate(-92deg); } to { transform:rotate(-128deg); } }
+  #capa h1 span { line-height:1.18; } #fim h1 span { line-height:1.2; } .impacto h1 > span { line-height:1.16; } .impacto h1 { font-size:120px; }
+  .guiaX { margin:0; top:257px; } .tabsX { top:308px; }
+  .voa3 { position:absolute; z-index:15; pointer-events:none; margin:0; transition:transform .65s cubic-bezier(.45,0,.25,1); }
+  #roteiro .lista li { font-size:28px; }
+
+  #stage, #stage * { font-variant-ligatures:none !important; }
+  .rb { width:120px; height:180px; } .anda5 { transition:transform .8s linear; } .viva { left:930px; top:210px; width:574px; height:450px; } .viva svg, .cena5 svg { left:0; top:0; width:100%; height:100%; }
+  .vivo .ln { min-height:1.2em; } .vivo .ln.on { animation:acende .3s; } @keyframes acende { from { background:#ffb454; } }
+  #capa .carro { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } #capa .carro svg { width:1040px; height:585px; } #capa .term { top:762px; min-height:100px; }
+
+  .rb svg { left:0; top:0; } .quiz .pergunta, .quiz .expl { margin:0; } .quizc .pergunta { top:262px; } .quizc .expl { top:640px; width:660px; }
+  #recap .fr { gap:14px; } #recap .fr p { padding:18px 28px; font-size:27px; } #recap .lac { min-width:140px; }
+  #capa .term { top:745px; min-height:110px; font-size:20px; } #capa .esteira { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } .cena6 svg { left:0; top:0; width:100%; height:100%; } .cena6 text { font-family:var(--mono); font-weight:700; }
+
+
+  /* ===== aula 09 ===== */
+  @keyframes acende { from { background:rgba(255,180,84,.45); } }
+  .cena9 svg { position:absolute; left:0; top:0; width:100%; height:100%; } .cena9 text { font-family:var(--mono); font-weight:700; } .cheio { inset:0; }
+  .impacto .leg { left:0; right:0; bottom:0; height:62px; margin:0; display:flex; align-items:center; justify-content:center; background:#111214; color:#E8EAE3; font:600 21px/1 var(--mono); white-space:pre; } .leg b { color:#ffb454; }
+  #impacto1 h1 { font-size:104px; width:820px; top:200px; } #impacto2 h1 { font-size:96px; width:820px; }
+  #capa .fab { left:560px; top:315px; width:1040px; height:585px; overflow:hidden; } #capa .term { top:728px; width:640px; font-size:19px; } #capa .sub { font-size:25px; width:440px; } #capa .olho { top:120px; } #capa h1 { top:165px; } #capa .sub { top:440px; }
+  .prox9 { visibility:hidden; position:absolute; padding:14px 20px; font-size:17px; }
+  .guia { width:42px; height:62px; left:0; top:0; z-index:4; transition:transform .55s cubic-bezier(.45,0,.25,1); pointer-events:none; }
+  .voa3 { font:700 22px/1 var(--mono); padding:12px 16px; border:3px solid var(--tinta); background:#F7E39A; white-space:pre; }
+  .fum circle { opacity:0; } .fumega .fum circle { animation:fumaca 1.3s ease-out infinite; } .fum circle:nth-child(2) { animation-delay:.4s !important; } .fum circle:nth-child(3) { animation-delay:.8s !important; } @keyframes fumaca { from { opacity:.9; transform:none; } to { opacity:0; transform:translate(20px,-50px) scale(2.2); } }
+  .estr { transform-box:fill-box; transform-origin:center; animation:girar 1.6s linear infinite; } @keyframes girar { to { transform:rotate(360deg); } }
+  #gancho .msg, #gancho .perg { margin-bottom:0; } #gancho .perg { margin-bottom:16px; } #gancho .msg { margin-top:8px; font-size:22px; } #gancho .gCalc { left:920px; top:648px; width:584px; height:172px; }
+  #tipos .cls { gap:10px; } #tipos .ct { padding:9px 14px; } #tipos .ct code { font-size:22px; } #tipos .leg p { font-size:21px; } #tipos .tPista { left:96px; top:652px; width:1408px; height:168px; }
+  #trace .tRb { left:1230px; top:690px; width:92px; height:138px; } #trace .dica-b { margin:0; } #trace .tb { white-space:pre; }
+  #detetive .dtCod .ln i { white-space:pre; } #detetive .placX, #qualex .placX, #boas .placX { margin:0; }
+  /* zoo */
+  #zoo .zc { height:545px; } #zoo .zs { height:118px; border:2px solid var(--tinta); background:#F1E7D2; position:relative; overflow:hidden; flex:none; } #zoo .zc p { min-height:78px; } #zoo .zc pre { min-height:50px; }
+  .zs .mv { transition:none; } .zs.vai .z0 { animation:zBate 1.1s; } @keyframes zBate { 45% { transform:translateX(64px); } 55% { transform:translateX(34px) rotate(-12deg); } 65% { transform:translateX(60px); } 100% { transform:none; } }
+  .zs .z1 { transition:transform .7s cubic-bezier(.5,0,.8,.5); } .zs.vai .z1 { transform:translateY(46px); } .zs.vai .z1:nth-child(2n) { transition-delay:.15s; } .zs .z2 { transition:transform 1.2s; } .zs.vai .z2 { transform:translateX(156px); } .zs .zq { opacity:0; transition:.3s 1s; } .zs.vai .zq { opacity:1; }
+  .zs.vai .z3 { animation:zLupa 1.8s ease-in-out; } @keyframes zLupa { 25% { transform:translateX(70px); } 60% { transform:translateX(140px); } } .zs.vai .z4 { animation:zPeca 1s 1; } .zs.vai .z5 { animation:zPeca2 1s 1; } @keyframes zPeca { 45%,65% { transform:translateX(26px); } 55% { transform:translateX(12px) rotate(-6deg); } } @keyframes zPeca2 { 45%,65% { transform:translateX(-26px); } 55% { transform:translateX(-12px) rotate(6deg); } }
+  /* fluxos */
+  #fluxo1 .code, #fluxo2 .code, #validar .code, #raise .code { margin:0; } #fluxo1 .f1C { left:96px; top:530px; width:780px; height:300px; } #fluxo1 .fx .console { height:200px; }
+  #fluxo2 .code { font-size:19px; } #fluxo2 .fx .console { height:130px; font-size:18px; padding:12px 18px; } #fluxo2 .fx { gap:10px; } #fluxo2 .fx .msg { font-size:20px; min-height:56px; } #fluxo2 .f2C { left:930px; top:590px; width:574px; height:221px; }
+  #qualex .qeTela { width:300px; height:148px; padding:12px 16px; font-size:18px; } #qualex .qeC { left:410px; top:672px; width:386px; height:148px; box-sizing:border-box; } #qualex .qeExp { height:236px; } #qualex .placX { left:840px; top:800px; } #qeProx { left:1080px; top:786px; }
+  #validar .vC { left:96px; top:575px; width:780px; height:246px; box-sizing:border-box; } #validar .dica-b { left:930px; top:696px; width:574px; margin:0; font-size:21px; } #validar .code { font-size:21px; padding:18px 26px; }
+  #raise .code { font-size:18px; padding:18px 26px; } #raise .rC { left:96px; top:618px; width:780px; height:204px; box-sizing:border-box; }
+  #blinda .blRb { left:728px; top:606px; width:58px; height:87px; z-index:2; } #blinda .atq b { font-size:16px; }
+  .bgV { font-size:17px; line-height:1.36; padding:12px 18px; } #boas .bgRb { left:1412px; top:690px; width:60px; height:90px; z-index:2; } #bgProx { left:330px; top:790px; } #terminal .modal { left:240px; top:500px; }
+
+  .tipos9, #tipos .leg b { color:var(--acento); } #q2Cod .ln { display:block; min-height:1.2em; } #quiz2 .expl { top:700px; } #detetive #dtFix { left:360px !important; }
+  #capa .veu { display:none; } #capa .fab { left:640px; top:480px; width:864px; height:350px; box-sizing:border-box; border:3px solid var(--tinta); box-shadow:var(--sombra); } #capa .sub { top:480px; width:500px; } #capa .term { top:650px; }
+  #impacto1 .rodape { width:1408px !important; font-size:27px; }
+  #fluxo2 .code { width:600px; font-size:18px; line-height:1.62; padding:20px 24px; } #fluxo2 .fx { left:730px; width:774px; } #fluxo2 .fx .msg { min-height:28px; } #fluxo2 .f2C { left:730px; top:556px; width:774px; height:270px; box-sizing:border-box; } #fluxo2 .fx .console { height:134px; }
+  #qualex .qeCod { height:284px; font-size:18px; line-height:1.4; padding:12px 20px; } #qualex .qeC { left:96px; top:614px; width:700px; height:212px; } #qualex .qeEnt { height:56px; font-size:21px; } #qualex .qeOps { top:382px; } #qualex .qeOps .opX { padding:10px 14px; font-size:17px; } #qualex .qeTela { left:840px; top:494px; width:664px; height:100px; padding:10px 18px; font-size:18px; line-height:1.4; } #qualex .qeExp { top:606px; height:168px; font-size:18.5px; }
+  #caixa .cxTela { height:130px; } #caixa .cxCon { top:526px; height:120px; padding:12px 20px; font-size:16px; } #caixa .cxExp { top:656px; height:172px; font-size:17px; padding:12px 18px; }
+  #boas .bgV { height:214px; line-height:1.3; } #boas .bgTela { top:544px; height:240px; font-size:17px; line-height:1.45; } #boas .bgExp { top:544px; height:240px; }
 </style>
 </head>
 <body data-titulo="Lógica de Programação · Aula 09" data-tema="papel">
@@ -301,12 +370,12 @@
 
   <!-- 1 CAPA -->
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="img-bg" style="inset:auto;left:560px;top:315px;width:1040px;height:585px;animation:none" src="img/capa.svg" alt="" onerror="this.remove()">
+    <div class="fab cena9" id="capaS"></div>
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// AULA 09 · LÓGICA DE PROGRAMAÇÃO COM PYTHON</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>QUANDO O</span><span class="en destaque" style="--d:380">PROGRAMA QUEBRA</span></h1>
     <p class="sub en" style="--d:600">Ler a mensagem de erro, entender a causa e usar try/except para o programa não parar.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; except ValueError:</div>
+    <div class="term en term-cursor" style="--d:800"></div>
   </section>
 
   <!-- 2 GANCHO -->
@@ -325,12 +394,14 @@
       <div class="tf" id="gT2"><b>?</b><span>jeito nº 2</span></div>
       <p class="msg" id="gMsg"></p>
     </div>
+    <div class="painelV cena9 gCalc enr" style="--d:400" id="gCalc"></div>
   </section>
 
   <!-- 3 IMPACTO 1 -->
   <section class="slide impacto" id="impacto1" data-nome="Todo programa quebra">
-    <h1 class="mega"><span class="en">Todo programa</span><span class="en" style="--d:200">pode quebrar.</span><span class="en destaque" style="--d:400">O bom tem um plano B.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">Quem usa o programa digita <b>qualquer coisa</b>: texto, zero, nada… O programa precisa aguentar.</p>
+    <h1 class="mega"><span class="en">Todo programa</span><span class="en" style="--d:200">pode quebrar.</span><span class="en destaque" style="--d:400">O bom tem<br>um plano B.</span></h1>
+    <div class="painelV viva cena9 enr" style="--d:500"><div class="cheio" id="i1C"></div><p class="leg" id="i1L"></p></div>
+    <p class="rodape" data-s="1" style="top:750px;width:1300px">Quem usa o programa digita <b>qualquer coisa</b>: texto, zero, nada… O programa precisa aguentar.</p>
   </section>
 
   <!-- 4 ROTEIRO -->
@@ -344,13 +415,14 @@
       <li data-s="5">Perguntar de novo até dar certo</li>
       <li data-s="6">raise: provocar um erro de propósito</li>
     </ul>
-    <div class="relogio zoom" style="--d:300"><img src="img/capa.svg" alt=""></div>
+    <svg class="trilha en" style="--d:200" viewBox="0 0 524 560" id="trilha"></svg>
   </section>
 
   <!-- 5 TIPOS -->
   <section class="slide" id="tipos" data-nome="Sintaxe ou execução">
     <header class="cab"><span class="cod">// 05 · tipos de erro</span><h2 class="tit enx">Quebra antes ou durante?</h2></header>
     <div class="cls en" style="--d:150" id="tLista" data-sem-clique></div>
+    <div class="painelV cena9 tPista en" style="--d:350" id="tPista"></div>
     <div class="leg en" style="--d:300">
       <p><b>🛑 Antes de rodar</b> — erro de <b>sintaxe</b>: o Python nem começa, porque o código está escrito errado.</p>
       <p><b>💥 Durante</b> — <b>exceção</b>: o código está certo, mas algo deu errado enquanto rodava.</p>
@@ -361,12 +433,13 @@
   <!-- 6 TRACEBACK -->
   <section class="slide" id="trace" data-nome="Ler o erro">
     <header class="cab"><span class="cod">// 06 · ler o erro</span><h2 class="tit enx">A mensagem de erro é uma pista</h2></header>
-    <div class="tb en" style="--d:150" data-sem-clique><span class="pt" data-k="0">Traceback (most recent call last):</span>
+    <div class="tb en" style="--d:150" data-sem-clique id="trTb"><span class="pt" data-k="0">Traceback (most recent call last):</span>
   <span class="pt" data-k="1">Cell In[1], line 2</span>
     <span class="pt" data-k="2">idade = int(input("Idade: "))</span>
 <span class="pt r" data-k="3">ValueError</span><span class="r">: </span><span class="pt r" data-k="4">invalid literal for int() with base 10: 'vinte'</span></div>
     <div class="exp en" style="--d:300"><b id="trT">Clique nas partes da mensagem</b><p id="trP">Cada pedaço conta uma coisa diferente sobre o erro.</p><p class="plac" id="trPlac">0/5</p></div>
     <p class="dica-b en" style="--d:400">💡 Leia <b>de baixo para cima</b>: a última linha diz o que aconteceu.</p>
+    <div class="rb tRb" id="tRb" data-robo></div>
   </section>
 
   <section class="slide" id="detetive" data-nome="Detetive do erro">
@@ -374,6 +447,7 @@
     <p class="guiaX en" style="--d:100">Leia a mensagem como um detetive e <b>clique na linha do código</b> que o Python está acusando.</p>
     <div class="tabsX en" style="--d:150" id="dtTabs"></div>
     <div class="escuro2 dtCod en" style="--d:200" id="dtCod"></div>
+    <div class="guia" id="dtRb" data-robo></div><button class="btn prox9" id="dtFix" style="left:330px;top:686px" data-sem-clique>🔧 Ver o conserto</button>
     <div class="escuro2 dtTb enr" style="--d:200" id="dtTb"></div>
     <div class="caixaX dtExp enr" style="--d:250" id="dtExp"></div>
     <p class="placX en" style="--d:300" id="dtPlac"></p>
@@ -390,7 +464,7 @@
     <header class="cab"><span class="cod">// 09 · quiz</span><h2 class="tit enx">Valendo! ⚡</h2></header>
     <div class="selo-quiz carimbo">QUIZ 1/3</div>
     <p class="pergunta en" style="--d:150">Que erro este código dá?</p>
-<pre class="code en" style="--d:250">notas = [<span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>]
+<pre class="code en" style="--d:250" data-escreve>notas = [<span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>]
 <span class="f">print</span>(notas[<span class="n">3</span>])</pre>
     <div class="ops en" style="--d:300">
       <button class="op"><span class="l">A</span><code>ValueError</code></button>
@@ -403,14 +477,16 @@
 
   <!-- 9 IMPACTO 2 -->
   <section class="slide impacto liso" id="impacto2" data-nome="try e except">
-    <h1 class="mega"><span class="en"><span class="destaque">try:</span> tente fazer.</span><span class="en" style="--d:250"><span class="destaque">except:</span> se der errado,</span><span class="en" style="--d:400">faça o plano B.</span></h1>
-    <p class="rodape" data-s="1" style="top:760px">Como o <b>airbag</b>: a batida acontece, mas você sai inteiro e o programa continua.</p>
+    <h1 class="mega"><span class="en"><span class="destaque">try:</span> tente fazer.</span><span class="en" style="--d:250"><span class="destaque">except:</span> se der</span><span class="en" style="--d:400">errado, plano B.</span></h1>
+    <div class="painelV viva cena9 enr" style="--d:500"><div class="cheio" id="i2C"></div><p class="leg" id="i2L"></p></div>
+    <p class="rodape" data-s="1" style="top:750px;width:1300px">Como a <b>rede do circo</b>: a queda acontece, mas a rede segura e o espetáculo continua.</p>
   </section>
 
   <!-- 10 FLUXO 1 -->
   <section class="slide" id="fluxo1" data-nome="O caminho do try">
     <header class="cab"><span class="cod">// 11 · try / except</span><h2 class="tit enx">Siga o caminho do programa</h2></header>
 <pre class="code vivo en" style="--d:150" id="f1Cod"></pre>
+    <div class="painelV cena9 f1C en" style="--d:300" id="f1C"></div>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">O que a pessoa digita?</p>
       <div class="bts"><button class="tg" data-v="15">15</button><button class="tg" data-v="quinze">quinze</button></div>
@@ -423,6 +499,7 @@
   <section class="slide" id="fluxo2" data-nome="except, else, finally">
     <header class="cab"><span class="cod">// 12 · o try completo</span><h2 class="tit enx">except, else e finally</h2></header>
 <pre class="code vivo en" style="--d:150" id="f2Cod"></pre>
+    <div class="painelV cena9 f2C en" style="--d:300" id="f2C"></div>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">Escolha a entrada:</p>
       <div class="bts"><button class="tg" data-v="10|2">10 e 2</button><button class="tg" data-v="10|0">10 e 0</button><button class="tg" data-v="dez|2">dez e 2</button></div>
@@ -438,6 +515,7 @@
     <div class="qeEnt en" style="--d:200" id="qeEnt"></div>
     <div class="qeOps en" style="--d:250" id="qeOps"></div>
     <div class="escuro2 qeTela enr" style="--d:250" id="qeTela"></div>
+    <div class="painelV cena9 qeC en" style="--d:300" id="qeC"></div><button class="btn prox9" id="qeProx" data-sem-clique>Próximo →</button>
     <div class="caixaX qeExp enr" style="--d:300" id="qeExp"></div>
     <p class="placX en" style="--d:350" id="qePlac"></p>
   </section>
@@ -461,6 +539,7 @@
   <section class="slide" id="validar" data-nome="Pergunte de novo">
     <header class="cab"><span class="cod">// 15 · validar a entrada</span><h2 class="tit enx">Insista até dar certo</h2></header>
 <pre class="code vivo en" style="--d:150" id="vCod"></pre>
+    <div class="painelV cena9 vC en" style="--d:300" id="vC"></div>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">Tente digitar texto, número quebrado… e depois um inteiro.</p>
       <pre class="console" id="vOut"></pre>
@@ -474,6 +553,7 @@
     <p class="guiaX en" style="--d:100">Saldo: <b>R$ 500</b>. Digite um saque — tente <b>texto</b>, <b>negativo</b>, <b>mais que o saldo</b> e um <b>valor certo</b> — e acompanhe o caminho pelo código.</p>
     <div class="cxIn en" style="--d:150" data-sem-clique><span class="lbX">saque:</span><input class="inX" id="cxV" value="abc"><button class="btn" id="cxVai">▶ Sacar</button><span class="chs" id="cxChips"></span></div>
     <div class="escuro2 cxCod en" style="--d:200" id="cxCod"></div>
+    <div class="guia" id="cxRb" data-robo></div>
     <div class="cxTela enr" style="--d:200"><div class="cxVisor" id="cxVisor">R$ 500,00</div><div class="cxNotas" id="cxNotas"></div></div>
     <div class="escuro2 cxCon enr" style="--d:250" id="cxCon"></div>
     <div class="caixaX cxExp enr" style="--d:300" id="cxExp"></div>
@@ -483,6 +563,7 @@
   <section class="slide" id="raise" data-nome="raise">
     <header class="cab"><span class="cod">// 17 · raise</span><h2 class="tit enx">Provocar um erro de propósito</h2></header>
 <pre class="code vivo en" style="--d:150" id="rCod"></pre>
+    <div class="painelV cena9 rC en" style="--d:300" id="rC"></div>
     <div class="fx en" style="--d:250" data-sem-clique>
       <p class="perg">Saldo: <b>R$ 100</b>. Quanto quer sacar?</p>
       <pre class="console" id="rOut"></pre>
@@ -495,6 +576,7 @@
     <header class="cab"><span class="cod">// 18 · simulador</span><h2 class="tit enx">Blinde a função contra ataques</h2></header>
     <p class="guiaX en" style="--d:100">A função <b>divide uma conta</b>. Ligue os <b>except</b> necessários e aperte <b>⚔ Atacar</b>: 6 entradas malucas vão tentar derrubá-la.</p>
     <div class="escuro2 blCod en" style="--d:150" id="blCod"></div>
+    <div class="rb blRb" id="blRb" data-robo></div>
     <div class="blTg en" style="--d:200" id="blTg"></div>
     <div class="rowX blRow en" style="--d:250"><button class="btn" id="blAtk">⚔ Atacar</button></div>
     <div class="blAtq enr" style="--d:200" id="blAtq"></div>
@@ -507,6 +589,7 @@
     <p class="guiaX en" style="--d:100">Duas versões do mesmo tratamento de erro. Escolha a <b>melhor</b> e veja o que acontece com cada uma quando algo dá errado.</p>
     <div class="bgOps en" style="--d:150" id="bgOps"></div>
     <div class="escuro2 bgTela enr" style="--d:200" id="bgTela"></div>
+    <div class="rb bgRb" id="bgRb" data-robo></div><button class="btn prox9" id="bgProx" data-sem-clique>Próximo →</button>
     <div class="caixaX bgExp enr" style="--d:250" id="bgExp"></div>
     <p class="placX en" style="--d:300" id="bgPlac"></p>
   </section>
@@ -590,22 +673,19 @@ except ValueError:
 
   <!-- 20 RECAP -->
   <section class="slide" id="recap" data-nome="Resumo">
-    <header class="cab"><span class="cod">// 24 · resumo</span><h2 class="tit enx">Leve para casa</h2></header>
-    <div class="grade3">
-      <div class="card canto pop" style="--d:100"><b>01</b><p>Leia o erro <b>de baixo para cima</b>: tipo, descrição e a linha onde quebrou.</p></div>
-      <div class="card canto pop" style="--d:250"><b>02</b><p><b>try</b> tenta; <b>except Tipo</b> é o plano B; <b>else</b> roda se deu certo; <b>finally</b> roda sempre.</p></div>
-      <div class="card canto pop" style="--d:400"><b>03</b><p><b>while True</b> + try + <b>break</b> pergunta de novo até a entrada ser válida. <b>raise</b> provoca um erro de propósito.</p></div>
-    </div>
+    <header class="cab"><span class="cod">// 24 · resumo</span><h2 class="tit enx">Complete o resumo</h2></header>
+    <div class="fr en" style="--d:150" id="recapF"></div><div class="bco en" style="--d:300" id="recapB"></div><div class="caixaX expl en" style="--d:400" id="recapE"></div>
   </section>
 
   <!-- 21 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Até a próxima!</span><br><span class="en destaque" style="--d:200" data-digita="dúvidas?" data-atraso="600"></span></h1>
+    <div class="tchau flutua" data-robo></div>
     <p class="prox en" style="--d:500">Próxima aula → projeto final: juntar tudo o que vimos num programa só.</p>
   </section>
 
 </div>
-<script src="deck/deck.js?v=2"></script>
+<script src="deck/deck.js?v=3"></script>
 <script src="py.js"></script>
 <script>
 (() => {
@@ -630,6 +710,35 @@ except ValueError:
     const io = { limite, print: (t, e = "\n") => buf += t + e, input: p => { const v = String(ins.shift() ?? ""); buf += p + v + "\n"; return Promise.resolve(v); } };
     try { await roda(codigo, io); return { txt: buf }; } catch (e) { return { txt: buf, erro: e }; }
   }
+
+  const esp = ms => new Promise(r => setTimeout(r, ms)), corrida2 = {};
+  const comeca = id => { const t = corrida2[id] = (corrida2[id] || 0) + 1; return () => corrida2[id] === t && !document.getElementById(id).hidden; };
+  const caixa = (sel, html, c = "") => { const e = $(sel); e.classList.remove("erro", "ok"); if (c) e.classList.add(c); e.innerHTML = html; };
+  const cara = (el, c = "") => { ["anda", "triste", "ruim", "festa", "fala2"].forEach(k => el.classList.remove(k)); if (c) { void el.offsetWidth; el.classList.add(c); } };
+  const digi = async (el, t, v, ms = 45) => { for (let i = 0; i <= t.length && v(); i++) { el.textContent = t.slice(0, i); await esp(ms); } };
+  $$("pre[data-escreve]").forEach(p => { p.title = "Clique para escrever de novo"; p.setAttribute("data-sem-clique", ""); p.addEventListener("click", () => Deck.escreve(p, undefined, 100)); });
+  addEventListener("deck:entra", e => $$("pre[data-escreve]", e.detail.slide).forEach(p => p.textContent && Deck.escreve(p)));
+  // Traço padrão das ilustrações e o robô da capa (origem = chão, entre os pés)
+  const TR = 'stroke="#111214" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const braco = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -62px"><path d="M${x} -62V-40" stroke="#111214" stroke-width="15"/><path d="M${x} -62V-40" stroke="#fff" stroke-width="9"/><circle cx="${x}" cy="-33" r="8" fill="#0A8A94"/></g>`;
+  const perna = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -32px"><path d="M${x} -32V-10" stroke="#111214" stroke-width="15"/><path d="M${x} -31V-10" stroke="#fff" stroke-width="9"/><path d="M${x - 8} -1V-6Q${x - 7} -13 ${x} -13Q${x + 13} -12 ${x + 14} -1z" fill="#0A8A94"/></g>`;
+  const ROBO = `<g ${TR} fill="none">${braco("b1", -23)}${perna("p1", -9)}${perna("p2", 9)}<path d="M-9 -74H9V-66H-9z" fill="#111214"/><path d="M-20 -68H20Q24 -68 23 -62L19 -34Q18 -28 12 -28H-12Q-18 -28 -19 -34L-23 -62Q-24 -68 -20 -68z" fill="#fff"/><path d="M-17 -36L-18 -30H18L17 -36z" fill="#111214"/><circle cx="8" cy="-52" r="6.5" fill="#0A8A94"/>
+    <g class="cab3"><path d="M0 -120V-130" stroke-width="4"/><circle cy="-134" r="5.5" fill="#C26A00"/><rect x="-43" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="30" y="-108" width="13" height="25" rx="6" fill="#0A8A94"/><rect x="-36" y="-121" width="72" height="50" rx="24" fill="#fff"/><rect x="-26" y="-111" width="54" height="31" rx="14" fill="#111214"/><path d="M-27 -113Q-22 -117 -14 -117" stroke="#CFD6D8" stroke-width="4"/>
+    <g class="fh" stroke="#fff"><path d="M-14 -97Q-9 -105 -4 -97M8 -97Q13 -105 18 -97"/><path d="M-3 -90Q2 -84 7 -90"/></g><g class="fs" stroke="#fff"><path d="M-15 -96L-6 -101M19 -96L10 -101"/><path d="M-4 -86Q2 -92 8 -86"/></g></g>${braco("b2", 23)}</g>`;
+  const roboSvg = `<svg viewBox="-50 -146 100 150" style="width:100%;height:100%;overflow:visible">${ROBO}</svg>`;
+  $$("[data-robo]").forEach(e => (e.innerHTML = roboSvg));
+
+  // Pessoas no mesmo traço do robô (origem = chão, entre os pés)
+  const pessoa = (pele, cab, cam, cal, est = 0) => {
+    const br = (c, x) => `<g class="br ${c}" style="transform-origin:${x}px -66px"><path d="M${x} -66V-38" stroke="#111214" stroke-width="15"/><path d="M${x} -66V-38" stroke="${pele}" stroke-width="9"/><path d="M${x} -66V-55" stroke="#111214" stroke-width="18"/><path d="M${x} -66V-56" stroke="${cam}" stroke-width="12"/></g>`;
+    const pn = (c, x) => `<g class="pn ${c}" style="transform-origin:${x}px -34px"><path d="M${x} -34V-9" stroke="#111214" stroke-width="17"/><path d="M${x} -34V-9" stroke="${cal}" stroke-width="11"/><path d="M${x - 8} -1V-7Q${x - 7} -12 ${x} -12Q${x + 13} -11 ${x + 14} -1z" fill="#fff"/></g>`;
+    const tras = est === 1 ? `<path d="M-29 -112Q-34 -146 0 -146Q34 -146 29 -112L31 -82Q24 -76 16 -80H-16Q-24 -76 -31 -82z" fill="${cab}"/>` : "";
+    const frente = est === 1 ? `<path d="M-26 -108Q-28 -140 0 -140Q28 -140 26 -110Q14 -114 8 -126Q-4 -112 -26 -108z" fill="${cab}"/>` : est === 2 ? `<path d="M-27 -110Q-38 -116 -32 -127Q-34 -140 -20 -141Q-12 -152 0 -146Q12 -152 20 -141Q34 -140 32 -127Q38 -116 27 -110Q24 -122 12 -123Q0 -118 -12 -123Q-24 -122 -27 -110z" fill="${cab}"/>` : `<path d="M-27 -108Q-32 -143 2 -143Q30 -142 27 -112Q22 -124 10 -125Q-14 -122 -20 -124Q-24 -118 -27 -108z" fill="${cab}"/>`;
+    return `<g ${TR} fill="none">${tras}${br("b1", -20)}${pn("p1", -8)}${pn("p2", 8)}<path d="M-6 -86H6V-72H-6z" fill="${pele}"/><path d="M-14 -76H14Q22 -75 22 -66L18 -32H-18L-22 -66Q-22 -75 -14 -76z" fill="${cam}"/><g class="cab3"><circle cy="-110" r="27" fill="${pele}"/>${frente}<path d="M0 -108V-105M13 -108V-105" stroke-width="5"/><path class="fh" d="M-1 -96Q6 -90 13 -96"/><path class="fs" d="M-1 -92Q6 -99 13 -92"/></g>${br("b2", 20)}</g>`;
+  };
+  const GENTE = [["Ana", "#F0C09A", "#3A2418", "#D7141D", "#3B4A6B", 1], ["Kaio", "#9C6238", "#17120F", "#0A8A94", "#444", 2], ["Bia", "#F6D3B4", "#B5532A", "#C26A00", "#3B4A6B", 1], ["Theo", "#E3AE84", "#4A2C18", "#6B3FA0", "#444", 0], ["Luna", "#7B4A2B", "#17120F", "#2E7D32", "#3B4A6B", 1], ["Davi", "#F0C09A", "#17120F", "#1565C0", "#444", 0]];
+  const gente = i => pessoa(...GENTE[i % 6].slice(1));
+
 
   // Quizzes simples
   $$(".quiz:not(#relampago)").forEach(q => {
@@ -663,7 +772,7 @@ except ValueError:
     out.innerHTML = ""; const { ev, erro } = await grava(cod, entradas); const vistas = [];
     for (const x of ev) {
       if (anim[chave] !== id) return;
-      if (x.l != null) { pintaCod(pre, cod, x.l - 1); if (!vistas.includes(x.l)) vistas.push(x.l); await sleep(420); }
+      if (x.l != null) { pintaCod(pre, cod, x.l - 1); if (!vistas.includes(x.l)) vistas.push(x.l); await (PASSO[chave] ? PASSO[chave](x.l) : sleep(420)); }
       else out.insertAdjacentText("beforeend", x.o);
     }
     if (erro) out.insertAdjacentHTML("beforeend", traceHTML(erro));
@@ -673,21 +782,21 @@ except ValueError:
   const vivo = {};
   async function aoVivo(chave, cod, out, fimFn) {
     const id = (vivo[chave] = (vivo[chave] || 0) + 1); out.innerHTML = "";
-    const base = ioEm(out), io = { print: (t, e = "\n") => { if (vivo[chave] === id) { base.print(t, e); while (out.childNodes.length > 40) out.firstChild.remove(); } }, input: p => base.input(p) };
+    const base = ioEm(out), io = { print: (t, e = "\n") => { if (vivo[chave] === id) { base.print(t, e); OUVE[chave]?.(t); while (out.childNodes.length > 40) out.firstChild.remove(); } }, input: p => base.input(p) };
     try { await roda(cod, io); fimFn && vivo[chave] === id && fimFn(); } catch (e) { if (vivo[chave] === id) out.insertAdjacentHTML("beforeend", traceHTML(e)); }
   }
 
   // GANCHO: quebre a calculadora
-  const GC = `a = int(input("Dividendo: "))
-b = int(input("Divisor: "))
-print(f"Resultado: {a / b}")`;
+  const GC = `dividendo = int(input("Dividendo: "))
+divisor = int(input("Divisor: "))
+print(f"Resultado: {dividendo / divisor}")`;
   pintaCod($("#gCod"), GC);
   let gAch = [];
   const GD = { ValueError: "texto onde era número", ZeroDivisionError: "divisor zero" };
   async function gRoda() {
     const { txt, erro } = await saidaDe(GC, [$("#gA").value, $("#gB").value]);
     $("#gOut").innerHTML = esc(txt) + (erro ? traceHTML(erro) : "");
-    if (!erro) { $("#gMsg").textContent = "Funcionou… tente fazer quebrar!"; return; }
+    gCalc(erro ? tipoDe(erro) : (txt.match(/Resultado: (.*)/) || [, "ok"])[1], erro); if (!erro) { $("#gMsg").textContent = "Funcionou… tente fazer quebrar!"; return; }
     const t = tipoDe(erro);
     if (!gAch.includes(t)) { gAch.push(t); const el = $(gAch.length === 1 ? "#gT1" : "#gT2"); if (el) { el.classList.add("on"); el.innerHTML = `<b>💥</b><span>${t}<br><small style="font:500 17px var(--txt)">${GD[t] || "outro erro"}</small></span>`; } }
     $("#gMsg").textContent = gAch.length >= 2 ? "Quebrou de 2 jeitos! Hoje vamos blindar esse programa. 🛡️" : "Quebrou! Agora ache outro jeito diferente.";
@@ -705,18 +814,18 @@ print(f"Resultado: {a / b}")`;
     $("#tLista").innerHTML = TP.map(([c], k) => `<div class="ct" data-k="${k}"><code>${esc(c)}</code><button data-v="0">🛑 antes de rodar</button><button data-v="1">💥 durante</button><small></small></div>`).join("");
     $$("#tLista .ct").forEach(d => $$("button", d).forEach(b => b.onclick = () => {
       if (d.classList.contains("ok")) return; const [, v, msg] = TP[+d.dataset.k];
-      if (+b.dataset.v === v) { d.classList.remove("no"); d.classList.add("ok"); $("small", d).textContent = msg; $$("button", d).forEach(x => x.style.display = "none"); tOk++; $("#tPlac").textContent = tOk + "/4"; if (tOk === 4) confete($("#tipos")); }
+      if (+b.dataset.v === v) { d.classList.remove("no"); d.classList.add("ok"); pista9(+d.dataset.k); $("small", d).textContent = msg; $$("button", d).forEach(x => x.style.display = "none"); tOk++; $("#tPlac").textContent = tOk + "/4"; if (tOk === 4) confete($("#tipos")); }
       else { d.classList.remove("no"); void d.offsetWidth; d.classList.add("no"); }
     }));
   }
   Deck.on("tipos", { entra: tipos });
 
   // TRACEBACK
-  const TR = [["Traceback", "O Python avisa: “vou mostrar o caminho até o erro”. É só o começo da mensagem."], ["Onde: line 2", "A linha onde o programa quebrou. É ali que você vai olhar primeiro."], ["A linha que quebrou", "O próprio código da linha 2, para você não precisar procurar."], ["O tipo: ValueError", "Que tipo de problema foi. ValueError = o valor não serve para aquilo."], ["A descrição", "int() não consegue transformar o texto 'vinte' em número inteiro."]];
+  const TBK = [["Traceback", "O Python avisa: “vou mostrar o caminho até o erro”. É só o começo da mensagem."], ["Onde: line 2", "A linha onde o programa quebrou. É ali que você vai olhar primeiro."], ["A linha que quebrou", "O próprio código da linha 2, para você não precisar procurar."], ["O tipo: ValueError", "Que tipo de problema foi. ValueError = o valor não serve para aquilo."], ["A descrição", "int() não consegue transformar o texto 'vinte' em número inteiro."]];
   let trV;
   $$("#trace .pt").forEach(s => s.onclick = () => {
     const k = +s.dataset.k; $$("#trace .pt").forEach(x => x.classList.remove("on")); s.classList.add("on", "visto");
-    trV.add(k); $("#trT").textContent = TR[k][0]; $("#trP").textContent = TR[k][1]; $("#trPlac").textContent = trV.size + "/5";
+    trV.add(k); cara($("#tRb"), trV.size === 5 ? "festa" : "fala2"); $("#trT").textContent = TBK[k][0]; $("#trP").textContent = TBK[k][1]; $("#trPlac").textContent = trV.size + "/5";
     if (trV.size === 5 && !trV.feito) { trV.feito = 1; confete($("#trace")); }
   });
   Deck.on("trace", { entra() { trV = new Set(); $$("#trace .pt").forEach(x => x.classList.remove("on", "visto")); $("#trT").textContent = "Clique nas partes da mensagem"; $("#trP").textContent = "Cada pedaço conta uma coisa diferente sobre o erro."; $("#trPlac").textContent = "0/5"; } });
@@ -724,8 +833,8 @@ print(f"Resultado: {a / b}")`;
   // ZOO
   const ZO = [["ValueError", "O valor não serve. Ex.: transformar texto em número.", 'int("abc")'], ["ZeroDivisionError", "Divisão por zero.", "print(5 / 0)"], ["IndexError", "Posição que não existe na lista.", "lista = [1, 2]\nprint(lista[5])"], ["NameError", "Variável que não existe (ou nome digitado errado).", "print(nome)"], ["TypeError", "Misturou tipos que não combinam.", 'print("10" + 5)']];
   function zoo() {
-    $("#zLista").innerHTML = ZO.map(([n, d, c], k) => `<div class="zc"><h3>${n}</h3><p>${d}</p><pre>${esc(c)}</pre><button data-k="${k}">💥 provocar</button><div class="zo" id="zo${k}"></div></div>`).join("");
-    $$("#zLista button").forEach(b => b.onclick = async () => { const { erro } = await saidaDe(ZO[+b.dataset.k][2]); $("#zo" + b.dataset.k).textContent = erro ? erro.message : "(não deu erro)"; });
+    $("#zLista").innerHTML = ZO.map(([n, d, c], k) => `<div class="zc"><h3>${n}</h3><p>${d}</p><div class="zs cena9" id="zs${k}"><svg viewBox="0 0 236 118">${ZS[k]}</svg></div><pre>${esc(c)}</pre><button data-k="${k}">💥 provocar</button><div class="zo" id="zo${k}"></div></div>`).join("");
+    $$("#zLista button").forEach(b => b.onclick = () => zProv(+b.dataset.k));
   }
   Deck.on("zoo", { entra: zoo });
 
@@ -739,15 +848,16 @@ print("Fim do programa")`;
   pintaCod($("#f1Cod"), F1);
   $$("#fluxo1 .tg").forEach(b => b.onclick = () => {
     $$("#fluxo1 .tg").forEach(x => x.classList.toggle("on", x === b)); $("#f1Msg").textContent = "";
+    f1E = b.dataset.v; cena1();
     anima("f1", F1, $("#f1Cod"), $("#f1Out"), [b.dataset.v], v => $("#f1Msg").innerHTML = v.includes(4) ? "💥 O int() deu erro na linha 2: o Python <b>pulou a linha 3</b> e foi direto para o except. Mas o programa <b>não parou</b>!" : "✅ Sem erro: o except foi <b>pulado</b>.");
   });
   Deck.on("fluxo1", { entra() { $$("#fluxo1 .tg").forEach(x => x.classList.remove("on")); $("#f1Out").innerHTML = '<span class="c"># escolha o que digitar</span>'; $("#f1Msg").textContent = ""; pintaCod($("#f1Cod"), F1); anim.f1 = (anim.f1 || 0) + 1; } });
 
   // FLUXO 2
   const F2 = `try:
-    a = int(input("Dividendo: "))
-    b = int(input("Divisor: "))
-    resultado = a / b
+    dividendo = int(input("Dividendo: "))
+    divisor = int(input("Divisor: "))
+    resultado = dividendo / divisor
 except ValueError:
     print("Isso não é número!")
 except ZeroDivisionError:
@@ -760,6 +870,7 @@ finally:
   const NOM = { 1: "try", 5: "except ValueError", 7: "except ZeroDivisionError", 10: "else", 12: "finally" };
   $$("#fluxo2 .tg").forEach(b => b.onclick = () => {
     $$("#fluxo2 .tg").forEach(x => x.classList.toggle("on", x === b)); $("#f2Msg").textContent = "";
+    f2E = b.dataset.v; cena2();
     anima("f2", F2, $("#f2Cod"), $("#f2Out"), b.dataset.v.split("|"), v => $("#f2Msg").innerHTML = "Caminho: " + [1, 5, 7, 10, 12].filter(n => v.includes(n)).map(n => `<b>${NOM[n]}</b>`).join(" → "));
   });
   Deck.on("fluxo2", { entra() { $$("#fluxo2 .tg").forEach(x => x.classList.remove("on")); $("#f2Out").innerHTML = '<span class="c"># escolha a entrada</span>'; $("#f2Msg").textContent = ""; pintaCod($("#f2Cod"), F2); anim.f2 = (anim.f2 || 0) + 1; } });
@@ -783,7 +894,7 @@ finally:
         print("Ops! Digite um número inteiro.")
 print(f"Você tem {idade} anos.")`;
   pintaCod($("#vCod"), VA);
-  const vRoda = () => aoVivo("v", VA, $("#vOut"), () => confete($("#validar")));
+  const vRoda = () => vCena() || aoVivo("v", VA, $("#vOut"), () => confete($("#validar")));
   $("#vVai").onclick = vRoda;
   Deck.on("validar", { entra: vRoda });
 
@@ -795,12 +906,12 @@ print(f"Você tem {idade} anos.")`;
 
 
 try:
-    novo = sacar(100, float(input("Sacar: R$ ")))
-    print(f"Saldo agora: R$ {novo}")
+    novo_saldo = sacar(100, float(input("Sacar: R$ ")))
+    print(f"Saldo agora: R$ {novo_saldo}")
 except ValueError as erro:
     print(f"Não deu: {erro}")`;
   pintaCod($("#rCod"), RA);
-  const rRoda = () => aoVivo("r", RA, $("#rOut"));
+  const rRoda = () => rCena() || aoVivo("r", RA, $("#rOut"));
   $("#rVai").onclick = rRoda;
   Deck.on("raise", { entra: rRoda });
   // CÉLULA COM PERGUNTA (simulação do DEV CODE)
@@ -864,9 +975,9 @@ except ValueError as erro:
 tentativas_erradas = 0
 while True:
     try:
-        a = float(input("Dividendo: "))
-        b = float(input("Divisor: "))
-        resultado = a / b
+        dividendo = float(input("Dividendo: "))
+        divisor = float(input("Divisor: "))
+        resultado = dividendo / divisor
         break
     except ValueError:
         print("Isso não é número!")
@@ -880,7 +991,7 @@ print(f"Tentativas erradas: {tentativas_erradas}")`;
   $("#dVai").onclick = jogo;
   pintaCod($("#fResp"), JOGO);
   $("#fVer").onclick = () => { $("#fResp").classList.toggle("on"); $("#fVer").textContent = $("#fResp").classList.contains("on") ? "✕ esconder resposta" : "👁 mostrar resposta (professor)"; };
-  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); } });
+  Deck.on("pratica", { entra() { $("#fResp").classList.remove("on"); $("#fVer").textContent = "👁 mostrar resposta (professor)"; jogo(); setTimeout(() => document.activeElement && document.activeElement.blur(), 80); } });
 
   // Quiz relâmpago
   const QS = [
@@ -913,84 +1024,85 @@ print(f"Tentativas erradas: {tentativas_erradas}")`;
 
   // ===== Três regras de ouro: qual é melhor
   const BG = [
-    { regra: "Diga qual erro", a: ["try:", '    idade = int(input("Idade: "))', "    print(idade + 1)", "except:", '    print("Digite um número!")'],
+    { regra: "Diga qual erro", a: ["try:", '    idade = int(input("Idade: "))', "    print(idad + 1)", "except:", '    print("Digite um número!")'],
       b: ["try:", '    idade = int(input("Idade: "))', "    print(idad + 1)", "except ValueError:", '    print("Digite um número!")'], r: 1,
       telaA: 'Idade: 20\nDigite um número!     ← mentira!', telaB: "Idade: 20\nNameError: name 'idad' is not defined",
       e: "Repare: as duas têm um erro de digitação (<b>idad</b>). O <b>except:</b> sozinho <b>esconde</b> o NameError e diz “digite um número” para quem digitou certo! Com <b>except ValueError</b>, o erro de digitação aparece e você conserta." },
     { regra: "try pequeno", a: ["try:", '    nome = input("Nome: ")', '    idade = int(input("Idade: "))', '    print("Olá,", nome)', '    print("Ano que vem:", idade + 1)', "except ValueError:", '    print("Idade inválida")'],
       b: ['nome = input("Nome: ")', "try:", '    idade = int(input("Idade: "))', "except ValueError:", '    print("Idade inválida")'], r: 1,
-      telaA: "(20 linhas dentro do try:\nqual delas falhou? 🤷)", telaB: "Nome: Ana\nIdade: vinte\nIdade inválida   ← só o int() é vigiado",
+      telaA: "Nome: Ana\nIdade: vinte\nIdade inválida   ← 4 linhas no try: qual falhou?", telaB: "Nome: Ana\nIdade: vinte\nIdade inválida   ← só o int() é vigiado",
       e: "Só uma linha pode dar ValueError: a do <b>int()</b>. Colocar tudo no try deixa difícil saber <b>quem</b> falhou. <b>try pequeno</b> = só a linha perigosa lá dentro." },
-    { regra: "Mensagem que ajuda", a: ["try:", '    n = int(input("Quantidade: "))', "except ValueError:", '    print("Erro!")'],
-      b: ["try:", '    n = int(input("Quantidade: "))', "except ValueError:", '    print("Use só números inteiros, ex.: 3")'], r: 1,
+    { regra: "Mensagem que ajuda", a: ["try:", '    quantidade = int(input("Quantidade: "))', "except ValueError:", '    print("Erro!")'],
+      b: ["try:", '    quantidade = int(input("Quantidade: "))', "except ValueError:", '    print("Use só números inteiros, ex.: 3")'], r: 1,
       telaA: "Quantidade: 2.5\nErro!        ← e agora? 😕", telaB: "Quantidade: 2.5\nUse só números inteiros, ex.: 3",
       e: "“Erro!” não ajuda ninguém. A mensagem boa diz <b>o que fazer</b> — com um exemplo, melhor ainda." }
   ];
   let bgI = 0, bgAc = 0, bgResp = false;
   function bgMostra() { const B = BG[bgI]; bgResp = false;
     $("#bgOps").innerHTML = [B.a, B.b].map((L, i) => `<button class="bgV" data-i="${i}"><small>Versão ${"AB"[i]} · regra ${bgI + 1}/3: ${B.regra}</small>${escX(L.join("\n"))}</button>`).join("");
-    $$("#bgOps .bgV").forEach(b => b.onclick = () => bgEsc(+b.dataset.i, b));
+    $("#bgProx").style.visibility = "hidden"; cara($("#bgRb")); $$("#bgOps .bgV").forEach(b => Deck.escreve(b, 12, 200)); $$("#bgOps .bgV").forEach(b => b.onclick = () => bgEsc(+b.dataset.i, b));
     $("#bgTela").innerHTML = '<small># tela</small><span class="cin">escolha uma versão</span>';
     $("#bgExp").className = "caixaX bgExp on"; $("#bgExp").innerHTML = `Regra ${bgI + 1}: <b>${B.regra}</b>. Qual versão segue essa regra? Leia com calma: as duas “funcionam”, mas uma ajuda muito mais.`; $("#bgPlac").textContent = `Acertos: ${bgAc}/3`; }
   async function bgEsc(i, b) { if (bgResp) return; bgResp = true; const B = BG[bgI], ok = i === B.r; if (ok) bgAc++;
     $$("#bgOps .bgV")[B.r].classList.add("certa"); if (!ok) b.classList.add("errada");
     $("#bgTela").innerHTML = `<small># versão A</small><span class="r">${escX(B.telaA)}</span>\n<small># versão B</small><span class="g">${escX(B.telaB)}</span>`;
     $("#bgExp").className = "caixaX bgExp on " + (ok ? "ok" : "erro"); $("#bgExp").innerHTML = (ok ? "✅ " : "❌ ") + B.e; $("#bgPlac").textContent = `Acertos: ${bgAc}/3`;
-    await slp(5500); if (bgI < 2) { bgI++; bgMostra(); } else { $("#bgExp").className = "caixaX bgExp on ok"; $("#bgExp").innerHTML = `🏁 ${bgAc}/3! As 3 regras: <b>diga qual erro</b> · <b>try pequeno</b> · <b>mensagem que ajuda</b>.`; if (bgAc === 3) confete($("#boas")); } }
+    cara($("#bgRb"), ok ? "festa" : "ruim"); await clica("bgProx"); if (bgI < 2) { bgI++; bgMostra(); } else { $("#bgExp").className = "caixaX bgExp on ok"; $("#bgExp").innerHTML = `🏁 ${bgAc}/3! As 3 regras: <b>diga qual erro</b> · <b>try pequeno</b> · <b>mensagem que ajuda</b>.`; if (bgAc === 3) confete($("#boas")); } }
   Deck.on("boas", { entra() { bgI = 0; bgAc = 0; bgMostra(); } });
 
   // ===== Detetive do traceback
   const DT = [
-    { n: "caso 1", c: ['preco = input("Preço: ")', "qtd = 3", "total = preco * qtd", 'print("Total:", total + 10)'], r: 3,
-      tb: 'Preço: 5\nTraceback (most recent call last):\n  File "loja.py", line 4, in <module>\n    print("Total:", total + 10)\nTypeError: can only concatenate str (not "int") to str',
+    { n: "caso 1", c: ['preco = input("Preço: ")', "quantidade = 3", "total = preco * quantidade", 'print("Total:", total + 10)'], r: 3,
+      tb: 'Preço: 5\nTraceback (most recent call last):\n  Cell In[1], line 4\n    print("Total:", total + 10)\nTypeError: can only concatenate str (not "int") to str',
       e: "Linha <b>4</b>. Mas a <b>causa</b> está na linha 1: o input devolve <b>texto</b>, então \"5\" * 3 vira \"555\" e \"555\" + 10 dá erro. Conserto: <code>float(input(...))</code>. O traceback mostra <b>onde quebrou</b>; às vezes a causa está antes!" },
     { n: "caso 2", c: ["notas = [7, 8, 9]", "soma = 0", "for i in range(4):", "    soma = soma + notas[i]", "print(soma / 3)"], r: 3,
-      tb: 'Traceback (most recent call last):\n  File "media.py", line 4, in <module>\n    soma = soma + notas[i]\nIndexError: list index out of range',
+      tb: 'Traceback (most recent call last):\n  Cell In[1], line 4\n    soma = soma + notas[i]\nIndexError: list index out of range',
       e: "Linha <b>4</b>, <b>IndexError</b>: a lista tem 3 itens (0, 1, 2), mas o range(4) pede o [3]. Conserto: <code>range(len(notas))</code>." },
-    { n: "caso 3", c: ["def media(a, b):", "    return (a + b) / 2", "", "x = media(8)", "print(x)"], r: 3,
-      tb: "Traceback (most recent call last):\n  File \"prova.py\", line 4, in <module>\n    x = media(8)\nTypeError: media() missing 1 required\npositional argument: 'b'",
-      e: "Linha <b>4</b>, na <b>chamada</b>: a função pede 2 valores (a e b) e recebeu 1. A última linha diz até o nome do que faltou: <b>'b'</b>." },
+    { n: "caso 3", c: ["def media(nota1, nota2):", "    return (nota1 + nota2) / 2", "", "media_final = media(8)", "print(media_final)"], r: 3,
+      tb: "Traceback (most recent call last):\n  Cell In[1], line 4\n    media_final = media(8)\nTypeError: media() missing 1 required\npositional argument: 'nota2'",
+      e: "Linha <b>4</b>, na <b>chamada</b>: a função pede 2 valores e recebeu 1. A última linha diz até o nome do que faltou: <b>'nota2'</b>." },
     { n: "caso 4", c: ["total = 100", "pessoas = int(input(\"Pessoas: \"))", "parte = total / pessoas", 'print("Cada um paga", parte)'], r: 2,
-      tb: 'Pessoas: 0\nTraceback (most recent call last):\n  File "conta.py", line 3, in <module>\n    parte = total / pessoas\nZeroDivisionError: division by zero',
+      tb: 'Pessoas: 0\nTraceback (most recent call last):\n  Cell In[1], line 3\n    parte = total / pessoas\nZeroDivisionError: division by zero',
       e: "Linha <b>3</b>, <b>ZeroDivisionError</b>: alguém digitou 0 pessoas. O código está certo; a <b>entrada</b> é que foi ruim. É aqui que entra o <b>try/except</b>!" }
   ];
+  const DTF = [["preco = float(input(\"Preço: \"))", "quantidade = 3", "total = preco * quantidade", "print(\"Total:\", total + 10)"], ["notas = [7, 8, 9]", "soma = 0", "for i in range(len(notas)):", "    soma = soma + notas[i]", "print(soma / 3)"], ["def media(nota1, nota2):", "    return (nota1 + nota2) / 2", "", "media_final = media(8, 6)", "print(media_final)"], ["total = 100", "pessoas = int(input(\"Pessoas: \"))", "try:", "    print(\"Cada um paga\", total / pessoas)", "except ZeroDivisionError:", "    print(\"Digite 1 ou mais\")"]];
   let dtK = 0, dtResp = false; const dtAc = new Set();
   $("#dtTabs").innerHTML = DT.map((D, k) => `<button class="tgX" data-k="${k}">${D.n}</button>`).join("");
   $$("#dtTabs .tgX").forEach(b => b.onclick = () => dtMostra(+b.dataset.k));
   function dtCodH(cls = {}) { return "<small># clique na linha acusada</small>" + DT[dtK].c.map((t, i) => `<span class="ln ${cls[i] || ""}" data-i="${i}"><i>${i + 1}</i>${escX(t) || " "}</span>`).join(""); }
   function dtMostra(k) { dtK = k; dtResp = false; const D = DT[k]; $$("#dtTabs .tgX").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("feito", dtAc.has(i)); });
-    $("#dtCod").innerHTML = dtCodH(); dtLig();
+    $("#dtCod").innerHTML = dtCodH(); dtLig(); Deck.escreve($("#dtCod"), 14, 200); guiaEm($("#dtRb"), $("#dtCod"), -1); cara($("#dtRb")); $("#dtFix").style.visibility = "hidden";
     $("#dtTb").innerHTML = "<small># a mensagem</small>" + escX(D.tb).replace(/(line \d+)/, '<b style="color:#ffb454">$1</b>').replace(/(\w+Error)(:.*)$/s, '<span class="r"><b>$1</b>$2</span>');
     $("#dtExp").className = "caixaX dtExp on"; $("#dtExp").innerHTML = "Leia <b>de baixo para cima</b>: a última linha diz o <b>tipo</b> do erro; a linha com <b>line N</b> diz <b>onde</b>. Agora clique nessa linha do código."; $("#dtPlac").textContent = `Casos resolvidos: ${dtAc.size}/4`; }
   function dtLig() { $$("#dtCod .ln").forEach(l => l.onclick = () => dtEsc(+l.dataset.i)); }
   function dtEsc(i) { if (dtResp) return; const D = DT[dtK], ok = i === D.r; const cls = {}; cls[i] = ok ? "v" : "alvo";
-    $("#dtCod").innerHTML = dtCodH(cls); dtLig();
-    if (ok) { dtResp = true; dtAc.add(dtK); $$("#dtTabs .tgX")[dtK].classList.add("feito"); $("#dtExp").className = "caixaX dtExp on ok"; $("#dtExp").innerHTML = "🔎 <b>Achou!</b> " + D.e; $("#dtPlac").textContent = `Casos resolvidos: ${dtAc.size}/4`; if (dtAc.size === 4) confete($("#detetive")); }
+    $("#dtCod").innerHTML = dtCodH(cls); dtLig(); guiaEm($("#dtRb"), $("#dtCod"), i); cara($("#dtRb"), ok ? "festa" : "ruim");
+    if (ok) { dtResp = true; clica("dtFix").then(() => { guiaEm($("#dtRb"), $("#dtCod"), -1); $("#dtCod").innerHTML = "<small># código consertado</small>" + DTF[dtK].map((t, n) => `<span class="ln ${t !== D.c[n] ? "v" : ""}"><i>${n + 1}</i>${escX(t) || " "}</span>`).join(""); Deck.escreve($("#dtCod"), 14, 100); }); dtAc.add(dtK); $$("#dtTabs .tgX")[dtK].classList.add("feito"); $("#dtExp").className = "caixaX dtExp on ok"; $("#dtExp").innerHTML = "🔎 <b>Achou!</b> " + D.e; $("#dtPlac").textContent = `Casos resolvidos: ${dtAc.size}/4`; if (dtAc.size === 4) confete($("#detetive")); }
     else { $("#dtExp").className = "caixaX dtExp on erro"; $("#dtExp").innerHTML = `❌ Essa é a linha <b>${i + 1}</b>. Procure na mensagem o trecho <b style="color:#C26A00">line ?</b> — ele diz o número certo.`; } }
   Deck.on("detetive", { entra() { dtMostra(0); } });
 
   // ===== Qual except pega?
-  const QE_L = ["try:", '    a = int(input("A: "))', '    b = int(input("B: "))', "    print(a / b)", "except ValueError:", '    print("Só números!")', "except ZeroDivisionError:", '    print("Não divide por zero!")', 'print("Fim")'];
+  const QE_L = ["try:", '    dividendo = int(input("Dividendo: "))', '    divisor = int(input("Divisor: "))', "    print(dividendo / divisor)", "except ValueError:", '    print("Só números!")', "except ZeroDivisionError:", '    print("Não divide por zero!")', 'print("Fim")'];
   const QE = [
     { a: "10", b: "2", r: 0, tela: "5.0\nFim", run: [1, 2, 3, 8], e: "Nada deu errado: o try roda inteiro, <b>nenhum except</b> roda, e o programa segue para o print(\"Fim\")." },
-    { a: "dez", b: "2", r: 1, tela: "Só números!\nFim", run: [1, 4, 5, 8], e: "<code>int(\"dez\")</code> dá <b>ValueError</b> já na linha 2. O resto do try é <b>pulado</b> (nem pergunta o B!) e o Python procura um except com esse nome." },
-    { a: "10", b: "0", r: 2, tela: "Não divide por zero!\nFim", run: [1, 2, 3, 6, 7, 8], e: "A e B viram int sem problema. O erro só acontece na divisão: <b>ZeroDivisionError</b>. O primeiro except (ValueError) <b>não combina</b>, então o Python desce para o próximo." },
-    { a: "7", b: "2.5", r: 1, tela: "Só números!\nFim", run: [1, 2, 4, 5, 8], e: "Pegadinha! <code>int(\"2.5\")</code> também dá <b>ValueError</b>: int() não aceita texto com ponto. O A passou, o B quebrou." },
+    { a: "dez", b: "2", r: 1, tela: "Só números!\nFim", run: [1, 4, 5, 8], e: "<code>int(\"dez\")</code> dá <b>ValueError</b> já na linha 2. O resto do try é <b>pulado</b> (nem pergunta o divisor!) e o Python procura um except com esse nome." },
+    { a: "10", b: "0", r: 2, tela: "Não divide por zero!\nFim", run: [1, 2, 3, 6, 7, 8], e: "Os dois viram int sem problema. O erro só acontece na divisão: <b>ZeroDivisionError</b>. O primeiro except (ValueError) <b>não combina</b>, então o Python desce para o próximo." },
+    { a: "7", b: "2.5", r: 1, tela: "Só números!\nFim", run: [1, 2, 4, 5, 8], e: "Pegadinha! <code>int(\"2.5\")</code> também dá <b>ValueError</b>: int() não aceita texto com ponto. O dividendo passou, o divisor quebrou." },
     { a: "8", b: "", r: 1, tela: "Só números!\nFim", run: [1, 2, 4, 5, 8], e: "Apertou Enter sem digitar: <code>int(\"\")</code> → <b>ValueError</b>. Texto vazio não é número." }
   ];
   const QE_O = ["nenhum except (tudo certo)", "except ValueError", "except ZeroDivisionError", "nenhum: o programa quebra"];
   let qeI = 0, qeAc = 0, qeResp = false;
-  function qeMostra() { const Q = QE[qeI]; qeResp = false; $("#qeCod").innerHTML = "<small># divisao.py</small>" + lnX(QE_L);
-    $("#qeEnt").innerHTML = `${qeI + 1}/${QE.length} · A = <b style="color:#C26A00;margin:0 8px">${Q.a === "" ? "(vazio)" : '"' + Q.a + '"'}</b> B = <b style="color:#C26A00;margin-left:8px">${Q.b === "" ? "(vazio)" : '"' + Q.b + '"'}</b>`;
+  function qeMostra() { const Q = QE[qeI]; qeResp = false; $("#qeCod").innerHTML = "<small># célula</small>" + lnX(QE_L); Deck.escreve($("#qeCod"), 8, 200); circo($("#qeC"), ["ValueError", "ZeroDivisionError"], comeca("qualex")); $("#qeProx").style.visibility = "hidden";
+    $("#qeEnt").innerHTML = `${qeI + 1}/${QE.length} · dividendo <b style="color:#C26A00;margin:0 8px">${Q.a === "" ? "(vazio)" : '"' + Q.a + '"'}</b> divisor <b style="color:#C26A00;margin-left:8px">${Q.b === "" ? "(vazio)" : '"' + Q.b + '"'}</b>`;
     $("#qeOps").innerHTML = QE_O.map((t, i) => `<button class="opX" data-i="${i}">${t}</button>`).join(""); $$("#qeOps .opX").forEach(b => b.onclick = () => qeEsc(+b.dataset.i, b));
     $("#qeTela").innerHTML = '<small># tela</small><span class="cin">?</span>'; $("#qeExp").className = "caixaX qeExp on"; $("#qeExp").innerHTML = "Lembre: o input devolve <b>texto</b>, e o <b>int()</b> tenta converter. Onde pode falhar? Na conversão ou na divisão?"; $("#qePlac").textContent = `Acertos: ${qeAc}/${QE.length}`; }
   async function qeEsc(i, b) { if (qeResp) return; qeResp = true; const Q = QE[qeI], ok = i === Q.r; if (ok) qeAc++;
     $$("#qeOps .opX")[Q.r].classList.add("certa"); if (!ok) b.classList.add("errada");
     const cls = {}; QE_L.forEach((_, k) => { if (k && !Q.run.includes(k)) cls[k] = "pula"; }); Q.run.forEach(k => cls[k] = "v");
-    $("#qeCod").innerHTML = "<small># divisao.py</small>" + lnX(QE_L, cls);
+    $("#qeCod").innerHTML = "<small># célula</small>" + lnX(QE_L, cls); qeAnima(Q);
     const pre = (Q.a === "dez" ? "" : "") ; $("#qeTela").innerHTML = `<small># tela</small><span class="g">${escX(Q.tela)}</span>`;
     $("#qeExp").className = "caixaX qeExp on " + (ok ? "ok" : "erro"); $("#qeExp").innerHTML = (ok ? "✅ " : "❌ ") + Q.e + "<br><small>Verde = rodou · riscado = pulado.</small>"; $("#qePlac").textContent = `Acertos: ${qeAc}/${QE.length}`;
-    await slp(5000); if (qeI < QE.length - 1) { qeI++; qeMostra(); } else { $("#qeExp").className = "caixaX qeExp on ok"; $("#qeExp").innerHTML = `🏁 ${qeAc}/${QE.length}! Quando dá erro, o resto do try é <b>pulado</b> e o Python procura o <b>primeiro except com o nome do erro</b>. Se nenhum combinar, o programa quebra.`; if (qeAc === QE.length) confete($("#qualex")); } }
+    await clica("qeProx"); if (qeI < QE.length - 1) { qeI++; qeMostra(); } else { $("#qeExp").className = "caixaX qeExp on ok"; $("#qeExp").innerHTML = `🏁 ${qeAc}/${QE.length}! Quando dá erro, o resto do try é <b>pulado</b> e o Python procura o <b>primeiro except com o nome do erro</b>. Se nenhum combinar, o programa quebra.`; if (qeAc === QE.length) confete($("#qualex")); } }
   Deck.on("qualex", { entra() { qeI = 0; qeAc = 0; qeMostra(); } });
 
   // ===== Caixa eletrônico
@@ -1001,9 +1113,9 @@ print(f"Tentativas erradas: {tentativas_erradas}")`;
   $("#cxV").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") cxRoda(); });
   $("#cxVai").onclick = () => cxRoda();
   const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
-  function cxCod(cls) { $("#cxCod").innerHTML = "<small># caixa.py — saldo começa em 500</small>" + lnX(CX_L, cls); }
+  function cxCod(cls) { $("#cxCod").innerHTML = "<small># célula: o saldo começa em 500</small>" + lnX(CX_L, cls); }
   async function cxRoda() { const id = ++cxId, txt = $("#cxV").value.trim(), cls = {}, E = $("#cxExp"); let saldo = 500, tela = "Saque: " + txt + "\n", msgE = "";
-    const passa = async (k, c = "v", ms = 700) => { if (id !== cxId) throw 0; cls[k] = c; cxCod(cls); await slp(ms); };
+    const passa = async (k, c = "v", ms = 700) => { if (id !== cxId) throw 0; cls[k] = c; cxCod(cls); guiaEm($("#cxRb"), $("#cxCod"), k); cara($("#cxRb"), c === "alvo" ? "ruim" : ""); await slp(ms + 250); };
     $("#cxNotas").innerHTML = ""; $("#cxVisor").className = "cxVisor"; $("#cxVisor").textContent = "processando…"; $("#cxCon").innerHTML = "<small># tela</small>"; E.className = "caixaX cxExp on"; E.innerHTML = "Acompanhe as linhas acendendo…";
     try {
       await passa(0); await passa(1); await passa(2);
@@ -1027,13 +1139,13 @@ print(f"Tentativas erradas: {tentativas_erradas}")`;
   let blOn = [false, false, false];
   function blCod() { const L = ["def dividir(conta, pessoas):", "    try:", "        parte = float(conta) / int(pessoas)", '        return parte']; const cls = {};
     BL_EX.forEach(([n], i) => { L.push(`    except ${n}:`, `        return "${["Use só números", "Ninguém para dividir!", "?"][i]}"`); if (!blOn[i]) cls[L.length - 2] = cls[L.length - 1] = "off"; });
-    $("#blCod").innerHTML = "<small># racha.py — except apagados estão desligados</small>" + lnX(L, cls); }
+    $("#blCod").innerHTML = "<small># célula: except apagados estão desligados</small>" + lnX(L, cls); }
   function blTg() { $("#blTg").innerHTML = BL_EX.map(([n], i) => `<button class="${blOn[i] ? "on" : ""}" data-i="${i}">${blOn[i] ? "✔" : "+"} except ${n}</button>`).join("");
     $$("#blTg button").forEach(b => b.onclick = () => { blOn[+b.dataset.i] = !blOn[+b.dataset.i]; blTg(); blCod(); }); }
   function blRes(c, p) { const nc = Number(c), np = Number(p); if (c === "" || isNaN(nc) || p === "" || !/^-?\d+$/.test(p)) return [0, "ValueError"]; if (np === 0) return [1, "ZeroDivisionError"]; return [-1, String(Math.round(nc / np * 100) / 100)]; }
   function blAtqH() { $("#blAtq").innerHTML = BL_ATQ.map(([c, p]) => `<div class="atq">dividir("${c}", "${p}")<b>…</b></div>`).join(""); }
-  $("#blAtk").onclick = async () => { blAtqH(); const D = $$("#blAtq .atq"); let mortos = 0, desn = false;
-    for (let i = 0; i < BL_ATQ.length; i++) { const [c, p] = BL_ATQ[i], [k, r] = blRes(c, p); await slp(450);
+  $("#blAtk").onclick = async () => { const vb = comeca("blinda"); cara($("#blRb")); blAtqH(); const D = $$("#blAtq .atq"); let mortos = 0, desn = false;
+    for (let i = 0; i < BL_ATQ.length; i++) { const [c, p] = BL_ATQ[i], [k, r] = blRes(c, p); await slp(200); if (!vb()) return; await voa($("#blinda"), `"${c}", "${p}"`, D[i], $("#blCod")); if (!vb()) return; cara($("#blRb"), k < 0 || blOn[k] ? "festa" : "ruim");
       if (k < 0) { D[i].className = "atq ok"; D[i].querySelector("b").textContent = "✔ " + r; }
       else if (blOn[k]) { D[i].className = "atq ok"; D[i].querySelector("b").textContent = "🛡 " + ["Use só números", "Ninguém para dividir!"][k]; }
       else { mortos++; D[i].className = "atq morreu"; D[i].querySelector("b").textContent = "💥 " + r; } }
@@ -1041,6 +1153,152 @@ print(f"Tentativas erradas: {tentativas_erradas}")`;
     if (!mortos) { E.className = "caixaX blExp on ok"; E.innerHTML = "🏆 <b>Nenhum ataque derrubou!</b> " + (desn ? "Mas o <b>except NameError</b> era <b>desnecessário</b>: nenhuma entrada causa esse erro. Ele só esconderia um nome digitado errado no código — desligue!" : "E você ligou só o necessário: <b>ValueError</b> (texto) e <b>ZeroDivisionError</b> (0 pessoas). Perfeito!"); if (!desn) confete($("#blinda")); }
     else { E.className = "caixaX blExp on erro"; E.innerHTML = `💥 <b>${mortos} ataque${mortos > 1 ? "s derrubaram" : " derrubou"}</b> o programa. Olhe o nome do erro em vermelho: qual except falta ligar?` + (blOn[2] ? "<br><small>O NameError não ajuda aqui: nenhuma entrada causa esse erro.</small>" : ""); } };
   Deck.on("blinda", { entra() { blOn = [false, false, false]; blTg(); blCod(); blAtqH(); $("#blExp").className = "caixaX blExp on"; $("#blExp").innerHTML = "Pense: que entradas uma pessoa poderia digitar para quebrar a conta? Ligue os except e ataque. (Dica: sem nenhum ligado, ataque uma vez para ver o estrago.)"; } });
+  /* ===== versão viva ===== */
+  const seno = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+  const quadros = (ms, v, f) => new Promise(ok => { const t0 = performance.now(); (function q(t) { const p = Math.min(1, Math.max(0, (t - t0) / ms)); if (!v()) return ok(); f(p); p < 1 ? requestAnimationFrame(q) : ok(); })(t0); });
+  const voa = async (slide, html, de, para, cls = "") => {
+    const R0 = slide.getBoundingClientRect(), k = R0.width / 1600, a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), e = document.createElement("div");
+    e.className = "pc voa3 " + cls; e.innerHTML = html; slide.append(e); const w = e.offsetWidth / 2, h = e.offsetHeight / 2, X = r => (r.left + r.width / 2 - R0.left) / k - w, Y = r => (r.top + r.height / 2 - R0.top) / k - h;
+    e.style.left = "0"; e.style.top = "0"; e.style.transform = `translate(${X(a)}px,${Y(a)}px)`; void e.offsetWidth; e.style.transform = `translate(${X(b)}px,${Y(b)}px) scale(.8)`; await esp(680); e.remove();
+  };
+
+  const acende = (pre, k) => $$(".ln", pre).forEach((l, i) => l.classList.toggle("on", i === k));
+
+  $$(".console").forEach(c => new MutationObserver(() => (c.scrollTop = c.scrollHeight)).observe(c, { childList: true, subtree: true, characterData: true }));
+
+
+  const ANT = "http://www.w3.org/2000/svg", move = (el, x, y) => el.setAttribute("transform", `translate(${x} ${y})`);
+  const cria = (pai, html, x, y) => { const g = document.createElementNS(ANT, "g"); g.innerHTML = html; move(g, x, y); pai.append(g); return g; };
+  const clica = id => new Promise(ok => { const b = $("#" + id); b.style.visibility = "visible"; b.onclick = () => { b.style.visibility = "hidden"; ok(); }; });
+  const guiaEm = (rb, pre, k) => { const l = $$(".ln", pre)[k]; rb.style.opacity = l ? 1 : 0; if (l) rb.style.transform = `translate(${pre.offsetLeft + pre.offsetWidth - 62}px,${Math.max(pre.offsetTop + 4, pre.offsetTop + l.offsetTop + l.offsetHeight / 2 - 34)}px)`; };
+  const balao = (t, cor = "#fff") => { const w = Math.max(60, t.length * 10.4 + 24); return `<g ${TR}><path d="M${-w / 2} -44H${w / 2}V-10H8L0 0L-8 -10H${-w / 2}z" fill="${cor}"/></g><text y="-21" text-anchor="middle" fill="#111214" style="font-size:17px">${esc(t)}</text>`; };
+  const fumo = (x, y) => `<g class="fum" transform="translate(${x} ${y})" fill="#fff" stroke="#8D9399" stroke-width="2"><circle r="8"/><circle r="8"/><circle r="8"/></g>`;
+
+  /* CIRCO: corda = try, rede = except com o nome do erro, porta = por onde o programa continua */
+  const RX = { ValueError: 255, ZeroDivisionError: 495 };
+  function circo(el, redes, v, o = {}) {
+    const y0 = o.y0 ?? -58, h = o.h ?? 346, W = 780, porta = o.porta ?? "continua", x0 = o.x0 ?? 0, vw = W - x0;
+    const tenda = Array.from({ length: 24 }, (_, k) => `<path d="M${k * 60 - 330} ${y0 - 200}H${k * 60 - 300}V400H${k * 60 - 330}z" fill="#F6DDCB"/>`).join(""), band = Array.from({ length: 24 }, (_, k) => `<path d="M${k * 60 - 296} ${y0 + 2}h52l-26 20z" fill="${["#D7141D", "#FFC933", "#0A8A94"][k % 3]}"/>`).join("");
+    const rede = n => { const x = RX[n]; return `<g class="rd9" data-n="${n}"><g ${TR}><path d="M${x - 98} 200V270M${x + 98} 200V270" stroke-width="7"/><path class="lona" d="M${x - 98} 204Q${x} 226 ${x + 98} 204" fill="none" stroke="#1565C0" stroke-width="7"/><path class="lona2" d="M${x - 98} 210Q${x} 236 ${x + 98} 210" fill="none" stroke="#1565C0" stroke-width="2" stroke-dasharray="6 5"/></g><g ${TR}><rect x="${x - 94}" y="232" width="188" height="38" rx="4" fill="#fff"/></g><text x="${x}" y="246" text-anchor="middle" fill="#C7254E" style="font-size:13px">except</text><text x="${x}" y="264" text-anchor="middle" fill="#0D47A1" style="font-size:17.5px">${n}</text></g>`; };
+    el.innerHTML = `<svg viewBox="${x0} ${y0} ${vw} ${h}"><rect x="-300" y="${y0 - 200}" width="1400" height="800" fill="#FBEFE4"/>${tenda}${band}<rect x="-300" y="270" width="1400" height="300" fill="#C99B62"/><path d="M-300 270H1100" ${TR}/>
+      <g ${TR}><path d="M30 122V270M90 122V270M690 122V270M766 122V270" stroke-width="8" stroke="#8A5A2C"/><path d="M664 122V270M688 122V270M664 146H688M664 170H688M664 194H688M664 218H688M664 242H688" stroke-width="4" stroke="#34373D"/><path d="M-300 110H120V124H-300zM656 110H1100V124H656z" fill="#D7141D"/><path d="M700 270V186H756V270z" fill="#0A8A94"/><circle cx="746" cy="230" r="3" fill="#FFC933"/></g>
+      <text x="728" y="178" text-anchor="middle" style="font-size:13px">${porta}</text><path class="corda" d="M120 112H656" stroke="#8A5A2C" stroke-width="5" fill="none"/><g ${TR}><rect x="17" y="136" width="86" height="28" rx="4" fill="#fff"/></g><text x="60" y="156" text-anchor="middle" fill="#C7254E" style="font-size:16px">try</text>
+      <g class="redes">${redes.map(rede).join("")}</g><g class="cR"><g class="cG"><g transform="scale(.58)"><g class="cI">${ROBO}</g></g></g></g><g class="cE"></g><g class="cB"></g></svg>`;
+    const q = s => $(s, el), I = q(".cI"), G = q(".cR"), B = q(".cB"), corda = q(".corda"); let x = 60, y = 110, rot = 0, tx = "";
+    const pos = () => { G.setAttribute("transform", `translate(${x} ${y}) rotate(${rot})`); if (tx) move(B, Math.max(x0 + tx.length * 5.2 + 18, Math.min(766 - tx.length * 5.2 - 14, x)), y - 90); corda.setAttribute("d", y === 112 ? `M120 112Q${x} 118 656 112` : "M120 112H656"); };
+    const C = {
+      fala(t, cor) { tx = t || ""; B.innerHTML = t ? balao(t, cor) : ""; pos(); },
+      async anda(nx) { const a = x, d = Math.abs(nx - a); if (!d) return; cara(I, "anda"); await quadros(200 + d * 3.2, v, p => { x = a + (nx - a) * p; if (y < 150) y = x > 122 && x < 654 ? 112 : 110; pos(); }); cara(I); },
+      async cai(erro) { const n = erro && redes.includes(erro), a = y; cara(I, "ruim"); await quadros(500, v, p => { rot = Math.sin(p * 18) * 14; pos(); }); if (!v()) return;
+        if (n) { const X = RX[erro], xa = x, L = q(`.rd9[data-n="${erro}"] .lona`), S2 = q(`.rd9[data-n="${erro}"] .lona2`), lona = f => { L.setAttribute("d", `M${X - 98} 204Q${x} ${226 + f} ${X + 98} 204`); S2.setAttribute("d", `M${X - 98} 210Q${x} ${236 + f} ${X + 98} 210`); };
+          await quadros(480, v, p => { y = a + (216 - a) * p * p; rot = 0; pos(); }); await quadros(260, v, p => { const f = Math.sin(p * Math.PI) * 26; y = 216 + f * .5; lona(f); pos(); }); await quadros(620, v, p => { y = 216 - Math.sin(p * Math.PI) * 48; pos(); }); lona(0); cara(I, "festa"); }
+        else { await quadros(560, v, p => { y = a + (262 - a) * p * p; rot = 90 * p; pos(); }); q(".cE").innerHTML = [-20, 10, 40].map((d, k) => `<g transform="translate(${x + 30 + d} ${222 - k % 2 * 12})"><path class="estr" d="M0 -9L3 -3L9 0L3 3L0 9L-3 3L-9 0L-3 -3z" fill="#FFC933" stroke="#111214" stroke-width="1.5"/></g>`).join(""); cara(I, "triste"); } },
+      async sai() { if (y < 150) { await C.anda(676); const a = y; await quadros(700, v, p => { y = a + (270 - a) * p; pos(); }); } else { const xa = x, xb = (x < 370 ? 375 : 622); await quadros(620, v, p => { x = xa + (xb - xa) * p; y = 216 + 54 * p - Math.sin(p * Math.PI) * 55; pos(); }); } await C.anda(728); cara(I, "festa"); }
+    }; pos(); return C;
+  }
+
+  // Capa e impacto 2: a corda bamba do programa
+  const CAPA9 = ["> try:", '>     idade = int("vinte")', "> except ValueError:", '>     print("Digite só números!")'].join("\n");
+  async function capa9() {
+    const v = comeca("capa"), t = $("#capa .term"), cx = $("#capaS"); circo(cx, ["ValueError"], v, {}); t.textContent = ""; await digi(t, CAPA9, v, 38);
+    while (v()) { t.textContent = CAPA9; const C = circo(cx, ["ValueError"], v, {}); await esp(500); await C.anda(255); if (!v()) return; C.fala('int("vinte")'); await esp(1100); if (!v()) return; C.fala("ValueError!", "#FFC2C2"); await C.cai("ValueError"); if (!v()) return; C.fala("Digite só números!", "#D6F5E0"); t.textContent = CAPA9 + "\nDigite só números!"; await esp(1700); if (!v()) return; C.fala(); await C.sai(); await esp(1800); }
+  }
+  async function imp2() {
+    const v = comeca("impacto2"), H = $("#i2C"), L = $("#i2L"), o = { y0: -250, h: 612 };
+    while (v()) for (const rd of [[], ["ValueError"]]) {
+      const C = circo(H, rd, v, o), tem = rd.length; L.innerHTML = tem ? "<b>com</b> try / except" : "<b>sem</b> try / except"; await esp(1100); await C.anda(255); if (!v()) return; C.fala('int("vinte")'); await esp(1000); if (!v()) return; C.fala("ValueError!", "#FFC2C2"); await C.cai("ValueError"); if (!v()) return;
+      if (!tem) { L.innerHTML = "💥 ninguém segurou: <b>o programa para</b>"; await esp(2600); continue; }
+      L.innerHTML = "a rede segurou: <b>plano B</b>"; C.fala("Digite só números!", "#D6F5E0"); await esp(1700); if (!v()) return; C.fala(); L.innerHTML = "e o programa <b>continua</b> 🎉"; await C.sai(); await esp(2400); if (!v()) return; }
+  }
+
+  // Impacto 1: cada pessoa digita uma coisa
+  async function imp1() {
+    const v = comeca("impacto1"), H = $("#i1C"), L = $("#i1L"), CASOS = [["20", "21"], ["vinte", "ValueError"], ["16", "17"], ["", "ValueError"], ["9,5", "ValueError"]];
+    H.innerHTML = `<svg viewBox="0 0 574 450"><rect width="574" height="450" fill="#EFE3CC"/><rect y="352" width="574" height="98" fill="#CDBFA8"/><g ${TR}><path d="M150 236H190V262H150z" fill="#8D9399"/><rect x="30" y="40" width="280" height="198" rx="10" fill="#34373D"/><rect id="i1T" x="42" y="52" width="256" height="174" fill="#0E1113"/><path d="M20 262H340V280H20z" fill="#A8703A"/><path d="M40 280H58V366H40zM302 280H320V366H302z" fill="#8A5A2C"/></g>${fumo(250, 36)}<text x="58" y="92" fill="#E8EAE3" style="font-size:20px">Idade: <tspan id="i1A" fill="#ffb454"></tspan></text><text id="i1B" x="58" y="130" fill="#8fe388" style="font-size:20px"></text><text id="i1D" x="58" y="166" fill="#ff8a8a" style="font-size:17px"></text><g class="gn"></g></svg>`;
+    let n = 0; while (v()) { const [ent, sai] = CASOS[n % 5], ruim = sai === "ValueError", g = cria($(".gn", H), `<g class="gi" transform="scale(1.12)">${gente(n)}</g>`, 640, 378), gi = $(".gi", g); $("#i1A").textContent = $("#i1B").textContent = $("#i1D").textContent = ""; $("#i1T").setAttribute("fill", "#0E1113"); H.classList.remove("fumega"); L.innerHTML = "quem vem agora?";
+      cara(gi, "anda"); await quadros(1100, v, p => move(g, 640 - 230 * p, 378)); if (!v()) return; cara(gi, "fala2"); L.innerHTML = ent ? `digitou <b>${ent}</b>` : "apertou Enter <b>sem digitar</b>"; for (const c of ent) { $("#i1A").textContent += c; await esp(170); } await esp(500); if (!v()) return;
+      if (ruim) { $("#i1T").setAttribute("fill", "#3b0d0d"); $("#i1B").textContent = ""; $("#i1D").textContent = "ValueError 💥"; H.classList.add("fumega"); cara(gi, "ruim"); L.innerHTML = "sem plano B: <b>quebrou</b>"; } else { $("#i1B").textContent = "Ano que vem: " + sai; cara(gi, "festa"); L.innerHTML = "entrada boa: <b>funcionou</b>"; }
+      await esp(2000); if (!v()) return; cara(gi, "anda"); await quadros(900, v, p => move(g, 410 + 240 * p, 378)); g.remove(); n++; }
+  }
+
+  // Calculadora do gancho
+  function gCalc(txt, ruim) { $("#gCalc").innerHTML = `<svg viewBox="0 0 584 172" preserveAspectRatio="xMidYMid slice"><rect width="584" height="172" fill="#F1E7D2"/><rect y="142" width="584" height="30" fill="#A8703A"/><path d="M0 142H584" ${TR}/><g ${TR}><rect x="40" y="22" width="390" height="120" rx="12" fill="#34373D"/><rect x="56" y="36" width="250" height="92" rx="5" fill="${ruim ? "#3b0d0d" : "#CDE9C9"}"/>${Array.from({ length: 9 }, (_, k) => `<rect x="${322 + k % 3 * 33}" y="${36 + (k / 3 | 0) * 32}" width="26" height="26" rx="4" fill="${k === 8 ? "#D7643A" : "#fff"}"/>`).join("")}${ruim ? '<path d="M250 36L232 66L256 82L238 128" stroke="#ff8a8a" fill="none"/>' : ""}</g><text x="181" y="${90}" text-anchor="middle" fill="${ruim ? "#ff8a8a" : "#111214"}" style="font-size:${Math.min(38, 370 / txt.length)}px">${esc(txt)}</text>${fumo(110, 16)}<g transform="translate(506 144) scale(.82)"><g class="${ruim ? "ruim" : ""}">${ROBO}</g></g></svg>`; $("#gCalc").classList.toggle("fumega", !!ruim); if (ruim) $("#gCalc svg").animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], { duration: 130, iterations: 4 }); }
+
+  // Sintaxe x execução: a pista de corrida
+  function pista9(k) {
+    const v = comeca("tipos"), H = $("#tPista"), sint = k != null && !TP[k][1], cod = k == null ? "" : TP[k][0];
+    H.innerHTML = `<svg viewBox="0 0 1408 168" preserveAspectRatio="xMidYMid slice"><rect width="1408" height="168" fill="#DDEBD8"/><rect y="118" width="1408" height="50" fill="#D7643A"/><path d="M0 118H1408M0 164H1408" stroke="#111214" stroke-width="3"/><path d="M0 142H1408" stroke="#fff" stroke-width="3" stroke-dasharray="26 18"/><g ${TR}><path d="M250 30V150M1290 30V150" stroke-width="7"/><path d="M250 6H350V34H250zM1230 16H1350V46H1230z" fill="#fff"/></g><text x="300" y="26" text-anchor="middle" style="font-size:18px">início</text><text x="1290" y="38" text-anchor="middle" style="font-size:18px">fim</text><g id="tCan" style="transform-origin:250px 92px;transition:transform .5s"><path d="M250 92H400" stroke="#111214" stroke-width="15"/><path d="M252 92H398" stroke="#D7141D" stroke-width="9"/><path d="M270 92H380" stroke="#fff" stroke-width="9" stroke-dasharray="18 18"/></g><g id="tPed" opacity="0" ${TR}><path d="M790 152Q795 126 820 128Q846 130 848 152z" fill="#8D9399"/></g><g id="tRob"><g id="tGi" transform="scale(.8)">${ROBO}</g></g><g id="tBal"></g></svg>`;
+    const r = $("#tRob"), I = $("#tGi"), poe = (x, rot = 0, y = 152) => r.setAttribute("transform", `translate(${x} ${y}) rotate(${rot})`), diz = (t, x, c) => { $("#tBal").innerHTML = t ? `<g transform="translate(${x} ${t.length > 14 ? 78 : 78})">${balao(t, c)}</g>` : ""; }; poe(110); if (k == null) { diz("classifique uma linha acima", 620); return; }
+    (async () => { diz(cod, 620); await esp(700); if (!v()) return;
+      if (sint) { cara(I, "ruim"); diz("SyntaxError: nem largou!", 620, "#FFC2C2"); return; }
+      $("#tCan").style.transform = "rotate(-88deg)"; $("#tPed").setAttribute("opacity", 1); await esp(500); cara(I, "anda"); await quadros(1900, v, p => poe(110 + 660 * p)); if (!v()) return; cara(I, "ruim"); await quadros(420, v, p => poe(770 + 110 * p, 86 * p, 152 - Math.sin(p * Math.PI) * 20 - 22 * p)); if (v()) diz(TP[k][2].split(":")[0] + ": tropeçou no meio!", 860, "#FFC2C2"); })();
+  }
+
+  // Zoológico dos erros: cada erro tem sua cena
+  const zT = (t, x, y, w = 58, c = "#F7E39A", f = 18) => `<g ${TR}><rect x="${x}" y="${y}" width="${w}" height="36" rx="5" fill="${c}"/></g><text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" style="font-size:${f}px">${t}</text>`;
+  const ZS = [`<g class="z0">${zT('"abc"', 14, 62, 66)}</g><g ${TR}><path d="M146 30H226V106H146z" fill="#0A8A94"/><path d="M140 64H152V98H140z" fill="#111214"/></g><text x="188" y="62" text-anchor="middle" fill="#fff" style="font-size:18px">int()</text><text x="188" y="84" text-anchor="middle" fill="#fff" style="font-size:11px">só número</text>`,
+    `<path d="M0 104H240" ${TR}/>${[0, 1, 2, 3, 4].map(k => `<g class="z1"><g ${TR}><circle cx="${40 + k * 39}" cy="46" r="14" fill="#C9803C"/></g><circle cx="${36 + k * 39}" cy="42" r="2.5"/><circle cx="${44 + k * 39}" cy="50" r="2.5"/></g>`).join("")}<text x="118" y="20" text-anchor="middle" fill="#444" style="font-size:13px">5 biscoitos, 0 pratos</text>`,
+    `${[0, 1, 2, 3, 4, 5].map(k => `<g ${TR}><rect x="${8 + k * 37}" y="54" width="33" height="36" fill="${k < 2 ? "#F7E39A" : "#E2D8C3"}"/></g><text x="${24 + k * 37}" y="78" text-anchor="middle" style="font-size:17px">${["1", "2"][k] || ""}</text><text x="${24 + k * 37}" y="106" text-anchor="middle" fill="#666" style="font-size:12px">${k}</text>`).join("")}<g class="z2"><path d="M53 16V44M45 36L53 46L61 36" stroke="#D7141D" stroke-width="5" fill="none"/></g><text class="zq" x="209" y="80" text-anchor="middle" fill="#D7141D" style="font-size:22px">?</text>`,
+    `${["idade", "nota", "total"].map((t, k) => zT(t, 10 + k * 75, 50, 66, "#fff", 15)).join("")}<g class="z3"><g ${TR}><circle cx="44" cy="62" r="25" fill="rgba(160,215,235,.45)"/><path d="M62 80L78 98" stroke-width="8"/></g></g><text x="118" y="30" text-anchor="middle" fill="#D7141D" style="font-size:16px">cadê nome?</text>`,
+    `<g class="z4"><g ${TR}><path d="M16 38H78V54A10 10 0 0 1 78 76V92H16z" fill="#8fd3a0"/></g><text x="46" y="72" text-anchor="middle" style="font-size:19px">"10"</text></g><g class="z5"><g ${TR}><path d="M152 38H216V92H152V78L138 65L152 52z" fill="#8cc4f0"/></g><text x="186" y="72" text-anchor="middle" style="font-size:22px">5</text></g><text x="118" y="26" text-anchor="middle" style="font-size:12px">texto + número</text>`];
+  const zProv = async k => { const s = $("#zs" + k), v = comeca("zoo" + k) && comeca("zoo"); s.classList.remove("vai"); void s.offsetWidth; s.classList.add("vai"); $("#zo" + k).textContent = "rodando…"; const { erro } = await saidaDe(ZO[k][2]); await esp(1100); const z = $("#zo" + k); if (z) z.textContent = erro ? erro.message : "(não deu erro)"; };
+
+  // Os caminhos do try, linha por linha
+  let f1C, f2C, f1E = "", f2E = "";
+  const cena1 = () => { f1C = circo($("#f1C"), ["ValueError"], comeca("fluxo1")); }, cena2 = () => { f2C = circo($("#f2C"), ["ValueError", "ZeroDivisionError"], comeca("fluxo2"), { porta: "finally" }); };
+  const PASSO = {
+    async f1(l) { const C = f1C; if (l === 1) await esp(700); if (l === 2) { await C.anda(255); C.fala(`int("${f1E}")`); await esp(1000); } if (l === 3) { C.fala(); await C.anda(700); C.fala("Ano que vem: 16", "#D6F5E0"); await esp(1100); } if (l === 4) { C.fala("ValueError!", "#FFC2C2"); await C.cai("ValueError"); await esp(300); } if (l === 5) { C.fala("Digite só números!", "#D6F5E0"); await esp(1200); } if (l === 6) { C.fala(); await C.sai(); } },
+    async f2(l) { const C = f2C, [p, d] = f2E.split("|"); if (l === 1) await esp(600); if (l === 2) { await C.anda(210); C.fala(`int("${p}")`); await esp(900); } if (l === 3) { await C.anda(300); C.fala(`int("${d}")`); await esp(800); } if (l === 4) { await C.anda(495); C.fala(`${p} / ${d}`); await esp(900); } if (l === 5 && p === "dez") { C.fala("ValueError!", "#FFC2C2"); await C.cai("ValueError"); } if (l === 7) { C.fala("ZeroDivisionError!", "#FFC2C2"); await C.cai("ZeroDivisionError"); }
+      if (l === 6 || l === 8) { C.fala(l === 6 ? "Isso não é número!" : "Não dá para dividir por zero!", "#D6F5E0"); await esp(1200); } if (l === 10) { C.fala(); await C.anda(700); } if (l === 11) { C.fala("Resultado: 5.0", "#D6F5E0"); await esp(1100); } if (l === 12) { C.fala(); await C.sai(); } if (l === 13) { C.fala("Obrigado por usar!", "#D6F5E0"); await esp(700); } } };
+
+  // Qual except pega: o robô faz o caminho depois da resposta
+  async function qeAnima(Q) { const v = comeca("qualex"), C = circo($("#qeC"), ["ValueError", "ZeroDivisionError"], v), pri = Q.run.includes(2) ? 300 : 220; await C.anda(pri); if (!v()) return; if (Q.r === 1) { C.fala("ValueError!", "#FFC2C2"); await C.cai("ValueError"); } else { await C.anda(495); if (!v()) return; C.fala(`${Q.a} / ${Q.b}`); await esp(700); if (Q.r === 2) { C.fala("ZeroDivisionError!", "#FFC2C2"); await C.cai("ZeroDivisionError"); } else await C.anda(700); } await esp(500); if (!v()) return; C.fala(); await C.sai(); }
+
+  // Insista até dar certo: a porta só abre com um inteiro
+  let vP, vFila = Promise.resolve();
+  function vCena() { const v = comeca("validar"), H = $("#vC"); vFila = Promise.resolve();
+    H.innerHTML = `<svg viewBox="0 0 780 246" preserveAspectRatio="xMidYMid slice"><rect width="780" height="246" fill="#E4F2F3"/><rect y="206" width="780" height="40" fill="#A9BDB8"/><path d="M0 206H780" ${TR}/><path d="M400 228H130M146 218L130 228L146 238" stroke="#D7141D" stroke-width="5" fill="none"/><g ${TR}><rect x="196" y="214" width="138" height="28" rx="4" fill="#fff"/></g><text x="265" y="234" text-anchor="middle" fill="#C7254E" style="font-size:17px">while True</text><g ${TR}><rect x="610" y="0" width="170" height="206" fill="#C9D8D6"/><rect x="640" y="70" width="86" height="136" fill="#34373D"/></g><g ${TR}><rect x="634" y="24" width="98" height="30" rx="4" fill="#fff"/></g><text x="683" y="45" text-anchor="middle" fill="#C7254E" style="font-size:17px">break</text><g id="vPes"></g><clipPath id="vClip"><rect x="636" y="66" width="94" height="142"/></clipPath><g clip-path="url(#vClip)"><g id="vPor" style="transition:transform .7s"><g ${TR}><rect x="640" y="70" width="86" height="136" fill="#C26A00"/><circle cx="714" cy="140" r="5" fill="#FFC933"/></g></g></g><g transform="translate(568 206) scale(.78)"><g id="vRob">${ROBO}</g></g><g id="vBal"></g></svg>`;
+    const g = cria($("#vPes"), `<g class="gi">${gente(1)}</g>`, -40, 206), I = $(".gi", g); let x = -40; const vai = async nx => { const a = x; cara(I, "anda"); await quadros(250 + Math.abs(nx - a) * 2.6, v, p => { x = a + (nx - a) * p; move(g, x, 206); }); cara(I); }, diz = (t, c) => { const b = $("#vBal"); if (v()) b.innerHTML = t ? `<g transform="translate(520 82)">${balao(t, c)}</g>` : ""; };
+    vP = { chega: () => vai(330), diz, v, async nao() { cara($("#vRob"), "ruim"); diz("não é inteiro!", "#FFC2C2"); cara(I, "triste"); await esp(1000); await vai(110); if (!v()) return; diz(""); cara($("#vRob")); await vai(330); }, async sim() { cara($("#vRob"), "festa"); diz("pode passar!", "#D6F5E0"); $("#vPor").style.transform = "translateY(-140px)"; await esp(600); await vai(683); if (v()) cara(I, "festa"); } }; vFila = vP.chega(); }
+  // Banco do raise
+  let rP;
+  function rCena() { const v = comeca("raise"), H = $("#rC"); H.innerHTML = `<svg viewBox="0 0 780 204" preserveAspectRatio="xMidYMid slice"><rect width="780" height="204" fill="#EFE3CC"/><rect y="172" width="780" height="32" fill="#CDBFA8"/><path d="M0 172H780" ${TR}/><g ${TR}><rect x="20" y="10" width="270" height="34" rx="5" fill="#0A8A94"/><rect x="24" y="66" width="70" height="106" rx="4" fill="#8D9399"/><circle cx="59" cy="118" r="17" fill="#CFD6D8"/><path d="M59 106V130M47 118H71"/></g><text x="155" y="33" text-anchor="middle" fill="#fff" style="font-size:18px">função sacar()</text><g transform="translate(178 172) scale(.8)"><g id="rRob">${ROBO}</g></g><g ${TR}><path d="M224 104H292V172H224z" fill="#A8703A"/><path d="M216 94H300V106H216z" fill="#D9A15E"/></g><g id="rVal"></g><g id="rPes" transform="translate(600 172)"><g id="rGi" transform="scale(.9)">${gente(0)}</g></g><g id="rBal"></g></svg>`;
+    const V = $("#rVal"), diz = (t, x, c) => $("#rBal").innerHTML = t ? `<g transform="translate(${x} 58)">${balao(t, c)}</g>` : "", leva = async (html, x1) => { const g = cria(V, html, 258, 92); await quadros(900, v, p => move(g, 258 + (x1 - 258) * p, 92 - Math.sin(p * Math.PI) * 24)); return g; };
+    rP = { async nao() { cara($("#rRob"), "ruim"); const g = await leva(`<g ${TR}><path d="M-104 -30H104V4H-104z" fill="#FFC2C2"/></g><text y="-7" text-anchor="middle" fill="#B00" style="font-size:16px">saldo insuficiente</text>`, 440); if (!v()) return; cara($("#rGi"), "triste"); diz("except pegou o aviso", 620, "#D6F5E0"); }, async sim() { cara($("#rRob"), "festa"); await leva(`<g ${TR}><rect x="-32" y="-34" width="64" height="32" rx="3" fill="#9FE3B4"/><circle cy="-18" r="9" fill="#fff"/></g><text y="-13" text-anchor="middle" style="font-size:12px">R$</text>`, 548); if (v()) cara($("#rGi"), "festa"); } }; }
+  const OUVE = { v(t) { const P = vP; if (/^Ops/.test(t)) vFila = vFila.then(() => P.v() && P.nao()); if (/^Você/.test(t)) vFila = vFila.then(() => P.v() && P.sim()); }, r(t) { if (/^Não deu/.test(t)) rP.nao(); if (/^Saldo/.test(t)) rP.sim(); } };
+
+  const solta9 = () => setTimeout(() => document.activeElement && document.activeElement.blur(), 120);
+  const ENTRA9 = {
+    capa: capa9, impacto1: imp1, impacto2: imp2, tipos: () => pista9(), gancho() { gCalc("10 / 2"); Deck.escreve($("#gCod"), 24, 400); }, trace() { Deck.escreve($("#trTb"), 10, 400); },
+    fluxo1() { cena1(); Deck.escreve($("#f1Cod"), 20, 400); }, fluxo2() { cena2(); Deck.escreve($("#f2Cod"), 14, 400); }, validar() { solta9(); Deck.escreve($("#vCod"), 18, 400); }, raise() { solta9(); Deck.escreve($("#rCod"), 14, 400); }, caixa() { guiaEm($("#cxRb"), $("#cxCod"), -1); Deck.escreve($("#cxCod"), 9, 400); }, blinda() { cara($("#blRb")); Deck.escreve($("#blCod"), 9, 400); }, quiz2() { Deck.escreve($("#q2Cod"), 24, 400); } };
+  addEventListener("deck:entra", e => setTimeout(() => !e.detail.slide.hidden && ENTRA9[e.detail.slide.id]?.(), 30));
+
+  // Roteiro
+  const EST = [[90, 60], [400, 130], [130, 220], [410, 310], [130, 400], [400, 490]];
+  $("#trilha").innerHTML = `<path d="M${EST.map(p => p.join(" ")).join("L")}" fill="none" stroke="#111214" stroke-width="5" stroke-dasharray="12 10"/>` + EST.map(([x, y], i) => `<circle class="est" cx="${x}" cy="${y}" r="36"/><text class="nn" x="${x}" y="${y}">${i + 1}</text>`).join("") + `<g class="anda"><g transform="translate(20 58) scale(.72)">${ROBO}</g></g>`;
+  addEventListener("deck:passo", ({ detail: { slide, passo } }) => {
+    if (slide.id === "roteiro") { const [x, y] = EST[Math.max(0, passo - 1)]; $("#trilha .anda").style.transform = passo ? `translate(${x + 66}px,${y - 26}px)` : "translate(30px,20px)"; ["est", "nn"].forEach(c => $$("#trilha ." + c).forEach((e, i) => e.classList.toggle("on", i < passo))); }
+  });
+
+
+
+
+
+  // Resumo com lacunas
+  const LAC = ["baixo para cima", "try", "except", "finally", "raise"];
+  const FRA = [["Leio a mensagem de erro de ", 0, "."], ["O ", 1, " tenta fazer e o ", 2, " é o plano B."], ["O ", 3, " roda sempre, e o ", 4, " provoca um erro de propósito."]]; let lv = 0;
+  function recap() {
+    lv = 0; $("#recapF").innerHTML = FRA.map(f => `<p>${f.map(x => typeof x === "number" ? `<span class="lac" data-l="${x}">&nbsp;</span>` : x).join("")}</p>`).join("");
+    $("#recapB").innerHTML = ["raise", "except", "def", "baixo para cima", "else", "try", "finally", "cima para baixo"].map(w => `<button class="btn sec">${w}</button>`).join("");
+    const vez = () => $$("#recapF .lac").forEach(l => l.classList.toggle("vez", +l.dataset.l === lv)); vez(); caixa("#recapE", "Clique na palavra que completa a lacuna <b>amarela</b>.");
+    $$("#recapB .btn").forEach(b => (b.onclick = () => {
+      if (lv >= LAC.length) return; const w = b.textContent;
+      if (w !== LAC[lv]) { b.classList.remove("treme"); void b.offsetWidth; b.classList.add("treme"); caixa("#recapE", `❌ “${w}” não completa essa frase. Leia de novo em voz alta.`, "erro"); return; }
+      const l = $(`#recapF [data-l="${lv}"]`); l.textContent = w; l.classList.add("cheia"); b.classList.add("foi"); lv++; vez(); $$("#recapF p").forEach(p => p.classList.toggle("ok", !$$(".lac:not(.cheia)", p).length));
+      caixa("#recapE", lv === LAC.length ? "🎉 Resumo completo! Agora explique uma das frases para o colega do lado." : "✅ Isso! Próxima lacuna.", "ok"); if (lv === LAC.length) confete($("#recap"));
+    }));
+  }
+  Deck.on("recap", { entra: recap }); Deck.on("fim", { entra(s) { setTimeout(() => s.hidden || confete(s), 700); } });
 })();
 </script>
 </body>
