@@ -198,6 +198,7 @@
   #cinema .linhas > div { background:#fff; box-shadow:var(--sombra); padding:18px 22px; border-left:8px solid var(--frio); }
   #cinema .linhas code { display:block; font:600 26px/1.5 var(--mono); }
   #cinema .linhas code.pas { color:var(--tinta2); font-weight:500; }
+  #cinema .lei { left:96px; top:706px; width:900px; font:500 24px/1.45 var(--txt); color:var(--tinta2); }
   #cinema .catraca { left:1060px; top:290px; width:444px; height:470px; background:#0E1113; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; text-align:center; transition:.4s; border-bottom:14px solid var(--acento); }
   #cinema .catraca.sim { border-bottom-color:var(--ok); }
   #cinema .catraca b { font:400 84px/1 var(--tit); }
@@ -672,11 +673,12 @@
   <section class="slide" id="cinema" data-nome="Caso real: o cinema">
     <header class="cab"><span class="cod">// 19 · caso real</span><h2 class="tit enx">A catraca do cinema</h2></header>
     <div class="ctl en" style="--d:200" data-sem-clique>
-      <div><span class="rot">IDADE</span><b class="idade" id="ciIdV">16</b><br><input type="range" min="8" max="25" value="16" id="ciId"></div>
+      <div><span class="rot">IDADE</span><b class="idade" id="ciIdV">16</b><br><input type="range" min="8" max="80" value="16" id="ciId"></div>
       <div><span class="rot">TEM_INGRESSO</span><button class="tg" id="ciIng"></button></div>
       <div><span class="rot">ESTUDANTE</span><button class="tg" id="ciEst"></button></div>
     </div>
     <div class="linhas en" style="--d:350" id="ciLinhas"></div>
+    <p class="lei en" style="--d:500">Na lei, também pagam meia: <b>pessoas com deficiência</b> e <b>jovens de 15 a 29 anos de baixa renda</b> (CadÚnico).</p>
     <div class="catraca enr" style="--d:300" id="ciCat"><b id="ciMsg"></b><span id="ciMeia"></span></div>
   </section>
 
@@ -1121,10 +1123,10 @@ print(cada &lt;= 20)</textarea></div>
   function cinema() {
     const id = +$("#ciId").value; $("#ciIdV").textContent = id;
     [["#ciIng", ciIng], ["#ciEst", ciEst]].forEach(([s, v]) => { const b = $(s); b.textContent = TF(v); b.className = "tg " + (v ? "on" : "off"); });
-    const c1 = id >= 14, pode = c1 && ciIng, c2 = id < 18, meia = c2 || ciEst, sp = (v) => `<span class="${cl(v)}">${TF(v)}</span>`;
+    const c1 = id >= 14, pode = c1 && ciIng, c2 = id >= 60, meia = ciEst || c2, sp = (v) => `<span class="${cl(v)}">${TF(v)}</span>`;
     $("#ciLinhas").innerHTML =
       `<div><code><span class="f">pode_entrar</span> = idade &gt;= <span class="n">14</span> <span class="k">and</span> tem_ingresso</code><code class="pas">= ${id} &gt;= 14 and ${sp(ciIng)}  →  ${sp(c1)} and ${sp(ciIng)}  →  ${sp(pode)}</code></div>` +
-      `<div><code><span class="f">meia</span> = idade &lt; <span class="n">18</span> <span class="k">or</span> estudante</code><code class="pas">= ${id} &lt; 18 or ${sp(ciEst)}  →  ${sp(c2)} or ${sp(ciEst)}  →  ${sp(meia)}</code></div>`;
+      `<div><code><span class="f">meia</span> = estudante <span class="k">or</span> idade &gt;= <span class="n">60</span></code><code class="pas">= ${sp(ciEst)} or ${id} &gt;= 60  →  ${sp(ciEst)} or ${sp(c2)}  →  ${sp(meia)}</code></div>`;
     $("#ciCat").classList.toggle("sim", pode); clearTimeout(ciT); ciT = setTimeout(() => $("#cinema").hidden || ciCena(pode), 350);
     $("#ciMsg").textContent = pode ? "ENTRA" : "BARRADO";
     $("#ciMeia").innerHTML = `pode_entrar = ${TF(pode)}<br>meia = ${TF(meia)}`;
